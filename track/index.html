@@ -61,6 +61,9 @@ summary.track-summary:hover{background:#f9fafb}
 .t-px b{color:#111827}
 em.up{font-style:normal;color:#c0392b;font-weight:600}
 em.dn{font-style:normal;color:#1e8449;font-weight:600}
+.t-dd{font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:6px;white-space:nowrap}
+.t-dd.dd-good{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+.t-dd.dd-warn{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa}
 .sum-right{display:flex;align-items:center;gap:10px;margin-left:auto}
 .pill{font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;color:#fff;white-space:nowrap}
 .pill.long{background:linear-gradient(135deg,#c0392b,#e74c3c)}
@@ -112,7 +115,7 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
 </head><body>
 <div class="wrap">
   <h1>量化策略实盘跟踪看板</h1>
-  <p class="note">更新于 2026-11-29 21:14｜信号 T 日收盘后生成、T+1 开盘执行｜默认折叠展示文字摘要，点击任意标的展开净值图与历史买卖点</p>
+  <p class="note">更新于 2026-11-29 22:53｜信号 T 日收盘后生成、T+1 开盘执行｜默认折叠展示文字摘要，点击任意标的展开净值图与历史买卖点</p>
   
 <div class="dash">
   <div class="dash-card broad">
@@ -167,7 +170,8 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
     <div class="sum-mid">
       <span class="t-px">现价 <b>2.471</b> <em class="up">+11.46%</em></span>
       <span class="t-meta">v1=0(0/3) | CPR=0.975(放行)</span>
-      <span class="t-sig">信号日 2026-07-10（已维持 94 天）</span>
+      <span class="t-dd dd-good">回撤 -16.0% vs 基准 -50.0%（降33.9%）</span>
+      <span class="t-sig">信号日 2026-07-10（持94天）</span>
     </div>
     <div class="sum-right">
       <span class="pill flat">空仓</span>
@@ -176,7 +180,7 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
   </summary>
   <div class="track-body">
     <div class="act-banner flat">下一交易日开盘：维持空仓（v1 空仓，当前空仓观望；自 2026-07-10 起，已持续 94 个交易日）</div>
-    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">2.471 (+11.46%)</div></div><div class="stat"><div class="k">v1 持仓</div><div class="v">空仓 (0/3票)</div></div><div class="stat"><div class="k">CPR 分位</div><div class="v">0.975</div></div><div class="stat"><div class="k">CPR 过滤</div><div class="v">放行</div></div><div class="stat"><div class="k">v1 最近信号</div><div class="v">2026-07-10</div></div><div class="stat"><div class="k">v2 最近信号</div><div class="v">2026-07-10</div></div><div class="stat"><div class="k">当前状态持续</div><div class="v">94 个交易日</div></div></div>
+    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">2.471 (+11.46%)</div></div><div class="stat"><div class="k">v1 / CPR 状态</div><div class="v">空(0/3) / 0.97(放)</div></div><div class="stat"><div class="k">最近信号 (v2 / v1)</div><div class="v">2026-07-10（持94天）</div></div><div class="stat"><div class="k">年化 vs 基准</div><div class="v">25.4% vs 基准 3.0%</div></div><div class="stat"><div class="k">最大回撤 vs 基准</div><div class="v">-16.0% vs -50.0%（降33.9%）</div></div><div class="stat"><div class="k">Calmar (策略 vs 基准)</div><div class="v">1.58 vs 基准 0.06</div></div><div class="stat"><div class="k">跟踪起点</div><div class="v">2023-03-20</div></div></div>
     
 <div class="bar-card">
   <div class="bar-title">期权情绪状态（CPR 滚动120日分位）</div>
@@ -274,7 +278,8 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
     <div class="sum-mid">
       <span class="t-px">现价 <b>1.447</b> <em class="up">+17.36%</em></span>
       <span class="t-meta">共振 1/3 票（效率0/不对称1/量价0）</span>
-      <span class="t-sig">信号日 2026-07-13（已维持 93 天）</span>
+      <span class="t-dd dd-good">回撤 -19.0% vs 基准 -59.6%（降40.6%）</span>
+      <span class="t-sig">信号日 2026-07-13（持93天）</span>
     </div>
     <div class="sum-right">
       <span class="pill flat">空仓</span>
@@ -283,7 +288,7 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
   </summary>
   <div class="track-body">
     <div class="act-banner flat">下一交易日开盘：维持空仓（学术三子因子仅 1/3 票（不足2票），当前空仓观望；自 2026-07-13 起，已持续 93 个交易日）</div>
-    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">1.447 (+17.36%)</div></div><div class="stat"><div class="k">学术投票</div><div class="v">1 / 3 票</div></div><div class="stat"><div class="k">Kaufman 效率</div><div class="v">看空 (0)</div></div><div class="stat"><div class="k">下行不对称</div><div class="v">看多 (1)</div></div><div class="stat"><div class="k">量价共振</div><div class="v">看空 (0)</div></div><div class="stat"><div class="k">最近信号</div><div class="v">2026-07-13</div></div><div class="stat"><div class="k">当前状态持续</div><div class="v">93 个交易日</div></div></div>
+    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">1.447 (+17.36%)</div></div><div class="stat"><div class="k">学术投票</div><div class="v">1 / 3 票（效率0/不对称1/量价0）</div></div><div class="stat"><div class="k">最近信号</div><div class="v">2026-07-13（持93天）</div></div><div class="stat"><div class="k">年化 vs 基准</div><div class="v">17.2% vs 基准 -0.2%</div></div><div class="stat"><div class="k">最大回撤 vs 基准</div><div class="v">-19.0% vs -59.6%（降40.6%）</div></div><div class="stat"><div class="k">Calmar (策略 vs 基准)</div><div class="v">0.90 vs 基准 -0.00</div></div><div class="stat"><div class="k">跟踪起点</div><div class="v">2021-01-04</div></div></div>
     
 <div class="bar-card">
   <div class="bar-title">三子因子共振投票状态</div>
@@ -360,7 +365,8 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
     <div class="sum-mid">
       <span class="t-px">现价 <b>$690.49</b> <em class="dn">-3.47%</em></span>
       <span class="t-meta">动量=0/学术=0 | 下日目标 40%Q+60%G</span>
-      <span class="t-sig">信号日 2026-10-20（已维持 8 天）</span>
+      <span class="t-dd dd-good">回撤 -13.9% vs 基准 -22.8%（降8.9%）</span>
+      <span class="t-sig">信号日 2026-10-20（持8天）</span>
     </div>
     <div class="sum-right">
       <span class="pill flat">40%Q / 60%G</span>
@@ -369,7 +375,7 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
   </summary>
   <div class="track-body">
     <div class="act-banner flat">下交易日目标：40% QQQ + 60% GLD（双雷达双空头防御，60% 黄金反击压减风险；自 2026-10-20 起维持 8 天）</div>
-    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-10-30</div></div><div class="stat"><div class="k">QQQ 收盘价</div><div class="v">$690.49 (-3.47%)</div></div><div class="stat"><div class="k">GLD 收盘价</div><div class="v">$355.78</div></div><div class="stat"><div class="k">当前持仓配比</div><div class="v">40% QQQ + 60% 黄金</div></div><div class="stat"><div class="k">动量雷达(T)</div><div class="v">看空(0)</div></div><div class="stat"><div class="k">学术雷达(T)</div><div class="v">看空(0)</div></div><div class="stat"><div class="k">下交易日目标</div><div class="v">40% QQQ + 60% 黄金</div></div><div class="stat"><div class="k">当前状态持续</div><div class="v">8 个交易日</div></div></div>
+    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-10-30</div></div><div class="stat"><div class="k">QQQ / GLD 收盘</div><div class="v">$690.49 (-3.47%) / $355.78</div></div><div class="stat"><div class="k">雷达信号 (动量/学术)</div><div class="v">动量空(0) / 学术空(0)</div></div><div class="stat"><div class="k">当前 / 下日目标</div><div class="v">40%Q+60%G → 40%Q+60%G</div></div><div class="stat"><div class="k">年化 vs QQQ基准</div><div class="v">30.1% vs 基准 29.1%</div></div><div class="stat"><div class="k">最大回撤 vs QQQ</div><div class="v">-13.9% vs -22.8%（降8.9%）</div></div><div class="stat"><div class="k">Calmar (策略 vs 基准)</div><div class="v">2.17 vs 基准 1.28</div></div><div class="stat"><div class="k">当前状态持续</div><div class="v">8 个交易日</div></div></div>
     
     <div class="card chart"><div class="chart-box" id="chart-us_qqq_gld"></div></div>
     <div class="card">
@@ -452,8 +458,9 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
     </div>
     <div class="sum-mid">
       <span class="t-px">现价 <b>0.926</b> <em class="up">+19.64%</em></span>
-      <span class="t-meta">EMA(20)单动量 | 展示期年化 29.6% (基准 28.8%)</span>
-      <span class="t-sig">信号日 2026-11-27（已维持 0 天）</span>
+      <span class="t-meta">EMA(20)单动量 | 年化 30.0% vs 28.8%</span>
+      <span class="t-dd dd-good">回撤 -32.7% vs 基准 -54.2%（降21.5%）</span>
+      <span class="t-sig">信号日 2026-11-27（持0天）</span>
     </div>
     <div class="sum-right">
       <span class="pill long">持仓</span>
@@ -462,7 +469,7 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
   </summary>
   <div class="track-body">
     <div class="act-banner long">下一交易日开盘：维持持仓（自 2026-11-27 起，已持续 0 个交易日）</div>
-    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">0.926 (+19.64%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">持仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">EMA(20)单动量（全历史年化 27.9% / Calmar 0.85）</div></div><div class="stat"><div class="k">展示期策略年化 / 回撤</div><div class="v">29.6% / -32.7%</div></div><div class="stat"><div class="k">展示期基准年化</div><div class="v">28.8%</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">当前状态持续</div><div class="v">0 个交易日</div></div></div>
+    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">0.926 (+19.64%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">持仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">EMA(20)单动量（全历史年化 27.9% / Calmar 0.85）</div></div><div class="stat"><div class="k">年化 vs 基准</div><div class="v">30.0% vs 基准 28.8%</div></div><div class="stat"><div class="k">最大回撤 vs 基准</div><div class="v">-32.7% vs -54.2%（降21.5%）</div></div><div class="stat"><div class="k">Calmar (策略 vs 基准)</div><div class="v">0.92 vs 基准 0.53</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-11-27（持0天）</div></div></div>
     
     <div class="card chart"><div class="chart-box" id="chart-sf_588200"></div></div>
     <div class="card">
@@ -503,8 +510,9 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
     </div>
     <div class="sum-mid">
       <span class="t-px">现价 <b>0.421</b> <em class="up">+9.92%</em></span>
-      <span class="t-meta">EMA(10/30)交叉 | 展示期年化 33.7% (基准 30.4%)</span>
-      <span class="t-sig">信号日 2026-09-29（已维持 38 天）</span>
+      <span class="t-meta">EMA(10/30)交叉 | 年化 33.4% vs 30.4%</span>
+      <span class="t-dd dd-good">回撤 -31.9% vs 基准 -61.6%（降29.6%）</span>
+      <span class="t-sig">信号日 2026-09-29（持38天）</span>
     </div>
     <div class="sum-right">
       <span class="pill flat">空仓</span>
@@ -513,7 +521,7 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
   </summary>
   <div class="track-body">
     <div class="act-banner flat">下一交易日开盘：维持空仓（自 2026-09-29 起，已持续 38 个交易日）</div>
-    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">0.421 (+9.92%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">空仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">EMA(10/30)交叉（全历史年化 23.0% / Calmar 0.72）</div></div><div class="stat"><div class="k">展示期策略年化 / 回撤</div><div class="v">33.7% / -31.9%</div></div><div class="stat"><div class="k">展示期基准年化</div><div class="v">30.4%</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-09-29</div></div><div class="stat"><div class="k">当前状态持续</div><div class="v">38 个交易日</div></div></div>
+    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">0.421 (+9.92%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">空仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">EMA(10/30)交叉（全历史年化 23.0% / Calmar 0.72）</div></div><div class="stat"><div class="k">年化 vs 基准</div><div class="v">33.4% vs 基准 30.4%</div></div><div class="stat"><div class="k">最大回撤 vs 基准</div><div class="v">-31.9% vs -61.6%（降29.6%）</div></div><div class="stat"><div class="k">Calmar (策略 vs 基准)</div><div class="v">1.05 vs 基准 0.49</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-09-29（持38天）</div></div></div>
     
     <div class="card chart"><div class="chart-box" id="chart-sf_515880"></div></div>
     <div class="card">
@@ -561,8 +569,9 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
     </div>
     <div class="sum-mid">
       <span class="t-px">现价 <b>0.505</b> <em class="up">+10.02%</em></span>
-      <span class="t-meta">布林带(20,2.0) | 展示期年化 34.0% (基准 28.8%)</span>
-      <span class="t-sig">信号日 2026-07-14（已维持 92 天）</span>
+      <span class="t-meta">布林带(20,2.0) | 年化 34.0% vs 28.8%</span>
+      <span class="t-dd dd-good">回撤 -15.3% vs 基准 -56.2%（降40.8%）</span>
+      <span class="t-sig">信号日 2026-07-14（持92天）</span>
     </div>
     <div class="sum-right">
       <span class="pill flat">空仓</span>
@@ -571,7 +580,7 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
   </summary>
   <div class="track-body">
     <div class="act-banner flat">下一交易日开盘：维持空仓（自 2026-07-14 起，已持续 92 个交易日）</div>
-    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">0.505 (+10.02%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">空仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">布林带(20,2.0)（全历史年化 34.0% / Calmar 2.22）</div></div><div class="stat"><div class="k">展示期策略年化 / 回撤</div><div class="v">34.0% / -15.3%</div></div><div class="stat"><div class="k">展示期基准年化</div><div class="v">28.8%</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-07-14</div></div><div class="stat"><div class="k">当前状态持续</div><div class="v">92 个交易日</div></div></div>
+    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">0.505 (+10.02%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">空仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">布林带(20,2.0)（全历史年化 34.0% / Calmar 2.22）</div></div><div class="stat"><div class="k">年化 vs 基准</div><div class="v">34.0% vs 基准 28.8%</div></div><div class="stat"><div class="k">最大回撤 vs 基准</div><div class="v">-15.3% vs -56.2%（降40.8%）</div></div><div class="stat"><div class="k">Calmar (策略 vs 基准)</div><div class="v">2.22 vs 基准 0.51</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-07-14（持92天）</div></div></div>
     
     <div class="card chart"><div class="chart-box" id="chart-sf_159516"></div></div>
     <div class="card">
@@ -610,8 +619,9 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
     </div>
     <div class="sum-mid">
       <span class="t-px">现价 <b>1.236</b> <em class="up">+9.96%</em></span>
-      <span class="t-meta">Kaufman ER(20) | 展示期年化 7.4% (基准 9.0%)</span>
-      <span class="t-sig">信号日 2026-05-29（已维持 123 天）</span>
+      <span class="t-meta">Kaufman ER(20) | 年化 7.4% vs 9.0%</span>
+      <span class="t-dd dd-good">回撤 -17.4% vs 基准 -37.9%（降20.5%）</span>
+      <span class="t-sig">信号日 2026-05-29（持123天）</span>
     </div>
     <div class="sum-right">
       <span class="pill flat">空仓</span>
@@ -620,7 +630,7 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
   </summary>
   <div class="track-body">
     <div class="act-banner flat">下一交易日开盘：维持空仓（自 2026-05-29 起，已持续 123 个交易日）</div>
-    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">1.236 (+9.96%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">空仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">Kaufman ER(20)（全历史年化 7.4% / Calmar 0.43）</div></div><div class="stat"><div class="k">展示期策略年化 / 回撤</div><div class="v">7.4% / -17.4%</div></div><div class="stat"><div class="k">展示期基准年化</div><div class="v">9.0%</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-05-29</div></div><div class="stat"><div class="k">当前状态持续</div><div class="v">123 个交易日</div></div></div>
+    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">1.236 (+9.96%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">空仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">Kaufman ER(20)（全历史年化 7.4% / Calmar 0.43）</div></div><div class="stat"><div class="k">年化 vs 基准</div><div class="v">7.4% vs 基准 9.0%</div></div><div class="stat"><div class="k">最大回撤 vs 基准</div><div class="v">-17.4% vs -37.9%（降20.5%）</div></div><div class="stat"><div class="k">Calmar (策略 vs 基准)</div><div class="v">0.43 vs 基准 0.24</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-05-29（持123天）</div></div></div>
     
     <div class="card chart"><div class="chart-box" id="chart-sf_159530"></div></div>
     <div class="card">
@@ -653,8 +663,9 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
     </div>
     <div class="sum-mid">
       <span class="t-px">现价 <b>1.069</b> <em class="up">+9.98%</em></span>
-      <span class="t-meta">布林带(20,2.0) | 展示期年化 39.0% (基准 7.8%)</span>
-      <span class="t-sig">信号日 2026-07-07（已维持 97 天）</span>
+      <span class="t-meta">布林带(20,2.0) | 年化 39.5% vs 7.8%</span>
+      <span class="t-dd dd-good">回撤 -16.0% vs 基准 -55.8%（降39.8%）</span>
+      <span class="t-sig">信号日 2026-07-07（持97天）</span>
     </div>
     <div class="sum-right">
       <span class="pill flat">空仓</span>
@@ -663,7 +674,7 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
   </summary>
   <div class="track-body">
     <div class="act-banner flat">下一交易日开盘：维持空仓（自 2026-07-07 起，已持续 97 个交易日）</div>
-    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">1.069 (+9.98%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">空仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">布林带(20,2.0)（全历史年化 39.0% / Calmar 2.43）</div></div><div class="stat"><div class="k">展示期策略年化 / 回撤</div><div class="v">39.0% / -16.0%</div></div><div class="stat"><div class="k">展示期基准年化</div><div class="v">7.8%</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-07-07</div></div><div class="stat"><div class="k">当前状态持续</div><div class="v">97 个交易日</div></div></div>
+    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">1.069 (+9.98%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">空仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">布林带(20,2.0)（全历史年化 39.0% / Calmar 2.43）</div></div><div class="stat"><div class="k">年化 vs 基准</div><div class="v">39.5% vs 基准 7.8%</div></div><div class="stat"><div class="k">最大回撤 vs 基准</div><div class="v">-16.0% vs -55.8%（降39.8%）</div></div><div class="stat"><div class="k">Calmar (策略 vs 基准)</div><div class="v">2.46 vs 基准 0.14</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-07-07（持97天）</div></div></div>
     
     <div class="card chart"><div class="chart-box" id="chart-sf_159206"></div></div>
     <div class="card">
@@ -693,8 +704,9 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
     </div>
     <div class="sum-mid">
       <span class="t-px">现价 <b>1.156</b> <em class="dn">-0.09%</em></span>
-      <span class="t-meta">EMA(20/60)交叉 | 展示期年化 -3.1% (基准 1.5%)</span>
-      <span class="t-sig">信号日 2026-10-26（已维持 24 天）</span>
+      <span class="t-meta">EMA(20/60)交叉 | 年化 -3.1% vs 1.5%</span>
+      <span class="t-dd dd-good">回撤 -25.2% vs 基准 -29.4%（降4.2%）</span>
+      <span class="t-sig">信号日 2026-10-26（持24天）</span>
     </div>
     <div class="sum-right">
       <span class="pill flat">空仓</span>
@@ -703,7 +715,7 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
   </summary>
   <div class="track-body">
     <div class="act-banner flat">下一交易日开盘：维持空仓（自 2026-10-26 起，已持续 24 个交易日）</div>
-    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">1.156 (-0.09%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">空仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">EMA(20/60)交叉（全历史年化 8.7% / Calmar 0.22）</div></div><div class="stat"><div class="k">展示期策略年化 / 回撤</div><div class="v">-3.1% / -25.2%</div></div><div class="stat"><div class="k">展示期基准年化</div><div class="v">1.5%</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-10-26</div></div><div class="stat"><div class="k">当前状态持续</div><div class="v">24 个交易日</div></div></div>
+    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">1.156 (-0.09%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">空仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">EMA(20/60)交叉（全历史年化 8.7% / Calmar 0.22）</div></div><div class="stat"><div class="k">年化 vs 基准</div><div class="v">-3.1% vs 基准 1.5%</div></div><div class="stat"><div class="k">最大回撤 vs 基准</div><div class="v">-25.2% vs -29.4%（降4.2%）</div></div><div class="stat"><div class="k">Calmar (策略 vs 基准)</div><div class="v">-0.12 vs 基准 0.05</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-10-26（持24天）</div></div></div>
     
     <div class="card chart"><div class="chart-box" id="chart-sf_515220"></div></div>
     <div class="card">
@@ -735,8 +747,9 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
     </div>
     <div class="sum-mid">
       <span class="t-px">现价 <b>0.661</b> <em class="up">+6.79%</em></span>
-      <span class="t-meta">EMA(5/20)交叉 | 展示期年化 5.5% (基准 -18.6%)</span>
-      <span class="t-sig">信号日 2026-11-13（已维持 10 天）</span>
+      <span class="t-meta">EMA(5/20)交叉 | 年化 5.5% vs -18.6%</span>
+      <span class="t-dd dd-good">回撤 -24.8% vs 基准 -57.2%（降32.4%）</span>
+      <span class="t-sig">信号日 2026-11-13（持10天）</span>
     </div>
     <div class="sum-right">
       <span class="pill flat">空仓</span>
@@ -745,7 +758,7 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
   </summary>
   <div class="track-body">
     <div class="act-banner flat">下一交易日开盘：维持空仓（自 2026-11-13 起，已持续 10 个交易日）</div>
-    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">0.661 (+6.79%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">空仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">EMA(5/20)交叉（全历史年化 10.5% / Calmar 0.33）</div></div><div class="stat"><div class="k">展示期策略年化 / 回撤</div><div class="v">5.5% / -24.8%</div></div><div class="stat"><div class="k">展示期基准年化</div><div class="v">-18.6%</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-11-13</div></div><div class="stat"><div class="k">当前状态持续</div><div class="v">10 个交易日</div></div></div>
+    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">0.661 (+6.79%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">空仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">EMA(5/20)交叉（全历史年化 10.5% / Calmar 0.33）</div></div><div class="stat"><div class="k">年化 vs 基准</div><div class="v">5.5% vs 基准 -18.6%</div></div><div class="stat"><div class="k">最大回撤 vs 基准</div><div class="v">-24.8% vs -57.2%（降32.4%）</div></div><div class="stat"><div class="k">Calmar (策略 vs 基准)</div><div class="v">0.22 vs 基准 -0.33</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-11-13（持10天）</div></div></div>
     
     <div class="card chart"><div class="chart-box" id="chart-sf_515790"></div></div>
     <div class="card">
@@ -810,8 +823,9 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
     </div>
     <div class="sum-mid">
       <span class="t-px">现价 <b>1.713</b> <em class="up">+5.61%</em></span>
-      <span class="t-meta">EMA(10/30)交叉 | 展示期年化 20.8% (基准 11.0%)</span>
-      <span class="t-sig">信号日 2026-09-22（已维持 42 天）</span>
+      <span class="t-meta">EMA(10/30)交叉 | 年化 20.9% vs 11.0%</span>
+      <span class="t-dd dd-good">回撤 -25.1% vs 基准 -54.0%（降28.8%）</span>
+      <span class="t-sig">信号日 2026-09-22（持42天）</span>
     </div>
     <div class="sum-right">
       <span class="pill flat">空仓</span>
@@ -820,7 +834,7 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
   </summary>
   <div class="track-body">
     <div class="act-banner flat">下一交易日开盘：维持空仓（自 2026-09-22 起，已持续 42 个交易日）</div>
-    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">1.713 (+5.61%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">空仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">EMA(10/30)交叉（全历史年化 20.8% / Calmar 0.83）</div></div><div class="stat"><div class="k">展示期策略年化 / 回撤</div><div class="v">20.8% / -25.1%</div></div><div class="stat"><div class="k">展示期基准年化</div><div class="v">11.0%</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-09-22</div></div><div class="stat"><div class="k">当前状态持续</div><div class="v">42 个交易日</div></div></div>
+    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">1.713 (+5.61%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">空仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">EMA(10/30)交叉（全历史年化 20.8% / Calmar 0.83）</div></div><div class="stat"><div class="k">年化 vs 基准</div><div class="v">20.9% vs 基准 11.0%</div></div><div class="stat"><div class="k">最大回撤 vs 基准</div><div class="v">-25.1% vs -54.0%（降28.8%）</div></div><div class="stat"><div class="k">Calmar (策略 vs 基准)</div><div class="v">0.83 vs 基准 0.20</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-09-22（持42天）</div></div></div>
     
     <div class="card chart"><div class="chart-box" id="chart-sf_159562"></div></div>
     <div class="card">
@@ -858,8 +872,9 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
     </div>
     <div class="sum-mid">
       <span class="t-px">现价 <b>0.698</b> <em class="up">+6.89%</em></span>
-      <span class="t-meta">布林带(20,2.0) | 展示期年化 10.4% (基准 -6.4%)</span>
-      <span class="t-sig">信号日 2026-05-14（已维持 134 天）</span>
+      <span class="t-meta">布林带(20,2.0) | 年化 10.4% vs -6.4%</span>
+      <span class="t-dd dd-good">回撤 -17.3% vs 基准 -48.6%（降31.3%）</span>
+      <span class="t-sig">信号日 2026-05-14（持134天）</span>
     </div>
     <div class="sum-right">
       <span class="pill flat">空仓</span>
@@ -868,7 +883,7 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
   </summary>
   <div class="track-body">
     <div class="act-banner flat">下一交易日开盘：维持空仓（自 2026-05-14 起，已持续 134 个交易日）</div>
-    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">0.698 (+6.89%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">空仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">布林带(20,2.0)（全历史年化 8.5% / Calmar 0.49）</div></div><div class="stat"><div class="k">展示期策略年化 / 回撤</div><div class="v">10.4% / -17.3%</div></div><div class="stat"><div class="k">展示期基准年化</div><div class="v">-6.4%</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-05-14</div></div><div class="stat"><div class="k">当前状态持续</div><div class="v">134 个交易日</div></div></div>
+    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">0.698 (+6.89%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">空仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">布林带(20,2.0)（全历史年化 8.5% / Calmar 0.49）</div></div><div class="stat"><div class="k">年化 vs 基准</div><div class="v">10.4% vs 基准 -6.4%</div></div><div class="stat"><div class="k">最大回撤 vs 基准</div><div class="v">-17.3% vs -48.6%（降31.3%）</div></div><div class="stat"><div class="k">Calmar (策略 vs 基准)</div><div class="v">0.60 vs 基准 -0.13</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-05-14（持134天）</div></div></div>
     
     <div class="card chart"><div class="chart-box" id="chart-sf_159755"></div></div>
     <div class="card">
@@ -907,8 +922,9 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
     </div>
     <div class="sum-mid">
       <span class="t-px">现价 <b>1.006</b> <em class="up">+6.68%</em></span>
-      <span class="t-meta">Kaufman ER(20) | 展示期年化 3.8% (基准 2.0%)</span>
-      <span class="t-sig">信号日 2026-05-14（已维持 134 天）</span>
+      <span class="t-meta">Kaufman ER(20) | 年化 3.8% vs 2.0%</span>
+      <span class="t-dd dd-good">回撤 -18.5% vs 基准 -30.9%（降12.3%）</span>
+      <span class="t-sig">信号日 2026-05-14（持134天）</span>
     </div>
     <div class="sum-right">
       <span class="pill flat">空仓</span>
@@ -917,7 +933,7 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
   </summary>
   <div class="track-body">
     <div class="act-banner flat">下一交易日开盘：维持空仓（自 2026-05-14 起，已持续 134 个交易日）</div>
-    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">1.006 (+6.68%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">空仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">Kaufman ER(20)（全历史年化 3.7% / Calmar 0.13）</div></div><div class="stat"><div class="k">展示期策略年化 / 回撤</div><div class="v">3.8% / -18.5%</div></div><div class="stat"><div class="k">展示期基准年化</div><div class="v">2.0%</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-05-14</div></div><div class="stat"><div class="k">当前状态持续</div><div class="v">134 个交易日</div></div></div>
+    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">1.006 (+6.68%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">空仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">Kaufman ER(20)（全历史年化 3.7% / Calmar 0.13）</div></div><div class="stat"><div class="k">年化 vs 基准</div><div class="v">3.8% vs 基准 2.0%</div></div><div class="stat"><div class="k">最大回撤 vs 基准</div><div class="v">-18.5% vs -30.9%（降12.3%）</div></div><div class="stat"><div class="k">Calmar (策略 vs 基准)</div><div class="v">0.21 vs 基准 0.06</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-05-14（持134天）</div></div></div>
     
     <div class="card chart"><div class="chart-box" id="chart-sf_512880"></div></div>
     <div class="card">
@@ -960,8 +976,9 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
     </div>
     <div class="sum-mid">
       <span class="t-px">现价 <b>0.949</b> <em class="up">+7.72%</em></span>
-      <span class="t-meta">EMA(5/20)交叉 | 展示期年化 -0.9% (基准 -5.0%)</span>
-      <span class="t-sig">信号日 2026-09-24（已维持 40 天）</span>
+      <span class="t-meta">EMA(5/20)交叉 | 年化 -0.9% vs -5.0%</span>
+      <span class="t-dd dd-good">回撤 -27.8% vs 基准 -47.6%（降19.9%）</span>
+      <span class="t-sig">信号日 2026-09-24（持40天）</span>
     </div>
     <div class="sum-right">
       <span class="pill flat">空仓</span>
@@ -970,7 +987,7 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
   </summary>
   <div class="track-body">
     <div class="act-banner flat">下一交易日开盘：维持空仓（自 2026-09-24 起，已持续 40 个交易日）</div>
-    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">0.949 (+7.72%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">空仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">EMA(5/20)交叉（全历史年化 2.1% / Calmar 0.07）</div></div><div class="stat"><div class="k">展示期策略年化 / 回撤</div><div class="v">-0.9% / -27.8%</div></div><div class="stat"><div class="k">展示期基准年化</div><div class="v">-5.0%</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-09-24</div></div><div class="stat"><div class="k">当前状态持续</div><div class="v">40 个交易日</div></div></div>
+    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">0.949 (+7.72%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">空仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">EMA(5/20)交叉（全历史年化 2.1% / Calmar 0.07）</div></div><div class="stat"><div class="k">年化 vs 基准</div><div class="v">-0.9% vs 基准 -5.0%</div></div><div class="stat"><div class="k">最大回撤 vs 基准</div><div class="v">-27.8% vs -47.6%（降19.9%）</div></div><div class="stat"><div class="k">Calmar (策略 vs 基准)</div><div class="v">-0.03 vs 基准 -0.11</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-09-24（持40天）</div></div></div>
     
     <div class="card chart"><div class="chart-box" id="chart-sf_512660"></div></div>
     <div class="card">
@@ -1042,8 +1059,9 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
     </div>
     <div class="sum-mid">
       <span class="t-px">现价 <b>0.753</b> <em class="up">+6.81%</em></span>
-      <span class="t-meta">EMA(12)单动量 | 展示期年化 7.0% (基准 1.7%)</span>
-      <span class="t-sig">信号日 2026-11-16（已维持 9 天）</span>
+      <span class="t-meta">EMA(12)单动量 | 年化 7.0% vs 1.7%</span>
+      <span class="t-dd dd-good">回撤 -31.4% vs 基准 -46.7%（降15.3%）</span>
+      <span class="t-sig">信号日 2026-11-16（持9天）</span>
     </div>
     <div class="sum-right">
       <span class="pill flat">空仓</span>
@@ -1052,7 +1070,7 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
   </summary>
   <div class="track-body">
     <div class="act-banner flat">下一交易日开盘：维持空仓（自 2026-11-16 起，已持续 9 个交易日）</div>
-    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">0.753 (+6.81%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">空仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">EMA(12)单动量（全历史年化 6.5% / Calmar 0.21）</div></div><div class="stat"><div class="k">展示期策略年化 / 回撤</div><div class="v">7.0% / -31.4%</div></div><div class="stat"><div class="k">展示期基准年化</div><div class="v">1.7%</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-11-16</div></div><div class="stat"><div class="k">当前状态持续</div><div class="v">9 个交易日</div></div></div>
+    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">0.753 (+6.81%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">空仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">EMA(12)单动量（全历史年化 6.5% / Calmar 0.21）</div></div><div class="stat"><div class="k">年化 vs 基准</div><div class="v">7.0% vs 基准 1.7%</div></div><div class="stat"><div class="k">最大回撤 vs 基准</div><div class="v">-31.4% vs -46.7%（降15.3%）</div></div><div class="stat"><div class="k">Calmar (策略 vs 基准)</div><div class="v">0.22 vs 基准 0.04</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-11-16（持9天）</div></div></div>
     
     <div class="card chart"><div class="chart-box" id="chart-sf_512980"></div></div>
     <div class="card">
@@ -1113,8 +1131,9 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
     </div>
     <div class="sum-mid">
       <span class="t-px">现价 <b>0.796</b> <em class="up">+5.43%</em></span>
-      <span class="t-meta">EMA(6)单动量 | 展示期年化 0.0% (基准 -5.3%)</span>
-      <span class="t-sig">信号日 2026-11-27（已维持 0 天）</span>
+      <span class="t-meta">EMA(6)单动量 | 年化 0.0% vs -5.3%</span>
+      <span class="t-dd dd-good">回撤 -27.1% vs 基准 -40.0%（降13.0%）</span>
+      <span class="t-sig">信号日 2026-11-27（持0天）</span>
     </div>
     <div class="sum-right">
       <span class="pill long">持仓</span>
@@ -1123,7 +1142,7 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
   </summary>
   <div class="track-body">
     <div class="act-banner long">下一交易日开盘：维持持仓（自 2026-11-27 起，已持续 0 个交易日）</div>
-    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">0.796 (+5.43%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">持仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">EMA(6)单动量（全历史年化 0.6% / Calmar 0.02）</div></div><div class="stat"><div class="k">展示期策略年化 / 回撤</div><div class="v">0.0% / -27.1%</div></div><div class="stat"><div class="k">展示期基准年化</div><div class="v">-5.3%</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">当前状态持续</div><div class="v">0 个交易日</div></div></div>
+    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">0.796 (+5.43%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">持仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">EMA(6)单动量（全历史年化 0.6% / Calmar 0.02）</div></div><div class="stat"><div class="k">年化 vs 基准</div><div class="v">0.0% vs 基准 -5.3%</div></div><div class="stat"><div class="k">最大回撤 vs 基准</div><div class="v">-27.1% vs -40.0%（降13.0%）</div></div><div class="stat"><div class="k">Calmar (策略 vs 基准)</div><div class="v">0.00 vs 基准 -0.13</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-11-27（持0天）</div></div></div>
     
     <div class="card chart"><div class="chart-box" id="chart-sf_159992"></div></div>
     <div class="card">
@@ -1215,8 +1234,9 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
     </div>
     <div class="sum-mid">
       <span class="t-px">现价 <b>0.437</b> <em class="up">+1.63%</em></span>
-      <span class="t-meta">唐奇安(20/10) | 展示期年化 -4.1% (基准 -19.0%)</span>
-      <span class="t-sig">信号日 2026-10-30（已维持 20 天）</span>
+      <span class="t-meta">唐奇安(20/10) | 年化 -4.1% vs -19.0%</span>
+      <span class="t-dd dd-good">回撤 -25.1% vs 基准 -59.2%（降34.1%）</span>
+      <span class="t-sig">信号日 2026-10-30（持20天）</span>
     </div>
     <div class="sum-right">
       <span class="pill long">持仓</span>
@@ -1225,7 +1245,7 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
   </summary>
   <div class="track-body">
     <div class="act-banner long">下一交易日开盘：维持持仓（自 2026-10-30 起，已持续 20 个交易日）</div>
-    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">0.437 (+1.63%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">持仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">唐奇安(20/10)（全历史年化 5.9% / Calmar 0.21）</div></div><div class="stat"><div class="k">展示期策略年化 / 回撤</div><div class="v">-4.1% / -25.1%</div></div><div class="stat"><div class="k">展示期基准年化</div><div class="v">-19.0%</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-10-30</div></div><div class="stat"><div class="k">当前状态持续</div><div class="v">20 个交易日</div></div></div>
+    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">0.437 (+1.63%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">持仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">唐奇安(20/10)（全历史年化 5.9% / Calmar 0.21）</div></div><div class="stat"><div class="k">年化 vs 基准</div><div class="v">-4.1% vs 基准 -19.0%</div></div><div class="stat"><div class="k">最大回撤 vs 基准</div><div class="v">-25.1% vs -59.2%（降34.1%）</div></div><div class="stat"><div class="k">Calmar (策略 vs 基准)</div><div class="v">-0.16 vs 基准 -0.32</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-10-30（持20天）</div></div></div>
     
     <div class="card chart"><div class="chart-box" id="chart-sf_512690"></div></div>
     <div class="card">
@@ -1261,8 +1281,9 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
     </div>
     <div class="sum-mid">
       <span class="t-px">现价 <b>0.695</b> <em class="up">+0.29%</em></span>
-      <span class="t-meta">EMA(10/30)交叉 | 展示期年化 -6.9% (基准 -11.7%)</span>
-      <span class="t-sig">信号日 2026-10-30（已维持 20 天）</span>
+      <span class="t-meta">EMA(10/30)交叉 | 年化 -6.8% vs -11.7%</span>
+      <span class="t-dd dd-good">回撤 -24.6% vs 基准 -44.8%（降20.2%）</span>
+      <span class="t-sig">信号日 2026-10-30（持20天）</span>
     </div>
     <div class="sum-right">
       <span class="pill long">持仓</span>
@@ -1271,7 +1292,7 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
   </summary>
   <div class="track-body">
     <div class="act-banner long">下一交易日开盘：维持持仓（自 2026-10-30 起，已持续 20 个交易日）</div>
-    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">0.695 (+0.29%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">持仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">EMA(10/30)交叉（全历史年化 5.8% / Calmar 0.19）</div></div><div class="stat"><div class="k">展示期策略年化 / 回撤</div><div class="v">-6.9% / -24.6%</div></div><div class="stat"><div class="k">展示期基准年化</div><div class="v">-11.7%</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-10-30</div></div><div class="stat"><div class="k">当前状态持续</div><div class="v">20 个交易日</div></div></div>
+    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">0.695 (+0.29%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">持仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">EMA(10/30)交叉（全历史年化 5.8% / Calmar 0.19）</div></div><div class="stat"><div class="k">年化 vs 基准</div><div class="v">-6.8% vs 基准 -11.7%</div></div><div class="stat"><div class="k">最大回撤 vs 基准</div><div class="v">-24.6% vs -44.8%（降20.2%）</div></div><div class="stat"><div class="k">Calmar (策略 vs 基准)</div><div class="v">-0.28 vs 基准 -0.26</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-10-30（持20天）</div></div></div>
     
     <div class="card chart"><div class="chart-box" id="chart-sf_159928"></div></div>
     <div class="card">
@@ -1325,8 +1346,9 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
     </div>
     <div class="sum-mid">
       <span class="t-px">现价 <b>212.400</b> <em class="up">+20.00%</em></span>
-      <span class="t-meta">EMA(20)单动量 | 展示期年化 101.9% (基准 67.7%)</span>
-      <span class="t-sig">信号日 2026-11-18（已维持 7 天）</span>
+      <span class="t-meta">EMA(20)单动量 | 年化 101.9% vs 67.7%</span>
+      <span class="t-dd dd-good">回撤 -32.0% vs 基准 -67.1%（降35.0%）</span>
+      <span class="t-sig">信号日 2026-11-18（持7天）</span>
     </div>
     <div class="sum-right">
       <span class="pill long">持仓</span>
@@ -1335,7 +1357,7 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
   </summary>
   <div class="track-body">
     <div class="act-banner long">下一交易日开盘：维持持仓（自 2026-11-18 起，已持续 7 个交易日）</div>
-    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">212.400 (+20.00%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">持仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">EMA(20)单动量（全历史年化 101.9% / Calmar 3.18）</div></div><div class="stat"><div class="k">展示期策略年化 / 回撤</div><div class="v">101.9% / -32.0%</div></div><div class="stat"><div class="k">展示期基准年化</div><div class="v">67.7%</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-11-18</div></div><div class="stat"><div class="k">当前状态持续</div><div class="v">7 个交易日</div></div></div>
+    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">212.400 (+20.00%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">持仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">EMA(20)单动量（全历史年化 101.9% / Calmar 3.18）</div></div><div class="stat"><div class="k">年化 vs 基准</div><div class="v">101.9% vs 基准 67.7%</div></div><div class="stat"><div class="k">最大回撤 vs 基准</div><div class="v">-32.0% vs -67.1%（降35.0%）</div></div><div class="stat"><div class="k">Calmar (策略 vs 基准)</div><div class="v">3.18 vs 基准 1.01</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-11-18（持7天）</div></div></div>
     
     <div class="card chart"><div class="chart-box" id="chart-sf_688347"></div></div>
     <div class="card">
@@ -1373,8 +1395,9 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
     </div>
     <div class="sum-mid">
       <span class="t-px">现价 <b>68.320</b> <em class="up">+10.00%</em></span>
-      <span class="t-meta">EMA(30)单动量 | 展示期年化 36.5% (基准 64.2%)</span>
-      <span class="t-sig">信号日 2026-09-04（已维持 54 天）</span>
+      <span class="t-meta">EMA(30)单动量 | 年化 38.1% vs 64.2%</span>
+      <span class="t-dd dd-good">回撤 -48.4% vs 基准 -53.6%（降5.2%）</span>
+      <span class="t-sig">信号日 2026-09-04（持54天）</span>
     </div>
     <div class="sum-right">
       <span class="pill flat">空仓</span>
@@ -1383,7 +1406,7 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
   </summary>
   <div class="track-body">
     <div class="act-banner flat">下一交易日开盘：维持空仓（自 2026-09-04 起，已持续 54 个交易日）</div>
-    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">68.320 (+10.00%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">空仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">EMA(30)单动量（全历史年化 10.0% / Calmar 0.16）</div></div><div class="stat"><div class="k">展示期策略年化 / 回撤</div><div class="v">36.5% / -48.4%</div></div><div class="stat"><div class="k">展示期基准年化</div><div class="v">64.2%</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-09-04</div></div><div class="stat"><div class="k">当前状态持续</div><div class="v">54 个交易日</div></div></div>
+    <div class="stats"><div class="stat"><div class="k">数据截止</div><div class="v">2026-11-27</div></div><div class="stat"><div class="k">收盘价</div><div class="v">68.320 (+10.00%)</div></div><div class="stat"><div class="k">当前状态</div><div class="v">空仓</div></div><div class="stat"><div class="k">最优因子</div><div class="v">EMA(30)单动量（全历史年化 10.0% / Calmar 0.16）</div></div><div class="stat"><div class="k">年化 vs 基准</div><div class="v">38.1% vs 基准 64.2%</div></div><div class="stat"><div class="k">最大回撤 vs 基准</div><div class="v">-48.4% vs -53.6%（降5.2%）</div></div><div class="stat"><div class="k">Calmar (策略 vs 基准)</div><div class="v">0.79 vs 基准 1.20</div></div><div class="stat"><div class="k">最近信号日</div><div class="v">2026-09-04（持54天）</div></div></div>
     
     <div class="card chart"><div class="chart-box" id="chart-sf_002428"></div></div>
     <div class="card">
