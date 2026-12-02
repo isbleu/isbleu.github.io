@@ -707,8 +707,8 @@ button {
 .options-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    padding: 12px;
+    gap: 12px;
+    padding: 14px;
     border-radius: var(--radius-md);
     background: var(--bg-subtle);
     border: 1px solid var(--border-hairline);
@@ -719,11 +719,12 @@ button {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    padding: 10px 14px;
+    gap: 12px;
+    padding: 11px 14px;
     border-radius: 12px;
     background: var(--bg-surface);
-    border: 1px solid var(--border-hairline);
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
     font-size: 0.85rem;
     font-weight: 500;
     min-width: 0;
