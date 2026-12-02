@@ -490,24 +490,37 @@
         if (allBtn) allBtn.classList.toggle('is-active', app.useAllCount);
     }
 
-    function renderResumeBanner() {
-        const banner = $('resumeSessionBanner');
-        if (!banner || !app.store) return;
+    function getValidSavedSession() {
+        if (!app.store) return null;
         const saved = app.store.getActiveSession();
         if (!saved || !Array.isArray(saved.questionIds) || saved.questionIds.length === 0) {
-            banner.classList.add('hidden');
-            return;
+            return null;
         }
         const validCount = saved.questionIds.filter(id => Boolean(app.byId[id])).length;
         if (validCount === 0) {
             app.store.clearActiveSession();
-            banner.classList.add('hidden');
-            return;
+            return null;
         }
         const answeredCount = (saved.userAnswers || []).filter(a => String(a || '').trim().length > 0).length;
         const currentNo = Math.min((saved.index || 0) + 1, validCount);
-        $('resumeTitle').textContent = `📌 继续上次未完成：${saved.title || '专项练习'}`;
-        $('resumeMeta').textContent = `停留在第 ${currentNo}/${validCount} 题 · 已作答 ${answeredCount} 题 · 已用时 ${formatDuration(saved.elapsedSec || 0)}`;
+        return {
+            saved: saved,
+            validCount: validCount,
+            answeredCount: answeredCount,
+            currentNo: currentNo
+        };
+    }
+
+    function renderResumeBanner() {
+        const banner = $('resumeSessionBanner');
+        if (!banner) return;
+        const info = getValidSavedSession();
+        if (!info) {
+            banner.classList.add('hidden');
+            return;
+        }
+        $('resumeTitle').textContent = `📌 继续上次未完成：${info.saved.title || '专项练习'}`;
+        $('resumeMeta').textContent = `停留在第 ${info.currentNo}/${info.validCount} 题 · 已作答 ${info.answeredCount} 题 · 已用时 ${formatDuration(info.saved.elapsedSec || 0)}`;
         banner.classList.remove('hidden');
     }
 
@@ -598,12 +611,33 @@
         }
     }
 
-    function startSession(questions, opts) {
+    async function startSession(questions, opts) {
         if (!questions || questions.length === 0) {
             showToast('没有找到符合条件的题目');
             return;
         }
         const options = opts || {};
+        if (!options.resumeSnapshot) {
+            const savedInfo = getValidSavedSession();
+            if (savedInfo) {
+                const choice = await showSoftModal({
+                    icon: '📌',
+                    title: '发现上次未完成的练习',
+                    message: `「${savedInfo.saved.title || '专项练习'}」停留在第 ${savedInfo.currentNo}/${savedInfo.validCount} 题（已作答 ${savedInfo.answeredCount} 题，已用时 ${formatDuration(savedInfo.saved.elapsedSec || 0)}）。\n是否继续上次作答？选择“重开新一轮”将覆盖旧进度。`,
+                    cancelValue: 'cancel',
+                    buttons: [
+                        { label: '取消', value: 'cancel', cls: 'btn-ghost' },
+                        { label: '重开新一轮', value: 'new', cls: 'btn-secondary' },
+                        { label: '继续上次作答', value: 'resume', cls: 'btn-primary' }
+                    ]
+                });
+                if (!choice || choice === 'cancel') return;
+                if (choice === 'resume') {
+                    resumeSavedSession();
+                    return;
+                }
+            }
+        }
         const prefs = app.store.getState().preferences;
         const mode = options.mode || prefs.practiceMode || 'study';
         const resume = options.resumeSnapshot || null;
