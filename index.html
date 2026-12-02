@@ -234,11 +234,9 @@
                 <div class="start-bar">
                     <div class="count-picker">
                         <span style="font-size:0.84rem;font-weight:600;color:var(--text-secondary);">题量：</span>
-                        <button type="button" class="pill-btn preset-count" data-count="10">10</button>
-                        <button type="button" class="pill-btn preset-count" data-count="20">20</button>
-                        <button type="button" class="pill-btn preset-count" data-count="35">35</button>
-                        <button type="button" class="pill-btn preset-count is-active" data-count="999">全部</button>
-                        <input type="number" id="optQuestionCount" class="num-input" value="999" min="1" max="500" aria-label="自定义题量">
+                        <button type="button" class="pill-btn is-active" id="countAllBtn">全部</button>
+                        <input type="number" id="optQuestionCount" class="num-input" value="372" min="1" max="372" aria-label="自定义题量">
+                        <span class="count-limit-hint" id="maxCountHint">/ 372 题</span>
                     </div>
                     <button type="button" class="btn btn-primary" id="startCustomBtn">开始专项练习 →</button>
                 </div>

@@ -703,12 +703,12 @@ button {
     opacity: 0.82;
 }
 
-/* iOS 风格 Switch 开关 */
+/* iOS 风格 Switch 开关与独立选项小卡 */
 .options-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 12px;
-    padding: 14px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    padding: 12px;
     border-radius: var(--radius-md);
     background: var(--bg-subtle);
     border: 1px solid var(--border-hairline);
@@ -720,8 +720,35 @@ button {
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    font-size: 0.86rem;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    font-size: 0.85rem;
     font-weight: 500;
+    min-width: 0;
+}
+
+.option-row > span {
+    white-space: nowrap;
+}
+
+.count-limit-hint {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+@media (max-width: 960px) {
+    .options-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .options-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 .toggle-switch {

@@ -74,7 +74,8 @@
         timerHandle: null,
         autoNextHandle: null,
         wbExpandedAll: false,
-        reportFilter: 'all'
+        reportFilter: 'all',
+        useAllCount: true
     };
 
     function $(id) {
@@ -335,6 +336,7 @@
         app.selectedUnit = 'all';
         app.selectedType = 'all';
         app.wbExpandedAll = false;
+        app.useAllCount = true;
 
         StorageLib.saveUiPrefs({ lastSegment: targetId });
 
@@ -465,7 +467,27 @@
 
     function updateMatchedCount() {
         const matched = getFilteredCustomQuestions();
-        $('matchedCountBadge').textContent = `已匹配 ${matched.length} 题`;
+        const total = matched.length;
+        $('matchedCountBadge').textContent = `已匹配 ${total} 题`;
+
+        const countInput = $('optQuestionCount');
+        const maxHint = $('maxCountHint');
+        const allBtn = $('countAllBtn');
+
+        if (countInput) {
+            countInput.max = String(Math.max(1, total));
+            if (app.useAllCount) {
+                countInput.value = String(total);
+            } else {
+                const cur = parseInt(countInput.value, 10);
+                if (!cur || cur < 1 || cur >= total) {
+                    countInput.value = String(total);
+                    app.useAllCount = true;
+                }
+            }
+        }
+        if (maxHint) maxHint.textContent = `/ ${total} 题`;
+        if (allBtn) allBtn.classList.toggle('is-active', app.useAllCount);
     }
 
     function renderResumeBanner() {
@@ -1642,18 +1664,24 @@
             app.store.updatePreferences({ masterStreakThreshold: parseInt(this.value, 10) || 2 });
         });
 
-        document.querySelectorAll('.preset-count').forEach(btn => {
-            btn.addEventListener('click', function () {
-                document.querySelectorAll('.preset-count').forEach(b => b.classList.remove('is-active'));
-                btn.classList.add('is-active');
-                $('optQuestionCount').value = btn.dataset.count;
-            });
+        $('countAllBtn').addEventListener('click', function () {
+            app.useAllCount = true;
+            updateMatchedCount();
+        });
+
+        $('optQuestionCount').addEventListener('input', function () {
+            const total = getFilteredCustomQuestions().length;
+            const val = parseInt(this.value, 10);
+            app.useAllCount = Boolean(!isNaN(val) && val >= total);
+            $('countAllBtn').classList.toggle('is-active', app.useAllCount);
         });
 
         $('startCustomBtn').addEventListener('click', function () {
             let list = getFilteredCustomQuestions();
             if ($('optRandomOrder').checked) list = shuffleArray(list);
-            const cnt = Math.max(1, parseInt($('optQuestionCount').value, 10) || 999);
+            const maxCnt = list.length;
+            const rawCnt = parseInt($('optQuestionCount').value, 10);
+            const cnt = app.useAllCount || !rawCnt ? maxCnt : Math.min(maxCnt, Math.max(1, rawCnt));
             list = list.slice(0, cnt);
             const uLabel = app.selectedUnit === 'all' ? '全部单元' : app.selectedUnit;
             const tLabel = app.selectedType === 'all' ? '全部题型' : getTypeLabel(app.selectedType);
