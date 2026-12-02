@@ -44,6 +44,33 @@
     --danger-border: #fca5a5;
 }
 
+[data-mode="eyecare"] {
+    color-scheme: light;
+    --bg-canvas: #dfeadf;
+    --bg-surface: #edf4ec;
+    --bg-elevated: rgba(237, 244, 236, 0.88);
+    --bg-subtle: #d3e3d3;
+    --bg-hover: #c6dac6;
+    --text-primary: #1d3023;
+    --text-secondary: #3c5444;
+    --text-muted: #587060;
+    --border-hairline: rgba(29, 48, 35, 0.10);
+    --border-strong: rgba(29, 48, 35, 0.22);
+    --shadow-card: 0 1px 2px rgba(29, 48, 35, 0.05), 0 10px 28px -16px rgba(29, 48, 35, 0.14);
+    --shadow-float: 0 18px 38px -12px rgba(29, 48, 35, 0.20);
+    --glass-bg: rgba(235, 243, 234, 0.86);
+
+    --success-bg: #cde8cf;
+    --success-fg: #1b6535;
+    --success-border: #7ec28b;
+    --warn-bg: #f1e6c3;
+    --warn-fg: #8c520a;
+    --warn-border: #d9b65c;
+    --danger-bg: #f2d8d5;
+    --danger-fg: #a12b26;
+    --danger-border: #df9b94;
+}
+
 [data-mode="dark"] {
     color-scheme: dark;
     --bg-canvas: #090d16;
@@ -131,6 +158,26 @@
     --accent-hover: #fbbf24;
     --accent-soft: rgba(245, 158, 11, 0.18);
     --accent-fg: #fcd34d;
+}
+
+[data-accent="sage"] {
+    --accent: #3d7a56;
+    --accent-hover: #2f6344;
+    --accent-soft: rgba(61, 122, 86, 0.14);
+    --accent-fg: #2f6344;
+    --glow-1: rgba(61, 122, 86, 0.11);
+    --glow-2: rgba(132, 169, 140, 0.10);
+}
+[data-mode="dark"][data-accent="sage"] {
+    --accent: #5fa87b;
+    --accent-hover: #7cc096;
+    --accent-soft: rgba(95, 168, 123, 0.20);
+    --accent-fg: #9bd6b1;
+}
+
+[data-mode="eyecare"] {
+    --glow-1: rgba(61, 122, 86, 0.08);
+    --glow-2: rgba(138, 176, 134, 0.08);
 }
 
 /* ========== 基础复位与全局排版 ========== */
@@ -337,20 +384,41 @@ button {
     outline-offset: 2px;
 }
 
-.mode-toggle-btn {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
+.mode-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 999px;
     background: var(--bg-subtle);
     border: 1px solid var(--border-hairline);
+}
+
+.mode-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: var(--text-primary);
-    transition: background-color 0.2s ease;
+    color: var(--text-muted);
+    transition: all 0.18s ease;
 }
 
-.mode-toggle-btn:hover { background: var(--bg-hover); }
+.mode-btn .icon-svg {
+    width: 15px;
+    height: 15px;
+}
+
+.mode-btn:hover {
+    color: var(--text-primary);
+}
+
+.mode-btn.is-active {
+    background: var(--bg-surface);
+    color: var(--accent-fg);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+}
 
 /* ========== 主容器 ========== */
 .main-container {
@@ -701,6 +769,164 @@ button {
     font-family: var(--font-mono);
     font-size: 0.72rem;
     opacity: 0.82;
+}
+
+/* 双层级作用域筛选器：左侧“全部”总控卡 + 右侧等宽分项托盘 */
+.filter-scope-bar {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.pill-btn.pill-master {
+    width: 142px;
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 12px;
+    justify-content: space-between;
+    font-weight: 600;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1.5px solid var(--border-strong);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.pill-btn.pill-master:hover {
+    border-color: var(--accent);
+    color: var(--accent-fg);
+}
+
+.pill-btn.pill-master.is-active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+    box-shadow: 0 6px 14px -4px var(--accent-soft);
+}
+
+.pill-master-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.pill-master-icon {
+    width: 14px;
+    height: 14px;
+    opacity: 0.85;
+}
+
+.pill-btn.pill-master .pill-count {
+    font-variant-numeric: tabular-nums;
+    min-width: 34px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.74rem;
+    font-weight: 600;
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+    opacity: 1;
+}
+
+.pill-btn.pill-master.is-active .pill-count {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+
+.filter-scope-divider {
+    width: 1px;
+    align-self: stretch;
+    margin: 6px 0;
+    background: var(--border-strong);
+    flex-shrink: 0;
+}
+
+.filter-sub-tray {
+    flex: 1;
+    min-width: 0;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-hairline);
+    border-radius: 14px;
+    padding: 5px;
+}
+
+.filter-sub-grid {
+    display: grid;
+    gap: 6px;
+}
+
+.filter-scope-bar--units .filter-sub-grid {
+    grid-template-columns: repeat(auto-fill, minmax(102px, 1fr));
+}
+
+.filter-scope-bar--types .filter-sub-grid {
+    grid-template-columns: repeat(auto-fill, minmax(134px, 1fr));
+}
+
+.pill-btn.pill-sub {
+    width: 100%;
+    min-width: 0;
+    min-height: 34px;
+    padding: 0 10px;
+    border-radius: 9px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    justify-content: space-between;
+    gap: 6px;
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    border: 1px solid transparent;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.pill-btn.pill-sub:hover {
+    border-color: var(--accent);
+    color: var(--text-primary);
+}
+
+.pill-btn.pill-sub.is-active {
+    background: var(--accent-soft);
+    color: var(--accent-fg);
+    border-color: var(--accent);
+    font-weight: 600;
+    box-shadow: inset 0 0 0 0.5px var(--accent);
+}
+
+.pill-btn.pill-sub.is-empty:not(.is-active) {
+    opacity: 0.52;
+}
+
+.pill-sub .pill-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pill-btn.pill-sub .pill-count {
+    font-variant-numeric: tabular-nums;
+    min-width: 28px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: var(--bg-subtle);
+    color: var(--text-muted);
+    opacity: 1;
+}
+
+.pill-btn.pill-sub.is-active .pill-count {
+    background: var(--accent);
+    color: #ffffff;
 }
 
 /* iOS 风格 Switch 开关与独立选项小卡 */
@@ -1600,6 +1826,33 @@ textarea.answer-input-box {
 
     .resume-banner .action-group .btn {
         flex: 1;
+    }
+
+    .appearance-controls {
+        gap: 6px;
+    }
+
+    .filter-scope-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .filter-scope-divider {
+        display: none;
+    }
+
+    .pill-btn.pill-master {
+        width: 100%;
+        min-height: 40px;
+    }
+
+    .filter-scope-bar--units .filter-sub-grid {
+        grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    }
+
+    .filter-scope-bar--types .filter-sub-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 

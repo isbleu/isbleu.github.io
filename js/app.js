@@ -208,18 +208,21 @@
         return '';
     }
 
-    /* ================= 外观系统：明暗模式 + 4色主题点 ================= */
+    /* ================= 外观系统：浅色 / 护眼 / 深色 + 5色主题点 ================= */
     function initAppearanceControls() {
         const ui = StorageLib.loadUiPrefs();
 
         function applyAppearance(mode, accent) {
-            const validMode = mode === 'dark' ? 'dark' : 'light';
-            const validAccent = ['indigo', 'emerald', 'rose', 'amber'].includes(accent) ? accent : 'indigo';
+            const validMode = ['light', 'eyecare', 'dark'].includes(mode) ? mode : 'light';
+            const validAccent = ['indigo', 'emerald', 'rose', 'amber', 'sage'].includes(accent) ? accent : 'indigo';
             document.documentElement.setAttribute('data-mode', validMode);
             document.documentElement.setAttribute('data-accent', validAccent);
 
-            $('modeIconSun').classList.toggle('hidden', validMode === 'dark');
-            $('modeIconMoon').classList.toggle('hidden', validMode !== 'dark');
+            document.querySelectorAll('#modeSwitcher .mode-btn').forEach(btn => {
+                const isActive = btn.dataset.mode === validMode;
+                btn.classList.toggle('is-active', isActive);
+                btn.setAttribute('aria-checked', String(isActive));
+            });
 
             document.querySelectorAll('#accentDots .accent-dot').forEach(dot => {
                 dot.classList.toggle('is-active', dot.dataset.accent === validAccent);
@@ -227,10 +230,18 @@
             StorageLib.saveUiPrefs({ mode: validMode, accent: validAccent });
         }
 
-        $('modeToggleBtn').addEventListener('click', function () {
-            const cur = document.documentElement.getAttribute('data-mode') || 'light';
+        $('modeSwitcher').addEventListener('click', function (e) {
+            const btn = e.target.closest('.mode-btn');
+            if (!btn) return;
+            const nextMode = btn.dataset.mode || 'light';
             const curAccent = document.documentElement.getAttribute('data-accent') || 'indigo';
-            applyAppearance(cur === 'dark' ? 'light' : 'dark', curAccent);
+            applyAppearance(nextMode, curAccent);
+            const labelMap = {
+                light: '已切换为浅色模式',
+                eyecare: '已切换为护眼模式',
+                dark: '已切换为深色模式'
+            };
+            showToast(labelMap[nextMode] || '已切换显示模式');
         });
 
         $('accentDots').addEventListener('click', function (e) {
@@ -416,6 +427,40 @@
         });
     }
 
+    function renderScopeFilter(masterOpt, subOptions, attrName, selectedKey) {
+        const masterActive = selectedKey === 'all';
+        const masterHtml = `
+            <button type="button" class="pill-btn pill-master ${masterActive ? 'is-active' : ''}" data-${attrName}="all" role="radio" aria-checked="${masterActive}">
+                <span class="pill-master-text">
+                    <svg class="icon-svg pill-master-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                        <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                        <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                        <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                    </svg>
+                    <span>${escapeHtml(masterOpt.label)}</span>
+                </span>
+                <span class="pill-count">${masterOpt.count}</span>
+            </button>
+        `;
+        const subHtml = subOptions.map(opt => {
+            const active = selectedKey === opt.key;
+            return `
+                <button type="button" class="pill-btn pill-sub ${active ? 'is-active' : ''} ${opt.count === 0 ? 'is-empty' : ''}" data-${attrName}="${escapeHtml(opt.key)}" role="radio" aria-checked="${active}">
+                    <span class="pill-label">${escapeHtml(opt.label)}</span>
+                    <span class="pill-count">${opt.count}</span>
+                </button>
+            `;
+        }).join('');
+        return `
+            ${masterHtml}
+            <span class="filter-scope-divider" aria-hidden="true"></span>
+            <div class="filter-sub-tray">
+                <div class="filter-sub-grid">${subHtml}</div>
+            </div>
+        `;
+    }
+
     function renderHubFilters() {
         const basePool = getBasePoolQuestions();
 
@@ -428,18 +473,9 @@
             unitCounts[u] = (unitCounts[u] || 0) + 1;
         });
 
-        const unitOptions = [{ key: 'all', label: '全部单元', count: unitPool.length }].concat(
-            app.orderedUnits.map(u => ({ key: u, label: u, count: unitCounts[u] || 0 }))
-        );
-        $('unitPills').innerHTML = unitOptions.map(opt => {
-            const active = app.selectedUnit === opt.key;
-            return `
-                <button type="button" class="pill-btn ${active ? 'is-active' : ''}" data-unit="${opt.key}" role="radio" aria-checked="${active}">
-                    <span>${escapeHtml(opt.label)}</span>
-                    <span class="pill-count">${opt.count}</span>
-                </button>
-            `;
-        }).join('');
+        const unitMaster = { key: 'all', label: '全部单元', count: unitPool.length };
+        const unitSubs = app.orderedUnits.map(u => ({ key: u, label: u, count: unitCounts[u] || 0 }));
+        $('unitPills').innerHTML = renderScopeFilter(unitMaster, unitSubs, 'unit', app.selectedUnit);
 
         const typePool = app.selectedUnit === 'all'
             ? basePool
@@ -449,18 +485,9 @@
             typeCounts[q.type] = (typeCounts[q.type] || 0) + 1;
         });
 
-        const typeOptions = [{ key: 'all', label: '全部题型', count: typePool.length }].concat(
-            TYPE_ORDER.map(t => ({ key: t, label: getTypeLabel(t), count: typeCounts[t] || 0 }))
-        );
-        $('typePills').innerHTML = typeOptions.map(opt => {
-            const active = app.selectedType === opt.key;
-            return `
-                <button type="button" class="pill-btn ${active ? 'is-active' : ''}" data-type="${opt.key}" role="radio" aria-checked="${active}">
-                    <span>${escapeHtml(opt.label)}</span>
-                    <span class="pill-count">${opt.count}</span>
-                </button>
-            `;
-        }).join('');
+        const typeMaster = { key: 'all', label: '全部题型', count: typePool.length };
+        const typeSubs = TYPE_ORDER.map(t => ({ key: t, label: getTypeLabel(t), count: typeCounts[t] || 0 }));
+        $('typePills').innerHTML = renderScopeFilter(typeMaster, typeSubs, 'type', app.selectedType);
 
         updateMatchedCount();
     }

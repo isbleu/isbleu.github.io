@@ -8,15 +8,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=20261202c">
+    <link rel="stylesheet" href="css/styles.css?v=20261202e">
     <script>
         (function () {
             try {
                 var raw = localStorage.getItem('en_platform_v3_ui');
                 if (raw) {
                     var p = JSON.parse(raw);
-                    if (p.mode === 'dark' || p.mode === 'light') document.documentElement.setAttribute('data-mode', p.mode);
-                    if (['indigo', 'emerald', 'rose', 'amber'].indexOf(p.accent) !== -1) document.documentElement.setAttribute('data-accent', p.accent);
+                    if (['light', 'eyecare', 'dark'].indexOf(p.mode) !== -1) document.documentElement.setAttribute('data-mode', p.mode);
+                    if (['indigo', 'emerald', 'rose', 'amber', 'sage'].indexOf(p.accent) !== -1) document.documentElement.setAttribute('data-accent', p.accent);
                 }
             } catch (e) {}
         })();
@@ -52,23 +52,34 @@
                 <button type="button" class="nav-pill" data-view="browse">题库速览</button>
             </nav>
 
-            <!-- 明暗模式与 4 组强调色点 -->
+            <!-- 明暗/护眼模式与 5 组强调色点 -->
             <div class="appearance-controls">
                 <div class="accent-dots" id="accentDots" role="group" aria-label="强调色">
                     <button type="button" class="accent-dot is-active" data-accent="indigo" style="background:#4f46e5;" title="靛蓝"></button>
                     <button type="button" class="accent-dot" data-accent="emerald" style="background:#059669;" title="翡翠"></button>
                     <button type="button" class="accent-dot" data-accent="rose" style="background:#e11d48;" title="玫瑰"></button>
                     <button type="button" class="accent-dot" data-accent="amber" style="background:#d97706;" title="琥珀"></button>
+                    <button type="button" class="accent-dot" data-accent="sage" style="background:#3d7a56;" title="护眼绿"></button>
                 </div>
-                <button type="button" class="mode-toggle-btn" id="modeToggleBtn" title="切换浅色/深色模式" aria-label="切换浅色或深色模式">
-                    <svg class="icon-svg" id="modeIconSun" viewBox="0 0 24 24">
-                        <circle cx="12" cy="12" r="4"></circle>
-                        <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-                    </svg>
-                    <svg class="icon-svg hidden" id="modeIconMoon" viewBox="0 0 24 24">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                    </svg>
-                </button>
+                <div class="mode-switcher" id="modeSwitcher" role="radiogroup" aria-label="背景模式">
+                    <button type="button" class="mode-btn is-active" data-mode="light" role="radio" aria-checked="true" title="浅色模式" aria-label="浅色模式">
+                        <svg class="icon-svg" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                        </svg>
+                    </button>
+                    <button type="button" class="mode-btn" data-mode="eyecare" role="radio" aria-checked="false" title="护眼模式" aria-label="护眼模式">
+                        <svg class="icon-svg" viewBox="0 0 24 24">
+                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                        </svg>
+                    </button>
+                    <button type="button" class="mode-btn" data-mode="dark" role="radio" aria-checked="false" title="深色模式" aria-label="深色模式">
+                        <svg class="icon-svg" viewBox="0 0 24 24">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </div>
             </div>
         </div>
     </header>
@@ -177,12 +188,12 @@
 
                 <div class="filter-block">
                     <div class="filter-caption">单元范围（单选）</div>
-                    <div class="pill-grid" id="unitPills" role="radiogroup" aria-label="单元范围"></div>
+                    <div class="filter-scope-bar filter-scope-bar--units" id="unitPills" role="radiogroup" aria-label="单元范围"></div>
                 </div>
 
                 <div class="filter-block">
                     <div class="filter-caption">题型筛选（单选）</div>
-                    <div class="pill-grid" id="typePills" role="radiogroup" aria-label="题型筛选"></div>
+                    <div class="filter-scope-bar filter-scope-bar--types" id="typePills" role="radiogroup" aria-label="题型筛选"></div>
                 </div>
 
                 <div class="options-grid">
@@ -531,6 +542,6 @@
     <script src="data/en6.js"></script>
     <script src="js/matcher.js?v=20261202c"></script>
     <script src="js/storage.js?v=20261202c"></script>
-    <script src="js/app.js?v=20261202d"></script>
+    <script src="js/app.js?v=20261202e"></script>
 </body>
 </html>
