@@ -227,7 +227,7 @@
       "stop_price": 74.98,
       "act_price": 81.59,
       "lock_price": 78.32,
-      "max_high": 81.4,
+      "max_high": 81.0,
       "is_trailing": false,
       "expire_date": "2026-11-05",
       "action_type": "ROTATE_SELL",
