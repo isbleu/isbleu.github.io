@@ -497,7 +497,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const covRate = cov.monitored_days > 0
       ? ((cov.covered_5m_days / cov.monitored_days) * 100).toFixed(1)
       : "100.0";
-    strategyCoverageNote.textContent = `5分钟K线撮合覆盖: ${cov.covered_5m_days || 0}/${cov.monitored_days || 0} (${covRate}%, 日线回退 ${cov.fallback_days || 0} 天)`;
+    const t3s = cov.tick_3s_days || 0;
+    const b1m = cov.bar_1m_days || 0;
+    const b5m = cov.bar_5m_days !== undefined ? cov.bar_5m_days : (cov.covered_5m_days || 0);
+    strategyCoverageNote.textContent = `三级精度撮合 ${cov.covered_5m_days || 0}/${cov.monitored_days || 0} (${covRate}%): 3s Tick ${t3s}天 / 1m ${b1m}天 / 5m ${b5m}天 (含防插针启发式, 日线回退 ${cov.fallback_days || 0}天)`;
 
     // 渲染 KPI 卡片 (A股习惯红涨绿跌)
     statTotalRet.textContent = formatSignedPct(sm.total_ret);
@@ -713,6 +716,11 @@ document.addEventListener("DOMContentLoaded", () => {
           const tierCls = t.tier && t.tier.includes("8号") ? "tier-badge-high" : "tier-badge-std";
           const profStr = `${t.profit_amt > 0 ? "+" : ""}${Number(t.profit_amt).toLocaleString("zh-CN", { maximumFractionDigits: 0 })}元`;
           const profRowCls = t.profit_amt > 0 ? "ret-up" : t.profit_amt < 0 ? "ret-down" : "text-muted";
+          const precBadge = t.precision === "3s Tick"
+            ? '<span class="tier-badge tier-badge-high" style="margin-left:4px;font-size:10px;">3s</span>'
+            : t.precision === "1m"
+              ? '<span class="tier-badge tier-badge-std" style="margin-left:4px;font-size:10px;">1m</span>'
+              : "";
           return `
             <tr>
               <td class="font-mono bold">${t.buy_date}</td>
@@ -722,7 +730,7 @@ document.addEventListener("DOMContentLoaded", () => {
               <td class="font-mono">${Number(t.atr_pct).toFixed(2)}%</td>
               <td class="font-mono">${Number(t.buy_price).toFixed(2)}</td>
               <td class="font-mono text-muted">${Number(t.sl_pct).toFixed(1)}% / +${Number(t.act_pct).toFixed(1)}% / ${Number(t.cb_pct).toFixed(2)}%</td>
-              <td class="font-mono">${t.exit_date} ${t.exit_time}</td>
+              <td class="font-mono">${t.exit_date} ${t.exit_time}${precBadge}</td>
               <td>${formatExitTag(t.exit_reason)}</td>
               <td class="font-mono">${Number(t.exit_price).toFixed(2)}</td>
               <td class="font-mono">${formatReturnSpan(t.net_return)}</td>
