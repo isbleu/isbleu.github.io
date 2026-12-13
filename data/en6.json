@@ -10094,8 +10094,8 @@
       ],
       "analysis": "advance（前进）+ -ed → 走在前面的即“先进的（技术）”或“高级的（课程/水平）”。常用搭配 well advanced in（在…方面十分先进）。",
       "detail": {
-        "example_en": "It is said that the area was well advanced as early as 2,000 years ago.",
-        "example_zh": "据说这一地区早在两千年前就已经十分先进。",
+        "example_en": "It is said that the area was well advanced in agriculture as early as 2,000 years ago.",
+        "example_zh": "据说这一地区的农业早在两千年前就已经十分先进。",
         "collocations": [
           "advanced technology 先进技术",
           "advanced level 高级水平"
@@ -11363,22 +11363,23 @@
       "id": "u10-sent-02",
       "type": "sentence_translation",
       "content": {
-        "original": "据说这一地区早在两千年前就很先进。",
+        "original": "据说这一地区的农业早在两千年前就很先进。",
         "translated": null
       },
       "answers": [
-        "It is said that this area was well advanced as early as 2,000 years ago."
+        "It is said that the area was well advanced in agriculture as early as 2,000 years ago."
       ],
       "alt_answers": [
-        "It is said that the area was well advanced in agriculture as early as 2,000 years ago.",
-        "It is said that the area was already very advanced 2,000 years ago."
+        "It is said that this area was well advanced in agriculture as early as 2,000 years ago.",
+        "It is said that agriculture in this area was already very advanced 2,000 years ago."
       ],
       "key_expressions": [
         "It is said that",
         "well advanced",
+        "in agriculture",
         "as early as"
       ],
-      "analysis": "固定主语从句 It is said that...（据说）；core word advanced（先进的），well advanced 程度修饰；“早在……”用 as early as。（注：原讲义参考译文多出了 in agriculture，已在 alt_answers 兼容。）",
+      "analysis": "固定主语从句 It is said that...（据说）；core word advanced（先进的），well advanced 程度修饰；in agriculture（在农业方面）；“早在……”用 as early as。（注：原讲义中文题干漏了“的农业”，已按原书补全为“据说这一地区的农业早在两千年前就很先进。”，与参考译文中的 in agriculture 一致。）",
       "tags": [
         "Unit 10",
         "Book 3"
