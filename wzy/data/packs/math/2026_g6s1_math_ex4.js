@@ -1,0 +1,730 @@
+(function () {
+  'use strict';
+  if (!window.MistakeLab) return;
+
+  window.MistakeLab.registerPack({
+    id: '2026_g6s1_math_ex4',
+    subject: 'math',
+    title: '2026学年六年级第一学期数学练习四',
+    examDate: '2026-12-14',
+    scoreSummary: '73 / 100（附加题未作答，至少 12 分属于审题粗心白白丢失）',
+    highlights: [
+      '解方程计算全对（第 19～22 题）：去分母、去括号、分数小数混合一次算对，含负号未变号出错。',
+      '代数变形思维出色（第 11～13 题）：代入求参、整体代入、将错就错全对。',
+      '常规应用题建模稳健（第 23～25 题）：工程、打折满减、《九章算术》配套问题全部满分。'
+    ],
+    habitReminders: [
+      '书写间距（第14题）：负号与数字 $-1$ 之间拉开一点距离，避免看起来像被划掉的 $1$。',
+      '移项一步到位（第21题）：遇到 $16 - 8x = -9x + 3$，直接“未知数移左、常数移右”，少绕两步弯。',
+      '设元带单位（第24题）：“设这款眼镜的原价为 $x$”要补全单位“元”。'
+    ],
+    questions: [
+      // ================= 第 3 题 + 2 道变式 =================
+      {
+        id: 'math-ex4-q03',
+        kind: 'original',
+        parentId: null,
+        sourceNo: '第 3 题',
+        topic: '等式的基本性质',
+        questionType: 'choice',
+        difficulty: 1,
+        scoreLost: '扣3分',
+        errorTags: ['concept-gap'],
+        methodCardIds: ['mc-math-eq'],
+        stem: '已知等式 $3a-2b=5$，则下列等式中**不一定成立**的是（  ）',
+        passage: '',
+        options: [
+          { key: 'A', text: '$3a-5=2b$', feedback: '原式两边同时减 $5$ 再加 $2b$ 可得，一定成立。' },
+          { key: 'B', text: '$3a+1=2b+6$', feedback: '由 $3a=2b+5$ 两边同时加 $1$ 得 $3a+1=2b+6$，一定成立。' },
+          { key: 'C', text: '$3ac=2bc+5$', feedback: '正确！由 $3a=2b+5$ 两边同乘 $c$ 应得 $3ac=2bc+5c$，常数项 $5$ 漏乘了 $c$（仅当 $c=1$ 时才成立），因此不一定成立。' },
+          { key: 'D', text: '$a=\\frac{2}{3}b+\\frac{5}{3}$', feedback: '由 $3a=2b+5$ 两边同时除以 $3$ 可得，一定成立。' }
+        ],
+        acceptedAnswers: ['C'],
+        rubric: [],
+        studentWrong: '原选 B（铅笔订正为 C）',
+        diagnosis: '对“等式两边同乘一个数或字母时，每一项都必须乘”掌握不够警惕，忽略了没有字母的常数项 $5$ 漏乘 $c$。',
+        hints: [
+          '提示1（审题圈画）：圈出“不一定成立”，先把已知等式变形为 $3a = 2b + 5$。',
+          '提示2（思路模型）：用括号把右边整体括起来：$(2b+5) \\times c$，检查有没有漏乘没有字母的那一项。'
+        ],
+        solution: '由 $3a-2b=5$ 移项得 $3a=2b+5$。\nA 项两边减 $5$ 加 $2b$ 成立；\nB 项两边加 $1$ 成立；\nC 项两边同乘 $c$ 应为 $3ac=(2b+5)c=2bc+5c$，漏乘了常数项 $5$，故不一定成立；\nD 项两边除以 $3$ 成立。选 C。',
+        takeaway: '等式同乘同除时，先打括号再分配，死盯没有字母的常数项！',
+        image: null,
+        imageCaption: ''
+      },
+      {
+        id: 'math-ex4-q03-v1',
+        kind: 'variant',
+        parentId: 'math-ex4-q03',
+        sourceNo: '第 3 题 · 变式 1',
+        topic: '等式同乘防漏乘',
+        questionType: 'choice',
+        difficulty: 1,
+        scoreLost: '变式巩固',
+        errorTags: ['concept-gap'],
+        methodCardIds: ['mc-math-eq'],
+        stem: '已知等式 $2x-3y=7$，则下列变形中**不一定成立**的是（  ）',
+        passage: '',
+        options: [
+          { key: 'A', text: '$2x-7=3y$', feedback: '两边同时减 $7$ 加 $3y$ 可得，一定成立。' },
+          { key: 'B', text: '$2x+2=3y+9$', feedback: '由 $2x=3y+7$ 两边同时加 $2$ 可得，一定成立。' },
+          { key: 'C', text: '$2ax=3ay+7$', feedback: '正确！由 $2x=3y+7$ 两边同乘 $a$ 应得 $2ax=3ay+7a$，常数项 $7$ 漏乘了 $a$。' },
+          { key: 'D', text: '$x=\\frac{3}{2}y+\\frac{7}{2}$', feedback: '由 $2x=3y+7$ 两边同除以 $2$ 可得，一定成立。' }
+        ],
+        acceptedAnswers: ['C'],
+        rubric: [],
+        studentWrong: null,
+        diagnosis: '',
+        hints: [
+          '提示1：先把原式写成 $2x = 3y + 7$。',
+          '提示2：逐一核对四个选项中常数项 $7$ 有没有跟着一起变形。'
+        ],
+        solution: '由 $2x=3y+7$ 两边同乘 $a$ 应为 $2ax=3ay+7a$，C 项中 $7$ 未乘 $a$，仅当 $a=1$ 时成立，故不一定成立。选 C。',
+        takeaway: '同乘字母时，每一项（含常数项）都要乘，不能只乘字母项！',
+        image: null,
+        imageCaption: ''
+      },
+      {
+        id: 'math-ex4-q03-v2',
+        kind: 'variant',
+        parentId: 'math-ex4-q03',
+        sourceNo: '第 3 题 · 变式 2',
+        topic: '等式同除非零辨析',
+        questionType: 'choice',
+        difficulty: 2,
+        scoreLost: '变式巩固',
+        errorTags: ['concept-gap'],
+        methodCardIds: ['mc-math-eq'],
+        stem: '下列根据等式的基本性质进行的变形中，**一定正确**的是（  ）',
+        passage: '',
+        options: [
+          { key: 'A', text: '若 $ac=bc$，则 $a=b$', feedback: '错误：当 $c=0$ 时，$0\\times a=0\\times b$ 恒成立，但 $a$ 与 $b$ 未必相等。' },
+          { key: 'B', text: '若 $\\frac{x}{m}=\\frac{y}{m}$，则 $x=y$', feedback: '正确！因为 $m$ 在分母上，隐含了 $m\\neq 0$，两边同乘 $m$ 一定得 $x=y$。' },
+          { key: 'C', text: '若 $2x-1=x$，则 $x-1=1$', feedback: '错误：两边减 $x$ 后，右边 $x-x=0$ 而不是 $1$。' },
+          { key: 'D', text: '若 $\\frac{1}{2}x=6$，则 $x=3$', feedback: '错误：两边应同乘 $2$（即除以 $\\frac{1}{2}$），得 $x=12$。' }
+        ],
+        acceptedAnswers: ['B'],
+        rubric: [],
+        studentWrong: null,
+        diagnosis: '',
+        hints: [
+          '提示1：同除以一个字母时，先想这个字母能不能等于 $0$。',
+          '提示2：如果字母在分母位置上，它自己已经排除了等于 $0$ 的可能。'
+        ],
+        solution: 'A 项未限定 $c\\neq 0$；B 项中 $m$ 作分母必有 $m\\neq 0$，两边同乘 $m$ 得 $x=y$，一定正确；C 项右边应为 $0$；D 项应得 $x=12$。选 B。',
+        takeaway: '同除字母防“零陷阱”，字母在分母则天然非零。',
+        image: null,
+        imageCaption: ''
+      },
+
+      // ================= 第 6 题 + 1 道变式 =================
+      {
+        id: 'math-ex4-q06',
+        kind: 'original',
+        parentId: null,
+        sourceNo: '第 6 题',
+        topic: '简单一元一次方程求解',
+        questionType: 'fill',
+        difficulty: 1,
+        scoreLost: '扣3分',
+        errorTags: ['read-careless', 'calc-slip'],
+        methodCardIds: ['mc-all-circle', 'mc-all-verify'],
+        stem: '方程 $-x=x$ 的解为 ________。',
+        passage: '',
+        options: [],
+        acceptedAnswers: ['0', 'x=0'],
+        rubric: [],
+        studentWrong: '写“负x等于x”（铅笔订正为 $0$）',
+        diagnosis: '审题走神，直接把数学符号按中文口头读了出来填在横线上，忘记“方程的解”要求算出未知数 $x$ 的数值。',
+        hints: [
+          '提示1（审题圈画）：圈出“的解为”，意思是让你写出 $x=$ 多少。',
+          '提示2（思路模型）：把右边的 $x$ 移到左边，变成 $-x-x=0$，再想谁的相反数等于它自己。'
+        ],
+        solution: '移项得 $-x-x=0$，合并同类项得 $-2x=0$，系数化为 1 得 $x=0$。',
+        takeaway: '看到“的解为”，最终横线上只能是“未知数=具体数”（或该数值）。',
+        image: null,
+        imageCaption: ''
+      },
+      {
+        id: 'math-ex4-q06-v1',
+        kind: 'variant',
+        parentId: 'math-ex4-q06',
+        sourceNo: '第 6 题 · 变式 1',
+        topic: '移项合并求零解',
+        questionType: 'fill',
+        difficulty: 1,
+        scoreLost: '变式巩固',
+        errorTags: ['calc-slip'],
+        methodCardIds: ['mc-all-verify'],
+        stem: '方程 $3x=-2x$ 的解为 $x=$ ________。',
+        passage: '',
+        options: [],
+        acceptedAnswers: ['0', 'x=0'],
+        rubric: [],
+        studentWrong: null,
+        diagnosis: '',
+        hints: [
+          '提示1：千万别两边直接划掉 $x$，要把 $-2x$ 移项到左边。',
+          '提示2：移项后 $5x=0$，求得 $x$ 再代回验证。'
+        ],
+        solution: '移项得 $3x+2x=0$，即 $5x=0$，解得 $x=0$。代回检验：左边 $=0$，右边 $=0$，成立。',
+        takeaway: '两边都含 $x$ 且无常数项时，不可直接约去 $x$，移项合并得 $x=0$。',
+        image: null,
+        imageCaption: ''
+      },
+
+      // ================= 第 9 题 + 2 道变式 =================
+      {
+        id: 'math-ex4-q09',
+        kind: 'original',
+        parentId: null,
+        sourceNo: '第 9 题',
+        topic: '一元一次方程的定义求参数',
+        questionType: 'fill',
+        difficulty: 1,
+        scoreLost: '扣3分',
+        errorTags: ['calc-slip'],
+        methodCardIds: ['mc-all-verify', 'mc-math-eq'],
+        stem: '如果 $(3+n)x^3-2x+5=0$ 是关于 $x$ 的一元一次方程，那么 $n=$ ________。',
+        passage: '',
+        options: [],
+        acceptedAnswers: ['-3', 'n=-3'],
+        rubric: [],
+        studentWrong: '$-6$（铅笔订正为 $-3$）',
+        diagnosis: '思路完全正确（知道要消去 $x^3$ 项），但在心算 $3+n=0$ 时顺手算错成 $-6$，且做完没有把 $-6$ 代回原式检验。',
+        hints: [
+          '提示1（审题圈画）：圈出“一元一次方程”，最高次项 $x^3$ 必须消失。',
+          '提示2（思路模型）：令 $3+n=0$，求出 $n$ 后立刻代回原括号算算看是不是等于 $0$。'
+        ],
+        solution: '因为原方程是关于 $x$ 的一元一次方程，一次项系数 $-2\\neq 0$，所以三次项系数必须为 $0$，即 $3+n=0$，解得 $n=-3$。检验：$3+(-3)=0$。',
+        takeaway: '求完参数后花 2 秒代回原括号口算一遍，绝不再丢口算冤枉分！',
+        image: null,
+        imageCaption: ''
+      },
+      {
+        id: 'math-ex4-q09-v1',
+        kind: 'variant',
+        parentId: 'math-ex4-q09',
+        sourceNo: '第 9 题 · 变式 1',
+        topic: '消去二次项求参数',
+        questionType: 'fill',
+        difficulty: 1,
+        scoreLost: '变式巩固',
+        errorTags: ['calc-slip'],
+        methodCardIds: ['mc-all-verify'],
+        stem: '如果 $(m-4)x^2+5x-1=0$ 是关于 $x$ 的一元一次方程，那么 $m=$ ________。',
+        passage: '',
+        options: [],
+        acceptedAnswers: ['4', 'm=4'],
+        rubric: [],
+        studentWrong: null,
+        diagnosis: '',
+        hints: [
+          '提示1：消去 $x^2$ 项，令它的系数等于 $0$。',
+          '提示2：算完后把结果代回 $m-4$ 确认是否为 $0$。'
+        ],
+        solution: '一次项系数 $5\\neq 0$，令二次项系数 $m-4=0$，得 $m=4$。检验：$4-4=0$。',
+        takeaway: '高次项系数归零，算完立即代入括号验证。',
+        image: null,
+        imageCaption: ''
+      },
+      {
+        id: 'math-ex4-q09-v2',
+        kind: 'variant',
+        parentId: 'math-ex4-q09',
+        sourceNo: '第 9 题 · 变式 2',
+        topic: '一元一次方程次数与系数双约束',
+        questionType: 'fill',
+        difficulty: 2,
+        scoreLost: '变式巩固',
+        errorTags: ['concept-gap'],
+        methodCardIds: ['mc-math-eq', 'mc-all-verify'],
+        stem: '如果 $(k-2)x^{|k|-1}+7=0$ 是关于 $x$ 的一元一次方程，那么 $k=$ ________。',
+        passage: '',
+        options: [],
+        acceptedAnswers: ['-2', 'k=-2'],
+        rubric: [],
+        studentWrong: null,
+        diagnosis: '',
+        hints: [
+          '提示1：一元一次方程必须同时满足两个条件——指数等于 $1$，且系数不等于 $0$。',
+          '提示2：先解 $|k|-1=1$ 得两个值，再用 $k-2\\neq 0$ 舍去一个！'
+        ],
+        solution: '由次数为 $1$ 得 $|k|-1=1$，即 $|k|=2$，所以 $k=2$ 或 $k=-2$。又因为一次项系数 $k-2\\neq 0$，即 $k\\neq 2$，所以只能取 $k=-2$。',
+        takeaway: '指数等于 1 只是第一步，千万别忘检验一次项系数不为 0！',
+        image: null,
+        imageCaption: ''
+      },
+
+      // ================= 第 16 题 + 1 道变式 =================
+      {
+        id: 'math-ex4-q16',
+        kind: 'original',
+        parentId: null,
+        sourceNo: '第 16 题',
+        topic: '直线基本事实（公理）',
+        questionType: 'fill',
+        difficulty: 1,
+        scoreLost: '扣3分',
+        errorTags: ['concept-gap'],
+        methodCardIds: ['mc-all-circle'],
+        stem: '墙上钉牢一根木条，只需要 2 颗钉子，因为 ________。',
+        passage: '',
+        options: [],
+        acceptedAnswers: ['两点确定一条直线', '经过两点有一条直线，并且只有一条直线'],
+        rubric: [],
+        studentWrong: '写“一条线段要有两个端点”（铅笔订正为“两点确定一条直线”）',
+        diagnosis: '把“线段有两个端点”的图形特征，与“两点确定一条直线”的几何基本事实混淆了。',
+        hints: [
+          '提示1：木条看成一条直线，钉子看成点，钉牢的意思是位置唯一固定。',
+          '提示2：回忆几何入门两条公理——“两点____一条直线”与“两点之间____最短”。'
+        ],
+        solution: '把木条抽象成直线，2 颗钉子抽象成 2 个点，固定木条位置依据的几何基本事实是：**两点确定一条直线**。',
+        takeaway: '固定位置选“两点确定一条直线”；比路程近选“两点之间线段最短”。',
+        image: null,
+        imageCaption: ''
+      },
+      {
+        id: 'math-ex4-q16-v1',
+        kind: 'variant',
+        parentId: 'math-ex4-q16',
+        sourceNo: '第 16 题 · 变式 1',
+        topic: '两条几何公理精确区分',
+        questionType: 'choice',
+        difficulty: 1,
+        scoreLost: '变式巩固',
+        errorTags: ['concept-gap'],
+        methodCardIds: ['mc-all-circle'],
+        stem: '下列生活现象中，可以用“**两点之间，线段最短**”来解释的是（  ）',
+        passage: '',
+        options: [
+          { key: 'A', text: '建筑工人砌墙时，先在两端拉一根直的参照线', feedback: '这是利用“两点确定一条直线”。' },
+          { key: 'B', text: '把原来弯曲的河道改直，可以缩短航程', feedback: '正确！缩短路程/航程利用的是“两点之间，线段最短”。' },
+          { key: 'C', text: '用两个钉子就能把一根木条固定在墙上', feedback: '这是利用“两点确定一条直线”。' },
+          { key: 'D', text: '植树时，只要定出两棵树的位置，就能确定同一行树所在的直线', feedback: '这是利用“两点确定一条直线”。' }
+        ],
+        acceptedAnswers: ['B'],
+        rubric: [],
+        studentWrong: null,
+        diagnosis: '',
+        hints: [
+          '提示1：看题干问的是“固定方向位置”还是“路程/距离变短”。',
+          '提示2：排除三个都在说“定位置、拉直线”的选项。'
+        ],
+        solution: 'A、C、D 都是在确定一条直线的位置，依据“两点确定一条直线”；B 选项改直河道缩短航程，依据“两点之间，线段最短”。选 B。',
+        takeaway: '定方向＝确定直线；比长短＝线段最短。',
+        image: null,
+        imageCaption: ''
+      },
+
+      // ================= 第 17 题 + 1 道变式 =================
+      {
+        id: 'math-ex4-q17',
+        kind: 'original',
+        parentId: null,
+        sourceNo: '第 17 题',
+        topic: '球赛积分列方程',
+        questionType: 'fill',
+        difficulty: 1,
+        scoreLost: '扣3分',
+        errorTags: ['read-careless'],
+        methodCardIds: ['mc-all-circle'],
+        stem: '某球赛胜一场得 3 分，平一场得 1 分，负一场得 0 分，一支球队一共进行了 9 场比赛，**输了 3 场**，得 16 分，设该球队胜了 $x$ 场，则可列方程 ________。',
+        passage: '',
+        options: [],
+        acceptedAnswers: ['3x+(9-3-x)=16', '3x+(6-x)=16', '3x+6-x=16', '3x+9-3-x=16'],
+        rubric: [],
+        studentWrong: '$3x+(9-x)=16$（铅笔订正为 $3x+(9-3-x)=16$）',
+        diagnosis: '审题漏看限定条件“输了 3 场”，误把平局场次写成了“总场次 $9$ 减胜场 $x$”。',
+        hints: [
+          '提示1（审题圈画）：圈出“一共 9 场”“输了 3 场”“胜 $x$ 场”。',
+          '提示2（思路模型）：总场次 $=$ 胜场 $+$ 平场 $+$ 负场，所以平场 $= 9 - 3 - x$。'
+        ],
+        solution: '球队共赛 9 场，输了 3 场（得 0 分），胜 $x$ 场，则平了 $(9-3-x)$ 场。依总积分列方程：$3x+(9-3-x)=16$（即 $3x+(6-x)=16$）。',
+        takeaway: '三类比赛（胜/平/负）列方程前，先写出每一类的场次再乘分值！',
+        image: null,
+        imageCaption: ''
+      },
+      {
+        id: 'math-ex4-q17-v1',
+        kind: 'variant',
+        parentId: 'math-ex4-q17',
+        sourceNo: '第 17 题 · 变式 1',
+        topic: '多类得分问题防漏条件',
+        questionType: 'fill',
+        difficulty: 2,
+        scoreLost: '变式巩固',
+        errorTags: ['read-careless'],
+        methodCardIds: ['mc-all-circle'],
+        stem: '某知识竞赛共 12 题，规定答对 1 题得 5 分，答错 1 题扣 2 分，不答得 0 分。小宇有 **2 题未答**，最终得分 36 分，设他答对了 $x$ 题，则可列方程 ________。',
+        passage: '',
+        options: [],
+        acceptedAnswers: ['5x-2(10-x)=36', '5x-2(12-2-x)=36', '5x-2*(10-x)=36', '5x-2*(12-2-x)=36'],
+        rubric: [],
+        studentWrong: null,
+        diagnosis: '',
+        hints: [
+          '提示1：先圈出“共 12 题”“2 题未答”“答错扣 2 分”。',
+          '提示2：答错的题数不是 $12-x$，而是 $12-2-x$！'
+        ],
+        solution: '12 题中 2 题未答，答对 $x$ 题，则答错 $(12-2-x)=10-x$ 题。故方程为 $5x-2(10-x)=36$（或 $5x-2(12-2-x)=36$）。',
+        takeaway: '把“不答/输场”先从总数里扣掉，剩下的才是第三类！',
+        image: null,
+        imageCaption: ''
+      },
+
+      // ================= 第 18 题 + 2 道变式 =================
+      {
+        id: 'math-ex4-q18',
+        kind: 'original',
+        parentId: null,
+        sourceNo: '第 18 题',
+        topic: '数轴折叠与射线分类讨论',
+        questionType: 'fill',
+        difficulty: 3,
+        scoreLost: '扣3分（漏解）',
+        errorTags: ['model-missing', 'concept-gap'],
+        methodCardIds: ['mc-math-fold'],
+        stem: '一条数轴上有点 $A$、$B$、$C$，其中点 $A$、$B$ 表示的数分别是 $-12$、$10$，现以点 $C$ 为折点，将数轴向右对折，若点 $A$ 落在**射线 $CB$** 上且到点 $B$ 的距离为 4，则 $C$ 点表示的数是 ________。',
+        passage: '',
+        options: [],
+        acceptedAnswers: ['-3或1', '-3 或 1', '1或-3', '-3,1', '-3，1'],
+        rubric: [],
+        studentWrong: '仅填 $-3$（铅笔补了 $1$）',
+        diagnosis: '只想到了落点 $A\'$ 在点 $B$ 左侧（即线段 $CB$ 上），忽略了“射线 $CB$”还从 $B$ 继续向右无限延伸，导致漏掉第 2 解。',
+        hints: [
+          '提示1（审题圈画）：圈出“射线 $CB$”与“到点 $B$ 的距离为 4”——到 $B(10)$ 距离为 4 的点有左右两个！',
+          '提示2（思路模型）：先求落点 $A\' = 10-4=6$ 或 $10+4=14$，再用中点公式 $C=\\frac{A+A\'}{2}$ 分别计算并检验方向。'
+        ],
+        solution: '设对折后点 $A$ 的落点为 $A\'$。因为 $A\'$ 在射线 $CB$ 上且到 $B(10)$ 的距离为 4，所以 $A\'$ 有两种可能：\n① 当 $A\'$ 在 $B$ 左侧时，$A\'=10-4=6$，折点 $C=\\frac{-12+6}{2}=-3$（$-3$ 在 $6$ 左侧，符合射线 $CB$ 方向）；\n② 当 $A\'$ 在 $B$ 右侧时，$A\'=10+4=14$，折点 $C=\\frac{-12+14}{2}=1$（$1$ 在 $10$ 和 $14$ 左侧，射线 $CB$ 向右延伸经过 $14$，也符合题意）。\n综上，$C$ 表示的数是 $-3$ 或 $1$。',
+        takeaway: '看到“距离为 d”先写 B±d 两点；看到“射线 CB”允许落点冲过 B 点向右！',
+        image: 'assets/images/q18_number_line_fold.png',
+        imageCaption: '第18题：数轴向右对折后落点 A\' 在射线 CB 上的两种位置分类图解'
+      },
+      {
+        id: 'math-ex4-q18-v1',
+        kind: 'variant',
+        parentId: 'math-ex4-q18',
+        sourceNo: '第 18 题 · 变式 1',
+        topic: '数轴折点射线双解巩固',
+        questionType: 'fill',
+        difficulty: 3,
+        scoreLost: '变式巩固',
+        errorTags: ['model-missing'],
+        methodCardIds: ['mc-math-fold'],
+        stem: '数轴上点 $M$、$N$ 分别表示 $-8$ 和 $6$，以点 $P$ 为折点将数轴向右对折，若点 $M$ 落在**射线 $PN$** 上且到点 $N$ 的距离为 2，则点 $P$ 表示的数是 ________。',
+        passage: '',
+        options: [],
+        acceptedAnswers: ['-2或0', '-2 或 0', '0或-2', '-2,0', '-2，0'],
+        rubric: [],
+        studentWrong: null,
+        diagnosis: '',
+        hints: [
+          '提示1：先算出到 $N(6)$ 距离为 2 的两个可能落点 $M\'$。',
+          '提示2：套中点公式 $P=\\frac{-8+M\'}{2}$，并检查 $P$ 是否在 $N$ 左侧（因为是向右对折，射线 $PN$ 向右）。'
+        ],
+        solution: '落点 $M\'$ 为 $6-2=4$ 或 $6+2=8$。\n① $M\'=4$ 时，$P=\\frac{-8+4}{2}=-2$（在 $6$ 左侧，符合）；\n② $M\'=8$ 时，$P=\\frac{-8+8}{2}=0$（在 $6$ 左侧，射线 $PN$ 向右经过 $8$，符合）。\n故 $P$ 表示 $-2$ 或 $0$。',
+        takeaway: '先定落点 $M\'=N\\pm d$，再套中点公式求折点，最后验方向！',
+        image: null,
+        imageCaption: ''
+      },
+      {
+        id: 'math-ex4-q18-v2',
+        kind: 'variant',
+        parentId: 'math-ex4-q18',
+        sourceNo: '第 18 题 · 变式 2',
+        topic: '射线与线段一字之差对比',
+        questionType: 'choice',
+        difficulty: 2,
+        scoreLost: '变式巩固',
+        errorTags: ['concept-gap', 'read-careless'],
+        methodCardIds: ['mc-math-fold', 'mc-all-circle'],
+        stem: '数轴上点 $A(-10)$、$B(4)$，以点 $C$ 为折点向右对折，若点 $A$ 落在**线段 $CB$** 上（含端点）且到点 $B$ 的距离为 2，则点 $C$ 表示的数是（  ）',
+        passage: '',
+        options: [
+          { key: 'A', text: '$-4$ 或 $-2$', feedback: '注意本题写的是“线段 $CB$”而不是“射线 $CB$”！落点 $6$ 在 $B(4)$ 右侧，已超出线段 $CB$。' },
+          { key: 'B', text: '$-4$', feedback: '正确！线段 $CB$ 只能停在 $C$ 与 $B$ 之间，故 $A\'$ 只能是 $4-2=2$，得 $C=\\frac{-10+2}{2}=-4$。' },
+          { key: 'C', text: '$-2$', feedback: '如果 $C=-2$，那么对称点 $A\'=6$ 在点 $B(4)$ 右侧，不在线段 $CB$ 上。' },
+          { key: 'D', text: '$-6$ 或 $-2$', feedback: '请先求出落点 $4\\pm 2$ 再套中点公式检验是否落在线段 $CB$ 上。' }
+        ],
+        acceptedAnswers: ['B'],
+        rubric: [],
+        studentWrong: null,
+        diagnosis: '',
+        hints: [
+          '提示1：重点圈出“线段 $CB$”三个字——它和“射线 $CB$”有什么区别？',
+          '提示2：如果 $A\'=4+2=6$，点 $6$ 在线段 $CB$ 里面吗？'
+        ],
+        solution: '到 $B(4)$ 距离为 2 的点有 $2$ 和 $6$。因为要求落在**线段 $CB$** 上（不能超过端点 $B$），所以只能取 $A\'=2$，折点 $C=\\frac{-10+2}{2}=-4$。选 B。',
+        takeaway: '射线 $CB$ 可过 $B$ 向右（多两解），线段 $CB$ 止于 $B$（舍去右侧）。',
+        image: null,
+        imageCaption: ''
+      },
+
+      // ================= 第 26(2) 题 + 1 道变式 =================
+      {
+        id: 'math-ex4-q26-2',
+        kind: 'original',
+        parentId: null,
+        sourceNo: '第 26(2) 题',
+        topic: '正方形路径追及（第 2 次相距）',
+        questionType: 'fill',
+        difficulty: 2,
+        scoreLost: '扣4分',
+        errorTags: ['read-careless', 'model-missing'],
+        methodCardIds: ['mc-all-circle', 'mc-math-chase'],
+        stem: '小明、小杰分别站在边长为 12 米的正方形 $ABCD$ 道路的顶点 $A$、$B$ 处（沿顺时针看，小杰在小明前方 12 米），同时各以每秒 3 米和每秒 1 米的速度沿着正方形道路**顺时针**行走，运动时间为 $t$ 秒（“两人的距离”指正方形边上的路径长）。当他们**第二次**相距 4 米时，$t$ 为 ________ 秒。',
+        passage: '',
+        options: [],
+        acceptedAnswers: ['8', '8秒', 't=8', 't=8秒'],
+        rubric: [],
+        studentWrong: '$t=4$ 秒',
+        diagnosis: '审题看漏了关键限定词“第二次”。孩子所列方程 $t+12-4=3t$（解得 $t=4$）求的是小明还没追上小杰、落后 4 米时的**第一次**相距 4 米。',
+        hints: [
+          '提示1（审题圈画）：圈出“第二次”相距 4 米！想一想，第一次相距 4 米是在追上之前还是之后？',
+          '提示2（思路模型）：初始距离 12 米，速度差 $3-1=2$ 米/秒；第 1 次相距 4 米需追 $12-4=8$ 米；第 2 次相距 4 米是追上并**超过** 4 米，需追 $12+4=16$ 米。'
+        ],
+        solution: '初始时小杰在小明前方 12 米，追及速度差为 $3-1=2$ 米/秒。\n第 1 次相距 4 米（未追上，落后 4 米）：$2t=12-4=8 \\Rightarrow t=4$ 秒；\n第 2 次相距 4 米（追上后超过 4 米）：$2t=12+4=16 \\Rightarrow t=8$ 秒。',
+        takeaway: '每次追及相遇前落后 d 米、相遇后超过 d 米，看清题干问的是“第几次”！',
+        image: null,
+        imageCaption: ''
+      },
+      {
+        id: 'math-ex4-q26-2-v1',
+        kind: 'variant',
+        parentId: 'math-ex4-q26-2',
+        sourceNo: '第 26(2) 题 · 变式 1',
+        topic: '追及“第2次相距”快测',
+        questionType: 'fill',
+        difficulty: 2,
+        scoreLost: '变式巩固',
+        errorTags: ['read-careless', 'model-missing'],
+        methodCardIds: ['mc-math-chase'],
+        stem: '边长为 10 米的正方形跑道 $ABCD$ 上，甲在 $A$ 处、乙在 $B$ 处（乙在甲前方 10 米），两人同时顺时针出发，甲速 4 米/秒，乙速 2 米/秒。当他们**第二次**相距 2 米时，$t=$ ________ 秒。',
+        passage: '',
+        options: [],
+        acceptedAnswers: ['6', '6秒', 't=6', 't=6秒'],
+        rubric: [],
+        studentWrong: null,
+        diagnosis: '',
+        hints: [
+          '提示1：追及速度差是多少？第 1 次相距 2 米是在追上之前（少追 2 米）。',
+          '提示2：第 2 次相距 2 米是追上并超过 2 米，追及路程差 $= 10 + 2 = 12$ 米。'
+        ],
+        solution: '速度差 $4-2=2$ 米/秒。第 1 次相距 2 米：$2t=10-2=8 \\Rightarrow t=4$ 秒；第 2 次相距 2 米（追上并超过 2 米）：$2t=10+2=12 \\Rightarrow t=6$ 秒。',
+        takeaway: '先算速度差，再用“初始距 + d”求追上超过的第二次相距！',
+        image: null,
+        imageCaption: ''
+      },
+
+      // ================= 第 26(3) 题 + 1 道变式 =================
+      {
+        id: 'math-ex4-q26-3',
+        kind: 'original',
+        parentId: null,
+        sourceNo: '第 26(3) 题',
+        topic: '封闭正方形多次追及与停止条件',
+        questionType: 'subjective',
+        difficulty: 3,
+        scoreLost: '扣5分',
+        errorTags: ['model-missing'],
+        methodCardIds: ['mc-math-chase'],
+        stem: '按第 (2) 问的运动方式（正方形边长 12 米，周长 48 米，小明在 $A$ 速 3 米/秒，小杰在 $B$ 速 1 米/秒，均顺时针行走），他们**第三次相遇时均停止运动**。那么在他们停止之前，当他们相距 3 米时，$t$ 为多少秒？',
+        passage: '',
+        options: [],
+        acceptedAnswers: ['4.5、7.5、28.5、31.5、52.5'],
+        rubric: [
+          '① 先算出第 1、2、3 次相遇的路程差分别为 12、60、108（时刻为 6s、30s、54s）',
+          '② 第 1 次相遇前后（12±3）：求得 t=4.5 秒、t=7.5 秒',
+          '③ 第 2 次相遇前后（60±3）：求得 t=28.5 秒、t=31.5 秒',
+          '④ 第 3 次相遇前（108-3）：求得 t=52.5 秒，并正确舍去 54 秒后的停止区'
+        ],
+        studentWrong: '写 $t=36$（铅笔列了 5 个方程思路但未算出结果）',
+        diagnosis: '已经意识到共有 5 种情形，但对“第 $k$ 次相遇路程差 $= 12 + (k-1)\\times 48$”和最终算出 5 个精确时刻尚未熟练收口。',
+        hints: [
+          '提示1（审题圈画）：先算出第 1、2、3 次相遇分别是多少秒？记住每次相遇后下次多追一圈 48 米！',
+          '提示2（思路模型）：每次相遇前 $D_k-3$ 和相遇后 $D_k+3$ 各有一次相距 3 米，注意第 3 次相遇后立即停止，所以第 6 种情形不存在！'
+        ],
+        solution: '正方形周长 $4\\times 12=48$ 米，速度差 $3-1=2$ 米/秒，初始距 12 米。\n先求三次相遇的路程差与时刻：\n- 第 1 次相遇：$2t=12 \\Rightarrow t=6$ 秒；\n- 第 2 次相遇：$2t=12+48=60 \\Rightarrow t=30$ 秒；\n- 第 3 次相遇（停止）：$2t=12+48\\times 2=108 \\Rightarrow t=54$ 秒。\n在每次相遇前落后 3 米、相遇后超过 3 米，各出现 1 次相距 3 米（第 3 次相遇后已停止，故只有相遇前）：\n① $2t=12-3=9 \\Rightarrow t=4.5$ 秒；\n② $2t=12+3=15 \\Rightarrow t=7.5$ 秒；\n③ $2t=60-3=57 \\Rightarrow t=28.5$ 秒；\n④ $2t=60+3=63 \\Rightarrow t=31.5$ 秒；\n⑤ $2t=108-3=105 \\Rightarrow t=52.5$ 秒。\n所以 $t$ 为 $4.5$ 秒、$7.5$ 秒、$28.5$ 秒、$31.5$ 秒或 $52.5$ 秒。',
+        takeaway: '先定三次相遇时刻，再在每次相遇左右做 ±d，最后用停止时刻剪掉尾巴！',
+        image: 'assets/images/q26_square_chase.png',
+        imageCaption: '第26题：正方形顺时针追及3次相遇与5次相距3米时间轴'
+      },
+      {
+        id: 'math-ex4-q26-3-v1',
+        kind: 'variant',
+        parentId: 'math-ex4-q26-3',
+        sourceNo: '第 26(3) 题 · 变式 1',
+        topic: '多次追及与停止剪枝实战',
+        questionType: 'subjective',
+        difficulty: 3,
+        scoreLost: '变式巩固',
+        errorTags: ['model-missing'],
+        methodCardIds: ['mc-math-chase'],
+        stem: '沿变式 1 的条件（正方形跑道边长 10 米、周长 40 米，甲在 $A$ 速 4 米/秒，乙在 $B$ 速 2 米/秒，同时顺时针出发），若两人在**第 2 次相遇时均停止运动**，则在停止之前，当他们沿跑道相距 4 米时，$t$ 为多少秒？',
+        passage: '',
+        options: [],
+        acceptedAnswers: ['3、7、23'],
+        rubric: [
+          '① 算出第 1 次相遇路程差 10（t=5s），第 2 次相遇路程差 50（t=25s）',
+          '② 第 1 次相遇前后（10±4）：求得 t=3 秒、t=7 秒',
+          '③ 第 2 次相遇前（50-4）：求得 t=23 秒，并正确舍去相遇后的 50+4'
+        ],
+        studentWrong: null,
+        diagnosis: '',
+        hints: [
+          '提示1：先写出第 1 次和第 2 次相遇的路程差（$10$ 和 $10+40=50$）。',
+          '提示2：因为第 2 次相遇即停止，所以一共只有 3 个时刻（第 1 次前后 2 个 + 第 2 次前 1 个）。'
+        ],
+        solution: '速度差 $4-2=2$ 米/秒，周长 40 米，初始距 10 米。\n第 1 次相遇路程差 $D_1=10$（$t=5$ 秒）；第 2 次相遇（停止）路程差 $D_2=10+40=50$（$t=25$ 秒）。\n停止前相距 4 米的时刻：\n① $2t=10-4=6 \\Rightarrow t=3$ 秒；\n② $2t=10+4=14 \\Rightarrow t=7$ 秒；\n③ $2t=50-4=46 \\Rightarrow t=23$ 秒（第 2 次相遇后已停止，舍去 $50+4$）。\n答：$t=3$ 秒、$7$ 秒或 $23$ 秒。',
+        takeaway: '第 m 次相遇即停，定距情形固定是 2m-1 个！',
+        image: null,
+        imageCaption: ''
+      },
+
+      // ================= 附加题 1 + 1 道变式 =================
+      {
+        id: 'math-ex4-b01',
+        kind: 'original',
+        parentId: null,
+        sourceNo: '附加题 1',
+        topic: '图形剪拼递推规律',
+        questionType: 'fill',
+        difficulty: 2,
+        scoreLost: '原卷未作答',
+        errorTags: ['model-missing'],
+        methodCardIds: ['mc-math-pattern'],
+        stem: '观察剪拼正方形的规律：第 1 个图有 1 个正方形；每次将其中 1 个正方形剪开分成 4 个小正方形（第 2 个图共 4 个，第 3 个图共 7 个，第 4 个图共 10 个……），按此规律，第 2026 个图中共有正方形 ________ 个。',
+        passage: '',
+        options: [],
+        acceptedAnswers: ['6076', '6076个'],
+        rubric: [],
+        studentWrong: '原卷未作答',
+        diagnosis: '时间分配或对规律压轴题的畏难情绪导致未动手列出前 4 项求净增量。',
+        hints: [
+          '提示1：列数字找净增量：$1 \\rightarrow 4 \\rightarrow 7 \\rightarrow 10$，每一步多几个？',
+          '提示2：第 $n$ 个图总数 $= 1 + 3(n-1) = 3n-2$，代入 $n=2026$。'
+        ],
+        solution: '每剪开 1 个正方形，原来的 1 个消失、新增 4 个，净增加 $4-1=3$ 个。因此第 $n$ 个图共有 $1+3(n-1)=3n-2$ 个正方形。当 $n=2026$ 时，$3\\times 2026 - 2 = 6078 - 2 = 6076$。',
+        takeaway: '规律题先算相邻两项差值 d，直接套用 $a_1 + (n-1)d$！',
+        image: null,
+        imageCaption: ''
+      },
+      {
+        id: 'math-ex4-b01-v1',
+        kind: 'variant',
+        parentId: 'math-ex4-b01',
+        sourceNo: '附加题 1 · 变式 1',
+        topic: '等差图形递推计算',
+        questionType: 'fill',
+        difficulty: 2,
+        scoreLost: '变式巩固',
+        errorTags: ['model-missing'],
+        methodCardIds: ['mc-math-pattern'],
+        stem: '用火柴棒按规律摆“小金鱼”：第 1 条小金鱼用 8 根火柴棒，第 2 条用 14 根，第 3 条用 20 根……按此规律，第 100 个图形需要火柴棒 ________ 根。',
+        passage: '',
+        options: [],
+        acceptedAnswers: ['602', '602根'],
+        rubric: [],
+        studentWrong: null,
+        diagnosis: '',
+        hints: [
+          '提示1：相邻两项净增量都是 $6$ 根。',
+          '提示2：第 $n$ 个图用 $8 + 6(n-1) = 6n+2$ 根，代入 $n=100$。'
+        ],
+        solution: '第 1 个图 8 根，以后每多 1 个图形增加 6 根，第 $n$ 个图形需 $8+6(n-1)=6n+2$ 根。当 $n=100$ 时，$6\\times 100+2=602$ 根。',
+        takeaway: '首项加 (n-1) 倍公差，先写通项式再代入 $n$。',
+        image: null,
+        imageCaption: ''
+      },
+
+      // ================= 附加题 2 + 2 道变式 =================
+      {
+        id: 'math-ex4-b02',
+        kind: 'original',
+        parentId: null,
+        sourceNo: '附加题 2',
+        topic: '三阶幻方与多正方形顶点等和',
+        questionType: 'subjective',
+        difficulty: 3,
+        scoreLost: '原卷未作答',
+        errorTags: ['model-missing'],
+        methodCardIds: ['mc-math-pattern'],
+        stem: '（1）用 1～9 补全三阶幻方（已知第 1 行第 1 列为 4，中心为 5，第 2 行第 3 列为 7，第 3 行第 3 列为 6）；\n（2）用 0～8 补全三阶幻方（已知第 1 行第 2 列为 0，第 1 行第 3 列为 7，第 2 行第 1 列为 6，第 3 行第 2 列为 8）；\n（3）将 $-12,-10,-8,-6,-4,-2,1,3,5,7,9,11$ 这 12 个数填入互不共用顶点的 3 个正方形顶点中（外正方：已知 $1,3,-2,a$；中斜方：已知 $-8,-6,5,b$；内正方：已知 $-10,11,x,y$），使每个正方形 4 个顶点之和相等，求 $ax+by$ 的值。',
+        passage: '',
+        options: [],
+        acceptedAnswers: ['111 或 -120'],
+        rubric: [
+          '① 第(1)问：幻和 15，正确写出 4,9,2 / 3,5,7 / 8,1,6',
+          '② 第(2)问：总和 36 幻和 12 中心 4，正确写出 5,0,7 / 6,4,2 / 1,8,3',
+          '③ 第(3)问：12 个数总和 -6 => 每正方形顶点和 -2，解得 a=-4, b=7, x+y=-3',
+          '④ 分类讨论剩余两数 -12 与 9 的两种位置，求出 ax+by = 111 或 -120'
+        ],
+        studentWrong: '原卷未作答',
+        diagnosis: '尚未掌握“先求全部数字总和再除以图形个数得定和”的整体思路，以及对称未知数需要分情况讨论。',
+        hints: [
+          '提示1：前两问先算 9 个数总和 $\\div 3$ 得幻和；第 (3) 问 3 个正方形互不共用顶点，把 12 个数总和 $\\div 3$ 就是每个正方形 4 顶点之和！',
+          '提示2：第 (3) 问求出 $a=-4$、$b=7$、$x+y=-3$ 后，剩下的 $-12$ 与 $9$ 谁是 $x$ 谁是 $y$？注意分类讨论！'
+        ],
+        solution: '（1）1～9 总和 45，幻和 $45\\div 3=15$，按行填：第一行 `4, 9, 2`；第二行 `3, 5, 7`；第三行 `8, 1, 6`。\n（2）0～8 总和 36，幻和 $36\\div 3=12$，正中心填中位数 $4$，按行填：第一行 `5, 0, 7`；第二行 `6, 4, 2`；第三行 `1, 8, 3`。\n（3）12 个数总和 $=(-12-10-8-6-4-2)+(1+3+5+7+9+11)=-42+36=-6$。\n因 3 个正方形各占 4 个顶点且不重合，故每个正方形 4 顶点之和均为 $-6\\div 3=-2$：\n- 外正方：$a+1+3+(-2)=-2 \\Rightarrow a=-4$；\n- 斜正方：$b+(-8)+(-6)+5=-2 \\Rightarrow b=7$；\n- 内正方：$x+y+(-10)+11=-2 \\Rightarrow x+y=-3$。\n剩下未用数字是 $-12$ 和 $9$（和恰为 $-3$），分两种情况：\n- 当 $x=-12, y=9$ 时，$ax+by=(-4)\\times(-12)+7\\times 9=48+63=111$；\n- 当 $x=9, y=-12$ 时，$ax+by=(-4)\\times 9+7\\times(-12)=-36-84=-120$。\n综上，$ax+by$ 的值为 $111$ 或 $-120$。',
+        takeaway: '幻方和顶点等和先算总和除以组数；遇对称双字母未定序，必须分情况求两解！',
+        image: 'assets/images/bonus2_magic_and_squares.png',
+        imageCaption: '附加题2：三阶幻方定和推导与3个正方形顶点等和结构图解'
+      },
+      {
+        id: 'math-ex4-b02-v1',
+        kind: 'variant',
+        parentId: 'math-ex4-b02',
+        sourceNo: '附加题 2 · 变式 1',
+        topic: '含负数三阶幻方定和求解',
+        questionType: 'fill',
+        difficulty: 2,
+        scoreLost: '变式巩固',
+        errorTags: ['model-missing'],
+        methodCardIds: ['mc-math-pattern'],
+        stem: '将 $-8,-6,-4,-2,0,2,4,6,8$ 这 9 个数填入三阶幻方中，使每行、每列、每条对角线的 3 个数之和都相等。已知第 1 行第 1 列为 $-2$，中心为 $0$，第 2 行第 3 列为 $4$，则第 1 行第 3 列（右上角）应填 ________。',
+        passage: '',
+        options: [],
+        acceptedAnswers: ['-6'],
+        rubric: [],
+        studentWrong: null,
+        diagnosis: '',
+        hints: [
+          '提示1：先把 9 个数相加求幻和（正负抵消刚好是 $0$！）。',
+          '提示2：由主对角线（左上 $-2$、中心 $0$）先算出右下角，再用第 3 列算出右上角！'
+        ],
+        solution: '9 个数总和为 $0$，故幻和 $=0\\div 3=0$。主对角线：$-2+0+\\text{右下角}=0 \\Rightarrow \\text{右下角}=2$。第 3 列：$\\text{右上角}+4+2=0 \\Rightarrow \\text{右上角}=-6$。',
+        takeaway: '先求幻和，再找“已知两个数”的那条线一路推过去！',
+        image: null,
+        imageCaption: ''
+      },
+      {
+        id: 'math-ex4-b02-v2',
+        kind: 'variant',
+        parentId: 'math-ex4-b02',
+        sourceNo: '附加题 2 · 变式 2',
+        topic: '多正方形顶点定和快算',
+        questionType: 'fill',
+        difficulty: 2,
+        scoreLost: '变式巩固',
+        errorTags: ['model-missing'],
+        methodCardIds: ['mc-math-pattern'],
+        stem: '将 $-11,-9,-7,-5,-3,-1,2,4,6,8,10,12$ 这 12 个数填入互不共用顶点的 3 个正方形的 12 个顶点中，使每个正方形 4 个顶点上的数之和都相等，那么每个正方形 4 个顶点的和等于 ________。',
+        passage: '',
+        options: [],
+        acceptedAnswers: ['2'],
+        rubric: [],
+        studentWrong: null,
+        diagnosis: '',
+        hints: [
+          '提示1：不用管每个正方形具体填了哪几个数，先把 12 个数全部加起来！',
+          '提示2：全部加起来再除以正方形个数 3。'
+        ],
+        solution: '负数之和 $(-11-9-7-5-3-1)=-36$，正数之和 $(2+4+6+8+10+12)=42$，12 个数总和 $=-36+42=6$。因 3 个正方形互不共用顶点，故每个正方形 4 个顶点之和为 $6\\div 3=2$。',
+        takeaway: '不重合顶点求等和，直接“全集总和 ÷ 图形数”秒出定和！',
+        image: null,
+        imageCaption: ''
+      }
+    ]
+  });
+})();

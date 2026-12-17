@@ -1,0 +1,32 @@
+@page {
+  size: A4;
+  margin: 14mm 14mm 16mm;
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #000000 !important;
+    font-size: 12pt;
+    line-height: 1.55;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    display: block !important;
+  }
+
+  .print-question-block {
+    border: 1px solid #94A3B8;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-image-box img {
+    max-height: 190px;
+  }
+}
