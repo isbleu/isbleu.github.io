@@ -78,6 +78,8 @@ summary.track-summary:hover{background:#f9fafb}
 .thermo-card b{color:#111827}
 .thermo-pill{font-weight:700;padding:3px 10px;border-radius:999px;background:#eef2ff;color:#3730a3}
 .thermo-sci{font-weight:600;padding:2px 8px;border-radius:6px;background:#fef3c7;color:#b45309;font-size:11.5px}
+.thermo-pill[title],.thermo-sci[title]{cursor:help}
+.thermo-tip{cursor:help;border-bottom:1px dotted #cbd5e1;padding-bottom:1px}
 .thermo-body{padding:8px 14px 14px;border-top:1px solid #f1f5f9;background:#fafbfc}
 .univ-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .univ-pill{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:6px;border:1px solid #e5e7eb;background:#f8fafc;color:#374151}
@@ -168,7 +170,7 @@ table.legend-tbl td:last-child{white-space:normal;min-width:170px}
 </head><body>
 <div class="wrap">
   <h1>量化策略实盘跟踪看板</h1>
-  <p class="note">更新于 2026-12-17 23:58｜信号 T 日收盘后生成、T+1 开盘执行｜默认折叠展示文字摘要，点击任意标的展开净值图与历史买卖点</p>
+  <p class="note">更新于 2026-12-18 00:07｜信号 T 日收盘后生成、T+1 开盘执行｜默认折叠展示文字摘要，点击任意标的展开净值图与历史买卖点</p>
   
 <div class="dash">
   <div class="dash-card broad">
@@ -194,13 +196,13 @@ table.legend-tbl td:last-child{white-space:normal;min-width:170px}
 </div>
 <details class="thermo-card" data-chart-id="thermo_20d">
   <summary>
-    <span>🌡️ <b>全池市场风格温度计</b>（2026-12-17 · 1011 只）</span>
-    <span class="thermo-pill">🌥 偏弱震荡</span>
-    <span class="thermo-sci">节奏同步 · 剪刀差 +16.1%</span>
-    <span>稳健持仓 <b>26.4%</b>（较昨 +1.0% / 5日 +3.2%）</span>
-    <span>短线EMA6 <b>42.5%</b></span>
-    <span>避险 <b>22.6%</b>（较昨 -0.6% / 5日 -1.1%）</span>
-    <span>短/宽比 <b>1.58</b>(偏短周期)</span>
+    <span class="thermo-tip" title="全池市场风格与情绪截面温度计&#10;数据来源：每日盘后对备选股票池（不含宽基指数，去重后约千只）跑 252 日 Calmar 自适应优选生成的横截面快照。&#10;用途：用全池横截面数据判断大盘大环境水位，点击可展开近 20 日趋势折线图。">🌡️ <b>全池市场风格温度计</b>（2026-12-17 · 1011 只）</span>
+    <span class="thermo-pill" title="四档情绪水位（按全池「稳健持仓」占比判定）&#10;· &lt; 15%：❄️ 冰点防守（严守纪律勿盲目抄底）&#10;· 15%~35%：🌥 偏弱震荡（局部试探，严控仓位与回撤）&#10;· 35%~60%：🌤 结构活跃（围绕高共识主线积极配置）&#10;· ≥ 60%：🔥 趋势主升（多头共振，持股锁仓扛洗盘）">🌥 偏弱震荡</span>
+    <span class="thermo-sci" title="短线情绪剪刀差 = 短线 EMA(6) 持仓占比 - 稳健持仓占比&#10;· ≥ +25%：⚡ 短线抢跑（短线反弹亢奋，中期趋势尚未广泛确认，谨防脉冲回落）&#10;· ≤ -5%：🧊 短线先撤（短周期率先跌破，警惕高位转弱）&#10;· -5% ~ +25%：节奏同步">节奏同步 · 剪刀差 +16.1%</span>
+    <span class="thermo-tip" title="稳健持仓占比：全池去重标的中，经近 252 日 Calmar 优选的最优因子当前发出持仓信号的占比（已排除强制空仓避险标的）。&#10;· 较昨 (Δ1d)：单日突发止损或起爆的即时变化&#10;· 5日 (Δ5d)：相对 5 个交易日前的变化，过滤毛刺看一周情绪升温/降温方向">稳健持仓 <b>26.4%</b>（较昨 +1.0% / 5日 +3.2%）</span>
+    <span class="thermo-tip" title="短线 EMA(6) 持仓占比：全池去重标的中，基线短周期因子 EMA(6) 当前发出持仓信号的占比。&#10;对 2~3 日短线反弹最敏感，用来与「稳健持仓」相减计算剪刀差，识别短线抢跑脉冲。">短线EMA6 <b>42.5%</b></span>
+    <span class="thermo-tip" title="强制空仓避险占比：全池中过去 252 日走势过弱、未通过收益/回撤门槛而被系统锁死空仓（无论当日涨跌均不进场）的标的占比。&#10;越高代表熊市/长跌标的占比越重；较昨 / 5日反映弱势股扩散或收敛速度。">避险 <b>22.6%</b>（较昨 -0.6% / 5日 -1.1%）</span>
+    <span class="thermo-tip" title="归一化短/宽风格比 = (短周期占比 34.1% ÷ 4) ÷ max(宽幅趋势占比 43.3% ÷ 8, 0.1)&#10;短周期（4个）：EMA3 / EMA6 / EMA12 / EMA(5/20)；&#10;宽幅趋势（8个）：EMA20 / EMA30 / EMA(10/30) / 布林带 / 唐奇安 / Kaufman / 双核等。&#10;除以各自候选个数消除 1:2 先验数量偏差：&gt;1.15 偏短周期 · 0.85~1.15 短宽均衡 · &lt;0.85 偏宽幅趋势">短/宽比 <b>1.58</b>(偏短周期)</span>
     <span class="chev" style="margin-left:auto">展开20日走势 ▾</span>
   </summary>
   <div class="thermo-body">
