@@ -109,9 +109,25 @@ th{background:#f7f9fc;position:sticky;top:0;z-index:1}
 .sell{color:#1e8449;font-weight:700}
 .mid-tag{color:#8e44ad;font-weight:700}
 h3{font-size:14px;color:#1f2937;margin-bottom:8px}
+/* 段位标准说明卡 */
+details.tier-legend{background:#fff;border-radius:12px;border:1px solid #e5e7eb;
+  box-shadow:0 1px 4px rgba(15,23,42,.04);margin-bottom:14px;overflow:hidden}
+details.tier-legend summary{list-style:none;cursor:pointer;padding:9px 14px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12.5px;color:#374151;user-select:none}
+details.tier-legend summary::-webkit-details-marker{display:none}
+details.tier-legend summary:hover{background:#f9fafb}
+.legend-stat{font-size:12px;color:#6b7280;margin-left:auto}
+.legend-body{padding:10px 14px 12px;border-top:1px solid #f1f5f9;background:#fafbfc;
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:12px;color:#374151;line-height:1.65}
+.legend-col{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:10px 12px}
+.legend-col h4{margin:0 0 6px;font-size:12.5px;color:#111827}
+.legend-col ul{margin:0;padding-left:16px}
+.legend-col li{margin-bottom:3px}
 @media(max-width:860px){
   .dash{grid-template-columns:repeat(2,1fr)}
   .stats{grid-template-columns:repeat(2,1fr)}
+  .legend-body{grid-template-columns:1fr}
+  .legend-stat{margin-left:0;width:100%}
   .sum-left{min-width:100%}
   .sum-mid{min-width:100%}
   .sum-right{width:100%;justify-content:space-between}
@@ -120,7 +136,7 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
 </head><body>
 <div class="wrap">
   <h1>量化策略实盘跟踪看板</h1>
-  <p class="note">更新于 2026-12-17 09:18｜信号 T 日收盘后生成、T+1 开盘执行｜默认折叠展示文字摘要，点击任意标的展开净值图与历史买卖点</p>
+  <p class="note">更新于 2026-12-17 11:58｜信号 T 日收盘后生成、T+1 开盘执行｜默认折叠展示文字摘要，点击任意标的展开净值图与历史买卖点</p>
   
 <div class="dash">
   <div class="dash-card broad">
@@ -161,6 +177,37 @@ h3{font-size:14px;color:#1f2937;margin-bottom:8px}
     <button class="btn" onclick="toggleAll(false)">全部收起</button>
   </div>
 </div>
+  
+<details class="tier-legend">
+  <summary>
+    <b>段位分类标准：</b>
+    <span class="tier-badge tier-dia">💎 钻石</span>
+    <span class="tier-badge tier-gold">🥇 黄金</span>
+    <span class="tier-badge tier-silver">🥈 白银</span>
+    <span class="tier-badge tier-bronze">🥉 青铜</span>
+    <span style="color:#6b7280">共 28 只（钻石 5 · 黄金 7 · 白银 7 · 青铜 9）</span>
+    <span class="legend-stat">展开查看评定规则 ▾</span>
+  </summary>
+  <div class="legend-body">
+    <div class="legend-col">
+      <h4>规则 A · 页面实时自动评定（宽基 / 美股 / 行业 ETF）</h4>
+      <ul>
+        <li><span class="tier-badge tier-dia">💎 钻石</span> <code>Calmar ≥ 1.50</code> 且 <code>最大回撤 ≤ 30%</code> 且 <code>较基准降回撤 ≥ 10%</code> 且 <code>策略年化 ≥ 基准年化</code> 且 <code>胜率 ≥ 50%</code>（已结 ≥ 3 笔时校验）</li>
+        <li><span class="tier-badge tier-gold">🥇 黄金</span> <code>Calmar ≥ 0.80</code> 且 <code>最大回撤 ≤ 38%</code> 且 <code>较基准降回撤 ≥ 10%</code> 且 <code>胜率 ≥ 42%</code>（已结 ≥ 3 笔时校验）</li>
+        <li><span class="tier-badge tier-silver">🥈 白银</span> <code>Calmar ≥ 0.40</code> 且（<code>较基准降回撤 ≥ 5%</code> 或 <code>策略年化 &gt; 基准年化</code>）</li>
+        <li><span class="tier-badge tier-bronze">🥉 青铜</span> 未达白银门槛（震荡损耗偏高，资金有限时排后）</li>
+      </ul>
+    </div>
+    <div class="legend-col">
+      <h4>规则 B · 关注个股显式评级（跨 2021~2024 样本内 + 2025~2026 样本外体检）</h4>
+      <ul>
+        <li><span class="tier-badge tier-dia">💎 钻石</span> 全周期与样本外 OOS 均正超额、<code>胜率 ≥ 50%</code>、<code>最大回撤 ≤ 30%</code>、<code>OOS Calmar ≥ 1.20</code>、<code>年均开仓 ≤ 12 次</code></li>
+        <li><span class="tier-badge tier-gold">🥇 黄金</span> 全周期与 OOS 均满足 <code>年化 ≥ 15%</code>、<code>回撤 ≤ 38%</code>、<code>降回撤 ≥ 10%</code>、<code>胜率 ≥ 42%</code>、<code>盈亏比 ≥ 1.8</code>、<code>Calmar ≥ 0.80</code></li>
+        <li><span class="tier-badge tier-silver">🥈 白银</span> 弹性波段 / 趋势反转接力型标的（允许较高波动，须配合仓位控制）</li>
+      </ul>
+    </div>
+  </div>
+</details>
   
 <h2 id="sec-broad" class="sect">A 股核心宽基<span class="since">159915 动量+CPR · 588000 学术多维共振（默认折叠，点击展开图表与买卖点）</span></h2>
 
