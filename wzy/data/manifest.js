@@ -7,11 +7,13 @@
    */
   window.MistakeLabManifest = [
     'data/packs/chinese/2026_g6s1_cn_unit.js',
+    'data/packs/math/2026_g6s1_math_ex3.js',
     'data/packs/math/2026_g6s1_math_ex4.js'
   ];
 
   window.MistakeLabReviewManifest = [
     'data/reviews/2026_g6s1_cn_unit_review.js',
+    'data/reviews/2026_g6s1_math_ex3_review.js',
     'data/reviews/2026_g6s1_math_ex4_review.js'
   ];
 })();
