@@ -6,13 +6,13 @@
   "draw_count": 11,
   "pending_count": 6,
   "win_rate": 80.9,
-  "avg_max_gain": 8.67,
-  "avg_max_loss": -7.76,
+  "avg_max_gain": 8.63,
+  "avg_max_loss": -7.84,
   "rank_stats": {
     "Top_1": {
-      "total": 32,
-      "wins": 25,
-      "win_rate": 78.1
+      "total": 31,
+      "wins": 24,
+      "win_rate": 77.4
     },
     "Top_2": {
       "total": 31,
@@ -20,9 +20,9 @@
       "win_rate": 90.3
     },
     "Top_3": {
-      "total": 31,
-      "wins": 23,
-      "win_rate": 74.2
+      "total": 32,
+      "wins": 24,
+      "win_rate": 75.0
     }
   }
 }
