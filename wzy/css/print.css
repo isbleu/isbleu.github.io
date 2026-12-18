@@ -30,4 +30,9 @@
   .print-image-box img {
     max-height: 190px;
   }
+
+  .math-frac .math-num,
+  .math-frac .frac-num {
+    border-bottom: 1.2pt solid #000000 !important;
+  }
 }

@@ -29,12 +29,89 @@
     return null;
   }
 
+  var symMap = {
+    times: '×',
+    div: '÷',
+    pm: '±',
+    neq: '≠',
+    ne: '≠',
+    le: '≤',
+    leq: '≤',
+    ge: '≥',
+    geq: '≥',
+    Rightarrow: '⇒',
+    rightarrow: '→',
+    leftarrow: '←',
+    cdot: '·',
+    cdots: '⋯',
+    ldots: '…',
+    dots: '…',
+    left: '',
+    right: '',
+    star: '★',
+    approx: '≈',
+    circ: '°',
+    triangle: '△',
+    angle: '∠',
+    infty: '∞',
+    Delta: 'Δ',
+    pi: 'π',
+    alpha: 'α',
+    beta: 'β',
+    theta: 'θ',
+    quad: ' ',
+    '%': '%',
+    '\\': ' '
+  };
+
+  var binaryCmds = {
+    times: 1,
+    div: 1,
+    pm: 1,
+    neq: 1,
+    ne: 1,
+    le: 1,
+    leq: 1,
+    ge: 1,
+    geq: 1,
+    Rightarrow: 1,
+    rightarrow: 1,
+    leftarrow: 1,
+    approx: 1,
+    cdot: 1
+  };
+
+  var dotsCmds = {
+    cdots: 1,
+    ldots: 1,
+    dots: 1
+  };
+
   function renderLatexTokens(tex) {
     var out = '';
     var i = 0;
+    var prevKind = 'start'; // 'start' | 'op' | 'open' | 'atom'
+
     while (i < tex.length) {
       var ch = tex[i];
+
+      if (/\s/.test(ch)) {
+        i++;
+        continue;
+      }
+
       if (ch === '\\') {
+        if (tex.slice(i, i + 12) === '\\xrightarrow') {
+          var xaGroup = readBracedGroup(tex, i + 12);
+          if (xaGroup) {
+            out += '<span class="math-xarrow"><span class="math-xarrow-top">' +
+              renderLatexTokens(xaGroup.content) +
+              '</span><span class="math-xarrow-arrow"></span></span>';
+            i = xaGroup.nextIdx;
+            prevKind = 'op';
+            continue;
+          }
+        }
         if (tex.slice(i, i + 5) === '\\frac') {
           var numGroup = readBracedGroup(tex, i + 5);
           if (numGroup) {
@@ -46,6 +123,7 @@
                 renderLatexTokens(denGroup.content) +
                 '</span></span>';
               i = denGroup.nextIdx;
+              prevKind = 'atom';
               continue;
             }
           }
@@ -53,8 +131,9 @@
         if (tex.slice(i, i + 7) === '\\mathbf') {
           var bGroup = readBracedGroup(tex, i + 7);
           if (bGroup) {
-            out += '<strong>' + renderLatexTokens(bGroup.content) + '</strong>';
+            out += '<strong class="math-bf">' + renderLatexTokens(bGroup.content) + '</strong>';
             i = bGroup.nextIdx;
+            prevKind = 'atom';
             continue;
           }
         }
@@ -63,50 +142,40 @@
           if (tGroup) {
             out += '<span class="math-text">' + escapeHtml(tGroup.content) + '</span>';
             i = tGroup.nextIdx;
+            prevKind = 'atom';
             continue;
           }
         }
         var cmdMatch = tex.slice(i).match(/^\\([A-Za-z]+|%|\\)/);
         if (cmdMatch) {
           var cmd = cmdMatch[1];
-          var symMap = {
-            times: '×',
-            div: '÷',
-            pm: '±',
-            neq: '≠',
-            ne: '≠',
-            le: '≤',
-            leq: '≤',
-            ge: '≥',
-            geq: '≥',
-            Rightarrow: '⇒',
-            rightarrow: '→',
-            leftarrow: '←',
-            cdot: '·',
-            cdots: '⋯',
-            ldots: '…',
-            dots: '…',
-            left: '',
-            right: '',
-            star: '★',
-            approx: '≈',
-            circ: '°',
-            triangle: '△',
-            angle: '∠',
-            infty: '∞',
-            '%': '%',
-            '\\': ' '
-          };
           if (Object.prototype.hasOwnProperty.call(symMap, cmd)) {
-            out += symMap[cmd];
+            var sym = symMap[cmd];
+            if (cmd === 'left' || cmd === 'right') {
+              // Bracket sizing directive: do not alter prevKind
+            } else if (Object.prototype.hasOwnProperty.call(dotsCmds, cmd)) {
+              out += '<span class="math-dots">' + sym + '</span>';
+              prevKind = 'op';
+            } else if (cmd === 'pm' && (prevKind === 'start' || prevKind === 'op' || prevKind === 'open')) {
+              out += '<span class="math-unary">' + sym + '</span>';
+              prevKind = 'op';
+            } else if (Object.prototype.hasOwnProperty.call(binaryCmds, cmd)) {
+              out += '<span class="math-op">' + sym + '</span>';
+              prevKind = 'op';
+            } else {
+              out += sym;
+              prevKind = 'atom';
+            }
           } else {
             out += escapeHtml(cmd);
+            prevKind = 'atom';
           }
           i += cmdMatch[0].length;
           continue;
         }
         out += escapeHtml(ch);
         i++;
+        prevKind = 'atom';
         continue;
       }
 
@@ -117,11 +186,13 @@
           if (scriptGroup) {
             out += '<' + tag + '>' + renderLatexTokens(scriptGroup.content) + '</' + tag + '>';
             i = scriptGroup.nextIdx;
+            prevKind = 'atom';
             continue;
           }
         } else if (i + 1 < tex.length) {
-          out += '<' + tag + '>' + escapeHtml(tex[i + 1]) + '</' + tag + '>';
+          out += '<' + tag + '>' + renderLatexTokens(tex[i + 1]) + '</' + tag + '>';
           i += 2;
+          prevKind = 'atom';
           continue;
         }
       }
@@ -131,14 +202,56 @@
         continue;
       }
 
-      if (ch === '-') {
-        out += '−';
+      if (ch === '-' || ch === '+') {
+        var signChar = ch === '-' ? '−' : '+';
+        if (prevKind === 'start' || prevKind === 'op' || prevKind === 'open') {
+          out += '<span class="math-unary">' + signChar + '</span>';
+        } else {
+          out += '<span class="math-op">' + signChar + '</span>';
+        }
         i++;
+        prevKind = 'op';
+        continue;
+      }
+
+      if (ch === '=' || ch === '<' || ch === '>') {
+        out += '<span class="math-op">' + escapeHtml(ch) + '</span>';
+        i++;
+        prevKind = 'op';
+        continue;
+      }
+
+      if (ch === ',' || ch === ';') {
+        out += '<span class="math-punct">' + escapeHtml(ch) + '</span>';
+        i++;
+        prevKind = 'open';
+        continue;
+      }
+
+      if (ch === '(' || ch === '[') {
+        out += ch;
+        i++;
+        prevKind = 'open';
+        continue;
+      }
+
+      if (ch === '|' ) {
+        out += '|';
+        i++;
+        prevKind = prevKind === 'atom' ? 'atom' : 'open';
+        continue;
+      }
+
+      if (/[A-Za-z]/.test(ch)) {
+        out += '<var class="math-var">' + ch + '</var>';
+        i++;
+        prevKind = 'atom';
         continue;
       }
 
       out += escapeHtml(ch);
       i++;
+      prevKind = 'atom';
     }
     return out;
   }

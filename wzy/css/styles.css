@@ -1053,27 +1053,137 @@ body {
 
 /* Math & Inline Code Rendering */
 .math-inline {
-  font-family: "Cambria Math", "Times New Roman", serif;
+  font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Times New Roman", "PingFang SC", "Microsoft YaHei", serif;
+  font-size: 1.04em;
+  font-weight: 600;
+  line-height: 1.35;
+  padding: 0 3px;
+  display: inline;
+  vertical-align: baseline;
+  letter-spacing: 0.01em;
+}
+
+.math-var {
+  font-style: italic;
+  font-weight: 600;
+  padding-right: 0.04em;
+}
+
+.math-text {
+  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  font-style: normal;
+  font-size: 0.9em;
+  font-weight: 700;
   padding: 0 2px;
+}
+
+.math-bf {
+  font-style: normal;
+  font-weight: 900;
+}
+
+.math-op {
+  display: inline;
+  padding: 0 0.22em;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.math-unary {
+  display: inline;
+  padding-right: 0.05em;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.math-dots {
+  display: inline;
+  padding: 0 0.18em;
+  letter-spacing: 0.05em;
+}
+
+.math-punct {
+  padding-right: 0.25em;
+}
+
+.math-inline sup,
+.math-inline sub {
+  font-size: 0.72em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+.math-inline sup {
+  top: -0.48em;
+}
+
+.math-inline sub {
+  bottom: -0.24em;
 }
 
 .math-frac {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   vertical-align: middle;
   margin: 0 3px;
   font-size: 0.88em;
-  line-height: 1.08;
+  line-height: 1.12;
+  text-align: center;
 }
 
+.math-frac .math-num,
 .math-frac .frac-num {
+  display: block;
+  width: 100%;
   border-bottom: 1.5px solid currentColor;
-  padding: 0 3px 1px;
+  padding: 0 4px 2px;
 }
 
+.math-frac .math-den,
 .math-frac .frac-den {
-  padding: 1px 3px 0;
+  display: block;
+  width: 100%;
+  padding: 2px 4px 0;
+}
+
+.math-xarrow {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 6px;
+  line-height: 1;
+}
+
+.math-xarrow-top {
+  font-size: 0.74em;
+  padding: 0 6px 2px;
+  white-space: nowrap;
+}
+
+.math-xarrow-arrow {
+  display: block;
+  width: 100%;
+  min-width: 24px;
+  height: 2px;
+  background: currentColor;
+  position: relative;
+  margin-bottom: 3px;
+}
+
+.math-xarrow-arrow::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  top: -3px;
+  width: 0;
+  height: 0;
+  border-left: 6px solid currentColor;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
 }
 
 .inline-code {

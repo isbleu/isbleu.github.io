@@ -280,7 +280,7 @@
       html += '    <div class="pack-title">' + esc(pack.title) + '</div>';
       html += '    <div class="pack-meta">日期：' + esc(pack.examDate || '未填') + ' · 共 ' + pStats.total + ' 题（已封印 ' + pStats.mastered + ' 题）</div>';
       if (Array.isArray(pack.highlights) && pack.highlights.length > 0) {
-        html += '  <div style="font-size:12.5px;font-weight:700;color:#166534;">🌟 ' + esc(pack.highlights[0]) + '</div>';
+        html += '  <div style="font-size:12.5px;font-weight:700;color:#166534;">🌟 ' + renderRich(pack.highlights[0]) + '</div>';
       }
       html += '    <div class="pack-actions">';
       html += '      <button class="nb-btn sm lemon" data-action="go-trainer-scope" data-scope="pack:' + esc(pack.id) + '">✏️ 翻开错题页</button>';
@@ -305,7 +305,7 @@
       html += '<div class="radar-row" data-action="go-trainer-scope" data-scope="tag:' + esc(tag.id) + '">';
       html += '  <div class="radar-top"><span>📌 ' + esc(tag.name) + '</span><span>待攻克 ' + remaining + ' / ' + ts.total + '</span></div>';
       html += '  <div class="nb-progress-track" style="height:10px;margin-bottom:6px;"><div class="nb-progress-fill" style="width:' + pct + '%;background:' + esc(tag.color || '#FDE047') + ';"></div></div>';
-      html += '  <div style="font-size:12px;font-weight:700;color:#52525B;">💡 ' + esc(tag.tip || tag.description) + '</div>';
+      html += '  <div style="font-size:12px;font-weight:700;color:#52525B;">💡 ' + renderRich(tag.tip || tag.description) + '</div>';
       html += '</div>';
     });
     html += '  </div>';
@@ -467,7 +467,7 @@
     html += '    <span class="nb-tag sky">' + esc(sub.icon + ' ' + sub.name) + '</span>';
     html += '    <span class="nb-tag ' + (q.kind === 'variant' ? 'var' : 'orig') + '">' + (q.kind === 'variant' ? '✨ 举一反三变式' : '🔥 原卷错题') + '</span>';
     html += '    <span class="nb-tag src">' + esc(q.sourceNo || q.id) + '</span>';
-    html += '    <span class="nb-tag lav">' + esc(q.topic || '核心考点') + '</span>';
+    html += '    <span class="nb-tag lav">' + renderRich(q.topic || '核心考点') + '</span>';
     if (q.scoreLost) {
       html += '  <span class="nb-tag peach">' + esc(q.scoreLost) + '</span>';
     }
@@ -485,7 +485,7 @@
     if (q.image) {
       html += '  <div class="img-sticker" data-action="zoom-image" data-src="' + esc(q.image) + '" data-caption="' + esc(q.imageCaption || q.topic) + '">';
       html += '    <img src="' + esc(q.image) + '" alt="' + esc(q.imageCaption || q.topic) + '">';
-      html += '    <div class="img-caption">🔍 点击放大图解：' + esc(q.imageCaption || q.sourceNo) + '</div>';
+      html += '    <div class="img-caption">🔍 点击放大图解：' + renderRich(q.imageCaption || q.sourceNo) + '</div>';
       html += '  </div>';
     }
 
@@ -712,7 +712,7 @@
         html += '<div>';
         html += '  <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:900;margin-bottom:4px;gap:8px;flex-wrap:wrap;"><span>' + esc(mb.name) + '</span><span>' + esc(mb.scoreText) + '</span></div>';
         html += '  <div class="nb-progress-track" style="height:12px;"><div class="nb-progress-fill" style="width:' + Number(mb.pct || 0) + '%;background:' + esc(mb.color || '#6EE7B7') + ';"></div></div>';
-        if (mb.detail) html += '<div style="font-size:12px;font-weight:700;color:#52525B;margin-top:3px;">' + esc(mb.detail) + '</div>';
+        if (mb.detail) html += '<div style="font-size:12px;font-weight:700;color:#52525B;margin-top:3px;">' + renderRich(mb.detail) + '</div>';
         html += '</div>';
       });
       html += '</div></div>';
@@ -726,7 +726,7 @@
         html += '<div class="img-sticker" style="margin-bottom:0;" data-action="zoom-image" data-src="' + esc(ch.src) + '" data-caption="' + esc(ch.caption || ch.title || '图解预览') + '">';
         if (ch.title) html += '<div style="font-size:13px;font-weight:900;margin-bottom:6px;text-align:center;">' + esc(ch.title) + '</div>';
         html += '  <img src="' + esc(ch.src) + '" alt="' + esc(ch.caption || ch.title || '图表') + '">';
-        html += '  <div class="img-caption">🔍 ' + esc(ch.caption || '') + '</div>';
+        html += '  <div class="img-caption">🔍 ' + renderRich(ch.caption || '') + '</div>';
         html += '</div>';
       });
       html += '</div>';
@@ -761,7 +761,7 @@
       html += '<div id="rev-sec-' + esc(sec.id) + '" class="nb-box" style="background:#FFFFFF;">';
       html += '  <div style="border-bottom:2.5px solid #18181B;padding-bottom:8px;margin-bottom:14px;">';
       html += '    <h2 style="font-size:17px;font-weight:900;">' + esc(sec.title) + '</h2>';
-      if (sec.summary) html += '<div style="font-size:12.5px;font-weight:700;color:#52525B;">' + esc(sec.summary) + '</div>';
+      if (sec.summary) html += '<div style="font-size:12.5px;font-weight:700;color:#52525B;">' + renderRich(sec.summary) + '</div>';
       html += '  </div>';
 
       if (Array.isArray(sec.refParagraphs) && sec.refParagraphs.length > 0) {
@@ -782,7 +782,7 @@
         html += '  <div class="review-item-head">';
         html += '    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">';
         html += '      <span class="nb-tag ' + (item.status === 'correct' ? 'var' : (item.status === 'wrong' ? 'orig' : 'peach')) + '">' + esc(item.badge || item.status) + '</span>';
-        html += '      <strong style="font-size:14.5px;">' + esc(item.title) + '</strong>';
+        html += '      <strong style="font-size:14.5px;">' + renderRich(item.title) + '</strong>';
         html += '    </div>';
         html += '    <div class="pager-bar">';
         if (isNeed) {
@@ -834,10 +834,10 @@
       html += '  <div class="nb-box-title" style="margin-bottom:12px;">🗓️ 考后分阶段突破行动表</div>';
       rev.trainingPlan.forEach(function (stage) {
         html += '  <div style="margin-bottom:12px;">';
-        html += '    <div style="font-size:14px;font-weight:900;margin-bottom:6px;">' + esc(stage.week) + '</div>';
+        html += '    <div style="font-size:14px;font-weight:900;margin-bottom:6px;">' + renderRich(stage.week) + '</div>';
         (stage.items || []).forEach(function (it) {
           var checked = !!revChecklistMap[it.id];
-          html += '    <label class="check-row"><input type="checkbox" data-action="toggle-review-plan" data-review-id="' + esc(rev.id) + '" data-item-id="' + esc(it.id) + '" ' + (checked ? 'checked' : '') + '><span>' + esc(it.text) + '</span></label>';
+          html += '    <label class="check-row"><input type="checkbox" data-action="toggle-review-plan" data-review-id="' + esc(rev.id) + '" data-item-id="' + esc(it.id) + '" ' + (checked ? 'checked' : '') + '><span>' + renderRich(it.text) + '</span></label>';
         });
         html += '  </div>';
       });
@@ -1088,7 +1088,7 @@
       html += '    <span class="nb-tag ' + (done ? 'var' : 'src') + '">' + esc(card.badge || card.subject) + '</span>';
       html += '    <button class="nb-btn sm ' + (done ? 'mint' : '') + '" data-action="toggle-card-memo" data-card-id="' + esc(card.id) + '">' + (done ? '✅ 已背熟' : '📌 标为已背') + '</button>';
       html += '  </div>';
-      html += '  <div><div style="font-size:16px;font-weight:900;">' + esc(card.title) + '</div><div style="font-size:12px;font-weight:700;color:#52525B;">' + esc(card.subtitle || '') + '</div></div>';
+      html += '  <div><div style="font-size:16px;font-weight:900;">' + renderRich(card.title) + '</div><div style="font-size:12px;font-weight:700;color:#52525B;">' + renderRich(card.subtitle || '') + '</div></div>';
       html += '  <ol class="step-list">' + (card.steps || []).map(function (s) { return '<li>' + renderRich(s) + '</li>'; }).join('') + '</ol>';
       if (card.example) {
         html += '  <div style="background:#FFFFFF;border:2px solid #18181B;border-radius:8px;padding:8px 10px;font-size:12.5px;"><strong>例题对照：</strong>' + renderRich(card.example) + '</div>';

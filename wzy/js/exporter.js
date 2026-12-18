@@ -273,7 +273,7 @@
       html.push('<div class="print-passage"><strong>各板块得分概况：</strong><br>');
       for (var m = 0; m < review.moduleBars.length; m++) {
         var mb = review.moduleBars[m];
-        html.push('<span>• ' + mr.escapeHtml(mb.name) + '：' + mr.escapeHtml(mb.scoreText) + '（' + mr.escapeHtml(mb.detail) + '）</span><br>');
+        html.push('<span>• ' + mr.escapeHtml(mb.name) + '：' + mr.escapeHtml(mb.scoreText) + '（' + mr.renderText(mb.detail) + '）</span><br>');
       }
       html.push('</div>');
     }
@@ -287,12 +287,12 @@
     var sections = Array.isArray(review.sections) ? review.sections : [];
     for (var s = 0; s < sections.length; s++) {
       var sec = sections[s];
-      html.push('<div class="print-q-head" style="margin-top:14px;border-bottom:1px solid #cbd5e1;padding-bottom:4px"><strong>' + mr.escapeHtml(sec.title) + '</strong> <span style="color:#64748b">（' + mr.escapeHtml(sec.summary || '') + '）</span></div>');
+      html.push('<div class="print-q-head" style="margin-top:14px;border-bottom:1px solid #cbd5e1;padding-bottom:4px"><strong>' + mr.escapeHtml(sec.title) + '</strong> <span style="color:#64748b">（' + mr.renderText(sec.summary || '') + '）</span></div>');
       var secItems = (review.items || []).filter(function (it) { return it.section === sec.id; });
       for (var i = 0; i < secItems.length; i++) {
         var it = secItems[i];
         html.push('<article class="print-question-block">');
-        html.push('<div class="print-q-head"><span class="print-q-num">' + mr.escapeHtml(it.title) + '</span><span class="print-q-badge">[' + mr.escapeHtml(it.badge || '') + ']</span></div>');
+        html.push('<div class="print-q-head"><span class="print-q-num">' + mr.renderText(it.title) + '</span><span class="print-q-badge">[' + mr.escapeHtml(it.badge || '') + ']</span></div>');
         html.push('<div class="print-stem">' + mr.renderText(it.prompt) + '</div>');
         if (Array.isArray(it.options) && it.options.length > 0) {
           html.push('<div class="print-options">');
