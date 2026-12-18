@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>方案 A · 多巴胺 3D 游戏闯关错题舱</title>
+  <style>
+    :root {
+      --bg: #FFFDF8;
+      --surface: #FFFFFF;
+      --border: #E5E5E5;
+      --text: #3C3C3C;
+      --muted: #777777;
+      --green: #58CC02;
+      --green-d: #46A302;
+      --green-bg: #D7FFB8;
+      --blue: #1CB0F6;
+      --blue-d: #1899D6;
+      --blue-bg: #DDF4FF;
+      --gold: #FFC800;
+      --gold-d: #E5A400;
+      --gold-bg: #FFF4CC;
+      --red: #FF4B4B;
+      --red-d: #EA2B2B;
+      --red-bg: #FFDFE0;
+      --purple: #CE82FF;
+      --purple-d: #A55EEA;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Microsoft YaHei", "Nunito", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 120px;
+      line-height: 1.65;
+    }
+    .hidden { display: none !important; }
+
+    /* Top Bar */
+    .duo-top {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 253, 248, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--border);
+    }
+    .duo-top-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .back-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      box-shadow: 0 3px 0 var(--border);
+    }
+    .back-link:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--border); }
+
+    .mode-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .duo-tab {
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--border);
+      transition: transform 0.08s;
+    }
+    .duo-tab:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--border); }
+    .duo-tab.active {
+      background: var(--blue-bg);
+      color: #0E7490;
+      border-color: var(--blue);
+      box-shadow: 0 3px 0 var(--blue-d);
+    }
+
+    .hud-stats {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .hud-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Main Stage */
+    .stage {
+      max-width: 820px;
+      margin: 20px auto 0;
+      padding: 0 18px;
+    }
+
+    /* Deck Chips */
+    .deck-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .deck-chip {
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 13px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--border);
+    }
+    .deck-chip.active {
+      background: var(--gold-bg);
+      border-color: var(--gold);
+      box-shadow: 0 3px 0 var(--gold-d);
+      color: #92400E;
+    }
+
+    /* Gamified Progress Bar */
+    .prog-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .prog-track {
+      flex: 1;
+      height: 18px;
+      background: #E5E5E5;
+      border-radius: 999px;
+      overflow: hidden;
+      padding: 2px;
+    }
+    .prog-fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: 999px;
+      position: relative;
+      transition: width 0.35s cubic-bezier(.34,1.56,.64,1);
+    }
+    .prog-fill::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 8px;
+      right: 8px;
+      height: 4px;
+      background: rgba(255,255,255,0.35);
+      border-radius: 999px;
+    }
+    .prog-count {
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--muted);
+      min-width: 72px;
+      text-align: right;
+    }
+
+    /* Question Card */
+    .q-stage-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 6px 0 var(--border);
+    }
+    .tag-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .tag-pill {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: #0369A1;
+    }
+    .tag-pill.warn { background: var(--red-bg); color: #B91C1C; }
+    .tag-pill.purple { background: #F3E8FF; color: #7E22CE; }
+    .tag-pill.gold { background: var(--gold-bg); color: #92400E; }
+
+    .stem-box {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.85;
+      color: #1F2937;
+      margin: 8px 0 18px;
+    }
+    .passage-box {
+      background: #F8FAFC;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 16px;
+      font-size: 14.5px;
+      margin-bottom: 14px;
+    }
+    .img-frame {
+      text-align: center;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      margin: 12px 0 18px;
+      background: #FAFAFA;
+    }
+    .img-frame img {
+      max-width: 100%;
+      max-height: 290px;
+      object-fit: contain;
+      cursor: zoom-in;
+      border-radius: 10px;
+    }
+
+    /* 3D Choice Tiles */
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 680px) { .opt-grid { grid-template-columns: 1fr; } }
+
+    .opt-tile {
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.08s, background 0.12s;
+    }
+    .opt-tile:hover { background: #F7F7F7; }
+    .opt-tile:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--border); }
+    .opt-tile.selected {
+      border-color: var(--blue);
+      background: var(--blue-bg);
+      box-shadow: 0 4px 0 var(--blue-d);
+    }
+    .opt-tile.correct {
+      border-color: var(--green);
+      background: var(--green-bg);
+      box-shadow: 0 4px 0 var(--green-d);
+    }
+    .opt-tile.wrong {
+      border-color: var(--red);
+      background: var(--red-bg);
+      box-shadow: 0 4px 0 var(--red-d);
+    }
+    .keycap {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .big-input, .big-textarea {
+      width: 100%;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      outline: none;
+      background: #FAFAFA;
+    }
+    .big-input:focus, .big-textarea:focus {
+      border-color: var(--blue);
+      background: #fff;
+    }
+    .big-textarea { min-height: 92px; resize: vertical; }
+
+    .drawer-pop {
+      margin-top: 14px;
+      border-radius: 16px;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      background: #F8FAFC;
+      font-size: 14.5px;
+    }
+    .drawer-pop.hint { background: var(--gold-bg); border-color: var(--gold); }
+    .drawer-pop.wrong { background: var(--red-bg); border-color: var(--red); }
+    .drawer-pop.sol { background: #ECFDF5; border-color: #6EE7B7; }
+
+    /* Bottom Sticky Duolingo Action Bar */
+    .duo-bottom {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: #FFFFFF;
+      border-top: 2px solid var(--border);
+      padding: 14px 18px;
+      transition: background 0.2s;
+    }
+    .duo-bottom.state-ok { background: var(--green-bg); border-top-color: var(--green); }
+    .duo-bottom.state-err { background: var(--red-bg); border-top-color: var(--red); }
+    .duo-bottom-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-3d {
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 11px 18px;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--border);
+    }
+    .btn-3d:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--border); }
+    .btn-3d.green { background: var(--green); border-color: var(--green-d); color: #fff; box-shadow: 0 4px 0 var(--green-d); }
+    .btn-3d.blue { background: var(--blue); border-color: var(--blue-d); color: #fff; box-shadow: 0 4px 0 var(--blue-d); }
+    .btn-3d.red { background: var(--red); border-color: var(--red-d); color: #fff; box-shadow: 0 4px 0 var(--red-d); }
+    .btn-3d.gold { background: var(--gold); border-color: var(--gold-d); color: #78350F; box-shadow: 0 4px 0 var(--gold-d); }
+    .btn-3d.sm { padding: 8px 13px; font-size: 13px; }
+
+    /* Growth Map */
+    .path-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .path-node {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 22px;
+      box-shadow: 0 5px 0 var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Math renderer */
+    .math-inline { font-family: "Cambria Math", Georgia, serif; white-space: nowrap; padding: 0 2px; }
+    .math-frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.85em; line-height: 1.1; margin: 0 2px; }
+    .math-num { border-bottom: 1.4px solid currentColor; padding: 0 3px 1px; }
+    .math-den { padding: 1px 3px 0; }
+    .inline-code { background: #F1F5F9; padding: 1px 6px; border-radius: 6px; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <header class="duo-top">
+    <div class="duo-top-inner">
+      <a class="back-link" href="index.html">← 返回3套风格展厅</a>
+      <div class="mode-pills" id="mode-tabs">
+        <button class="duo-tab active" data-mode="quest">🎯 闯关刷题</button>
+        <button class="duo-tab" data-mode="map">🗺️ 成长地图</button>
+        <button class="duo-tab" data-mode="review">📋 历史全卷复盘</button>
+      </div>
+      <div class="hud-stats" id="hud-stats"></div>
+    </div>
+  </header>
+
+  <main class="stage" id="stage-root"></main>
+  <footer class="duo-bottom hidden" id="duo-bottom"></footer>
+
+  <script src="../js/registry.js"></script>
+  <script src="../js/math-render.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../data/subjects.js"></script>
+  <script src="../data/error-tags.js"></script>
+  <script src="../data/method-cards.js"></script>
+  <script src="../data/manifest.js"></script>
+  <script src="demo-loader.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var Lab = window.MistakeLab;
+      var MR = window.MathRender;
+      var Store = window.MistakeStorage;
+      var DK = window.DemoKit;
+
+      var st = {
+        mode: 'quest',
+        deck: 'unmastered',
+        sessionIds: null,
+        index: 0,
+        selectedChoice: null,
+        fillText: '',
+        checked: false,
+        isRight: false,
+        showHint: false,
+        showWrong: false,
+        showSol: false,
+        sessionCorrect: 0,
+        reviewId: 'review_2026_g6s1_math_ex3',
+        reviewFilter: 'issues'
+      };
+
+      function buildDeckIds(deck) {
+        var pMap = Store.load().progress || {};
+        var list;
+        if (deck === 'unmastered') {
+          list = Lab.getQuestions({ status: 'unmastered', progressMap: pMap });
+          if (list.length === 0) list = Lab.getQuestions({});
+        } else if (deck === 'variants') {
+          list = Lab.getQuestions({ kind: 'variant' });
+        } else {
+          list = Lab.getQuestions({ packId: deck });
+        }
+        return list.map(function (q) { return q.id; });
+      }
+
+      function getDeckQuestions() {
+        if (!Array.isArray(st.sessionIds)) {
+          st.sessionIds = buildDeckIds(st.deck);
+        }
+        return st.sessionIds.map(function (id) { return Lab.getQuestion(id); }).filter(Boolean);
+      }
+
+      function renderHud() {
+        var s = Store.load();
+        var lv = Store.getLevelInfo(s.xp);
+        document.getElementById('hud-stats').innerHTML =
+          '<span class="hud-chip">🔥 连对 ' + st.sessionCorrect + '</span>' +
+          '<span class="hud-chip" style="border-color:var(--gold);background:var(--gold-bg);color:#92400E">⚡ ' + s.xp + ' XP · ' + MR.escapeHtml(lv.title) + '</span>';
+      }
+
+      function renderQuest() {
+        var list = getDeckQuestions();
+        if (st.index >= list.length) st.index = 0;
+        var q = list[st.index];
+        var stage = document.getElementById('stage-root');
+        var bottom = document.getElementById('duo-bottom');
+
+        var decks = [
+          { id: 'unmastered', label: '🔥 待清零错题' },
+          { id: '2026_g6s1_math_ex3', label: '📐 数学练习三' },
+          { id: '2026_g6s1_math_ex4', label: '📐 数学练习四' },
+          { id: '2026_g6s1_cn_unit', label: '📖 语文单元卷' },
+          { id: 'variants', label: '🚀 只刷变式题' }
+        ];
+        var deckHtml = '<div class="deck-row">' + decks.map(function (d) {
+          return '<button class="deck-chip' + (st.deck === d.id ? ' active' : '') + '" data-deck="' + d.id + '">' + d.label + '</button>';
+        }).join('') + '</div>';
+
+        if (!q) {
+          stage.innerHTML = deckHtml + '<div class="q-stage-card"><p>该分组暂无题目。</p></div>';
+          bottom.classList.add('hidden');
+          return;
+        }
+
+        var pct = Math.round(((st.index + 1) / list.length) * 100);
+        var progHtml =
+          '<div class="prog-row">' +
+            '<div class="prog-track"><div class="prog-fill" style="width:' + pct + '%"></div></div>' +
+            '<div class="prog-count">' + (st.index + 1) + ' / ' + list.length + '</div>' +
+          '</div>';
+
+        var sub = Lab.getSubject(q.subject);
+        var answerWidget = '';
+        if (q.questionType === 'choice') {
+          answerWidget = '<div class="opt-grid">' + (q.options || []).map(function (o, i) {
+            var cls = 'opt-tile';
+            if (st.checked) {
+              if ((q.acceptedAnswers || []).indexOf(o.key) !== -1) cls += ' correct';
+              else if (st.selectedChoice === o.key) cls += ' wrong';
+            } else if (st.selectedChoice === o.key) {
+              cls += ' selected';
+            }
+            return '<button class="' + cls + '" data-pick="' + MR.escapeHtml(o.key) + '"><span class="keycap">' + o.key + '</span><span>' + MR.renderText(o.text) + '</span></button>';
+          }).join('') + '</div>';
+        } else if (q.questionType === 'fill') {
+          answerWidget = '<input id="duo-fill" class="big-input" type="text" placeholder="在这里直接输入你的答案..." value="' + MR.escapeHtml(st.fillText) + '">';
+        } else {
+          var pMap = Store.load().progress || {};
+          var checkedArr = (pMap[q.id] && pMap[q.id].checklistChecked) || [];
+          answerWidget =
+            '<textarea id="duo-subj" class="big-textarea" placeholder="先按 ①②③ 列出答题要点，再点右下角“揭晓踩点”自评...">' + MR.escapeHtml(st.fillText) + '</textarea>' +
+            (st.checked && Array.isArray(q.rubric) && q.rubric.length > 0 ? (
+              '<div class="drawer-pop hint" style="margin-top:12px"><strong>🔴 踩点自评（勾选踩中的要点）：</strong>' +
+              q.rubric.map(function (r, idx) {
+                var c = checkedArr.indexOf(idx) !== -1 ? ' checked' : '';
+                return '<label style="display:flex;gap:8px;margin:6px 0;cursor:pointer"><input type="checkbox" data-rubric="' + idx + '"' + c + '><span>' + MR.renderText(r) + '</span></label>';
+              }).join('') + '</div>'
+            ) : '');
+        }
+
+        var variants = q.kind === 'original' ? Lab.getVariantsFor(q.id) : [];
+
+        stage.innerHTML =
+          deckHtml +
+          progHtml +
+          '<div class="q-stage-card">' +
+            '<div class="tag-row">' +
+              '<span class="tag-pill">' + (sub ? sub.name : q.subject) + '</span>' +
+              '<span class="tag-pill ' + (q.kind === 'variant' ? 'purple' : 'warn') + '">' + (q.kind === 'variant' ? '🚀 举一反三变式' : '🎯 原卷错题') + '</span>' +
+              '<span class="tag-pill gold">' + MR.escapeHtml(q.sourceNo + ' · ' + q.topic) + '</span>' +
+            '</div>' +
+            (q.passage ? '<div class="passage-box"><strong>📄 阅读材料：</strong><br>' + MR.renderText(q.passage) + '</div>' : '') +
+            '<div class="stem-box">' + MR.renderText(q.stem) + '</div>' +
+            (q.image ? '<div class="img-frame"><img src="' + DK.imgSrc(q.image) + '" data-zoom="1" data-cap="' + MR.escapeHtml(q.imageCaption || q.topic) + '"></div>' : '') +
+            answerWidget +
+            (st.showWrong && q.studentWrong ? '<div class="drawer-pop wrong"><strong>📌 当时错解：</strong>' + MR.renderText(q.studentWrong) + '<br><strong>错因：</strong>' + MR.renderText(q.diagnosis || '') + '</div>' : '') +
+            (st.showHint && q.hints && q.hints.length > 0 ? '<div class="drawer-pop hint"><strong>💡 锦囊提示：</strong><br>' + q.hints.map(MR.renderText).join('<br>') + '</div>' : '') +
+            (st.showSol ? '<div class="drawer-pop sol"><strong>📖 标准解析：</strong><br>' + MR.renderText(q.solution) + '</div>' : '') +
+          '</div>';
+
+        bottom.classList.remove('hidden', 'state-ok', 'state-err');
+        if (!st.checked) {
+          bottom.innerHTML =
+            '<div class="duo-bottom-inner">' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+                '<button class="btn-3d sm" id="btn-hint">💡 提示</button>' +
+                (q.studentWrong ? '<button class="btn-3d sm" id="btn-wrong">👁️ 原错</button>' : '') +
+                '<button class="btn-3d sm" id="btn-skip">跳过 →</button>' +
+              '</div>' +
+              '<button class="btn-3d green" id="btn-check">' + (q.questionType === 'subjective' ? '揭晓踩点与解析' : '检查答案') + '</button>' +
+            '</div>';
+        } else {
+          bottom.classList.add(st.isRight ? 'state-ok' : 'state-err');
+          bottom.innerHTML =
+            '<div class="duo-bottom-inner">' +
+              '<div style="flex:1;min-width:240px">' +
+                '<div style="font-weight:800;font-size:16px;color:' + (st.isRight ? '#2B7A0B' : '#B91C1C') + '">' +
+                  (q.questionType === 'subjective' ? '✅ 已对照标准踩点！' : (st.isRight ? '🎉 太棒了！+20 XP' : '💪 差一点！标准答案：' + MR.escapeHtml(DK.formatAnswerText(q)))) +
+                '</div>' +
+                (q.takeaway ? '<div style="font-size:13.5px;font-weight:700;margin-top:2px">⭐ 口诀：' + MR.renderText(q.takeaway) + '</div>' : '') +
+              '</div>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+                '<button class="btn-3d sm" id="btn-sol">' + (st.showSol ? '收起解析' : '📖 看解析') + '</button>' +
+                (variants.length > 0 ? '<button class="btn-3d gold sm" id="btn-var" data-vid="' + MR.escapeHtml(variants[0].id) + '">🚀 刷关联变式</button>' : '') +
+                '<button class="btn-3d ' + (st.isRight ? 'green' : 'red') + '" id="btn-next">继续下一题 →</button>' +
+              '</div>' +
+            '</div>';
+        }
+      }
+
+      function renderMap() {
+        document.getElementById('duo-bottom').classList.add('hidden');
+        var revs = Lab.getReviews();
+        var cards = revs.map(function (r, idx) {
+          return (
+            '<div class="path-node">' +
+              '<div>' +
+                '<div class="tag-row" style="margin-bottom:6px">' +
+                  '<span class="tag-pill">第 ' + (idx + 1) + ' 站 · ' + MR.escapeHtml(r.examDate) + '</span>' +
+                  '<span class="tag-pill gold">' + MR.escapeHtml(r.scoreDisplay) + '</span>' +
+                '</div>' +
+                '<h3 style="margin:0 0 4px;font-size:18px">' + MR.escapeHtml(r.title) + '</h3>' +
+                '<p style="margin:0;font-size:13.5px;color:var(--muted)">' + MR.escapeHtml(r.note) + '</p>' +
+              '</div>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+                '<button class="btn-3d green sm" data-go-deck="' + MR.escapeHtml(r.packId) + '">🎯 闯关本卷错题</button>' +
+                '<button class="btn-3d blue sm" data-go-rev="' + MR.escapeHtml(r.id) + '">📋 看全卷复盘</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        document.getElementById('stage-root').innerHTML =
+          '<div class="q-stage-card" style="margin-bottom:18px;background:linear-gradient(135deg,#DDF4FF,#FFF4CC)">' +
+            '<h2 style="margin:0 0 6px;font-size:20px">🗺️ 王梓育六年级上学期提分成长路径</h2>' +
+            '<p style="margin:0;font-size:14px">数学练习三（57分） → 12天后练习四（73分，<strong>+16分大跃升</strong>） → 语文单元卷（冲刺48+/60）</p>' +
+          '</div>' +
+          '<div class="path-wrap">' + cards + '</div>';
+      }
+
+      function renderReviewPage() {
+        document.getElementById('duo-bottom').classList.add('hidden');
+        var revs = Lab.getReviews();
+        var rev = Lab.getReview(st.reviewId) || revs[0];
+        var switcher = '<div class="deck-row">' + revs.map(function (r) {
+          return '<button class="deck-chip' + (r.id === rev.id ? ' active' : '') + '" data-pick-rev="' + MR.escapeHtml(r.id) + '">' + MR.escapeHtml(r.title + ' (' + r.scoreDisplay + ')') + '</button>';
+        }).join('') + '</div>';
+
+        var filters = [
+          { k: 'issues', label: '🔥 只看错题与扣分' },
+          { k: 'all', label: '📋 全卷全部 (' + rev.items.length + ')' },
+          { k: 'correct', label: '✅ 全对题目' }
+        ].map(function (f) {
+          return '<button class="deck-chip' + (st.reviewFilter === f.k ? ' active' : '') + '" data-rev-f="' + f.k + '">' + f.label + '</button>';
+        }).join('');
+
+        var items = rev.items.filter(function (it) {
+          if (st.reviewFilter === 'issues') return it.status === 'wrong' || it.status === 'partial' || it.status === 'essay';
+          if (st.reviewFilter === 'correct') return it.status === 'correct';
+          return true;
+        });
+
+        var charts = (rev.charts || []).concat(rev.extraCharts || []).map(function (c) {
+          return '<div class="img-frame"><img src="' + DK.imgSrc(c.src) + '" data-zoom="1" data-cap="' + MR.escapeHtml(c.caption) + '"><div style="font-size:12px;color:var(--muted);margin-top:4px">' + MR.escapeHtml(c.caption) + '</div></div>';
+        }).join('');
+
+        var cardsHtml = items.map(function (it) {
+          var badgeCls = it.status === 'correct' ? '' : (it.status === 'partial' ? 'gold' : 'warn');
+          return (
+            '<div class="q-stage-card" style="margin-bottom:14px">' +
+              '<div class="tag-row">' +
+                '<span class="tag-pill ' + badgeCls + '">' + MR.escapeHtml(it.badge) + '</span>' +
+                '<strong style="font-size:16px">' + MR.escapeHtml(it.title) + '</strong>' +
+              '</div>' +
+              '<div style="font-size:15px;margin-bottom:8px">' + MR.renderText(it.prompt) + '</div>' +
+              (it.image ? '<div class="img-frame"><img src="' + DK.imgSrc(it.image) + '" data-zoom="1" data-cap="' + MR.escapeHtml(it.title) + '"></div>' : '') +
+              '<div class="drawer-pop"><strong>原答：</strong>' + MR.renderText(it.student || '') + '</div>' +
+              '<div class="drawer-pop sol"><strong>正解：</strong>' + MR.renderText(it.answer || '') + '<br>' + MR.renderText(it.analysis || '') + '</div>' +
+              (it.errorNote ? '<div class="drawer-pop wrong"><strong>错因：</strong>' + MR.renderText(it.errorNote) + '</div>' : '') +
+            '</div>'
+          );
+        }).join('');
+
+        document.getElementById('stage-root').innerHTML =
+          switcher +
+          '<div class="q-stage-card" style="margin-bottom:16px">' +
+            '<h2 style="margin:0 0 6px">' + MR.escapeHtml(rev.title) + ' · <span style="color:var(--green-d)">' + MR.escapeHtml(rev.scoreDisplay) + '</span></h2>' +
+            '<p style="margin:0 0 12px;font-size:14px;color:var(--muted)">' + MR.renderText(rev.note || '') + '</p>' +
+            '<div class="deck-row" style="margin-bottom:8px">' + filters + '</div>' +
+            charts +
+          '</div>' +
+          cardsHtml;
+      }
+
+      function render() {
+        renderHud();
+        document.querySelectorAll('.duo-tab').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-mode') === st.mode);
+        });
+        if (st.mode === 'quest') renderQuest();
+        else if (st.mode === 'map') renderMap();
+        else renderReviewPage();
+      }
+
+      function resetQState() {
+        st.selectedChoice = null;
+        st.fillText = '';
+        st.checked = false;
+        st.isRight = false;
+        st.showHint = false;
+        st.showWrong = false;
+        st.showSol = false;
+      }
+
+      document.addEventListener('click', function (e) {
+        var t = e.target;
+        var modeBtn = t.closest('[data-mode]');
+        if (modeBtn) { st.mode = modeBtn.getAttribute('data-mode'); render(); return; }
+
+        var deckBtn = t.closest('[data-deck]');
+        if (deckBtn) { st.deck = deckBtn.getAttribute('data-deck'); st.sessionIds = buildDeckIds(st.deck); st.index = 0; resetQState(); render(); return; }
+
+        var pickBtn = t.closest('[data-pick]');
+        if (pickBtn && !st.checked) { st.selectedChoice = pickBtn.getAttribute('data-pick'); render(); return; }
+
+        var zoomEl = t.closest('[data-zoom]');
+        if (zoomEl) { DK.openLightbox(zoomEl.getAttribute('src'), zoomEl.getAttribute('data-cap')); return; }
+
+        var goDeck = t.closest('[data-go-deck]');
+        if (goDeck) { st.deck = goDeck.getAttribute('data-go-deck'); st.sessionIds = buildDeckIds(st.deck); st.mode = 'quest'; st.index = 0; resetQState(); render(); return; }
+
+        var goRev = t.closest('[data-go-rev]');
+        if (goRev) { st.reviewId = goRev.getAttribute('data-go-rev'); st.mode = 'review'; render(); return; }
+
+        var pickRev = t.closest('[data-pick-rev]');
+        if (pickRev) { st.reviewId = pickRev.getAttribute('data-pick-rev'); render(); return; }
+
+        var revF = t.closest('[data-rev-f]');
+        if (revF) { st.reviewFilter = revF.getAttribute('data-rev-f'); render(); return; }
+
+        var varBtn = t.closest('#btn-var');
+        if (varBtn) {
+          var vid = varBtn.getAttribute('data-vid');
+          st.deck = 'variants';
+          st.sessionIds = buildDeckIds('variants');
+          var vList = getDeckQuestions();
+          var vIdx = vList.findIndex(function (x) { return x.id === vid; });
+          st.index = vIdx >= 0 ? vIdx : 0;
+          resetQState();
+          render();
+          return;
+        }
+
+        if (t.id === 'btn-hint') { st.showHint = !st.showHint; render(); }
+        else if (t.id === 'btn-wrong') { st.showWrong = !st.showWrong; render(); }
+        else if (t.id === 'btn-sol') { st.showSol = !st.showSol; render(); }
+        else if (t.id === 'btn-skip' || t.id === 'btn-next') {
+          var list = getDeckQuestions();
+          st.index = (st.index + 1) % Math.max(1, list.length);
+          resetQState();
+          render();
+        } else if (t.id === 'btn-check') {
+          var q = getDeckQuestions()[st.index];
+          if (!q) return;
+          var fillEl = document.getElementById('duo-fill') || document.getElementById('duo-subj');
+          if (fillEl) st.fillText = fillEl.value;
+          if (q.questionType === 'choice') {
+            if (!st.selectedChoice) return;
+            st.isRight = (q.acceptedAnswers || []).indexOf(st.selectedChoice) !== -1;
+          } else if (q.questionType === 'fill') {
+            st.isRight = DK.isFillCorrect(st.fillText, q.acceptedAnswers);
+          } else {
+            st.isRight = true;
+            st.showSol = true;
+          }
+          st.checked = true;
+          if (st.isRight) {
+            st.sessionCorrect++;
+            Store.recordResult(q.id, 'mastered', 20);
+          } else {
+            st.sessionCorrect = 0;
+            Store.recordResult(q.id, 'learning', 5);
+          }
+          render();
+        }
+      });
+
+      document.addEventListener('change', function (e) {
+        var rIdx = e.target.getAttribute('data-rubric');
+        if (rIdx !== null) {
+          var q = getDeckQuestions()[st.index];
+          if (q) Store.toggleChecklist(q.id, parseInt(rIdx, 10), e.target.checked);
+        }
+      });
+
+      DK.ready(render);
+    })();
+  </script>
+</body>
+</html>

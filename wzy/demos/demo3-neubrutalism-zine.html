@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>方案 C · 新粗野主义 × 活页手账错题本</title>
+  <style>
+    :root {
+      --paper: #FAF5E8;
+      --ink: #18181B;
+      --lemon: #FDE047;
+      --mint: #6EE7B7;
+      --coral: #FDA4AF;
+      --sky: #7DD3FC;
+      --lav: #DDD6FE;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(24, 24, 27, 0.16) 1.2px, transparent 1.2px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      padding: 18px 16px 60px;
+      line-height: 1.65;
+    }
+    .hidden { display: none !important; }
+
+    .nb-top {
+      max-width: 1140px;
+      margin: 0 auto 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nb-btn {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 2.5px solid var(--ink);
+      background: #FFFFFF;
+      color: var(--ink);
+      padding: 8px 15px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 var(--ink);
+      transition: transform 0.08s, box-shadow 0.08s;
+    }
+    .nb-btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
+    .nb-btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+    .nb-btn.lemon { background: var(--lemon); }
+    .nb-btn.mint { background: var(--mint); }
+    .nb-btn.coral { background: var(--coral); }
+    .nb-btn.sky { background: var(--sky); }
+    .nb-btn.sm { padding: 6px 11px; font-size: 12.5px; box-shadow: 3px 3px 0 var(--ink); }
+
+    /* Binder Tabs */
+    .binder-wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .binder-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-left: 16px;
+      margin-bottom: -2.5px;
+      position: relative;
+      z-index: 5;
+    }
+    .binder-tab {
+      border: 2.5px solid var(--ink);
+      border-bottom: none;
+      background: #E7E0CE;
+      color: var(--ink);
+      padding: 9px 18px;
+      border-radius: 12px 12px 0 0;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .binder-tab.active {
+      background: #FFFFFF;
+      padding-bottom: 12px;
+      transform: translateY(0);
+    }
+    .binder-tab.t-ex3.active { background: #BAE6FD; color: #0F172A; }
+    .binder-tab.t-ex4.active { background: var(--mint); color: #0F172A; }
+    .binder-tab.t-cn.active { background: var(--lemon); color: #0F172A; }
+    .binder-tab.t-rev.active { background: var(--lav); color: #0F172A; }
+
+    /* Open Notebook Frame */
+    .notebook {
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 8px 8px 0 var(--ink);
+      padding: 22px;
+      position: relative;
+    }
+
+    .spread-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      position: relative;
+    }
+    @media (max-width: 900px) {
+      .spread-grid { grid-template-columns: 1fr; }
+    }
+
+    .page-col {
+      background: #FFFDF9;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 20px;
+      position: relative;
+    }
+
+    .sticker {
+      display: inline-block;
+      border: 2px solid var(--ink);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 2px 2px 0 var(--ink);
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+
+    .stem-card {
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 15px 17px;
+      font-size: 17px;
+      line-height: 1.85;
+      margin: 12px 0 16px;
+      box-shadow: 4px 4px 0 var(--lemon);
+    }
+
+    .nb-opt {
+      width: 100%;
+      text-align: left;
+      border: 2px solid var(--ink);
+      background: #FFFFFF;
+      border-radius: 10px;
+      padding: 10px 13px;
+      margin-bottom: 9px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .nb-opt:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .nb-opt.ok { background: var(--mint); }
+    .nb-opt.err { background: var(--coral); }
+
+    .nb-input, .nb-textarea {
+      width: 100%;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      background: #fff;
+      outline: none;
+    }
+    .nb-textarea { min-height: 82px; resize: vertical; }
+
+    /* Tap-to-Peel Highlighter Tape */
+    .tape-box {
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .tape-head {
+      padding: 8px 13px;
+      border-bottom: 2px solid var(--ink);
+      font-weight: 800;
+      font-size: 13.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .tape-cover {
+      padding: 18px 16px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 14px;
+      text-align: center;
+      background: repeating-linear-gradient(
+        -45deg,
+        #FDE047,
+        #FDE047 12px,
+        #FEF08A 12px,
+        #FEF08A 24px
+      );
+      transition: filter 0.15s;
+    }
+    .tape-cover.coral {
+      background: repeating-linear-gradient(-45deg, #FDA4AF, #FDA4AF 12px, #FECDD3 12px, #FECDD3 24px);
+    }
+    .tape-cover.mint {
+      background: repeating-linear-gradient(-45deg, #6EE7B7, #6EE7B7 12px, #A7F3D0 12px, #A7F3D0 24px);
+    }
+    .tape-cover:hover { filter: brightness(0.97); }
+    .tape-body {
+      padding: 13px 15px;
+      font-size: 14.5px;
+      line-height: 1.75;
+    }
+
+    /* Rubber Stamp Badge */
+    .stamp-seal {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      border: 3px solid #16A34A;
+      color: #16A34A;
+      font-weight: 900;
+      font-size: 14px;
+      padding: 3px 10px;
+      border-radius: 8px;
+      transform: rotate(-10deg);
+      background: rgba(255, 255, 255, 0.9);
+      pointer-events: none;
+    }
+    .stamp-seal.learning {
+      border-color: #E11D48;
+      color: #E11D48;
+    }
+
+    .img-sticker {
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 8px;
+      background: #fff;
+      text-align: center;
+      margin: 10px 0 14px;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .img-sticker img { max-width: 100%; max-height: 260px; object-fit: contain; cursor: zoom-in; }
+
+    .math-inline { font-family: "Cambria Math", Georgia, serif; white-space: nowrap; padding: 0 2px; }
+    .math-frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.85em; line-height: 1.1; margin: 0 2px; }
+    .math-num { border-bottom: 1.4px solid currentColor; padding: 0 3px 1px; }
+    .math-den { padding: 1px 3px 0; }
+    .inline-code { background: #FEF08A; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <header class="nb-top">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <a class="nb-btn" href="index.html">← 3套风格展厅</a>
+      <span style="font-size:18px;font-weight:900;background:var(--lemon);padding:4px 12px;border:2px solid var(--ink);border-radius:8px;box-shadow:3px 3px 0 var(--ink)">王梓育 · 活页手账错题本</span>
+    </div>
+    <div id="nb-xp" style="font-weight:900;font-size:14px"></div>
+  </header>
+
+  <div class="binder-wrap">
+    <div class="binder-tabs" id="binder-tabs">
+      <button class="binder-tab t-ex3 active" data-tab="2026_g6s1_math_ex3">📐 数学练习三 (57分)</button>
+      <button class="binder-tab t-ex4" data-tab="2026_g6s1_math_ex4">📐 数学练习四 (73分)</button>
+      <button class="binder-tab t-cn" data-tab="2026_g6s1_cn_unit">📖 语文单元卷 (36/60)</button>
+      <button class="binder-tab t-rev" data-tab="archive">🗂️ 全卷档案总览</button>
+    </div>
+
+    <div class="notebook" id="notebook-root"></div>
+  </div>
+
+  <script src="../js/registry.js"></script>
+  <script src="../js/math-render.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../data/subjects.js"></script>
+  <script src="../data/error-tags.js"></script>
+  <script src="../data/method-cards.js"></script>
+  <script src="../data/manifest.js"></script>
+  <script src="demo-loader.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var Lab = window.MistakeLab;
+      var MR = window.MathRender;
+      var Store = window.MistakeStorage;
+      var DK = window.DemoKit;
+
+      var st = {
+        tab: '2026_g6s1_math_ex3',
+        idxByPack: {},
+        picked: null,
+        fillVal: '',
+        fillOk: null,
+        peeled: { wrong: false, ans: false, sol: false },
+        revId: 'review_2026_g6s1_math_ex3'
+      };
+
+      function getPackQs() {
+        return Lab.getQuestions({ packId: st.tab });
+      }
+
+      function renderNotebook() {
+        var s = Store.load();
+        var lv = Store.getLevelInfo(s.xp);
+        document.getElementById('nb-xp').innerHTML =
+          '<span class="sticker" style="background:var(--mint)">' + MR.escapeHtml(lv.title) + ' · ' + s.xp + ' XP</span>';
+
+        document.querySelectorAll('.binder-tab').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-tab') === st.tab);
+        });
+
+        var root = document.getElementById('notebook-root');
+        if (st.tab === 'archive') {
+          var revs = Lab.getReviews();
+          var rev = Lab.getReview(st.revId) || revs[0];
+          var sw = '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">' + revs.map(function (r) {
+            return '<button class="nb-btn sm ' + (r.id === rev.id ? 'lemon' : '') + '" data-arev="' + MR.escapeHtml(r.id) + '">' + MR.escapeHtml(r.title + ' (' + r.scoreDisplay + ')') + '</button>';
+          }).join('') + '</div>';
+          var charts = (rev.charts || []).concat(rev.extraCharts || []).map(function (c) {
+            return '<div class="img-sticker"><img src="' + DK.imgSrc(c.src) + '" data-zoom="1" data-cap="' + MR.escapeHtml(c.caption) + '"><div style="font-size:12px;font-weight:700">' + MR.escapeHtml(c.caption) + '</div></div>';
+          }).join('');
+          var rows = rev.items.map(function (it) {
+            var bg = it.status === 'correct' ? 'var(--mint)' : (it.status === 'partial' ? 'var(--lemon)' : (it.status === 'wrong' ? 'var(--coral)' : 'var(--lav)'));
+            return (
+              '<div class="tape-box">' +
+                '<div class="tape-head" style="background:' + bg + '"><span>' + MR.escapeHtml(it.title) + '</span><span>' + MR.escapeHtml(it.badge) + '</span></div>' +
+                '<div class="tape-body">' +
+                  '<div><strong>原题：</strong>' + MR.renderText(it.prompt) + '</div>' +
+                  (it.image ? '<div class="img-sticker"><img src="' + DK.imgSrc(it.image) + '" data-zoom="1" data-cap="' + MR.escapeHtml(it.title) + '"></div>' : '') +
+                  '<div style="margin-top:6px"><strong>原答：</strong>' + MR.renderText(it.student || '') + '</div>' +
+                  '<div style="margin-top:4px"><strong>正解：</strong>' + MR.renderText(it.answer || '') + '</div>' +
+                  (it.errorNote ? '<div style="margin-top:4px;color:#B91C1C"><strong>错因：</strong>' + MR.renderText(it.errorNote) + '</div>' : '') +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+
+          root.innerHTML = sw + '<h2>' + MR.escapeHtml(rev.title) + ' — ' + MR.escapeHtml(rev.scoreDisplay) + '</h2><p>' + MR.renderText(rev.note || '') + '</p>' + charts + rows;
+          return;
+        }
+
+        var list = getPackQs();
+        var curIdx = st.idxByPack[st.tab] || 0;
+        if (curIdx >= list.length) curIdx = 0;
+        var q = list[curIdx];
+        if (!q) {
+          root.innerHTML = '<p>本卷暂无题目</p>';
+          return;
+        }
+
+        var pMap = s.progress || {};
+        var prog = (pMap[q.id] && pMap[q.id].status) || 'new';
+        var sealHtml = prog === 'mastered'
+          ? '<div class="stamp-seal">PASS · 已封印!</div>'
+          : (prog === 'learning' ? '<div class="stamp-seal learning">二刷标记!</div>' : '');
+
+        var widget = '';
+        if (q.questionType === 'choice') {
+          widget = (q.options || []).map(function (o) {
+            var cls = 'nb-opt';
+            if (st.picked === o.key) {
+              cls += (q.acceptedAnswers || []).indexOf(o.key) !== -1 ? ' ok' : ' err';
+            }
+            return '<button class="' + cls + '" data-pick="' + MR.escapeHtml(o.key) + '"><span class="sticker" style="margin:0;background:var(--lemon)">' + o.key + '</span><span>' + MR.renderText(o.text) + '</span></button>';
+          }).join('');
+        } else if (q.questionType === 'fill') {
+          widget =
+            '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+              '<input id="nb-fill" class="nb-input" style="flex:1" type="text" placeholder="手写输入你的答案..." value="' + MR.escapeHtml(st.fillVal) + '">' +
+              '<button class="nb-btn sky" id="nb-check">核对答案</button>' +
+            '</div>' +
+            (st.fillOk === true ? '<div style="margin-top:8px;font-weight:800;color:#047857">✅ 对啦！撕开右页胶带看详细步骤~</div>' : '') +
+            (st.fillOk === false ? '<div style="margin-top:8px;font-weight:800;color:#BE123C">❌ 没匹配上，撕开右页黄色胶带对照一下！</div>' : '');
+        } else {
+          widget = '<textarea id="nb-subj" class="nb-textarea" placeholder="先写下自己的答题腹稿，再去右边撕开胶带踩点...">' + MR.escapeHtml(st.fillVal) + '</textarea>';
+        }
+
+        var vars = q.kind === 'original' ? Lab.getVariantsFor(q.id) : [];
+        var orig = q.kind === 'variant' ? Lab.getOriginalFor(q) : null;
+
+        root.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">' +
+            '<div style="font-weight:900;font-size:14px">📖 第 ' + (curIdx + 1) + ' / ' + list.length + ' 页（' + MR.escapeHtml(q.packTitle) + '）</div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+              '<button class="nb-btn sm" id="nb-prev"' + (curIdx <= 0 ? ' disabled' : '') + '>← 上一题</button>' +
+              '<button class="nb-btn sm lemon" id="nb-next"' + (curIdx >= list.length - 1 ? ' disabled' : '') + '>下一题 →</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="spread-grid">' +
+            '<div class="page-col">' +
+              sealHtml +
+              '<div style="' + (sealHtml ? 'padding-right:134px' : '') + '">' +
+                '<span class="sticker" style="background:' + (q.kind === 'variant' ? 'var(--lav)' : 'var(--coral)') + '">' + (q.kind === 'variant' ? '举一反三变式' : '原卷错题') + '</span>' +
+                '<span class="sticker" style="background:var(--sky)">' + MR.escapeHtml(q.sourceNo) + '</span>' +
+                '<span class="sticker" style="background:#fff">' + MR.escapeHtml(q.topic) + '</span>' +
+              '</div>' +
+              (q.passage ? '<div style="margin-top:10px;padding:10px 12px;border:2px dashed var(--ink);border-radius:10px;background:#fff;font-size:14px"><strong>📄 阅读材料：</strong><br>' + MR.renderText(q.passage) + '</div>' : '') +
+              '<div class="stem-card">' + MR.renderText(q.stem) + '</div>' +
+              (q.image ? '<div class="img-sticker"><img src="' + DK.imgSrc(q.image) + '" data-zoom="1" data-cap="' + MR.escapeHtml(q.imageCaption || q.topic) + '"></div>' : '') +
+              widget +
+              '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:2px dashed var(--ink)">' +
+                '<button class="nb-btn sm coral" id="stamp-learn">🔖 贴二刷便利贴</button>' +
+                '<button class="nb-btn sm mint" id="stamp-pass">💮 盖章：PASS 已拿下!</button>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="page-col">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">' +
+                '<strong style="font-size:15px">🖍️ 荧光胶带批注页（点一下撕开！）</strong>' +
+                '<div style="display:flex;gap:6px">' +
+                  '<button class="nb-btn sm" id="tape-all-open">全部撕开</button>' +
+                  '<button class="nb-btn sm lemon" id="tape-all-reset">全部贴回重背</button>' +
+                '</div>' +
+              '</div>' +
+
+              (q.studentWrong ? (
+                '<div class="tape-box">' +
+                  '<div class="tape-head" style="background:var(--coral)"><span>📌 我当时的错解 & 诊断</span><span>' + (st.peeled.wrong ? '已撕开' : '已遮挡') + '</span></div>' +
+                  (st.peeled.wrong
+                    ? '<div class="tape-body"><strong>原答：</strong>' + MR.renderText(q.studentWrong) + '<br><strong>错因：</strong>' + MR.renderText(q.diagnosis || '') + '</div>'
+                    : '<div class="tape-cover coral" data-peel="wrong">👆 点击撕开荧光胶带，看看当时为什么丢分</div>') +
+                '</div>'
+              ) : '') +
+
+              '<div class="tape-box">' +
+                '<div class="tape-head" style="background:var(--lemon)"><span>✅ 标准答案与防错口诀</span><span>' + (st.peeled.ans ? '已撕开' : '已遮挡') + '</span></div>' +
+                (st.peeled.ans
+                  ? '<div class="tape-body"><strong>答案：</strong>' + MR.renderText(DK.formatAnswerText(q)) + (q.takeaway ? '<div style="margin-top:8px;padding:8px 10px;background:var(--lemon);border:2px solid var(--ink);border-radius:8px;font-weight:800">⭐ 口诀：' + MR.renderText(q.takeaway) + '</div>' : '') + '</div>'
+                  : '<div class="tape-cover" data-peel="ans">👆 先自己思考，再点我撕开看标准答案！</div>') +
+              '</div>' +
+
+              '<div class="tape-box">' +
+                '<div class="tape-head" style="background:var(--mint)"><span>📖 详细步骤解析</span><span>' + (st.peeled.sol ? '已撕开' : '已遮挡') + '</span></div>' +
+                (st.peeled.sol
+                  ? '<div class="tape-body">' + MR.renderText(q.solution) + '</div>'
+                  : '<div class="tape-cover mint" data-peel="sol">👆 点击撕开胶带，核对完整推导步骤</div>') +
+              '</div>' +
+
+              (vars.length > 0 ? '<button class="nb-btn sky" style="width:100%" data-jump-q="' + MR.escapeHtml(vars[0].id) + '">🚀 撕开去刷同源变式题（' + vars.length + '道）→</button>' : '') +
+              (orig ? '<button class="nb-btn" style="width:100%" data-jump-q="' + MR.escapeHtml(orig.id) + '">↩ 回到原卷错题（' + MR.escapeHtml(orig.sourceNo) + '）</button>' : '') +
+            '</div>' +
+          '</div>';
+      }
+
+      function resetQ() {
+        st.picked = null; st.fillVal = ''; st.fillOk = null;
+        st.peeled = { wrong: false, ans: false, sol: false };
+      }
+
+      document.addEventListener('click', function (e) {
+        var t = e.target;
+        var btab = t.closest('[data-tab]');
+        if (btab) { st.tab = btab.getAttribute('data-tab'); resetQ(); renderNotebook(); return; }
+
+        var arev = t.closest('[data-arev]');
+        if (arev) { st.revId = arev.getAttribute('data-arev'); renderNotebook(); return; }
+
+        var peel = t.closest('[data-peel]');
+        if (peel) { st.peeled[peel.getAttribute('data-peel')] = true; renderNotebook(); return; }
+
+        var pick = t.closest('[data-pick]');
+        if (pick) { st.picked = pick.getAttribute('data-pick'); renderNotebook(); return; }
+
+        var zoom = t.closest('[data-zoom]');
+        if (zoom) { DK.openLightbox(zoom.getAttribute('src'), zoom.getAttribute('data-cap')); return; }
+
+        var jumpQ = t.closest('[data-jump-q]');
+        if (jumpQ) {
+          var targetId = jumpQ.getAttribute('data-jump-q');
+          var list = getPackQs();
+          var foundIdx = list.findIndex(function (x) { return x.id === targetId; });
+          if (foundIdx >= 0) st.idxByPack[st.tab] = foundIdx;
+          resetQ();
+          renderNotebook();
+          return;
+        }
+
+        if (t.id === 'tape-all-open') { st.peeled = { wrong: true, ans: true, sol: true }; renderNotebook(); }
+        else if (t.id === 'tape-all-reset') { st.peeled = { wrong: false, ans: false, sol: false }; renderNotebook(); }
+        else if (t.id === 'nb-prev' || t.id === 'nb-next') {
+          var cur = st.idxByPack[st.tab] || 0;
+          st.idxByPack[st.tab] = cur + (t.id === 'nb-next' ? 1 : -1);
+          resetQ();
+          renderNotebook();
+        } else if (t.id === 'nb-check') {
+          var list2 = getPackQs();
+          var q = list2[st.idxByPack[st.tab] || 0];
+          var inp = document.getElementById('nb-fill');
+          st.fillVal = inp ? inp.value : '';
+          st.fillOk = q ? DK.isFillCorrect(st.fillVal, q.acceptedAnswers) : false;
+          renderNotebook();
+        } else if (t.id === 'stamp-learn' || t.id === 'stamp-pass') {
+          var list3 = getPackQs();
+          var q3 = list3[st.idxByPack[st.tab] || 0];
+          if (q3) {
+            var isP = t.id === 'stamp-pass';
+            Store.recordResult(q3.id, isP ? 'mastered' : 'learning', isP ? 20 : 10);
+            renderNotebook();
+          }
+        }
+      });
+
+      DK.ready(renderNotebook);
+    })();
+  </script>
+</body>
+</html>

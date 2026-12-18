@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>王梓育错题集 · 3套最新流行UI交互Demo选型展厅</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background:
+        radial-gradient(680px circle at 12% 8%, rgba(79, 70, 229, 0.10), transparent 55%),
+        radial-gradient(640px circle at 88% 12%, rgba(16, 185, 129, 0.10), transparent 55%),
+        #F5F7FB;
+      color: #0F172A;
+      padding: 32px 18px 64px;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .hero {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: #EEF2FF;
+      color: #4338CA;
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 auto;
+      max-width: 720px;
+      color: #475569;
+      font-size: 15px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 960px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+
+    .demo-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 12px 32px -6px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .demo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 42px -8px rgba(15, 23, 42, 0.14);
+    }
+
+    .preview-box {
+      border-radius: 16px;
+      padding: 16px;
+      min-height: 132px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .p-duo {
+      background: #FFFDF8;
+      border: 2px solid #E5E5E5;
+      box-shadow: 0 4px 0 #E5E5E5;
+    }
+    .p-glass {
+      background: linear-gradient(135deg, #DBEAFE, #EDE9FE, #D1FAE5);
+      border: 1px solid rgba(255,255,255,0.9);
+    }
+    .p-nb {
+      background: #FAF5E8;
+      border: 2.5px solid #18181B;
+      box-shadow: 5px 5px 0 #18181B;
+    }
+
+    .swatches { display: flex; gap: 6px; margin-top: 8px; }
+    .sw { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(15,23,42,0.12); }
+
+    ul { margin: 8px 0; padding-left: 18px; font-size: 13.5px; color: #334155; }
+    li { margin-bottom: 5px; }
+
+    .cta {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      transition: transform 0.1s;
+    }
+    .cta-duo {
+      background: #58CC02;
+      color: #fff;
+      box-shadow: 0 4px 0 #46A302;
+    }
+    .cta-glass {
+      background: #4F46E5;
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(79,70,229,0.28);
+    }
+    .cta-nb {
+      background: #FDE047;
+      color: #18181B;
+      border: 2.5px solid #18181B;
+      box-shadow: 4px 4px 0 #18181B;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-tag">REAL DATA · 全部接入真实 84 题 + 3 份历史复盘</div>
+      <h1>王梓育错题集 · 3 套流行 UI 交互 Demo 选型展厅</h1>
+      <p>三个 Demo 彻底去掉了旧版的下拉框堆叠与密密麻麻题号按钮，各自代表当下最流行的三种交互体验。点开就能直接用真实题目刷题、看图解、查全卷复盘，挑出你最顺手的一套（或告诉我想把哪几家的元素组合起来）！</p>
+      <div style="margin-top:12px">
+        <a href="../index.html" style="font-size:13.5px;color:#4F46E5;font-weight:700;text-decoration:none">← 回到当前主站</a>
+      </div>
+    </header>
+
+    <div class="cards">
+      <!-- Demo 1 -->
+      <article class="demo-card">
+        <div>
+          <div class="preview-box p-duo">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="font-weight:900;color:#46A302">方案 A · 多巴胺 3D 游戏风</span>
+              <span style="background:#FFF4CC;color:#92400E;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:800">Duolingo 同款</span>
+            </div>
+            <div style="height:12px;background:#E5E5E5;border-radius:999px;overflow:hidden;margin:10px 0"><div style="width:68%;height:100%;background:#58CC02;border-radius:999px"></div></div>
+            <div class="swatches">
+              <span class="sw" style="background:#58CC02"></span>
+              <span class="sw" style="background:#1CB0F6"></span>
+              <span class="sw" style="background:#FFC800"></span>
+              <span class="sw" style="background:#FF4B4B"></span>
+            </div>
+          </div>
+          <h2 style="margin:14px 0 6px;font-size:18px">多巴胺 3D 游戏闯关风</h2>
+          <ul>
+            <li><strong>零干扰单屏焦点</strong>：每次只专心做眼前一题，上方粗进度条 + 连对火焰 🔥 激励感拉满。</li>
+            <li><strong>3D 立体按压触感</strong>：选项卡片带物理按压回弹，底部固定状态栏即时变绿/红给反馈与口诀。</li>
+            <li><strong>成长路径地图</strong>：可视化展示练习三(57) → 练习四(73) 跃升轨迹。</li>
+          </ul>
+        </div>
+        <a class="cta cta-duo" href="demo1-duolingo-pop.html">体验方案 A（3D 游戏闯关）→</a>
+      </article>
+
+      <!-- Demo 2 -->
+      <article class="demo-card">
+        <div>
+          <div class="preview-box p-glass">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="font-weight:800;color:#1E1B4B">方案 B · Apple 液态玻璃</span>
+              <span style="background:rgba(255,255,255,0.85);padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700">iOS 26 × Linear</span>
+            </div>
+            <div style="margin:10px 0;padding:8px 12px;background:rgba(255,255,255,0.75);border-radius:999px;font-size:12px;font-weight:700;text-align:center">✨ 底部灵动悬浮岛 · 🌙 一键夜间护眼</div>
+            <div class="swatches">
+              <span class="sw" style="background:#4F46E5"></span>
+              <span class="sw" style="background:#38BDF8"></span>
+              <span class="sw" style="background:#10B981"></span>
+              <span class="sw" style="background:#0B0F19"></span>
+            </div>
+          </div>
+          <h2 style="margin:14px 0 6px;font-size:18px">Apple 液态玻璃 × 灵动岛</h2>
+          <ul>
+            <li><strong>左右双栏极速切换</strong>：左侧通透清单按试卷分组、点击任意题零跳页秒切（支持键盘 ↑↓）。</li>
+            <li><strong>底部灵动悬浮岛</strong>：所有常用动作（原错/提示/解析/变式/已拿下）聚合在底部中央悬浮胶囊。</li>
+            <li><strong>一键夜间护眼模式</strong>：晚上刷题可一键切换深海暗黑玻璃模式。</li>
+          </ul>
+        </div>
+        <a class="cta cta-glass" href="demo2-apple-glass.html">体验方案 B（液态玻璃 + 深色模式）→</a>
+      </article>
+
+      <!-- Demo 3 -->
+      <article class="demo-card">
+        <div>
+          <div class="preview-box p-nb">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="font-weight:900">方案 C · 潮流活页手账本</span>
+              <span style="background:#FDE047;border:1.5px solid #18181B;padding:1px 7px;border-radius:5px;font-size:11.5px;font-weight:800">Neo-Brutalism</span>
+            </div>
+            <div style="margin:10px 0;padding:7px 10px;border:2px solid #18181B;background:repeating-linear-gradient(-45deg,#FDE047,#FDE047 10px,#FEF08A 10px,#FEF08A 20px);font-size:12px;font-weight:800;text-align:center">👆 荧光胶带遮挡：点一下撕开看答案！</div>
+            <div class="swatches">
+              <span class="sw" style="background:#FDE047"></span>
+              <span class="sw" style="background:#6EE7B7"></span>
+              <span class="sw" style="background:#FDA4AF"></span>
+              <span class="sw" style="background:#7DD3FC"></span>
+            </div>
+          </div>
+          <h2 style="margin:14px 0 6px;font-size:18px">新粗野主义 × 活页手账错题本</h2>
+          <ul>
+            <li><strong>真实活页本摊开体验</strong>：顶部彩色活页索引标签切换试卷，左页做题、右页红笔批注。</li>
+            <li><strong>荧光胶带“点撕揭晓”</strong>：答案与解析默认用荧光胶带盖住，想完点一下撕开（也可一键贴回重背）。</li>
+            <li><strong>物理盖章打卡</strong>：拿下题目直接盖上红色/绿色旋转印章（PASS!），超有手账成就感。</li>
+          </ul>
+        </div>
+        <a class="cta cta-nb" href="demo3-neubrutalism-zine.html">体验方案 C（活页手账本）→</a>
+      </article>
+    </div>
+  </div>
+</body>
+</html>

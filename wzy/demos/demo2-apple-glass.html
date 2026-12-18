@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>方案 B · Apple 液态玻璃 × 灵动岛双栏专注舱</title>
+  <style>
+    :root {
+      --bg-mesh: radial-gradient(700px circle at 10% 8%, rgba(56, 189, 248, 0.20), transparent 55%),
+                 radial-gradient(640px circle at 90% 10%, rgba(129, 140, 248, 0.22), transparent 55%),
+                 radial-gradient(600px circle at 50% 95%, rgba(52, 211, 153, 0.16), transparent 60%),
+                 #EFF3FA;
+      --glass: rgba(255, 255, 255, 0.72);
+      --glass-strong: rgba(255, 255, 255, 0.88);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --hairline: rgba(15, 23, 42, 0.08);
+      --text: #0F172A;
+      --muted: #475569;
+      --light: #64748B;
+      --accent: #4F46E5;
+      --accent-soft: rgba(79, 70, 229, 0.10);
+      --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --rose: #F43F5E;
+      --rose-soft: rgba(244, 63, 94, 0.12);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --shadow: 0 12px 36px -6px rgba(15, 23, 42, 0.08);
+      --dock-bg: rgba(255, 255, 255, 0.82);
+    }
+
+    body.dark {
+      --bg-mesh: radial-gradient(700px circle at 10% 8%, rgba(56, 189, 248, 0.14), transparent 55%),
+                 radial-gradient(640px circle at 90% 10%, rgba(129, 140, 248, 0.18), transparent 55%),
+                 radial-gradient(600px circle at 50% 95%, rgba(16, 185, 129, 0.12), transparent 60%),
+                 #090D16;
+      --glass: rgba(22, 29, 46, 0.72);
+      --glass-strong: rgba(26, 35, 56, 0.88);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --hairline: rgba(255, 255, 255, 0.09);
+      --text: #F1F5F9;
+      --muted: #CBD5E1;
+      --light: #94A3B8;
+      --accent: #818CF8;
+      --accent-soft: rgba(129, 140, 248, 0.18);
+      --emerald-soft: rgba(16, 185, 129, 0.18);
+      --rose-soft: rgba(244, 63, 94, 0.18);
+      --amber-soft: rgba(245, 158, 11, 0.18);
+      --shadow: 0 16px 40px -6px rgba(0, 0, 0, 0.45);
+      --dock-bg: rgba(17, 24, 39, 0.84);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg-mesh);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.65;
+      transition: color 0.2s;
+    }
+    .hidden { display: none !important; }
+
+    /* Top Bar */
+    .glass-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+      max-width: 1220px;
+      margin: 10px auto 16px;
+      padding: 10px 16px;
+      background: var(--glass);
+      backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .glass-pill {
+      text-decoration: none;
+      border: 1px solid var(--hairline);
+      background: var(--glass-strong);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .glass-pill:hover { border-color: var(--accent); }
+
+    .seg-wrap {
+      display: inline-flex;
+      background: var(--hairline);
+      padding: 3px;
+      border-radius: 999px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--glass-strong);
+      color: var(--accent);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Master-Detail Split Layout */
+    .split-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 14px;
+      height: calc(100vh - 86px);
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 16px;
+      align-items: stretch;
+      overflow: hidden;
+    }
+    @media (max-width: 900px) {
+      .split-shell { grid-template-columns: 1fr; height: auto; overflow: visible; padding-bottom: 100px; }
+    }
+
+    .glass-panel {
+      background: var(--glass);
+      backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .rail {
+      padding: 14px;
+      height: calc(100vh - 106px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .focus-stage {
+      height: calc(100vh - 96px);
+      overflow-y: auto;
+      padding-bottom: 92px;
+      padding-right: 4px;
+    }
+    @media (max-width: 900px) {
+      .rail { max-height: 290px; height: auto; }
+      .focus-stage { height: auto; overflow: visible; padding-bottom: 20px; }
+    }
+
+    .rail-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-right: 4px;
+    }
+    .rail-group-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--light);
+      padding: 8px 8px 3px;
+      letter-spacing: 0.03em;
+    }
+    .rail-item {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      border-radius: 12px;
+      padding: 8px 10px;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      transition: background 0.14s;
+    }
+    .rail-item:hover { background: var(--hairline); }
+    .rail-item.active {
+      background: var(--accent-soft);
+      border-color: rgba(79, 70, 229, 0.25);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-new { background: var(--rose); }
+    .dot-learning { background: var(--amber); }
+    .dot-mastered { background: var(--emerald); }
+
+    /* Focus Stage */
+    .focus-card {
+      padding: 26px 28px;
+    }
+    .crumb {
+      font-size: 12.5px;
+      color: var(--light);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .stem {
+      font-size: 17.5px;
+      line-height: 1.85;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--glass-strong);
+      border: 1px solid var(--hairline);
+      margin: 12px 0 18px;
+    }
+    .passage {
+      border-left: 3px solid var(--amber);
+      background: var(--amber-soft);
+      padding: 12px 15px;
+      border-radius: 0 14px 14px 0;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    .img-wrap {
+      text-align: center;
+      padding: 10px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      margin-bottom: 16px;
+    }
+    .img-wrap img { max-width: 100%; max-height: 300px; object-fit: contain; cursor: zoom-in; border-radius: 8px; }
+
+    .opt-list { display: flex; flex-direction: column; gap: 9px; }
+    .opt-row {
+      border: 1px solid var(--hairline);
+      background: var(--glass-strong);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 15px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.14s;
+    }
+    .opt-row:hover { border-color: var(--accent); transform: translateX(2px); }
+    .opt-row.ok { background: var(--emerald-soft); border-color: var(--emerald); }
+    .opt-row.err { background: var(--rose-soft); border-color: var(--rose); }
+    .opt-badge {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--hairline);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 12.5px; flex-shrink: 0;
+    }
+
+    .glass-input, .glass-textarea {
+      width: 100%;
+      border: 1px solid var(--hairline);
+      background: var(--glass-strong);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+    }
+    .glass-input:focus, .glass-textarea:focus { border-color: var(--accent); }
+    .glass-textarea { min-height: 86px; resize: vertical; }
+
+    .drawer {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 15px;
+      border: 1px solid var(--hairline);
+      background: var(--glass-strong);
+      font-size: 14.5px;
+    }
+    .drawer.ok { background: var(--emerald-soft); border-color: rgba(16,185,129,0.35); }
+    .drawer.err { background: var(--rose-soft); border-color: rgba(244,63,94,0.35); }
+    .drawer.tip { background: var(--amber-soft); border-color: rgba(245,158,11,0.35); }
+
+    /* Dynamic Island Floating Dock */
+    .floating-dock {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      background: var(--dock-bg);
+      backdrop-filter: blur(26px) saturate(190%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 18px 44px rgba(15, 23, 42, 0.22);
+      border-radius: 999px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      max-width: calc(100vw - 20px);
+      overflow-x: auto;
+    }
+    .dock-btn {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .dock-btn:hover { background: var(--hairline); }
+    .dock-btn.active { background: var(--accent); color: #fff; }
+    .dock-btn.ok { background: var(--emerald); color: #fff; }
+    .dock-sep { width: 1px; height: 20px; background: var(--hairline); flex-shrink: 0; }
+
+    /* Review View */
+    .review-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px 60px;
+    }
+    .math-inline { font-family: "Cambria Math", Georgia, serif; white-space: nowrap; padding: 0 2px; }
+    .math-frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.85em; line-height: 1.1; margin: 0 2px; }
+    .math-num { border-bottom: 1.3px solid currentColor; padding: 0 3px 1px; }
+    .math-den { padding: 1px 3px 0; }
+    .inline-code { background: var(--hairline); padding: 1px 6px; border-radius: 6px; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <header class="glass-bar">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <a class="glass-pill" href="index.html">← 3套风格展厅</a>
+      <strong style="font-size:15px">Liquid Glass · 错题专注舱</strong>
+    </div>
+    <div class="seg-wrap" id="top-mode">
+      <button class="seg-btn active" data-mode="focus">双栏专注刷题</button>
+      <button class="seg-btn" data-mode="review">历史全卷复盘</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <button class="glass-pill" id="theme-toggle">🌙 夜间护眼</button>
+      <span class="glass-pill" id="xp-badge">0 XP</span>
+    </div>
+  </header>
+
+  <div id="main-area"></div>
+  <div class="floating-dock hidden" id="floating-dock"></div>
+
+  <script src="../js/registry.js"></script>
+  <script src="../js/math-render.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../data/subjects.js"></script>
+  <script src="../data/error-tags.js"></script>
+  <script src="../data/method-cards.js"></script>
+  <script src="../data/manifest.js"></script>
+  <script src="demo-loader.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var Lab = window.MistakeLab;
+      var MR = window.MathRender;
+      var Store = window.MistakeStorage;
+      var DK = window.DemoKit;
+
+      var st = {
+        mode: 'focus',
+        dark: false,
+        railFilter: 'all',
+        qid: null,
+        picked: null,
+        fillVal: '',
+        fillOk: null,
+        showWrong: false,
+        showHint: false,
+        showSol: false,
+        reviewId: 'review_2026_g6s1_cn_unit',
+        revFilter: 'all'
+      };
+
+      function getFiltered() {
+        var pMap = Store.load().progress || {};
+        if (st.railFilter === 'unmastered') return Lab.getQuestions({ status: 'unmastered', progressMap: pMap });
+        if (st.railFilter === 'math' || st.railFilter === 'chinese') return Lab.getQuestions({ subject: st.railFilter });
+        return Lab.getQuestions({});
+      }
+
+      function renderFocus() {
+        var list = getFiltered();
+        if (!st.qid || !list.some(function (x) { return x.id === st.qid; })) {
+          st.qid = list.length > 0 ? list[0].id : null;
+        }
+        var q = st.qid ? Lab.getQuestion(st.qid) : null;
+        var pMap = Store.load().progress || {};
+
+        // Group list by packTitle
+        var groupsHtml = '';
+        var lastPack = '';
+        list.forEach(function (item) {
+          if (item.packTitle !== lastPack) {
+            lastPack = item.packTitle;
+            groupsHtml += '<div class="rail-group-title">' + MR.escapeHtml(lastPack) + '</div>';
+          }
+          var progSt = (pMap[item.id] && pMap[item.id].status) || 'new';
+          var act = q && item.id === q.id ? ' active' : '';
+          groupsHtml +=
+            '<button class="rail-item' + act + '" data-qid="' + MR.escapeHtml(item.id) + '">' +
+              '<span style="display:flex;align-items:center;gap:8px;min-width:0">' +
+                '<span class="dot dot-' + progSt + '"></span>' +
+                '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + MR.escapeHtml(item.sourceNo + ' · ' + item.topic) + '</span>' +
+              '</span>' +
+              (item.kind === 'variant' ? '<span style="font-size:11px;opacity:0.75;flex-shrink:0">变式</span>' : '') +
+            '</button>';
+        });
+
+        var railFilters = [
+          { k: 'all', label: '全部' },
+          { k: 'math', label: '数学' },
+          { k: 'chinese', label: '语文' },
+          { k: 'unmastered', label: '待清零' }
+        ].map(function (f) {
+          return '<button class="seg-btn' + (st.railFilter === f.k ? ' active' : '') + '" style="padding:4px 10px;font-size:12px" data-rf="' + f.k + '">' + f.label + '</button>';
+        }).join('');
+
+        var stageHtml = '';
+        var dock = document.getElementById('floating-dock');
+        if (!q) {
+          stageHtml = '<div class="glass-panel focus-card"><p>当前筛选下暂无题目。</p></div>';
+          dock.classList.add('hidden');
+        } else {
+          var sub = Lab.getSubject(q.subject);
+          var widget = '';
+          if (q.questionType === 'choice') {
+            widget = '<div class="opt-list">' + (q.options || []).map(function (o) {
+              var cls = 'opt-row';
+              if (st.picked === o.key) {
+                cls += (q.acceptedAnswers || []).indexOf(o.key) !== -1 ? ' ok' : ' err';
+              }
+              return '<button class="' + cls + '" data-pick="' + MR.escapeHtml(o.key) + '"><span class="opt-badge">' + o.key + '</span><span>' + MR.renderText(o.text) + '</span></button>';
+            }).join('') + '</div>';
+          } else if (q.questionType === 'fill') {
+            widget =
+              '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+                '<input id="glass-fill" class="glass-input" style="flex:1" type="text" placeholder="输入答案，回车或点右侧核对..." value="' + MR.escapeHtml(st.fillVal) + '">' +
+                '<button class="glass-pill" style="background:var(--accent);color:#fff;border-color:transparent" id="glass-check-fill">核对答案</button>' +
+              '</div>' +
+              (st.fillOk === true ? '<div class="drawer ok">回答正确！参考：' + MR.renderText((q.acceptedAnswers || []).join(' 或 ')) + '</div>' : '') +
+              (st.fillOk === false ? '<div class="drawer err">暂未匹配，可点击下方灵动岛「标准解析」核对。</div>' : '');
+          } else {
+            var cArr = (pMap[q.id] && pMap[q.id].checklistChecked) || [];
+            widget =
+              '<textarea id="glass-subj" class="glass-textarea" placeholder="在此输入分点腹稿（支持 ①②③ 分点）...">' + MR.escapeHtml(st.fillVal) + '</textarea>' +
+              (Array.isArray(q.rubric) && q.rubric.length > 0 ? (
+                '<div class="drawer tip" style="margin-top:10px"><strong>红笔踩点自评：</strong>' +
+                q.rubric.map(function (r, idx) {
+                  return '<label style="display:flex;gap:8px;margin:5px 0;cursor:pointer"><input type="checkbox" data-rub="' + idx + '"' + (cArr.indexOf(idx) !== -1 ? ' checked' : '') + '><span>' + MR.renderText(r) + '</span></label>';
+                }).join('') + '</div>'
+              ) : '');
+          }
+
+          stageHtml =
+            '<div class="glass-panel focus-card">' +
+              '<div class="crumb">' +
+                '<span>' + (sub ? sub.name : q.subject) + ' · ' + MR.escapeHtml(q.packTitle) + '</span>' +
+                '<span>' + MR.escapeHtml(q.sourceNo + ' · ' + q.topic) + '</span>' +
+              '</div>' +
+              (q.passage ? '<div class="passage"><strong>阅读材料：</strong><br>' + MR.renderText(q.passage) + '</div>' : '') +
+              '<div class="stem">' + MR.renderText(q.stem) + '</div>' +
+              (q.image ? '<div class="img-wrap"><img src="' + DK.imgSrc(q.image) + '" data-zoom="1" data-cap="' + MR.escapeHtml(q.imageCaption || q.topic) + '"></div>' : '') +
+              widget +
+              (st.showWrong && q.studentWrong ? '<div class="drawer err"><strong>当时错解：</strong>' + MR.renderText(q.studentWrong) + '<br><strong>错因：</strong>' + MR.renderText(q.diagnosis || '') + '</div>' : '') +
+              (st.showHint && q.hints && q.hints.length > 0 ? '<div class="drawer tip"><strong>阶梯提示：</strong><br>' + q.hints.map(MR.renderText).join('<br>') + '</div>' : '') +
+              (st.showSol ? '<div class="drawer ok"><strong>标准答案与解析：</strong><br>' + MR.renderText(q.solution) + (q.takeaway ? '<div style="margin-top:8px;font-weight:700">⭐ 口诀：' + MR.renderText(q.takeaway) + '</div>' : '') + '</div>' : '') +
+            '</div>';
+
+          var vars = q.kind === 'original' ? Lab.getVariantsFor(q.id) : [];
+          var orig = q.kind === 'variant' ? Lab.getOriginalFor(q) : null;
+          dock.classList.remove('hidden');
+          dock.innerHTML =
+            (q.studentWrong ? '<button class="dock-btn' + (st.showWrong ? ' active' : '') + '" id="dk-wrong">原错对比</button>' : '') +
+            (q.hints && q.hints.length > 0 ? '<button class="dock-btn' + (st.showHint ? ' active' : '') + '" id="dk-hint">阶梯提示</button>' : '') +
+            '<button class="dock-btn' + (st.showSol ? ' active' : '') + '" id="dk-sol">标准解析 (Space)</button>' +
+            (vars.length > 0 ? '<button class="dock-btn" data-qid="' + MR.escapeHtml(vars[0].id) + '">变式题 →</button>' : '') +
+            (orig ? '<button class="dock-btn" data-qid="' + MR.escapeHtml(orig.id) + '">← 原题</button>' : '') +
+            '<span class="dock-sep"></span>' +
+            '<button class="dock-btn" id="dk-learn">需二刷</button>' +
+            '<button class="dock-btn ok" id="dk-master">✓ 已拿下</button>';
+        }
+
+        document.getElementById('main-area').innerHTML =
+          '<div class="split-shell">' +
+            '<aside class="glass-panel rail">' +
+              '<div class="seg-wrap" style="width:100%;justify-content:space-between">' + railFilters + '</div>' +
+              '<div class="rail-list">' + groupsHtml + '</div>' +
+            '</aside>' +
+            '<section class="focus-stage">' + stageHtml + '</section>' +
+          '</div>';
+      }
+
+      function renderReviews() {
+        document.getElementById('floating-dock').classList.add('hidden');
+        var revs = Lab.getReviews();
+        var rev = Lab.getReview(st.reviewId) || revs[0];
+        var tabs = '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">' + revs.map(function (r) {
+          var cls = r.id === rev.id ? 'active' : '';
+          return '<button class="seg-btn ' + cls + '" style="border:1px solid var(--hairline);background:var(--glass)" data-rev="' + MR.escapeHtml(r.id) + '">' + MR.escapeHtml(r.title + ' · ' + r.scoreDisplay) + '</button>';
+        }).join('') + '</div>';
+
+        var filters = [
+          { k: 'all', label: '全卷 (' + rev.items.length + ')' },
+          { k: 'issues', label: '错题与扣分' },
+          { k: 'correct', label: '全对题目' }
+        ].map(function (f) {
+          return '<button class="seg-btn' + (st.revFilter === f.k ? ' active' : '') + '" data-rvf="' + f.k + '">' + f.label + '</button>';
+        }).join('');
+
+        var items = rev.items.filter(function (it) {
+          if (st.revFilter === 'issues') return it.status === 'wrong' || it.status === 'partial' || it.status === 'essay';
+          if (st.revFilter === 'correct') return it.status === 'correct';
+          return true;
+        });
+
+        var charts = (rev.charts || []).concat(rev.extraCharts || []).map(function (c) {
+          return '<div class="img-wrap"><img src="' + DK.imgSrc(c.src) + '" data-zoom="1" data-cap="' + MR.escapeHtml(c.caption) + '"><div style="font-size:12px;color:var(--light);margin-top:4px">' + MR.escapeHtml(c.caption) + '</div></div>';
+        }).join('');
+
+        var cards = items.map(function (it) {
+          return (
+            '<div class="glass-panel" style="padding:18px 22px;margin-bottom:12px">' +
+              '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">' +
+                '<strong>' + MR.escapeHtml(it.title) + '</strong>' +
+                '<span class="glass-pill">' + MR.escapeHtml(it.badge) + '</span>' +
+              '</div>' +
+              '<div style="margin-bottom:8px">' + MR.renderText(it.prompt) + '</div>' +
+              (it.image ? '<div class="img-wrap"><img src="' + DK.imgSrc(it.image) + '" data-zoom="1" data-cap="' + MR.escapeHtml(it.title) + '"></div>' : '') +
+              '<div class="drawer"><strong>原答：</strong>' + MR.renderText(it.student || '') + '</div>' +
+              '<div class="drawer ok"><strong>正解与解析：</strong>' + MR.renderText(it.answer || '') + '<br>' + MR.renderText(it.analysis || '') + '</div>' +
+              (it.errorNote ? '<div class="drawer err"><strong>错因：</strong>' + MR.renderText(it.errorNote) + '</div>' : '') +
+            '</div>'
+          );
+        }).join('');
+
+        document.getElementById('main-area').innerHTML =
+          '<div class="review-wrap">' +
+            tabs +
+            '<div class="glass-panel" style="padding:22px 24px;margin-bottom:16px">' +
+              '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center">' +
+                '<div><h2 style="margin:0 0 4px">' + MR.escapeHtml(rev.title) + '</h2><div style="font-size:13.5px;color:var(--light)">' + MR.escapeHtml(rev.studentInfo + ' · ' + rev.examDate) + '</div></div>' +
+                '<div style="font-size:28px;font-weight:800;color:var(--accent)">' + MR.escapeHtml(rev.scoreDisplay) + '</div>' +
+              '</div>' +
+              '<p style="font-size:14px;color:var(--muted)">' + MR.renderText(rev.note || '') + '</p>' +
+              '<div class="seg-wrap" style="margin-bottom:12px">' + filters + '</div>' +
+              charts +
+            '</div>' +
+            cards +
+          '</div>';
+      }
+
+      function render() {
+        var s = Store.load();
+        var stats = Lab.getStats(s.progress);
+        document.getElementById('xp-badge').textContent = s.xp + ' XP · ' + stats.mastered + '/' + stats.total;
+        document.querySelectorAll('#top-mode .seg-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-mode') === st.mode);
+        });
+        if (st.mode === 'focus') renderFocus();
+        else renderReviews();
+      }
+
+      function resetQ() {
+        st.picked = null; st.fillVal = ''; st.fillOk = null;
+        st.showWrong = false; st.showHint = false; st.showSol = false;
+      }
+
+      document.addEventListener('click', function (e) {
+        var t = e.target;
+        var modeBtn = t.closest('#top-mode [data-mode]');
+        if (modeBtn) { st.mode = modeBtn.getAttribute('data-mode'); render(); return; }
+
+        if (t.id === 'theme-toggle') {
+          st.dark = !st.dark;
+          document.body.classList.toggle('dark', st.dark);
+          t.textContent = st.dark ? '☀️ 清爽日间' : '🌙 夜间护眼';
+          return;
+        }
+
+        var rf = t.closest('[data-rf]');
+        if (rf) { st.railFilter = rf.getAttribute('data-rf'); resetQ(); render(); return; }
+
+        var qbtn = t.closest('[data-qid]');
+        if (qbtn) { st.qid = qbtn.getAttribute('data-qid'); resetQ(); render(); return; }
+
+        var pick = t.closest('[data-pick]');
+        if (pick) { st.picked = pick.getAttribute('data-pick'); render(); return; }
+
+        var zoom = t.closest('[data-zoom]');
+        if (zoom) { DK.openLightbox(zoom.getAttribute('src'), zoom.getAttribute('data-cap')); return; }
+
+        var rbtn = t.closest('[data-rev]');
+        if (rbtn) { st.reviewId = rbtn.getAttribute('data-rev'); render(); return; }
+
+        var rvf = t.closest('[data-rvf]');
+        if (rvf) { st.revFilter = rvf.getAttribute('data-rvf'); render(); return; }
+
+        if (t.id === 'glass-check-fill') {
+          var q = Lab.getQuestion(st.qid);
+          var inp = document.getElementById('glass-fill');
+          st.fillVal = inp ? inp.value : '';
+          st.fillOk = q ? DK.isFillCorrect(st.fillVal, q.acceptedAnswers) : false;
+          render();
+        } else if (t.id === 'dk-wrong') { st.showWrong = !st.showWrong; render(); }
+        else if (t.id === 'dk-hint') { st.showHint = !st.showHint; render(); }
+        else if (t.id === 'dk-sol') { st.showSol = !st.showSol; render(); }
+        else if (t.id === 'dk-learn' || t.id === 'dk-master') {
+          var isM = t.id === 'dk-master';
+          Store.recordResult(st.qid, isM ? 'mastered' : 'learning', isM ? 20 : 10);
+          var list = getFiltered();
+          var idx = list.findIndex(function (x) { return x.id === st.qid; });
+          if (idx >= 0 && idx + 1 < list.length) {
+            st.qid = list[idx + 1].id;
+            resetQ();
+          }
+          render();
+        }
+      });
+
+      document.addEventListener('change', function (e) {
+        var r = e.target.getAttribute('data-rub');
+        if (r !== null && st.qid) Store.toggleChecklist(st.qid, parseInt(r, 10), e.target.checked);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (st.mode !== 'focus') return;
+        var tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (e.code === 'Space') { e.preventDefault(); st.showSol = !st.showSol; render(); }
+        else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          var list = getFiltered();
+          var idx = list.findIndex(function (x) { return x.id === st.qid; });
+          var n = e.key === 'ArrowDown' ? idx + 1 : idx - 1;
+          if (n >= 0 && n < list.length) { st.qid = list[n].id; resetQ(); render(); }
+        }
+      });
+
+      DK.ready(render);
+    })();
+  </script>
+</body>
+</html>
