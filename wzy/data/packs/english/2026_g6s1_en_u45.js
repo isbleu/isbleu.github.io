@@ -29,16 +29,16 @@
         scoreLost: '扣2分',
         errorTags: ['expression-habit', 'concept-gap'],
         methodCardIds: ['mc-en-phonics'],
-        stem: '根据句意和正确音节拼写补全句子（两词用英文逗号隔开）：\n17. Bella enjoys eating snacks ___ and apples.\n18. I prefer to ___ Bella fresh grass and I collect it every morning.',
+        stem: '根据句意和正确音节拼写补全句子（两词用英文逗号隔开）：\n17. Bella enjoys eating snacks like ___ and apples.\n18. I prefer to feed Bella fresh grass and I ___ it every morning.',
         acceptedAnswers: ['carrots,collect', 'carrots, collect', 'carrots collect'],
         studentWrong: '17. carnotes；18. cilicebed',
         diagnosis: '听懂了“胡萝卜”和“收集”，但未掌握双写辅音规则（rr / ll）与复数 -s。',
         hints: [
           '胡萝卜按音节拆成 car-rots，并列 apples 用复数。',
-          '收集按音节拆成 col-lect，prefer to 后接动词原形。'
+          '收集按音节拆成 col-lect，主语是 I、状语 every morning，一般现在时用动词原形。'
         ],
-        solution: '第 17 题与 apples 并列，填复数 **carrots**（双写 r）；第 18 题 `prefer to do` 后接动词原形，填 **collect**（双写 l，后面原文其实已给出提示 `I collect it`！）。',
-        takeaway: '双写词拆音节：car-rots、col-lect，注意试卷上下文往往藏着拼写线索！',
+        solution: '第 17 题与 apples 并列，填复数 **carrots**（双写 r）；第 18 题第一空 `feed` 已答对，第二空主语是 `I`、时间状语 `every morning`，一般现在时填动词原形 **collect**（双写 l）。',
+        takeaway: '双写词拆音节：car-rots（双写 r + 复数 s）、col-lect（双写 l）！',
         image: 'assets/images/en_u45_error_patterns.png',
         imageCaption: '英语四大高频失分题型贴墙纠错口诀卡'
       },

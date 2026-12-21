@@ -80,8 +80,8 @@
         prompt: '16. chose a ___ (goat)  17. ___ (like) ___ (carrots) and apples  18. ___ (feed) ... ___ (collect)',
         student: 'goat / like / carnotes / feed / cilicebed',
         answer: 'goat / like / carrots / feed / collect',
-        analysis: 'carrots 双写 r 并加复数 s；collect 双写 l（原文下半句已印出 collect）。',
-        errorNote: '双写字母规则不牢，未利用题干上下文拼写提示。',
+        analysis: 'carrots 双写 r 并加复数 s；第 18 题第一空 feed 已答对，第二空 every morning 填一般现在时动词原形 collect（双写 l）。',
+        errorNote: '双写字母规则不牢，易混淆辅音双写（rr / ll）与词尾变化。',
         tip: 'car-rots、col-lect 按音节记忆！'
       },
       {
