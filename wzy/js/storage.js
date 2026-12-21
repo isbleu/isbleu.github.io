@@ -51,7 +51,8 @@
       memorizedCards: [],
       customPacks: [],
       reviewMastered: {},
-      reviewChecklist: {}
+      reviewChecklist: {},
+      correctReviewed: {}
     };
   }
 
@@ -69,7 +70,8 @@
       memorizedCards: Array.isArray(raw.memorizedCards) ? raw.memorizedCards : [],
       customPacks: Array.isArray(raw.customPacks) ? raw.customPacks : [],
       reviewMastered: raw.reviewMastered && typeof raw.reviewMastered === 'object' ? raw.reviewMastered : {},
-      reviewChecklist: raw.reviewChecklist && typeof raw.reviewChecklist === 'object' ? raw.reviewChecklist : {}
+      reviewChecklist: raw.reviewChecklist && typeof raw.reviewChecklist === 'object' ? raw.reviewChecklist : {},
+      correctReviewed: raw.correctReviewed && typeof raw.correctReviewed === 'object' ? raw.correctReviewed : {}
     };
   }
 
@@ -304,6 +306,22 @@
     return save(state);
   }
 
+  function toggleCorrectReviewed(reviewId, itemId, val) {
+    var state = load();
+    if (!state.correctReviewed || typeof state.correctReviewed !== 'object') {
+      state.correctReviewed = {};
+    }
+    if (!state.correctReviewed[reviewId]) state.correctReviewed[reviewId] = {};
+    var prev = !!state.correctReviewed[reviewId][itemId];
+    var next = typeof val === 'boolean' ? val : !prev;
+    state.correctReviewed[reviewId][itemId] = next;
+    if (!prev && next) {
+      state.xp += 15;
+      state.dailyReviewedCount += 1;
+    }
+    return save(state);
+  }
+
   var api = {
     STORAGE_KEY: STORAGE_KEY,
     LEVELS: LEVELS,
@@ -318,6 +336,7 @@
     toggleCardMemorized: toggleCardMemorized,
     toggleReviewMastered: toggleReviewMastered,
     toggleReviewPlan: toggleReviewPlan,
+    toggleCorrectReviewed: toggleCorrectReviewed,
     saveCustomPack: saveCustomPack,
     addQuestionToCustomPack: addQuestionToCustomPack,
     removeCustomPack: removeCustomPack,

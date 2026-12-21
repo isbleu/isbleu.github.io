@@ -122,13 +122,13 @@ body {
 .sticker.peach { background: var(--peach); }
 .sticker.lav { background: var(--lav); }
 
-/* 6 Binder Tabs */
+/* 7 Binder Tabs */
 .binder-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   margin-bottom: -3px;
-  padding-left: 14px;
+  padding-left: 12px;
   position: relative;
   z-index: 2;
 }
@@ -136,9 +136,9 @@ body {
 .binder-tab {
   border: var(--border);
   border-radius: 12px 12px 0 0;
-  padding: 9px 16px;
+  padding: 9px 13px;
   font-family: inherit;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 900;
   cursor: pointer;
   background: #E4DFD3;
@@ -158,6 +158,7 @@ body {
 
 .binder-tab.t-lemon.active { background: var(--lemon); border-bottom-color: var(--lemon); }
 .binder-tab.t-sky.active { background: var(--sky); color: var(--sky-text); border-bottom-color: var(--sky); }
+.binder-tab.t-green.active { background: #BBF7D0; color: #052E16; border-bottom-color: #BBF7D0; }
 .binder-tab.t-mint.active { background: var(--mint); border-bottom-color: var(--mint); }
 .binder-tab.t-peach.active { background: var(--peach); border-bottom-color: var(--peach); }
 .binder-tab.t-coral.active { background: var(--coral); border-bottom-color: var(--coral); }

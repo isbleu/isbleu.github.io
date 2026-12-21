@@ -26,6 +26,13 @@
       tapeMode: false,
       peeledItems: {}
     },
+    correct: {
+      scope: 'unreviewed', // 'unreviewed' | 'all' | 'review:<id>'
+      search: '',
+      sessionKeys: [],
+      currentKey: null,
+      peeled: { student: false, ans: false }
+    },
     sprint: {
       active: false,
       finished: false,
@@ -39,6 +46,7 @@
     },
     cardSubject: 'all',
     hub: {
+      source: 'mistakes', // 'mistakes' | 'correct'
       subject: 'all',
       kind: 'all',
       status: 'all',
@@ -206,6 +214,7 @@
     renderHeaderHud();
     if (ui.activeTab === 'dashboard') renderDashboard();
     else if (ui.activeTab === 'trainer') renderTrainer();
+    else if (ui.activeTab === 'correct') renderCorrect();
     else if (ui.activeTab === 'reviews') renderReviews();
     else if (ui.activeTab === 'sprint') renderSprint();
     else if (ui.activeTab === 'cards') renderCards();
@@ -224,6 +233,7 @@
     var stats = Lab.getStats(progressMap);
     var lv = Store.getLevelInfo(st.xp || 0);
     var unmasteredCount = stats.total - stats.mastered;
+    var correctEntries = getAllCorrectItems();
     var masteryPct = stats.total > 0 ? Math.round((stats.mastered / stats.total) * 100) : 0;
 
     var html = '';
@@ -231,6 +241,7 @@
     html += '  <div><h1 class="section-title">📓 手账封面与提分进度总览</h1><p class="section-sub">先撕胶带回忆错因与口诀，答对一题盖一枚 PASS 印章！</p></div>';
     html += '  <div class="pager-bar">';
     html += '    <button class="nb-btn lemon" data-action="go-trainer-scope" data-scope="unmastered">✏️ 刷待清零错题 (' + unmasteredCount + ')</button>';
+    html += '    <button class="nb-btn mint" data-action="go-tab" data-tab="correct">🌟 正确题巩固 (' + correctEntries.length + ')</button>';
     html += '    <button class="nb-btn peach" data-action="go-tab" data-tab="sprint">⚡ 开一局10分微测</button>';
     html += '  </div>';
     html += '</div>';
@@ -482,10 +493,10 @@
     html += '    <div>' + renderRich(q.stem) + '</div>';
     html += '  </div>';
 
-    if (q.image) {
-      html += '  <div class="img-sticker" data-action="zoom-image" data-src="' + esc(q.image) + '" data-caption="' + esc(q.imageCaption || q.topic) + '">';
-      html += '    <img src="' + esc(q.image) + '" alt="' + esc(q.imageCaption || q.topic) + '">';
-      html += '    <div class="img-caption">🔍 点击放大图解：' + renderRich(q.imageCaption || q.sourceNo) + '</div>';
+    if (q.stemImage) {
+      html += '  <div class="img-sticker" data-action="zoom-image" data-src="' + esc(q.stemImage) + '" data-caption="' + esc(q.sourceNo || '') + '">';
+      html += '    <img src="' + esc(q.stemImage) + '" alt="' + esc(q.sourceNo || '') + '">';
+      html += '    <div class="img-caption">🔍 点击放大题目原图</div>';
       html += '  </div>';
     }
 
@@ -595,8 +606,15 @@
       });
       mcHtml += '</div>';
     }
-    html += renderTapeBox('sol', 'sol', '④ 完整规范解析 & 关联方法卡', '👆 点我撕开完整规范解析步骤',
-      '<div>' + renderRich(q.solution || '') + '</div>' + mcHtml
+    var solImgHtml = '';
+    if (q.image) {
+      solImgHtml = '<div class="img-sticker" style="margin-top:10px;" data-action="zoom-image" data-src="' + esc(q.image) + '" data-caption="' + esc(q.imageCaption || q.topic) + '">' +
+        '<img src="' + esc(q.image) + '" alt="' + esc(q.imageCaption || q.topic) + '">' +
+        '<div class="img-caption">🔍 点击放大图解：' + renderRich(q.imageCaption || q.sourceNo) + '</div>' +
+        '</div>';
+    }
+    html += renderTapeBox('sol', 'sol', '④ 完整规范解析 & 关联方法卡', '👆 点我撕开完整规范解析步骤（含图解）',
+      '<div>' + renderRich(q.solution || '') + '</div>' + solImgHtml + mcHtml
     );
 
     // Variants / Parent Question Quick Jump
@@ -640,6 +658,200 @@
       '    <button class="nb-btn sm" data-action="toggle-tape" data-tape="' + esc(key) + '">' + (peeled ? '贴回胶带' : '撕开') + '</button>' +
       '  </div>' +
       '  <div class="tape-cover" data-action="toggle-tape" data-tape="' + esc(key) + '">' + esc(coverText) + '</div>' +
+      '  <div class="tape-body">' + bodyHtml + '</div>' +
+      '</div>'
+    );
+  }
+
+  /* =========================================================
+     2.5 Correct Questions Review (正确题巩固)
+     ========================================================= */
+  function getAllCorrectItems() {
+    var out = [];
+    (Lab.state.reviews || []).forEach(function (rev) {
+      var secMap = {};
+      (rev.sections || []).forEach(function (sec) { secMap[sec.id] = sec; });
+      (rev.items || []).forEach(function (item) {
+        if (item.status === 'correct') {
+          out.push({
+            key: rev.id + '::' + item.id,
+            review: rev,
+            section: secMap[item.section] || null,
+            item: item
+          });
+        }
+      });
+    });
+    return out;
+  }
+
+  function getFilteredCorrectEntries(allEntries) {
+    var st = Store.load();
+    var revMap = st.correctReviewed || {};
+    var kw = String(ui.correct.search || '').trim().toLowerCase();
+    return allEntries.filter(function (entry) {
+      var isDone = !!(revMap[entry.review.id] && revMap[entry.review.id][entry.item.id]);
+      if (ui.correct.scope === 'unreviewed' && isDone) return false;
+      if (ui.correct.scope.indexOf('review:') === 0 && entry.review.id !== ui.correct.scope.slice(7)) return false;
+      if (kw) {
+        var hay = [entry.review.title, entry.item.title, entry.item.prompt, entry.item.answer].join(' ').toLowerCase();
+        if (hay.indexOf(kw) === -1) return false;
+      }
+      return true;
+    });
+  }
+
+  function rebuildCorrectSession(preferredKey) {
+    var matched = getFilteredCorrectEntries(getAllCorrectItems());
+    ui.correct.sessionKeys = matched.map(function (e) { return e.key; });
+    if (preferredKey && ui.correct.sessionKeys.indexOf(preferredKey) >= 0) {
+      ui.correct.currentKey = preferredKey;
+    } else if (ui.correct.sessionKeys.length > 0 && ui.correct.sessionKeys.indexOf(ui.correct.currentKey) < 0) {
+      ui.correct.currentKey = ui.correct.sessionKeys[0];
+    } else if (ui.correct.sessionKeys.length === 0) {
+      ui.correct.currentKey = null;
+    }
+    ui.correct.peeled = { student: false, ans: false };
+  }
+
+  function renderCorrect() {
+    var container = document.getElementById('tab-correct');
+    if (!container) return;
+
+    var allEntries = getAllCorrectItems();
+    var entryMap = {};
+    allEntries.forEach(function (e) { entryMap[e.key] = e; });
+
+    var st = Store.load();
+    var revMap = st.correctReviewed || {};
+    var totalDone = allEntries.filter(function (e) {
+      return !!(revMap[e.review.id] && revMap[e.review.id][e.item.id]);
+    }).length;
+
+    if (!ui.correct.sessionKeys || ui.correct.sessionKeys.length === 0) {
+      rebuildCorrectSession(ui.correct.currentKey);
+    }
+    var list = ui.correct.sessionKeys.map(function (k) { return entryMap[k]; }).filter(Boolean);
+    var idx = -1;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].key === ui.correct.currentKey) { idx = i; break; }
+    }
+    if (idx < 0 && list.length > 0) {
+      idx = 0;
+      ui.correct.currentKey = list[0].key;
+    }
+    var cur = idx >= 0 ? list[idx] : null;
+
+    var html = '';
+    html += '<div class="section-head">';
+    html += '  <div><h1 class="section-title">🌟 正确题巩固复习夹（已稳固 ' + totalDone + ' / ' + allEntries.length + ' 题）</h1><p class="section-sub">做对的题也要定期抽查保持手感！答案默认用胶带遮住，先自己口述/心算一遍再撕开核对。</p></div>';
+    html += '</div>';
+
+    html += '<div class="filter-ribbon">';
+    html += '  <div class="filter-pills">';
+    html += '    <button class="filter-pill ' + (ui.correct.scope === 'unreviewed' ? 'active' : '') + '" data-action="set-correct-scope" data-scope="unreviewed">🔥 待巩固 (' + (allEntries.length - totalDone) + ')</button>';
+    html += '    <button class="filter-pill ' + (ui.correct.scope === 'all' ? 'active' : '') + '" data-action="set-correct-scope" data-scope="all">🌟 全部 (' + allEntries.length + ')</button>';
+    (Lab.state.reviews || []).forEach(function (rev) {
+      var shortName = rev.title.replace(/^2026学年(第一学期)?六年级(第一学期)?/, '');
+      if (shortName.length > 10) shortName = shortName.slice(-10);
+      html += '  <button class="filter-pill ' + (ui.correct.scope === 'review:' + rev.id ? 'active' : '') + '" data-action="set-correct-scope" data-scope="review:' + esc(rev.id) + '">' + esc(shortName) + '</button>';
+    });
+    html += '    <input id="correct-search-input" class="nb-input" style="width:160px;padding:5px 9px;" placeholder="搜题号 / 考点..." value="' + esc(ui.correct.search) + '">';
+    html += '  </div>';
+    html += '  <div class="pager-bar">';
+    html += '    <button class="nb-btn sm peach" data-action="correct-random">🎲 随机抽题</button>';
+    html += '    <button class="nb-btn sm" data-action="correct-prev">← 上一页</button>';
+    html += '    <span class="pager-label">第 ' + (list.length ? (idx + 1) : 0) + ' / ' + list.length + ' 页</span>';
+    html += '    <button class="nb-btn sm" data-action="correct-next">下一页 →</button>';
+    html += '  </div>';
+    html += '</div>';
+
+    if (!cur) {
+      html += '<div class="nb-box" style="text-align:center;padding:34px 20px;">';
+      html += '  <div style="font-size:36px;margin-bottom:8px;">🏆</div>';
+      html += '  <h2 style="font-size:20px;font-weight:900;margin-bottom:8px;">当前筛选夹里没有待巩固的正确题啦！</h2>';
+      html += '  <button class="nb-btn mint" data-action="set-correct-scope" data-scope="all">查看全部 ' + allEntries.length + ' 道正确题</button>';
+      html += '</div>';
+      container.innerHTML = html;
+      return;
+    }
+
+    var item = cur.item;
+    var rev = cur.review;
+    var sec = cur.section;
+    var sub = Lab.getSubject(rev.subject) || { name: rev.subject, icon: '📘' };
+    var isDone = !!(revMap[rev.id] && revMap[rev.id][item.id]);
+
+    html += '<div class="spread-grid">';
+
+    // LEFT PAGE
+    html += '<div class="page-col">';
+    html += '  <div class="stamp-seal ' + (isDone ? 'stamped' : '') + '">' + (isDone ? 'PASS · 已稳固!' : 'REVIEW · 待抽查') + '</div>';
+    html += '  <div class="tag-row tag-row-stamped">';
+    html += '    <span class="nb-tag var">' + esc(sub.icon + ' ' + sub.name) + ' · 原卷做对</span>';
+    html += '    <span class="nb-tag src">' + esc(item.title) + '</span>';
+    html += '  </div>';
+
+    if (sec && Array.isArray(sec.refParagraphs) && sec.refParagraphs.length > 0) {
+      html += '  <details style="margin-bottom:12px;"><summary class="nb-btn sm sky" style="margin-bottom:8px;">📖 展开本大题完整阅读材料（' + esc(sec.refTitle || '参考材料') + '）</summary>';
+      html += '    <div class="passage-card" style="margin-bottom:0;max-height:280px;overflow-y:auto;">';
+      sec.refParagraphs.forEach(function (p) {
+        html += '      <p style="margin-bottom:6px;">' + renderRich(p) + '</p>';
+      });
+      html += '    </div>';
+      html += '  </details>';
+    }
+
+    html += '  <div class="stem-card">';
+    html += '    <div style="font-size:12px;font-weight:800;color:#52525B;margin-bottom:6px;">出处：' + esc(rev.title) + '</div>';
+    html += '    <div>' + renderRich(item.prompt || '') + '</div>';
+    html += '  </div>';
+
+    if (Array.isArray(item.options) && item.options.length > 0) {
+      html += '  <div class="nb-opts">';
+      item.options.forEach(function (op) {
+        html += '    <div class="nb-opt" style="cursor:default;"><span>' + renderRich(op) + '</span></div>';
+      });
+      html += '  </div>';
+    }
+
+    html += '  <div class="stamp-actions">';
+    html += '    <button class="nb-btn ' + (isDone ? 'mint' : 'lemon') + '" data-action="toggle-correct-done" data-review-id="' + esc(rev.id) + '" data-item-id="' + esc(item.id) + '">' + (isDone ? '✅ 已盖印稳固（点击撤销）' : '✅ 盖印 · 已稳固 (+15 XP)') + '</button>';
+    html += '  </div>';
+    html += '</div>';
+
+    // RIGHT PAGE: Tap-to-peel tapes
+    html += '<div class="page-col">';
+    html += '  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;">';
+    html += '    <div style="font-size:17px;font-weight:900;">🕵️ 右页 · 撕开胶带核对</div>';
+    html += '    <div class="pager-bar">';
+    html += '      <button class="nb-btn sm lemon" data-action="correct-peel-all" data-open="1">全部撕开</button>';
+    html += '      <button class="nb-btn sm" data-action="correct-peel-all" data-open="0">贴回重测</button>';
+    html += '    </div>';
+    html += '  </div>';
+
+    html += renderCorrectTape('student', 'hint', '① 我当时原卷的满分作答', '👆 先自己重做一遍，再点我撕开原卷答案',
+      '<div style="font-size:14.5px;font-weight:800;">' + renderRich(item.student || '') + '</div>'
+    );
+    html += renderCorrectTape('ans', 'ans', '② 标准答案 & 巩固要点', '👆 点我撕开标准答案与解析要点',
+      '<div style="font-size:15px;font-weight:900;margin-bottom:6px;">标准答案：' + renderRich(item.answer || '') + '</div>' +
+      (item.analysis ? '<div style="background:#ECFDF5;border:2px solid #18181B;border-radius:8px;padding:8px 10px;">💡 <strong>亮点与要点：</strong>' + renderRich(item.analysis) + '</div>' : '')
+    );
+
+    html += '</div>';
+    html += '</div>';
+    container.innerHTML = html;
+  }
+
+  function renderCorrectTape(key, headTone, title, coverText, bodyHtml) {
+    var peeled = !!ui.correct.peeled[key];
+    return (
+      '<div class="tape-box ' + (peeled ? 'peeled' : 'sealed') + '">' +
+      '  <div class="tape-head ' + esc(headTone) + '">' +
+      '    <span>' + esc(title) + '</span>' +
+      '    <button class="nb-btn sm" data-action="correct-toggle-tape" data-tape="' + esc(key) + '">' + (peeled ? '贴回胶带' : '撕开') + '</button>' +
+      '  </div>' +
+      '  <div class="tape-cover" data-action="correct-toggle-tape" data-tape="' + esc(key) + '">' + esc(coverText) + '</div>' +
       '  <div class="tape-body">' + bodyHtml + '</div>' +
       '</div>'
     );
@@ -1161,50 +1373,76 @@
     ].join('\n');
   }
 
+  function getHubFilteredCorrectEntries() {
+    var all = getAllCorrectItems();
+    var st = Store.load();
+    var revMap = st.correctReviewed || {};
+    return all.filter(function (entry) {
+      if (ui.hub.subject !== 'all' && entry.review.subject !== ui.hub.subject) return false;
+      var isDone = !!(revMap[entry.review.id] && revMap[entry.review.id][entry.item.id]);
+      if (ui.hub.status === 'unmastered' && isDone) return false;
+      if (ui.hub.status === 'mastered' && !isDone) return false;
+      return true;
+    });
+  }
+
   function renderHub() {
     var container = document.getElementById('tab-hub');
     if (!container) return;
 
-    var list = getHubFilteredQuestions();
-    var previewTitle = '王梓育 · 个性化错题巩固打印卷（共 ' + list.length + ' 题）';
-    var previewHtml = Exporter.buildPrintHtml(list, ui.hub.printMode, previewTitle);
+    var isCorrectSrc = ui.hub.source === 'correct';
+    var list = isCorrectSrc ? getHubFilteredCorrectEntries() : getHubFilteredQuestions();
+    var previewTitle = isCorrectSrc
+      ? '王梓育 · 历史正确题巩固打印卷（共 ' + list.length + ' 题）'
+      : '王梓育 · 个性化错题巩固打印卷（共 ' + list.length + ' 题）';
+    var previewHtml = isCorrectSrc
+      ? Exporter.buildCorrectPrintHtml(list, ui.hub.printMode, previewTitle)
+      : Exporter.buildPrintHtml(list, ui.hub.printMode, previewTitle);
     var st = Store.load();
     var customPacks = st.customPacks || [];
 
     var html = '';
-    html += '<div class="section-head"><div><h1 class="section-title">🖨️ A4 打印导出 & 试卷扩充工作台</h1><p class="section-sub">打印纯题目空白重做卷 / 导出严格符合幕布格式的 .md 笔记 / 10 秒录入或导入新试卷包。</p></div></div>';
+    html += '<div class="section-head"><div><h1 class="section-title">🖨️ A4 打印导出 & 试卷扩充工作台</h1><p class="section-sub">打印纯题目空白重做卷（严格无答案、无剧透图解）/ 导出幕布 .md 笔记 / 录入或导入新试卷包。</p></div></div>';
 
     html += '<div class="hub-grid">';
 
     // Left Column: Print + Mubu Export + Backup
     html += '<div>';
     html += '  <div class="nb-box">';
-    html += '    <div class="nb-box-title" style="margin-bottom:10px;">🖨️ A4 错题卷组装与幕布笔记导出</div>';
+    html += '    <div class="nb-box-title" style="margin-bottom:10px;">🖨️ A4 练习卷组装与幕布笔记导出</div>';
     html += '    <div class="form-grid" style="margin-bottom:12px;">';
+    html += '      <label class="form-field">题库来源<select id="hub-source" class="nb-select">';
+    html += '        <option value="mistakes"' + (!isCorrectSrc ? ' selected' : '') + '>错题与变式库</option>';
+    html += '        <option value="correct"' + (isCorrectSrc ? ' selected' : '') + '>历史正确题巩固库</option>';
+    html += '      </select></label>';
     html += '      <label class="form-field">学科筛选<select id="hub-subject" class="nb-select">';
     html += '        <option value="all"' + (ui.hub.subject === 'all' ? ' selected' : '') + '>全部学科</option>';
     Lab.state.subjects.forEach(function (s) {
       html += '      <option value="' + esc(s.id) + '"' + (ui.hub.subject === s.id ? ' selected' : '') + '>' + esc(s.name) + '</option>';
     });
     html += '      </select></label>';
-    html += '      <label class="form-field">题型分类<select id="hub-kind" class="nb-select">';
-    html += '        <option value="all"' + (ui.hub.kind === 'all' ? ' selected' : '') + '>原题 + 变式</option>';
-    html += '        <option value="original"' + (ui.hub.kind === 'original' ? ' selected' : '') + '>仅原卷错题</option>';
-    html += '        <option value="variant"' + (ui.hub.kind === 'variant' ? ' selected' : '') + '>仅举一反三变式</option>';
-    html += '      </select></label>';
+    if (!isCorrectSrc) {
+      html += '      <label class="form-field">题型分类<select id="hub-kind" class="nb-select">';
+      html += '        <option value="all"' + (ui.hub.kind === 'all' ? ' selected' : '') + '>原题 + 变式</option>';
+      html += '        <option value="original"' + (ui.hub.kind === 'original' ? ' selected' : '') + '>仅原卷错题</option>';
+      html += '        <option value="variant"' + (ui.hub.kind === 'variant' ? ' selected' : '') + '>仅举一反三变式</option>';
+      html += '      </select></label>';
+    }
     html += '      <label class="form-field">掌握状态<select id="hub-status" class="nb-select">';
     html += '        <option value="all"' + (ui.hub.status === 'all' ? ' selected' : '') + '>全部状态</option>';
-    html += '        <option value="unmastered"' + (ui.hub.status === 'unmastered' ? ' selected' : '') + '>仅待清零错题</option>';
-    html += '        <option value="mastered"' + (ui.hub.status === 'mastered' ? ' selected' : '') + '>仅已封印题</option>';
+    html += '        <option value="unmastered"' + (ui.hub.status === 'unmastered' ? ' selected' : '') + '>' + (isCorrectSrc ? '仅待抽查巩固' : '仅待清零错题') + '</option>';
+    html += '        <option value="mastered"' + (ui.hub.status === 'mastered' ? ' selected' : '') + '>' + (isCorrectSrc ? '仅已稳固' : '仅已封印题') + '</option>';
     html += '      </select></label>';
     html += '      <label class="form-field">排版模式<select id="hub-print-mode" class="nb-select">';
-    html += '        <option value="blank"' + (ui.hub.printMode === 'blank' ? ' selected' : '') + '>纯空白重做卷（留答题空）</option>';
+    html += '        <option value="blank"' + (ui.hub.printMode === 'blank' ? ' selected' : '') + '>纯空白重做卷（无答案、无剧透图）</option>';
     html += '        <option value="review"' + (ui.hub.printMode === 'review' ? ' selected' : '') + '>含答案与完整解析复盘版</option>';
     html += '      </select></label>';
     html += '    </div>';
     html += '    <div class="pager-bar">';
     html += '      <button class="nb-btn lemon" data-action="hub-print-questions">🖨️ 打印当前 (' + list.length + '题)</button>';
-    html += '      <button class="nb-btn mint" data-action="hub-export-mubu">⬇️ 导出幕布复习笔记 (.md)</button>';
+    if (!isCorrectSrc) {
+      html += '    <button class="nb-btn mint" data-action="hub-export-mubu">⬇️ 导出幕布复习笔记 (.md)</button>';
+    }
     html += '    </div>';
     html += '    <div class="print-preview-frame">' + previewHtml + '</div>';
     html += '  </div>';
@@ -1423,9 +1661,47 @@
         Store.toggleCardMemorized(actEl.getAttribute('data-card-id'));
         renderHeaderHud();
         renderCards();
+      } else if (action === 'set-correct-scope') {
+        ui.correct.scope = actEl.getAttribute('data-scope') || 'unreviewed';
+        rebuildCorrectSession(null);
+        renderCorrect();
+      } else if (action === 'correct-prev' || action === 'correct-next') {
+        var cKeys = ui.correct.sessionKeys || [];
+        if (cKeys.length === 0) return;
+        var cIdx = cKeys.indexOf(ui.correct.currentKey);
+        var cNext = action === 'correct-next' ? (cIdx + 1) % cKeys.length : (cIdx - 1 + cKeys.length) % cKeys.length;
+        ui.correct.currentKey = cKeys[cNext];
+        ui.correct.peeled = { student: false, ans: false };
+        renderCorrect();
+      } else if (action === 'correct-random') {
+        var rKeys = ui.correct.sessionKeys || [];
+        if (rKeys.length === 0) return;
+        ui.correct.currentKey = rKeys[Math.floor(Math.random() * rKeys.length)];
+        ui.correct.peeled = { student: false, ans: false };
+        renderCorrect();
+      } else if (action === 'correct-toggle-tape') {
+        var ctk = actEl.getAttribute('data-tape');
+        ui.correct.peeled[ctk] = !ui.correct.peeled[ctk];
+        renderCorrect();
+      } else if (action === 'correct-peel-all') {
+        var cOpen = actEl.getAttribute('data-open') === '1';
+        ui.correct.peeled = { student: cOpen, ans: cOpen };
+        renderCorrect();
+      } else if (action === 'toggle-correct-done') {
+        var cRid = actEl.getAttribute('data-review-id');
+        var cIid = actEl.getAttribute('data-item-id');
+        Store.toggleCorrectReviewed(cRid, cIid);
+        renderHeaderHud();
+        renderCorrect();
+        showToast('✅ 已更新正确题巩固印章');
       } else if (action === 'hub-print-questions') {
-        var hList = getHubFilteredQuestions();
-        document.getElementById('print-sheet').innerHTML = Exporter.buildPrintHtml(hList, ui.hub.printMode, '王梓育 · 错题活页巩固打印卷（共' + hList.length + '题）');
+        if (ui.hub.source === 'correct') {
+          var hcList = getHubFilteredCorrectEntries();
+          document.getElementById('print-sheet').innerHTML = Exporter.buildCorrectPrintHtml(hcList, ui.hub.printMode, '王梓育 · 历史正确题巩固打印卷（共' + hcList.length + '题）');
+        } else {
+          var hList = getHubFilteredQuestions();
+          document.getElementById('print-sheet').innerHTML = Exporter.buildPrintHtml(hList, ui.hub.printMode, '王梓育 · 错题活页巩固打印卷（共' + hList.length + '题）');
+        }
         window.print();
       } else if (action === 'hub-export-mubu') {
         var mList = getHubFilteredQuestions();
@@ -1481,6 +1757,9 @@
         Store.toggleReviewPlan(target.getAttribute('data-review-id'), target.getAttribute('data-item-id'), target.checked);
       } else if (target.matches('[data-action="toggle-sprint-timer"]')) {
         ui.sprint.timerEnabled = !!target.checked;
+      } else if (target.id === 'hub-source') {
+        ui.hub.source = target.value;
+        renderHub();
       } else if (target.id === 'hub-subject') {
         ui.hub.subject = target.value;
         renderHub();
@@ -1524,6 +1803,15 @@
         if (reEl) {
           reEl.focus();
           reEl.setSelectionRange(reEl.value.length, reEl.value.length);
+        }
+      } else if (t.id === 'correct-search-input') {
+        ui.correct.search = t.value;
+        rebuildCorrectSession(null);
+        renderCorrect();
+        var ceEl = document.getElementById('correct-search-input');
+        if (ceEl) {
+          ceEl.focus();
+          ceEl.setSelectionRange(ceEl.value.length, ceEl.value.length);
         }
       } else if (t.id === 'trainer-fill-input') {
         ui.trainerState.fillInput = t.value;

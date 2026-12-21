@@ -38,7 +38,8 @@
       {
         id: 'e3_q1', section: 'sec-choice', title: '第 1 题（一元一次方程识别｜3 分）',
         status: 'correct', badge: '正确（+3 分）',
-        prompt: '下列方程是一元一次方程的为（ ）A. $x+2y=1$ B. $x^2=4$ C. $\\frac{1}{x}=1$ D. $x=0$',
+        prompt: '下列方程是一元一次方程的为（ ）',
+        options: ['A. $x+2y=1$', 'B. $x^2=4$', 'C. $\\frac{1}{x}=1$', 'D. $x=0$'],
         student: '选 D',
         answer: 'D',
         analysis: '只含 1 个未知数且最高次为 1 的整式方程，仅 $x=0$ 符合，正确。',
@@ -60,6 +61,12 @@
         id: 'e3_q3', section: 'sec-choice', title: '第 3 题（解方程去分母｜3 分）',
         status: 'correct', badge: '正确（+3 分）',
         prompt: '在解方程 $\\frac{2x-2}{3}-\\frac{3x-5}{2}=2$ 时，去分母正确的是（ ）',
+        options: [
+          'A. $2(2x-2)-3(3x-5)=2$',
+          'B. $(2x-2)-(3x-5)=2$',
+          'C. $2(2x-2)-3(3x-5)=12$',
+          'D. $2(2x-2)-(3x-5)=12$'
+        ],
         student: '选 C（$2(2x-2)-3(3x-5)=12$）',
         answer: 'C',
         analysis: '常数项 $2$ 正确乘 $6$ 得 $12$，括号完整，正确。',
@@ -69,7 +76,13 @@
         id: 'e3_q4', section: 'sec-choice', title: '第 4 题（等式性质与零陷阱｜3 分）',
         status: 'wrong', badge: '错误（-3 分）',
         trainerQuestionId: 'math-ex3-q04',
-        prompt: '下列说法中，错误的是（ ）A. 若 $a=b$，则 $a+2=b+2$ B. 若 $a=b$，则 $-\\frac{a}{3}=-\\frac{b}{3}$ C. 若 $ac=bc$，则 $a=b$ D. 若 $a=b$，则 $ac=bc$',
+        prompt: '下列说法中，错误的是（ ）',
+        options: [
+          'A. 若 $a=b$，则 $a+2=b+2$',
+          'B. 若 $a=b$，则 $-\\frac{a}{3}=-\\frac{b}{3}$',
+          'C. 若 $ac=bc$，则 $a=b$',
+          'D. 若 $a=b$，则 $ac=bc$'
+        ],
         student: '选 B',
         answer: 'C',
         analysis: '当 $c=0$ 时，$ac=bc$ 恒为 $0=0$，推不出 $a=b$；B 项除以非零数 $-3$ 一定成立。',
@@ -79,7 +92,8 @@
       {
         id: 'e3_q5', section: 'sec-choice', title: '第 5 题（特值巧解对称方程｜3 分）',
         status: 'correct', badge: '正确（+3 分）',
-        prompt: '关于 $x$ 的方程 $\\frac{2020-x}{2019}+\\frac{x-2022}{2021}=\\frac{2024-x}{2023}+\\frac{x-2026}{2025}$ 的解是（ ）',
+        prompt: '关于 $x$ 的一元一次方程 $\\frac{2020-x}{2019}+\\frac{x-2022}{2021}=\\frac{2024-x}{2023}+\\frac{x-2026}{2025}$ 的解是（ ）',
+        options: ['A. $x=0$', 'B. $x=1$', 'C. $x=-1$', 'D. 不存在'],
         student: '选 B（$x=1$）',
         answer: 'B',
         analysis: '代入 $x=1$ 得左右两边均为 $1+(-1)=0$，解题敏锐！',
@@ -153,7 +167,7 @@
         id: 'e3_q12', section: 'sec-fill', title: '第 12 题（等式性质 vs 合并同类项｜3 分）',
         status: 'wrong', badge: '错误（-3 分）',
         trainerQuestionId: 'math-ex3-q12',
-        prompt: '解方程过程 ①去分母 ②移项 ③合并同类项 ④系数化为1 中，不是依据等式性质变形的是 ________。',
+        prompt: '阅读下框中解方程的过程，四个步骤中，不是依据等式性质变形的是 ________（填序号）：\n$\\frac{x}{2}=\\frac{x}{5}-\\frac{3}{10} \\xrightarrow{\\text{①去分母}} 5x=2x-3 \\xrightarrow{\\text{②移项}} 5x-2x=-3 \\xrightarrow{\\text{③合并同类项}} 3x=-3 \\xrightarrow{\\text{④系数化为1}} x=-1$',
         student: '①',
         answer: '③',
         analysis: '①②④均为等式两边同时操作；③合并同类项仅在左边使用乘法分配律，不依赖等式性质。',
@@ -183,7 +197,7 @@
       {
         id: 'e3_q15', section: 'sec-fill', title: '第 15 题（《孙子算经》乘车列方程｜3 分）',
         status: 'correct', badge: '正确（+3 分）',
-        prompt: '每 3 人乘一车剩 2 车；每 2 人乘一车剩 9 人，设共 $x$ 人，列方程。',
+        prompt: '今有若干人乘车，若每 3 人共乘一辆车，恰好剩 2 辆车；若每 2 人共乘一辆车，剩 9 人无车可乘。问有多少人，多少辆车？设今有 $x$ 人乘车，则可列出方程为 ________。',
         student: '$\\frac{x}{3}+2=\\frac{x-9}{2}$',
         answer: '$\\frac{x}{3}+2=\\frac{x-9}{2}$',
         analysis: '以车辆总数为等量关系列式准确。',
@@ -192,7 +206,7 @@
       {
         id: 'e3_q16', section: 'sec-fill', title: '第 16 题（新定义运算｜3 分）',
         status: 'correct', badge: '正确（+3 分）',
-        prompt: '$a\\star b=ab-(b+1)$，若 $3\\star(x-1)=5$，求 $x$。',
+        prompt: '对于非零有理数 $a、b$，规定 $a\\star b=ab-(b+1)$，若 $3\\star(x-1)=5$，则 $x=$ ________。',
         student: '$4$',
         answer: '$4$',
         analysis: '代入展开得 $2x=8 \\Rightarrow x=4$，一次正确。',
@@ -201,7 +215,7 @@
       {
         id: 'e3_q17', section: 'sec-fill', title: '第 17 题（整体代入求值｜3 分）',
         status: 'correct', badge: '正确（+3 分）',
-        prompt: '$2x+a-2b=0$ 的解是 $x=-1$，求 $3-a+2b$。',
+        prompt: '若关于 $x$ 的方程 $2x+a-2b=0$ 的解是 $x=-1$，则代数式 $3-a+2b$ 的值为 ________。',
         student: '$1$',
         answer: '$1$',
         analysis: '求得 $a-2b=2$ 后整体代入得 $3-2=1$，正确。',
@@ -211,7 +225,7 @@
         id: 'e3_q18', section: 'sec-fill', title: '第 18 题（裂项相消解方程｜3 分）',
         status: 'wrong', badge: '错误（-3 分）',
         trainerQuestionId: 'math-ex3-q18',
-        prompt: '解方程：$\\frac{x}{3}+\\frac{x}{15}+\\frac{x}{35}+\\cdots+\\frac{x}{2023\\times 2025}=1$。',
+        prompt: '解方程：$\\frac{x}{3}+\\frac{x}{15}+\\frac{x}{35}+\\cdots+\\frac{x}{2023\\times 2025}=1$，则 $x=$ ________。',
         student: '$2$',
         answer: '$\\frac{2025}{1012}$',
         image: 'assets/images/ex3_q18_telescoping.png',

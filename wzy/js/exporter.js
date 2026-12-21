@@ -197,7 +197,7 @@
       html.push('<div class="print-q-head">');
       html.push('<span class="print-q-num">第 ' + (i + 1) + ' 题</span>');
       html.push('<span class="print-q-badge">[' + mr.escapeHtml(subName) + ' · ' + mr.escapeHtml(kindTag) + ']</span>');
-      html.push('<span class="print-q-source">' + mr.escapeHtml(q.packTitle || '') + ' · ' + mr.escapeHtml(q.sourceNo) + ' · ' + mr.escapeHtml(q.topic) + '</span>');
+      html.push('<span class="print-q-source">' + mr.escapeHtml(q.packTitle || '') + ' · ' + mr.escapeHtml(q.sourceNo) + (isBlank ? '' : (' · ' + mr.escapeHtml(q.topic || ''))) + '</span>');
       html.push('</div>');
 
       if (q.passage) {
@@ -215,8 +215,8 @@
         html.push('</div>');
       }
 
-      if (q.image) {
-        html.push('<div class="print-image-box"><img src="' + mr.escapeHtml(q.image) + '" alt="' + mr.escapeHtml(q.imageCaption || q.topic) + '"><div class="print-img-cap">' + mr.escapeHtml(q.imageCaption || '') + '</div></div>');
+      if (q.stemImage) {
+        html.push('<div class="print-image-box"><img src="' + mr.escapeHtml(q.stemImage) + '" alt="' + mr.escapeHtml(q.sourceNo || '') + '"></div>');
       }
 
       if (isBlank) {
@@ -228,6 +228,9 @@
         }
         html.push('</div>');
       } else {
+        if (q.image) {
+          html.push('<div class="print-image-box"><img src="' + mr.escapeHtml(q.image) + '" alt="' + mr.escapeHtml(q.imageCaption || q.topic) + '"><div class="print-img-cap">' + mr.escapeHtml(q.imageCaption || '') + '</div></div>');
+        }
         html.push('<div class="print-review-box">');
         if (q.studentWrong) {
           html.push('<div><strong>当时错解：</strong>' + mr.renderText(q.studentWrong) + '</div>');
@@ -324,6 +327,68 @@
     return html.join('\n');
   }
 
+  function buildCorrectPrintHtml(entries, mode, title) {
+    var mr = getMathRender();
+    var list = Array.isArray(entries) ? entries : [];
+    var isBlank = mode !== 'review';
+    var sheetTitle = title || (isBlank ? '王梓育 · 历史正确题抽查空白巩固卷' : '王梓育 · 历史正确题复习解析卷');
+
+    var html = [];
+    html.push('<div class="print-sheet-doc">');
+    html.push('<header class="print-header">');
+    html.push('<h1>' + mr.escapeHtml(sheetTitle) + '</h1>');
+    html.push('<div class="print-meta">姓名：王梓育 &nbsp;&nbsp;|&nbsp;&nbsp; 班级：六（8）班 &nbsp;&nbsp;|&nbsp;&nbsp; 题量：共 ' + list.length + ' 题 &nbsp;&nbsp;|&nbsp;&nbsp; 日期：____年__月__日 &nbsp;&nbsp;|&nbsp;&nbsp; 自我评分：_____</div>');
+    html.push('</header>');
+
+    if (list.length === 0) {
+      html.push('<p class="print-empty">当前筛选范围内没有正确题，请调整筛选条件后再打印。</p>');
+      html.push('</div>');
+      return html.join('\n');
+    }
+
+    for (var i = 0; i < list.length; i++) {
+      var entry = list[i];
+      var it = entry.item || entry;
+      var revTitle = (entry.review && entry.review.title) || '';
+      var sec = entry.section || null;
+
+      html.push('<article class="print-question-block">');
+      html.push('<div class="print-q-head">');
+      html.push('<span class="print-q-num">第 ' + (i + 1) + ' 题</span>');
+      html.push('<span class="print-q-badge">[正确题巩固]</span>');
+      html.push('<span class="print-q-source">' + mr.escapeHtml(revTitle) + ' · ' + mr.escapeHtml(isBlank ? (it.title || '').replace(/[｜|][^）)]+/g, '') : (it.title || '')) + '</span>');
+      html.push('</div>');
+
+      if (sec && Array.isArray(sec.refParagraphs) && sec.refParagraphs.length > 0 && (!i || list[i - 1].section !== sec)) {
+        html.push('<div class="print-passage"><strong>' + mr.escapeHtml(sec.refTitle || '参考材料') + '：</strong><br>' + sec.refParagraphs.map(function (p) { return mr.renderText(p); }).join('<br>') + '</div>');
+      }
+
+      html.push('<div class="print-stem">' + mr.renderText(it.prompt || '') + '</div>');
+
+      if (Array.isArray(it.options) && it.options.length > 0) {
+        html.push('<div class="print-options">');
+        for (var o = 0; o < it.options.length; o++) {
+          html.push('<div class="print-option-item">' + mr.renderText(it.options[o]) + '</div>');
+        }
+        html.push('</div>');
+      }
+
+      if (isBlank) {
+        html.push('<div class="print-answer-space print-lines-2"><div class="print-answer-label">作答区：</div><div class="print-ruled-line"></div><div class="print-ruled-line"></div></div>');
+      } else {
+        html.push('<div class="print-review-box">');
+        html.push('<div><strong>原卷作答：</strong>' + mr.renderText(it.student || '') + '</div>');
+        html.push('<div><strong>标准答案：</strong>' + mr.renderText(it.answer || '') + '</div>');
+        if (it.analysis) html.push('<div><strong>解析要点：</strong>' + mr.renderText(it.analysis) + '</div>');
+        html.push('</div>');
+      }
+      html.push('</article>');
+    }
+
+    html.push('</div>');
+    return html.join('\n');
+  }
+
   function buildPackJsModule(pack) {
     var clean = Object.assign({}, pack);
     delete clean.isCustom;
@@ -356,6 +421,7 @@
     sanitizeMubuText: sanitizeMubuText,
     buildMubuMarkdown: buildMubuMarkdown,
     buildPrintHtml: buildPrintHtml,
+    buildCorrectPrintHtml: buildCorrectPrintHtml,
     buildReviewPrintHtml: buildReviewPrintHtml,
     buildPackJsModule: buildPackJsModule,
     downloadFile: downloadFile
