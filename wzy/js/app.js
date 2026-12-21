@@ -887,6 +887,8 @@
       pool = Lab.getQuestions({ subject: 'math', kind: 'variant', progressMap: progressMap });
     } else if (presetKey === 'cn-var') {
       pool = Lab.getQuestions({ subject: 'chinese', kind: 'variant', progressMap: progressMap });
+    } else if (presetKey === 'en-var') {
+      pool = Lab.getQuestions({ subject: 'english', kind: 'variant', progressMap: progressMap });
     } else if (presetKey === 'calc-tag') {
       pool = Lab.getQuestions({ errorTag: 'calc-slip', progressMap: progressMap });
       if (pool.length < 4) pool = pool.concat(Lab.getQuestions({ errorTag: 'read-careless', progressMap: progressMap }));
@@ -952,6 +954,7 @@
         { key: 'unmastered', icon: '🔥', title: '待清零急救包', desc: '优先抽取尚未盖印 PASS 的原卷错题与变式（6题）' },
         { key: 'math-var', icon: '📐', title: '数学变式冲刺卷', desc: '专练一次式、等式性质、数轴折叠与追及变式（6题）' },
         { key: 'cn-var', icon: '📖', title: '语文踩点迁移卷', desc: '专练默写语境、文言加点字与现代文结构（6题）' },
+        { key: 'en-var', icon: '🔤', title: '英语错题变式专练', desc: '专练拼写音标、情景问答感叹句与阅读避坑（6题）' },
         { key: 'calc-tag', icon: '🧮', title: '粗心漏词防呆专练', desc: '专治“审题漏词”与“口算粗心未验算”（6题）' }
       ];
       presets.forEach(function (pr) {
@@ -1069,11 +1072,12 @@
 
     var html = '';
     html += '<div class="section-head">';
-    html += '  <div><h1 class="section-title">🔖 方法口诀贴纸墙（已背熟 ' + memoCount + ' / ' + Lab.state.methodCards.length + ' 张）</h1><p class="section-sub">考前 3 分钟只翻这 11 张口诀贴纸，点卡片按钮直接练对应真题。</p></div>';
+    html += '  <div><h1 class="section-title">🔖 方法口诀贴纸墙（已背熟 ' + memoCount + ' / ' + Lab.state.methodCards.length + ' 张）</h1><p class="section-sub">考前 3 分钟只翻这 ' + Lab.state.methodCards.length + ' 张口诀贴纸，点卡片按钮直接练对应真题。</p></div>';
     html += '  <div class="filter-pills">';
     html += '    <button class="filter-pill ' + (ui.cardSubject === 'all' ? 'active' : '') + '" data-action="set-card-filter" data-sub="all">全部 (' + Lab.state.methodCards.length + ')</button>';
     html += '    <button class="filter-pill ' + (ui.cardSubject === 'math' ? 'active' : '') + '" data-action="set-card-filter" data-sub="math">📐 数学</button>';
     html += '    <button class="filter-pill ' + (ui.cardSubject === 'chinese' ? 'active' : '') + '" data-action="set-card-filter" data-sub="chinese">📖 语文</button>';
+    html += '    <button class="filter-pill ' + (ui.cardSubject === 'english' ? 'active' : '') + '" data-action="set-card-filter" data-sub="english">🔤 英语</button>';
     html += '  </div>';
     html += '</div>';
 

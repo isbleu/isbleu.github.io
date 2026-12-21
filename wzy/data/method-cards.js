@@ -172,6 +172,54 @@
       ],
       example: '练习三第 24 题 $\\frac{4x+3}{2}-\\frac{9x-2}{3}+\\frac{5x-1}{4}$ 没有等号，必须通分成 $\\frac{6(4x+3)-4(9x-2)+3(5x-1)}{12}=\\frac{3x+23}{12}$，绝不能把分母 $12$ 扔掉！',
       warning: '每次做整式化简题，动笔前先用红笔或铅笔看一眼：题干里有没有“$=$”号？没有等号不许去分母！'
+    },
+    {
+      id: 'mc-en-phonics',
+      subject: 'english',
+      title: '音节拆解与高频易错拼写卡',
+      subtitle: '英语 · 听力填空 / 音标写词 / 词形转换',
+      badge: '英语必背卡',
+      relatedTags: ['concept-gap', 'expression-habit', 'calc-slip'],
+      steps: [
+        '【按音节拍手拼读】：长单词不要死记字母串，拆成音节读写——如 `car-rots`（双写 `rr`）、`col-lect`（双写 `ll`）、`de-li-cious`（`-cious` 读作“shus”）、`vol-ley-ball`（`ley` 别漏）。',
+        '【盯住双写与字母组合】：`cookies`（单 `o` 加 `ck` + 复数 `ies`）、`against`（中间是 `ai`）、`second`（没有 `u`）、`really`（双写 `ll` + `y`）、`voice`（`-ice` 发 `/s/`）。',
+        '【不规则变化与复数雷达】：听到/看到 `many / some / all` 先查可数名词复数 `-s`（如 `many special meanings`）；`hear` 的过去式是 `heard`，不是 `heared`！',
+        '【元音音素判冠词】：填 `a/an` 看**发音**不看字母——`hour` 的 `h` 不发音，所以是 `an hour`！'
+      ],
+      example: '听力填空 I.D 错 7 空几乎都是“听懂了意思却写错字母”，每天花 5 分钟把这 10 个词按音节听写 1 遍，立刻抢回 7~10 分！',
+      warning: '写完单词务必回读一遍句子主谓和时态：过去式写 `heard`，前面有 `many` 记得加 `-s`！'
+    },
+    {
+      id: 'mc-en-sentence',
+      subject: 'english',
+      title: '情景疑问词与 How 感叹句倒装卡',
+      subtitle: '英语 · 情景问答 / 连词成句 / 一般疑问回答',
+      badge: '英语句型卡',
+      relatedTags: ['model-missing', 'concept-gap'],
+      steps: [
+        '【情景问答疑问词秒选】：看到 `___ to them?`（怎么啦）用 `What happened`；问原因且后接 `in danger` 用 `Why are they`；问“如何帮助”用方式词 `How can we help...`。',
+        '【一般疑问句“问谁答谁”】：题干用 `Was the ant...?` 提问，回答必须用 `Yes, he was. / No, he wasn\'t.`，绝对不能串成 `did`！',
+        '【`How` 感叹句倒装公式】：`How + adj./adv. + 主语 + 谓语!`（例如 `How important it is to protect wild animals!`），句末记得加感叹号。',
+        '【对比 `What` 感叹句】：有形容词无名词用 `How`，形容词紧跟名词用 `What + (a/an) + adj. + 名词 + 主 + 谓!`。'
+      ],
+      example: 'Q51 原卷错写 `It is how important to protect wild animals.`（陈述语序）；正确倒装应把 `How important` 提前到句首！',
+      warning: '动笔回答一般疑问句前，先用铅笔圈出问句的**第一个词**（`Was / Is / Can / Did`），保证前后助动词一致。'
+    },
+    {
+      id: 'mc-en-reading-writing',
+      subject: 'english',
+      title: '任务型阅读定位 & 作文“一山不容二虎”卡',
+      subtitle: '英语 · 阅读问答 / 书面表达自查',
+      badge: '英语提分卡',
+      relatedTags: ['read-careless', 'model-missing', 'expression-habit'],
+      steps: [
+        '【阅读问答三步定位法】：① 先圈疑问词（`What / Why / How / Was`）与主干动词；② 回到原文找到**完全对应那一句**（防串段）；③ 补全关键地点/目的词（如 `crying for help in the water`）。',
+        '【寓意提炼句型】：遇到故事道理题（如 Q73），少照抄比喻原词 `butter`，直接套用 `Even the smallest person can do the greatest help.` 或 `Helping others is helping ourselves.`。',
+        '【作文动词红线（一山不容二虎）】：`be` 动词（`am/is/are/was`）不能直接叠实义动词原形！错写 `I was really want to join` -> 正确 `I really want to join`。',
+        '【交卷前 2 分钟作文三查】：① 查 `be` 动词冲突与时态（`was six years old / learned to swim`）；② 查专有名词与星期大写（`Li Hua`, `Friday`, `Hello`）；③ 查高频拼写（`good`, `swim`, `really`, `thanks a lot`）。'
+      ],
+      example: 'Q68 问蚂蚁找到了什么，原文第一句就是 `found a grain of corn`；先划定位词就能彻底避免串到后面的 `find a place to get out`！',
+      warning: '写作中 `be good at` 后面接动词 `-ing`（`good at swimming`），绝不能写 `good at swim`！'
     }
   ];
 

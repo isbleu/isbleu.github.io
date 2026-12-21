@@ -24,8 +24,8 @@
       name: '英语',
       icon: '🔤',
       color: '#059669',
-      status: 'planned',
-      description: '预留扩展插槽：放入新试卷包后将自动激活（词法句法、阅读理解、首字母填空）'
+      status: 'active',
+      description: '沪教版（五·四学制）六年级上册：音标拼写、词性转换、情景问答与感叹句、阅读理解与书面表达'
     },
     {
       id: 'geography',

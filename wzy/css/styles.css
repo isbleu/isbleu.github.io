@@ -446,6 +446,7 @@ body {
 
 .pack-card.math { background: #F0F9FF; }
 .pack-card.chinese { background: #FFF7ED; }
+.pack-card.english { background: #ECFDF5; }
 
 .pack-title {
   font-size: 15.5px;
