@@ -187,20 +187,25 @@
         }
     }
 
-    function getSpeakableEnglish(q) {
+    function getSpeakableEnglish(q, allowAnswer) {
         if (!q) return '';
+        const includeAnswer = allowAnswer !== false;
         if (q.type === 'spelling') {
-            return Matcher.isEnglishSpellingQuestion(q) ? ((q.answers && q.answers[0]) || '') : (q.content.original || '');
+            if (Matcher.isEnglishSpellingQuestion(q)) {
+                return includeAnswer ? ((q.answers && q.answers[0]) || '') : '';
+            }
+            return q.content.original || '';
         }
         if (q.type === 'phrase_translation') {
             return q.content.original || '';
         }
         if (q.type === 'multiple_choice') {
             const evalRes = Matcher.evaluateMultipleChoice(q, '');
-            return (q.content.question || '').replace(/_{2,}/g, evalRes.correctOption || 'blank');
+            const fill = includeAnswer ? (evalRes.correctOption || 'blank') : 'blank';
+            return (q.content.question || '').replace(/_{2,}/g, fill);
         }
         if (q.type === 'sentence_translation') {
-            return (q.answers && q.answers[0]) || '';
+            return includeAnswer ? ((q.answers && q.answers[0]) || '') : '';
         }
         if (q.type === 'paragraph_translation') {
             return q.content.original || '';
@@ -772,17 +777,15 @@
         updateSessionTopbar();
         updateBookmarkButton(q);
 
+        const answerVisible = s.mode !== 'exam' && Boolean(s.evaluations[idx] || s.revealed[idx]);
         const badges = [
             `<span class="badge badge-accent">${escapeHtml(getTypeLabel(q.type))}</span>`,
             `<span class="badge badge-neutral">${escapeHtml(getUnitName(q))}</span>`
         ];
-        if (q.knowledge_point) {
-            badges.push(`<span class="badge badge-warn">${escapeHtml(q.knowledge_point)}</span>`);
-        }
         $('qBadgesLeft').innerHTML = badges.join('');
 
         const speakBtn = $('speakStemBtn');
-        speakBtn.classList.toggle('hidden', !getSpeakableEnglish(q));
+        speakBtn.classList.toggle('hidden', !getSpeakableEnglish(q, answerVisible));
 
         const isEnSpelling = Matcher.isEnglishSpellingQuestion(q);
         const hintMap = {
@@ -911,6 +914,10 @@
 
     function buildDetailAnalysisHtml(q) {
         const parts = [];
+
+        if (q.knowledge_point) {
+            parts.push(`<div style="margin-bottom:4px;"><span class="badge badge-warn">考点：${escapeHtml(q.knowledge_point)}</span></div>`);
+        }
 
         if (q.type === 'sentence_translation' && q.alt_answers && q.alt_answers.length > 0) {
             parts.push(`
@@ -1764,7 +1771,9 @@
 
         $('speakStemBtn').addEventListener('click', function () {
             if (!app.session) return;
-            speakText(getSpeakableEnglish(app.session.questions[app.session.index]));
+            const s = app.session;
+            const answerVisible = s.mode !== 'exam' && Boolean(s.evaluations[s.index] || s.revealed[s.index]);
+            speakText(getSpeakableEnglish(s.questions[s.index], answerVisible));
         });
 
         $('bookmarkWrongBtn').addEventListener('click', function () {
