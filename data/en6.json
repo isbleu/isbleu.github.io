@@ -8487,7 +8487,7 @@
         "phonetic": "/ˈpæʃn/"
       },
       "answers": [
-        "强烈的感情"
+        "强烈的感情；激情"
       ],
       "sense_groups": [
         [
@@ -9680,13 +9680,14 @@
       "id": "u9-sent-04",
       "type": "sentence_translation",
       "content": {
-        "original": "可是，克里斯汀的一位从前的朋友，如今是一位年轻而又富有的美男子也爱上了她。",
+        "original": "可是，克里斯汀从前的朋友，如今是一位年轻而又富有的美男子也爱上了她。",
         "translated": null
       },
       "answers": [
-        "However, Christine's former childhood friend, now a handsome, wealthy young man, loves her, too."
+        "However, Christine's former childhood friend, now a handsome and wealthy young man, loves her, too."
       ],
       "alt_answers": [
+        "However, Christine's former childhood friend, now a handsome, wealthy young man, loves her, too.",
         "However, a former friend of Christine's, now a handsome and wealthy young man, also falls in love with her."
       ],
       "key_expressions": [
@@ -9758,19 +9759,22 @@
         "translated": null
       },
       "answers": [
-        "From beginning to end, the performance was like a delicious banquet spread out in front of us; it was an absolute delight."
+        "From the beginning to the end, the performance was like a delicious banquet spread out in front of us; it was an absolute delight."
       ],
       "alt_answers": [
-        "From beginning to end the performance was like a delicious banquet spread out in front of us.",
-        "From beginning to end the performance was like delicious food put in front of us; it was truly a treat."
+        "From the beginning to the end, the performance was like a delicious banquet spread out in front of us.",
+        "From the beginning to the end, the performance was like delicious food put in front of us.",
+        "From the beginning to the end, the performance was like delicious food put in front of us; it was an absolute delight.",
+        "From beginning to end, the performance was like a delicious banquet spread out in front of us; it was an absolute delight.",
+        "From beginning to end, the performance was like a delicious banquet spread out in front of us."
       ],
       "key_expressions": [
-        "from beginning to end",
+        "from the beginning to the end",
         "banquet",
         "spread out",
-        "delight"
+        "in front of us"
       ],
-      "analysis": "由原 Unit 9 段落翻译第 7 句切分而来。From beginning to end（自始至终）；banquet spread out in front of us（摆在面前的丰盛盛宴）；补充原讲义末尾漏译的“那绝对是一种享受”为 it was an absolute delight。",
+      "analysis": "由原 Unit 9 段落翻译第 7 句切分而来。原书译文为 From the beginning to the end, the performance was like a delicious banquet spread out / delicious food put in front of us.；主答案同时补译了原书末尾未单独译出的“那绝对是一种享受”（it was an absolute delight），原书直译版与 From beginning to end 写法均已在 alt_answers 中完全兼容。",
       "tags": [
         "Unit 9",
         "Book 3"
@@ -9838,6 +9842,7 @@
         "It has so far played to over 100 million people in 22 countries around the world, a tremendous triumph indeed."
       ],
       "alt_answers": [
+        "It has so far played to over 100 million people in 22 countries around the world. It is a tremendous triumph indeed.",
         "So far, it has been performed to over 100 million people in 22 countries around the world, which is a tremendous triumph indeed."
       ],
       "key_expressions": [
@@ -10115,13 +10120,16 @@
         "phonetic": "/ɪˌlekˈtrɒnɪks/"
       },
       "answers": [
-        "电子学；电子工业"
+        "电子学；电子器件"
       ],
       "sense_groups": [
         [
           "电子学",
-          "电子工业",
           "电子技术",
+          "电子工业"
+        ],
+        [
+          "电子器件",
           "电子产品"
         ]
       ],
@@ -10180,14 +10188,16 @@
         "phonetic": "/ˌkærəktəˈrɪstɪk/"
       },
       "answers": [
-        "表示特性的"
+        "典型的；特有的"
       ],
       "sense_groups": [
         [
-          "表示特性的",
+          "典型的",
+          "表示特性的"
+        ],
+        [
           "特有的",
-          "独特的",
-          "典型的"
+          "独特的"
         ]
       ],
       "analysis": "常用于 be characteristic of（是…所特有的/典型的）。也可作名词，意为“特征，特点”。",

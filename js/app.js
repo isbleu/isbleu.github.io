@@ -45,7 +45,7 @@
             name: '英语 6 段',
             badge: 'Book 3 · Units 4–10',
             desc: '372 道全量精编题库 · 英译中模糊判分 · 错题斩题 · 薄弱再训练',
-            jsonPath: 'data/en6.json?v=20261213',
+            jsonPath: 'data/en6.json?v=20261225',
             unitOrder: ['Unit 4', 'Unit 5', 'Unit 6', 'Unit 7', 'Unit 8', 'Unit 9', 'Unit 10'],
             typeLabels: {
                 spelling: '单词英译中',
