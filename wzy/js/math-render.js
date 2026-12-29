@@ -54,6 +54,7 @@
     triangle: '△',
     angle: '∠',
     infty: '∞',
+    sim: '～',
     Delta: 'Δ',
     pi: 'π',
     alpha: 'α',
@@ -186,6 +187,18 @@
           if (scriptGroup) {
             out += '<' + tag + '>' + renderLatexTokens(scriptGroup.content) + '</' + tag + '>';
             i = scriptGroup.nextIdx;
+            prevKind = 'atom';
+            continue;
+          }
+        } else if (tex[i + 1] === '\\') {
+          var sCmd = tex.slice(i + 1).match(/^\\([A-Za-z]+|%|\\)/);
+          if (sCmd) {
+            if (sCmd[1] === 'circ') {
+              out += '°';
+            } else {
+              out += '<' + tag + '>' + renderLatexTokens(sCmd[0]) + '</' + tag + '>';
+            }
+            i += 1 + sCmd[0].length;
             prevKind = 'atom';
             continue;
           }

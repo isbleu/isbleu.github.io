@@ -220,6 +220,22 @@
       ],
       example: 'Q68 问蚂蚁找到了什么，原文第一句就是 `found a grain of corn`；先划定位词就能彻底避免串到后面的 `find a place to get out`！',
       warning: '写作中 `be good at` 后面接动词 `-ing`（`good at swimming`），绝不能写 `good at swim`！'
+    },
+    {
+      id: 'mc-math-angle-geo',
+      subject: 'math',
+      title: '几何射线、叠角、方位角与规范说理卡',
+      subtitle: '数学 · 线段与角 / 尺规作图 / 方位角',
+      badge: '数学几何卡',
+      relatedTags: ['concept-gap', 'model-missing', 'expression-habit'],
+      steps: [
+        '【三不混淆防坑】：① 放大镜只放大边长，**不改变角的大小**；② 题干没写“在直线 $AB$ 上”，第三点 $P$ 就在以 $A$ 为圆心的圆上，距离**无法确定**；③ 射线 $DE$ 端点在第一个字母 **$D$**，不是 $E$！',
+        '【双直角叠角互补】：一副三角板直角顶点 $O$ 重合时，$\\angle AOD = 90^\\circ + 90^\\circ - \\angle COB = 180^\\circ - \\angle COB$，口诀“**双直角叠放，两角互补**”。',
+        '【方位角先画十字线】：在中心点 $O$ 先画正北正南线，再看射线与**南北线**的夹角，格式固定为“**北/南 + 偏 + 东/西 + 度数**”。',
+        '【尺规与推理规范】：作图题保留清晰圆弧交点字母并写结论“∴ 线段……即为所求作线段”；说明“成一直线”必须画出射线并完整写出 `∵ ... ∴ ∠BOD = 180°` 推理链！'
+      ],
+      example: '练习五第 21 题 $\\angle AOP = 72^\\circ$（以正东 $OA$ 为基准），先转到正北方向线算余角 $90^\\circ - 72^\\circ = 18^\\circ$，故答 **北偏东 $18^\\circ$**。',
+      warning: '做模板构造角题（如“只用 $17^\\circ$ 模板画 $1^\\circ$”）必须先圈出“**只用**”二字，绝不能偷用 $45^\\circ/60^\\circ$ 三角板！'
     }
   ];
 
