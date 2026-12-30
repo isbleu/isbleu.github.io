@@ -221,7 +221,7 @@
       "stop_price": 207.39,
       "act_price": 235.77,
       "lock_price": 220.93,
-      "max_high": 232.3,
+      "max_high": 229.62,
       "is_trailing": false,
       "expire_date": "2026-12-03",
       "action_type": "MONITOR_HOLD",
