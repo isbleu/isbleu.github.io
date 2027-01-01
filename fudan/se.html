@@ -482,15 +482,41 @@
   .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #182230; color: #fff; padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 200; opacity: 0; pointer-events: none; transition: opacity .2s; }
   .toast.show { opacity: 1; }
 
-  /* Optional A+ big font */
-  body.big-font .fc-question { font-size: 24px; }
-  body.big-font .answer-box, body.big-font .ans-list li, body.big-font .cram-body { font-size: 17.5px; line-height: 1.85; }
-  body.big-font .fill-stem { font-size: 18px; line-height: 2.2; }
-  body.big-font .fill-input { font-size: 17px; }
+  /* Semantic typography helpers (overrideable by mobile/big-font) */
+  .hint-label { font-size: 11.5px; color: var(--text-muted); display: block; }
+  .hint-box.skeleton .hint-label { color: var(--primary); font-weight: 700; margin-bottom: 4px; }
+  .skeleton-body { font-size: 13.5px; line-height: 1.65; }
+  .skeleton-body > div { margin-bottom: 3px; }
+  .ans-head { color: var(--primary); font-size: 14px; }
+  .fill-card-title { font-size: 13.5px; }
+  .essay-prompt { font-size: 14.5px; line-height: 1.7; }
+  .cram-title { font-weight: 600; font-size: 13.5px; }
+  .cram-mnem { font-size: 12px; color: var(--accent); font-weight: 700; }
+  .quiz-q { font-size: 15px; font-weight: 700; margin-top: 3px; }
+  .quiz-fb { margin-top: 10px; font-size: 13px; }
+
+  /* Desktop optional A+ big-font mode */
+  body.big-font .fc-question { font-size: 24px; line-height: 1.45; }
+  body.big-font .hint-label { font-size: 13.5px; }
+  body.big-font .hint-box.skeleton .hint-label { font-size: 14.5px; }
+  body.big-font .mnem-text { font-size: 18px; line-height: 1.65; }
+  body.big-font .skeleton-body { font-size: 17.5px; line-height: 1.8; }
+  body.big-font .skeleton-body > div { margin-bottom: 6px; }
+  body.big-font .ans-head { font-size: 15.5px; }
+  body.big-font .answer-box, body.big-font .ans-list li { font-size: 18.5px; line-height: 1.85; }
+  body.big-font .cram-body { font-size: 17.5px; line-height: 1.8; }
+  body.big-font .cloze-blank { font-size: 18px; }
+  body.big-font .cloze-line-mask { font-size: 16.5px; line-height: 1.75; }
+  body.big-font .quiz-q { font-size: 17.5px; }
+  body.big-font .quiz-opt { font-size: 15.5px; }
+  body.big-font .quiz-fb { font-size: 15px; }
+  body.big-font .fill-stem { font-size: 19px; line-height: 2.2; }
+  body.big-font .fill-input { font-size: 17.5px; }
+  body.big-font .essay-prompt { font-size: 17.5px; line-height: 1.8; }
 
   /* Mobile compact header + auto large font (matching net.html & oo.html) */
   @media (max-width: 768px) {
-    body { font-size: 15.5px; line-height: 1.72; }
+    body { font-size: 16px; line-height: 1.75; }
     .app-header { position: static; }
     .header-inner { padding: 7px 10px 4px; gap: 6px; }
     .brand { gap: 7px; min-width: 0; }
@@ -502,15 +528,89 @@
     .countdown-pill, .icon-btn { font-size: 11.5px; padding: 4px 7px; white-space: nowrap; flex-shrink: 0; }
     .tabs-bar { padding: 0 8px; }
     .tab-btn { font-size: 14px; padding: 8px 10px; }
-    .container { padding: 0 12px; margin-top: 12px; }
-    .card { padding: 15px 13px; }
+    .container { padding: 0 12px; margin-top: 14px; }
+    .card { padding: 16px 15px; }
+    .btn { font-size: 15px; padding: 10px 14px; }
+    .btn-sm { font-size: 13.5px; padding: 7px 11px; }
+    .btn-lg { font-size: 16px; padding: 12px 18px; }
+    .pill { font-size: 13.5px; padding: 6px 12px; }
+    select { font-size: 14.5px; max-width: 100%; }
+    .badge { font-size: 12.5px; padding: 3px 8px; }
+    .stat-label { font-size: 13px; }
+    .stat-hint { font-size: 12px; }
+    .sprint-banner-title { font-size: 15.5px; }
+    .sprint-banner-desc { font-size: 14.5px; line-height: 1.6; }
+    .launch-btn strong { font-size: 16px; }
+    .launch-btn span { font-size: 13.5px; }
+    .module-title { font-size: 16px; }
+    .q-tile-id { font-size: 14.5px; }
+    .q-tile-title { font-size: 16px; line-height: 1.45; }
+    .q-tile-mnem { font-size: 14px; line-height: 1.55; padding: 6px 9px; }
+    .q-tile-foot { font-size: 12.5px; }
+    .queue-progress { font-size: 13.5px; }
+
+    /* Highlighted Question / Hints / Answers on mobile */
+    .fc-question { font-size: 22px; line-height: 1.45; }
+    .hint-box { padding: 14px 15px; }
+    .hint-label { font-size: 13.5px; }
+    .mnem-text { font-size: 18px; line-height: 1.65; }
+    .hint-box.skeleton { padding: 14px 15px; }
+    .hint-box.skeleton .hint-label { font-size: 15px; margin-bottom: 6px; }
+    .skeleton-body { font-size: 18.5px; line-height: 1.8; }
+    .skeleton-body > div { margin-bottom: 6px; }
+
+    .ans-head { font-size: 16px; }
+    .answer-box { font-size: 19px; line-height: 1.85; padding-top: 14px; }
+    .ans-list { padding-left: 20px; }
+    .ans-list li { font-size: 19px; line-height: 1.85; margin-bottom: 12px; }
+    .kw-red { padding: 1px 4px; }
+
+    /* SE Fill-in-the-blank & Essay mobile large-font */
+    .fill-card-title { font-size: 16px; line-height: 1.45; }
+    .fill-stem { font-size: 18.5px; line-height: 2.2; }
+    .fill-input { font-size: 17px; min-width: 120px; max-width: 100%; }
+    .fill-input.wide { width: 190px; max-width: 100%; }
+    .fill-mask { font-size: 17.5px; }
+    .fill-result-line { font-size: 15.5px; line-height: 1.8; }
+    .fill-explain-meta { font-size: 14.5px; }
+    .fill-override-btn { font-size: 13.5px; padding: 3px 10px; }
+    .essay-prompt { font-size: 17.5px; line-height: 1.8; }
+    .callout-info, .callout-warn, .trap-box, .note-box { font-size: 15.5px; line-height: 1.75; }
+    .code-pre { font-size: 14px; line-height: 1.65; }
+
+    .cram-head { padding: 12px 13px; }
+    .cram-title { font-size: 16px; line-height: 1.45; }
+    .cram-mnem { font-size: 14px; line-height: 1.5; }
+    .cram-body { font-size: 18.5px; line-height: 1.85; padding: 13px 14px; }
+    .cram-body .ans-list li { font-size: 18.5px; line-height: 1.85; margin-bottom: 11px; }
+
+    .cloze-blank { font-size: 18.5px; padding: 1px 7px; }
+    .cloze-line-mask { font-size: 16.5px; line-height: 1.75; padding: 12px 13px; }
+    .write-area { font-size: 17px; min-height: 170px; }
+    .rubric-item { font-size: 15.5px; padding: 11px 12px; }
+    .quiz-q { font-size: 17.5px; line-height: 1.55; }
+    .quiz-opt { font-size: 16px; padding: 13px 14px; }
+    .quiz-fb { font-size: 15.5px; line-height: 1.65; }
     .rate-bar { grid-template-columns: repeat(2, 1fr); }
-    .fc-question { font-size: 20px; }
-    .fill-stem { font-size: 16.5px; line-height: 2.15; }
-    .fill-input { width: 110px; font-size: 15px; }
-    select { max-width: 100%; }
+    .rate-btn strong { font-size: 16px; }
+    .rate-btn small { font-size: 13px; }
+    .check-item { font-size: 14.5px; padding: 9px 11px; }
     .kbd-hint { display: none; }
     #sketchCanvas { height: 220px; }
+
+    /* Mobile extra-large when user taps A+ 超大 */
+    body.big-font .fc-question { font-size: 24px; }
+    body.big-font .mnem-text { font-size: 20px; }
+    body.big-font .skeleton-body { font-size: 20.5px; line-height: 1.85; }
+    body.big-font .answer-box,
+    body.big-font .ans-list li { font-size: 21.5px; line-height: 1.9; }
+    body.big-font .cram-body,
+    body.big-font .cram-body .ans-list li { font-size: 20.5px; line-height: 1.9; }
+    body.big-font .cloze-blank { font-size: 20.5px; }
+    body.big-font .cloze-line-mask { font-size: 18px; }
+    body.big-font .fill-stem { font-size: 20.5px; line-height: 2.25; }
+    body.big-font .fill-input { font-size: 19px; }
+    body.big-font .essay-prompt { font-size: 19.5px; line-height: 1.85; }
   }
 
   @media print {
@@ -1304,11 +1404,14 @@ document.getElementById("themeBtn").addEventListener("click", () => {
 
 function applyFontSize() {
   document.body.classList.toggle("big-font", !!state.bigFont);
-  document.getElementById("fontBtn").textContent = state.bigFont ? "A- 标准" : "A+ 大字";
+  const btn = document.getElementById("fontBtn");
+  if (!btn) return;
+  const isMobile = window.innerWidth <= 768;
+  btn.textContent = state.bigFont ? (isMobile ? "A- 还原" : "A- 标准") : (isMobile ? "A+ 超大" : "A+ 大字");
 }
 document.getElementById("fontBtn").addEventListener("click", () => {
   state.bigFont = !state.bigFont; saveState(); applyFontSize();
-  showToast(state.bigFont ? "已开启大字模式" : "已恢复标准字号");
+  showToast(state.bigFont ? (window.innerWidth <= 768 ? "已切为手机超大字模式" : "已开启大字模式") : (window.innerWidth <= 768 ? "已切回手机大字版" : "已恢复标准字号"));
 });
 
 function updateCountdown() {
@@ -1561,7 +1664,7 @@ function renderFillTab() {
             <span class="q-tile-id">${q.id}</span>
             <span class="badge b-a">${esc(q.chName)}</span>
             <span class="badge b-lv-${p.level}">L${p.level}</span>
-            <strong style="font-size:13.5px;">${esc(q.title)}</strong>
+            <strong class="fill-card-title">${esc(q.title)}</strong>
           </div>
           ${showExplain ? `<span class="badge b-a">已核对</span>` : `<span class="muted" style="font-size:11.5px;">作答后显示解析</span>`}
         </div>
@@ -1733,17 +1836,17 @@ function renderShortTab() {
         <div class="fc-question">${esc(q.title)}</div>
         ${cardHintStage >= 1 ? `
           <div class="hint-box mnem"><div class="mnem-row">
-            <div><span class="muted">提示 1 · 记忆口诀</span><br/><span class="mnem-text" id="mnemInline">${esc(getMnem(q))}</span></div>
+            <div><span class="hint-label">提示 1 · 记忆口诀</span><span class="mnem-text" id="mnemInline">${esc(getMnem(q))}</span></div>
             <button class="btn btn-sm" id="editMnemBtn">✎ 改口诀</button>
           </div></div>` : ""}
         ${cardHintStage >= 2 ? `
-          <div class="hint-box skeleton"><strong style="color:var(--primary);">提示 2 · 采分点骨架</strong>
-            <div style="margin-top:4px;">${q.skeleton.map(s => `<div>• ${esc(s)}</div>`).join("")}</div>
+          <div class="hint-box skeleton"><span class="hint-label">提示 2 · 采分点骨架</span>
+            <div class="skeleton-body">${q.skeleton.map(s => `<div>• ${esc(s)}</div>`).join("")}</div>
           </div>` : ""}
         ${cardHintStage >= 3 ? `
           <div class="answer-box">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-              <strong style="color:var(--primary);">标准参考答案（红字 = 核心采分关键词）：</strong>
+              <strong class="ans-head">标准参考答案（红字 = 核心采分关键词）：</strong>
               <button class="btn btn-sm ${state.focusRed?"btn-primary":""}" id="fcFocusRedBtn">${state.focusRed?"🎯 红字聚焦中":"🎯 红字聚焦"}</button>
             </div>
             <ul class="ans-list ${state.focusRed?"focus-red":""}">${q.points.map(pt => `<li>${renderRichPoint(pt)}</li>`).join("")}</ul>
@@ -1860,7 +1963,7 @@ function renderShortTab() {
       </div>
       <div id="wGradeOut"></div>
       <div id="wRefBox" style="display:${hasSavedGrade?"block":"none"};" class="answer-box">
-        <strong style="color:var(--primary);">标准参考答案：</strong>
+        <strong class="ans-head">标准参考答案：</strong>
         <ul class="ans-list">${q.points.map(pt => `<li>${renderRichPoint(pt)}</li>`).join("")}</ul>
         ${q.tableHtml || ""}${renderImagesHtml(q.images)}
       </div>
@@ -2074,13 +2177,13 @@ function renderEssayTab() {
       <span class="badge b-lv-${p.level}">L${p.level}</span>
     </div>
     <div class="fc-question">${esc(q.title)}</div>
-    <div style="font-size:14.5px;line-height:1.7;">${q.promptHtml}</div>
+    <div class="essay-prompt">${q.promptHtml}</div>
     ${q.codeBlock ? `<pre class="code-pre">${esc(q.codeBlock)}</pre>` : ""}
     ${renderImagesHtml(q.promptImages)}
 
     ${essayShowHint ? `<div class="hint-box skeleton" style="margin-top:10px;">
-      <strong style="color:var(--primary);">💡 解题模板 &amp; 速记口诀：</strong><span style="color:var(--accent);font-weight:700;">${esc(q.mnemonic)}</span>
-      <ol style="margin:6px 0 0;padding-left:20px;">${q.templateSteps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+      <span class="hint-label">💡 解题模板 &amp; 速记口诀：</span><span class="mnem-text">${esc(q.mnemonic)}</span>
+      <ol class="skeleton-body" style="margin:6px 0 0;padding-left:20px;">${q.templateSteps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
     </div>` : ""}
 
     ${wbHtml}
@@ -2094,7 +2197,7 @@ function renderEssayTab() {
     </div>
 
     ${essayShowAnswer ? `<div class="answer-box">
-      <strong style="color:var(--primary);font-size:15px;">标准参考答案与评分要点：</strong>
+      <strong class="ans-head">标准参考答案与评分要点：</strong>
       <div style="margin-top:8px;">${q.answerHtml}</div>
       ${renderImagesHtml(q.answerImages)}
       <div style="margin-top:12px;font-weight:700;font-size:13.5px;">考场满分自检清单（逐项打钩确认）：</div>
@@ -2319,9 +2422,9 @@ function renderQuiz() {
   const item = QUIZ_BANK[quizOrder[quizIdx]];
   body.innerHTML = `<div style="margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--surface-alt);border:1px solid var(--border);">
     <div class="muted">第 ${quizIdx+1} / ${quizOrder.length} 题</div>
-    <div style="font-size:15px;font-weight:700;margin-top:3px;">${esc(item.q)}</div>
+    <div class="quiz-q">${esc(item.q)}</div>
     <div class="quiz-opts">${item.opts.map((o,i) => `<button class="quiz-opt" data-qi="${i}">${String.fromCharCode(65+i)}. ${esc(o)}</button>`).join("")}</div>
-    <div id="quizFb" style="margin-top:10px;font-size:13px;"></div>
+    <div id="quizFb" class="quiz-fb"></div>
   </div>`;
   body.querySelectorAll("[data-qi]").forEach(btn => btn.addEventListener("click", () => {
     if (quizLocked) return; quizLocked = true;
@@ -2375,9 +2478,9 @@ function renderCramSheet() {
       <div class="cram-head">
         <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
           <strong>${q.id}</strong><span class="badge ${bCls}">${bTxt}</span><span class="badge b-a">${q.ch.toUpperCase()}</span>
-          <strong style="font-size:13.5px;">${esc(q.title)}</strong>
+          <span class="cram-title">${esc(q.title)}</span>
         </div>
-        <span style="font-size:12px;color:var(--accent);font-weight:700;">${esc(getMnem(q))}</span>
+        <span class="cram-mnem">${esc(getMnem(q))}</span>
       </div>
       <div class="cram-body">${body}</div>
     </div>`;
@@ -2437,6 +2540,7 @@ updateCountdown();
 setInterval(updateCountdown, 1000);
 renderDashboard();
 renderQuiz();
+window.addEventListener("resize", applyFontSize);
 </script>
 </body>
 </html>
