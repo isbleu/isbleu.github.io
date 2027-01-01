@@ -1185,6 +1185,11 @@ function loadState() {
         focusRed: !!p.focusRed,
         bigFont: !!p.bigFont,
         quizBest: p.quizBest || 0,
+        shortDrafts: p.shortDrafts && typeof p.shortDrafts === "object" ? p.shortDrafts : {},
+        shortGrades: p.shortGrades && typeof p.shortGrades === "object" ? p.shortGrades : {},
+        fillInputs: p.fillInputs && typeof p.fillInputs === "object" ? p.fillInputs : {},
+        fillGraded: p.fillGraded && typeof p.fillGraded === "object" ? p.fillGraded : {},
+        wbDrafts: p.wbDrafts && typeof p.wbDrafts === "object" ? p.wbDrafts : {},
       };
       if (p.examTarget === OLD_PLACEHOLDER_EXAM_TARGET) {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(loaded)); } catch (e) {}
@@ -1203,6 +1208,11 @@ function loadState() {
     focusRed: false,
     bigFont: false,
     quizBest: 0,
+    shortDrafts: {},
+    shortGrades: {},
+    fillInputs: {},
+    fillGraded: {},
+    wbDrafts: {},
   };
 }
 
@@ -1213,13 +1223,13 @@ let activeTab = "dash";
 let dashBlock = "all";
 let dashCh = "all";
 
-// Fill state
+// Fill state (bound to persistent state)
 let fillMode = "type"; // type | mask
 let fillScope = "primary"; // primary | all
 let fillCh = "all";
 let fillSubset = null; // null = all filtered, or array of ids for mock 5
-let fillInputs = {}; // { qid: { blankIdx: val } }
-let fillGraded = {}; // { qid: gradeResult }
+let fillInputs = state.fillInputs; // { qid: { blankIdx: val } }
+let fillGraded = state.fillGraded; // { qid: gradeResult }
 let fillHintsOpen = {}; // { qid: bool }
 let fillRevealed = {}; // { qid: bool } (mask mode)
 
@@ -1230,7 +1240,6 @@ let shortIdx = 0;
 let cardHintStage = 0;
 let clozeLevel = 1;
 let clozeMode = "red";
-let lastShortGrade = null;
 
 // Essay state
 let essayCat = "all";
@@ -1576,6 +1585,7 @@ function renderFillTab() {
       const qid = inp.dataset.fq, idx = Number(inp.dataset.fi);
       if (!fillInputs[qid]) fillInputs[qid] = {};
       fillInputs[qid][idx] = inp.value;
+      saveState();
     });
     inp.addEventListener("keydown", e => {
       if (e.key === "Enter") {
@@ -1654,12 +1664,12 @@ document.getElementById("fillModePills").addEventListener("click", e => {
   const p = e.target.closest(".pill"); if (!p) return;
   fillMode = p.dataset.fmode; fillHintsOpen = {}; fillRevealed = {}; renderFillTab();
 });
-document.getElementById("fillScopePrimary").addEventListener("click", () => { fillScope = "primary"; fillGraded = {}; fillHintsOpen = {}; fillRevealed = {}; renderFillTab(); });
-document.getElementById("fillScopeAll").addEventListener("click", () => { fillScope = "all"; fillGraded = {}; fillHintsOpen = {}; fillRevealed = {}; renderFillTab(); });
+document.getElementById("fillScopePrimary").addEventListener("click", () => { fillScope = "primary"; fillGraded = {}; state.fillGraded = fillGraded; fillHintsOpen = {}; fillRevealed = {}; saveState(); renderFillTab(); });
+document.getElementById("fillScopeAll").addEventListener("click", () => { fillScope = "all"; fillGraded = {}; state.fillGraded = fillGraded; fillHintsOpen = {}; fillRevealed = {}; saveState(); renderFillTab(); });
 document.getElementById("fillChFilter").addEventListener("change", e => { fillCh = e.target.value; fillSubset = null; renderFillTab(); });
 document.getElementById("fillMock5Btn").addEventListener("click", () => {
   fillSubset = shuffleArr(FILL_QUESTIONS.map(q => q.id)).slice(0, 5);
-  fillMode = "type"; fillGraded = {}; fillHintsOpen = {}; fillRevealed = {}; renderFillTab();
+  fillMode = "type"; fillGraded = {}; state.fillGraded = fillGraded; fillHintsOpen = {}; fillRevealed = {}; saveState(); renderFillTab();
   showToast("已抽 5 道填空题模拟考");
 });
 document.getElementById("fillShowAllBtn").addEventListener("click", () => { fillSubset = null; fillCh = "all"; document.getElementById("fillChFilter").value = "all"; renderFillTab(); });
@@ -1673,7 +1683,12 @@ document.getElementById("fillGradeAllBtn").addEventListener("click", () => {
   });
   saveState(); renderFillTab(); showToast("全部填空题判分完成！");
 });
-document.getElementById("fillResetViewBtn").addEventListener("click", () => { fillInputs = {}; fillGraded = {}; fillHintsOpen = {}; fillRevealed = {}; renderFillTab(); });
+document.getElementById("fillResetViewBtn").addEventListener("click", () => {
+  fillInputs = {}; fillGraded = {};
+  state.fillInputs = fillInputs; state.fillGraded = fillGraded;
+  fillHintsOpen = {}; fillRevealed = {};
+  saveState(); renderFillTab();
+});
 
 // ===================== TAB 3: SHORT ANSWER (33) =====================
 function renderImagesHtml(imgs) {
@@ -1826,48 +1841,71 @@ function renderShortTab() {
     stage.querySelector("#clNext").addEventListener("click", () => { shortIdx = (shortIdx + 1) % shortQueue.length; renderShortTab(); });
     stage.querySelector("#clGood").addEventListener("click", () => rateShortAndAdvance(q.id, 3));
   } else {
+    const savedDraft = state.shortDrafts[q.id] || "";
+    const hasSavedGrade = !!state.shortGrades[q.id];
     stage.innerHTML = `<div class="card">
-      <div class="fc-meta"><span class="badge b-short">${q.id}</span><span class="badge b-a">${esc(q.chName)}</span><span class="badge b-lv-${p.level}">L${p.level}</span><span class="muted">历史最佳：${p.bestScore===null?"未作答":p.bestScore+"%"}</span></div>
+      <div class="fc-meta"><span class="badge b-short">${q.id}</span><span class="badge b-a">${esc(q.chName)}</span><span class="badge b-lv-${p.level}">L${p.level}</span><span class="muted" id="writeBestLabel">历史最佳：${p.bestScore===null?"未作答":p.bestScore+"%"}</span></div>
       <div class="fc-question">${esc(q.title)}</div>
       <div style="margin-bottom:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
         <button class="btn btn-sm" id="wHintBtn">💡 偷看口诀</button>
         <span id="wMnem" style="display:none;color:var(--accent);font-weight:700;">${esc(getMnem(q))}</span>
       </div>
-      <textarea class="write-area" id="wInput" placeholder="不看答案，把要点默写在这里（按关键词和同义词组自动比对判分）..."></textarea>
+      <textarea class="write-area" id="wInput" placeholder="不看答案，把要点默写在这里（自动保存草稿，切题/刷新不丢失）...">${esc(savedDraft)}</textarea>
       <div class="fc-controls">
         <button class="btn btn-primary btn-lg" id="wGradeBtn">✅ 提交并自动判分</button>
+        <button class="btn" id="wClearBtn">清空</button>
         <button class="btn" id="wShowRef">查看标准答案</button>
         <button class="btn btn-sm" id="wPrev" style="margin-left:auto;">← 上一题</button>
         <button class="btn btn-sm" id="wNext">下一题 →</button>
       </div>
       <div id="wGradeOut"></div>
-      <div id="wRefBox" style="display:none;" class="answer-box">
+      <div id="wRefBox" style="display:${hasSavedGrade?"block":"none"};" class="answer-box">
         <strong style="color:var(--primary);">标准参考答案：</strong>
         <ul class="ans-list">${q.points.map(pt => `<li>${renderRichPoint(pt)}</li>`).join("")}</ul>
         ${q.tableHtml || ""}${renderImagesHtml(q.images)}
       </div>
     </div>`;
+    const wInput = stage.querySelector("#wInput");
+    wInput.addEventListener("input", () => {
+      state.shortDrafts[q.id] = wInput.value;
+      saveState();
+    });
     stage.querySelector("#wHintBtn").addEventListener("click", () => {
       const m = stage.querySelector("#wMnem"); m.style.display = m.style.display === "none" ? "inline" : "none";
+    });
+    stage.querySelector("#wClearBtn").addEventListener("click", () => {
+      wInput.value = "";
+      delete state.shortDrafts[q.id];
+      delete state.shortGrades[q.id];
+      saveState();
+      const out = stage.querySelector("#wGradeOut");
+      if (out) out.innerHTML = "";
+      stage.querySelector("#wRefBox").style.display = "none";
+      showToast("已清空本题草稿与判分");
     });
     stage.querySelector("#wShowRef").addEventListener("click", () => {
       const r = stage.querySelector("#wRefBox"); r.style.display = r.style.display === "none" ? "block" : "none";
     });
-    stage.querySelector("#wPrev").addEventListener("click", () => { shortIdx = (shortIdx - 1 + shortQueue.length) % shortQueue.length; lastShortGrade = null; renderShortTab(); });
-    stage.querySelector("#wNext").addEventListener("click", () => { shortIdx = (shortIdx + 1) % shortQueue.length; lastShortGrade = null; renderShortTab(); });
+    stage.querySelector("#wPrev").addEventListener("click", () => { shortIdx = (shortIdx - 1 + shortQueue.length) % shortQueue.length; renderShortTab(); });
+    stage.querySelector("#wNext").addEventListener("click", () => { shortIdx = (shortIdx + 1) % shortQueue.length; renderShortTab(); });
     stage.querySelector("#wGradeBtn").addEventListener("click", () => {
-      lastShortGrade = gradeShortAnswer(q, stage.querySelector("#wInput").value);
+      state.shortDrafts[q.id] = wInput.value;
+      state.shortGrades[q.id] = gradeShortAnswer(q, wInput.value);
+      saveState();
       renderShortGradeOut(q);
       stage.querySelector("#wRefBox").style.display = "block";
     });
+    if (hasSavedGrade) renderShortGradeOut(q);
   }
 }
 
 function renderShortGradeOut(q) {
-  if (!lastShortGrade) return;
-  const g = lastShortGrade;
+  const g = state.shortGrades[q.id];
+  if (!g) return;
   const p = state.progress[q.id];
   if (p.bestScore === null || g.score > p.bestScore) { p.bestScore = g.score; saveState(); }
+  const bestEl = document.getElementById("writeBestLabel");
+  if (bestEl) bestEl.textContent = "历史最佳：" + (p.bestScore === null ? "未作答" : p.bestScore + "%");
   const syncRating = g.score >= 90 ? 4 : g.score >= 75 ? 3 : g.score >= 45 ? 2 : 1;
   const out = document.getElementById("wGradeOut");
   if (!out) return;
@@ -1879,10 +1917,12 @@ function renderShortGradeOut(q) {
     <span class="rubric-tag">${r.hit?"✓ 命中":"✗ 遗漏"}</span><span style="flex:1">${esc(r.label)}</span><span class="muted">${r.weight}分</span>
   </div>`).join("")}</div>`;
   out.querySelectorAll("[data-ri]").forEach(el => el.addEventListener("click", () => {
-    const it = lastShortGrade.results[Number(el.dataset.ri)];
+    const cur = state.shortGrades[q.id];
+    const it = cur.results[Number(el.dataset.ri)];
     it.hit = !it.hit;
-    lastShortGrade.earnedWeight = lastShortGrade.results.reduce((s, r) => s + (r.hit ? r.weight : 0), 0);
-    lastShortGrade.score = Math.round((lastShortGrade.earnedWeight / lastShortGrade.totalWeight) * 100);
+    cur.earnedWeight = cur.results.reduce((s, r) => s + (r.hit ? r.weight : 0), 0);
+    cur.score = Math.round((cur.earnedWeight / cur.totalWeight) * 100);
+    saveState();
     renderShortGradeOut(q);
   }));
   out.querySelector("#syncShortSrs").addEventListener("click", () => {
@@ -1898,7 +1938,7 @@ function rateShortAndAdvance(qid, rating) {
   showToast(`${qid} · ${["","忘了→L0","模糊→巩固","记住→+1级","秒杀→+2级"][rating]}`);
   if (rating === 1 && shortQueue.length > 1) shortQueue.splice(Math.min(shortQueue.length, shortIdx + 3), 0, qid);
   shortIdx = (shortIdx + 1) % shortQueue.length;
-  cardHintStage = 0; lastShortGrade = null;
+  cardHintStage = 0;
   renderShortTab();
 }
 
@@ -1910,11 +1950,11 @@ document.getElementById("shortSelect").addEventListener("change", e => {
   const id = e.target.value;
   if (!shortQueue.includes(id)) shortQueue = SHORT_QUESTIONS.map(q => q.id);
   shortIdx = Math.max(0, shortQueue.indexOf(id));
-  cardHintStage = 0; lastShortGrade = null; renderShortTab();
+  cardHintStage = 0; renderShortTab();
 });
 document.getElementById("shortMock4Btn").addEventListener("click", () => {
   shortQueue = shuffleArr(SHORT_QUESTIONS.map(q => q.id)).slice(0, 4);
-  shortIdx = 0; cardHintStage = 0; lastShortGrade = null; renderShortTab();
+  shortIdx = 0; cardHintStage = 0; renderShortTab();
   showToast("已抽 4 道简答题模拟考（60分）");
 });
 document.getElementById("shortShuffleBtn").addEventListener("click", () => {
@@ -1935,12 +1975,32 @@ document.addEventListener("keydown", e => {
 // ===================== TAB 4: ESSAY + LIVE WHITE-BOX VERIFIER + CANVAS =====================
 function loadWbPreset(preset) {
   if (!preset) return;
+  const saved = state.wbDrafts && state.wbDrafts[essayQid];
+  if (saved && saved.programId === preset.programId && Array.isArray(saved.rows) && saved.rows.length) {
+    wbState = {
+      programId: saved.programId,
+      criterion: saved.criterion || preset.criterion,
+      strictTextbook: saved.strictTextbook !== undefined ? saved.strictTextbook : true,
+      rows: saved.rows.map(r => Object.assign({}, r)),
+    };
+    return;
+  }
   wbState = {
     programId: preset.programId,
     criterion: preset.criterion,
     strictTextbook: preset.strictTextbook !== undefined ? preset.strictTextbook : true,
     rows: preset.rows.map(r => Object.assign({}, r)),
   };
+}
+function saveWbDraft() {
+  if (!state.wbDrafts) state.wbDrafts = {};
+  state.wbDrafts[essayQid] = {
+    programId: wbState.programId,
+    criterion: wbState.criterion,
+    strictTextbook: wbState.strictTextbook,
+    rows: wbState.rows.map(r => Object.assign({}, r)),
+  };
+  saveState();
 }
 
 function getWbPresetCases(programId, type) {
@@ -2154,23 +2214,23 @@ function renderWbPanel() {
     </div>
   `;
 
-  panel.querySelector("#wbCritSel").addEventListener("change", e => { wbState.criterion = e.target.value; renderWbPanel(); });
-  panel.querySelector("#wbStrictChk").addEventListener("change", e => { wbState.strictTextbook = e.target.checked; renderWbPanel(); });
+  panel.querySelector("#wbCritSel").addEventListener("change", e => { wbState.criterion = e.target.value; saveWbDraft(); renderWbPanel(); });
+  panel.querySelector("#wbStrictChk").addEventListener("change", e => { wbState.strictTextbook = e.target.checked; saveWbDraft(); renderWbPanel(); });
   panel.querySelectorAll("[data-wbi]").forEach(inp => inp.addEventListener("change", () => {
     const i = Number(inp.dataset.wbi), k = inp.dataset.wbk;
     wbState.rows[i][k] = k.startsWith("exp") ? inp.value : inp.value;
-    renderWbPanel();
+    saveWbDraft(); renderWbPanel();
   }));
   panel.querySelectorAll("[data-wbdel]").forEach(btn => btn.addEventListener("click", () => {
-    wbState.rows.splice(Number(btn.dataset.wbdel), 1); renderWbPanel();
+    wbState.rows.splice(Number(btn.dataset.wbdel), 1); saveWbDraft(); renderWbPanel();
   }));
   panel.querySelector("#wbAddRow").addEventListener("click", () => {
     wbState.rows.push(isF ? { A: 1, B: 1, X: 1, expX: "" } : { A: 0, B: 0, C: 0, D: 0, expX: "", expY: "" });
-    renderWbPanel();
+    saveWbDraft(); renderWbPanel();
   });
   panel.querySelector("#wbLoadRef").addEventListener("click", () => {
     const cases = getWbPresetCases(wbState.programId, wbState.criterion);
-    if (cases.length) { wbState.rows = cases; renderWbPanel(); showToast("已载入参考最简用例"); }
+    if (cases.length) { wbState.rows = cases; saveWbDraft(); renderWbPanel(); showToast("已载入参考最简用例"); }
   });
   const trapBtn = panel.querySelector("#wbLoadTrap");
   if (trapBtn) trapBtn.addEventListener("click", () => {
@@ -2179,7 +2239,7 @@ function renderWbPanel() {
     else if (wbState.criterion === "condition_combo") wbState.rows = getWbPresetCases("fig54", "condition_combo");
     else if (wbState.criterion === "path") wbState.rows = getWbPresetCases("fig54", "path");
     else wbState.rows = getWbPresetCases("fig54", "statement");
-    renderWbPanel(); showToast("已载入反例，请观察底部全标准体检红叉！");
+    saveWbDraft(); renderWbPanel(); showToast("已载入反例，请观察底部全标准体检红叉！");
   });
 }
 
@@ -2349,6 +2409,11 @@ document.getElementById("importFile").addEventListener("change", e => {
         state.totalReviews = d.totalReviews || 0;
         state.quizBest = d.quizBest || 0;
         if (d.examTarget) state.examTarget = d.examTarget;
+        if (d.shortDrafts && typeof d.shortDrafts === "object") state.shortDrafts = d.shortDrafts;
+        if (d.shortGrades && typeof d.shortGrades === "object") state.shortGrades = d.shortGrades;
+        if (d.fillInputs && typeof d.fillInputs === "object") { state.fillInputs = d.fillInputs; fillInputs = state.fillInputs; }
+        if (d.fillGraded && typeof d.fillGraded === "object") { state.fillGraded = d.fillGraded; fillGraded = state.fillGraded; }
+        if (d.wbDrafts && typeof d.wbDrafts === "object") state.wbDrafts = d.wbDrafts;
         saveState(); renderDashboard(); showToast("进度导入成功！");
       } else showToast("JSON 格式不正确");
     } catch (err) { showToast("导入失败：文件无效"); }
@@ -2356,8 +2421,10 @@ document.getElementById("importFile").addEventListener("change", e => {
   r.readAsText(file); e.target.value = "";
 });
 document.getElementById("resetBtn").addEventListener("click", () => {
-  if (!confirm("确定重置软工全部学习进度、默写得分与自定义口诀吗？此操作不可撤销。")) return;
+  if (!confirm("确定重置软工全部学习进度、默写草稿、判分记录与自定义口诀吗？此操作不可撤销。")) return;
   state.progress = createDefaultProgress(); state.customMnemonics = {}; state.totalReviews = 0; state.quizBest = 0;
+  state.shortDrafts = {}; state.shortGrades = {}; state.fillInputs = {}; state.fillGraded = {}; state.wbDrafts = {};
+  fillInputs = state.fillInputs; fillGraded = state.fillGraded;
   saveState(); renderDashboard(); showToast("已重置全部进度");
 });
 
