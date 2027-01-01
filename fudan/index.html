@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>fudan计算机第四学期记忆工具</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --text: #182230;
+    --text-muted: #526074;
+    --border: #dde3ee;
+    --primary: #2f55d4;
+    --primary-hover: #2343b0;
+    --primary-soft: #eaf0ff;
+    --accent: #0e7c66;
+    --accent-soft: #e6f6f2;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
+    --danger: #b91c1c;
+    --danger-soft: #fee2e2;
+    --violet: #6d28d9;
+    --violet-soft: #f3e8ff;
+    --shadow: 0 6px 22px rgba(24, 34, 48, 0.06);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --font: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  body.dark {
+    --bg: #0f1520;
+    --surface: #182030;
+    --surface-alt: #1f2a3e;
+    --text: #e6edf7;
+    --text-muted: #9aaac2;
+    --border: #2c3a52;
+    --primary: #6384ff;
+    --primary-hover: #7c98ff;
+    --primary-soft: rgba(99, 132, 255, 0.16);
+    --accent: #34d399;
+    --accent-soft: rgba(52, 211, 153, 0.14);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --violet: #c4b5fd;
+    --violet-soft: rgba(196, 181, 253, 0.16);
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .app-header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(24, 34, 48, 0.04);
+  }
+  .header-inner {
+    max-width: 1120px; margin: 0 auto;
+    padding: 12px 18px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand-logo {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--primary), #5b3fd6);
+    color: #fff; font-weight: 800; font-size: 14px;
+    display: grid; place-items: center; flex-shrink: 0;
+    letter-spacing: 0.5px;
+  }
+  .brand-title { font-weight: 800; font-size: 16.5px; line-height: 1.25; }
+  .brand-sub { font-size: 11.5px; color: var(--text-muted); }
+
+  .icon-btn {
+    border: 1px solid var(--border); background: var(--surface-alt);
+    color: var(--text); border-radius: 9px;
+    padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    font-family: inherit; transition: all .15s;
+  }
+  .icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+  .container {
+    width: 100%; max-width: 1120px; margin: 28px auto 40px; padding: 0 18px;
+    flex: 1;
+  }
+
+  .hero-banner {
+    background: linear-gradient(135deg, var(--primary-soft), var(--violet-soft));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 22px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; flex-wrap: wrap;
+  }
+  .hero-title { margin: 0; font-size: 20px; font-weight: 800; color: var(--text); }
+  .hero-desc { margin: 4px 0 0; font-size: 13.5px; color: var(--text-muted); }
+  .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .stat-pill {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 999px; padding: 6px 13px;
+    font-size: 12px; font-weight: 700; color: var(--text);
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  @media (max-width: 900px) {
+    .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 620px) {
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+
+  .course-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px 20px 18px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    gap: 14px;
+    text-decoration: none;
+    color: var(--text);
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .course-card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  }
+  .course-card.oo::before { background: linear-gradient(90deg, #2f55d4, #5b3fd6); }
+  .course-card.net::before { background: linear-gradient(90deg, #0e7c66, #2f55d4); }
+  .course-card.se::before { background: var(--border); }
+
+  .course-card:not(.disabled):hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+    box-shadow: 0 12px 28px rgba(47, 85, 212, 0.14);
+  }
+  .course-card.disabled {
+    cursor: pointer;
+    opacity: 0.78;
+    background: var(--surface-alt);
+    border-style: dashed;
+  }
+  .course-card.disabled:hover {
+    border-color: var(--warn);
+    opacity: 0.9;
+  }
+
+  .card-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .course-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 13px; color: #fff; flex-shrink: 0;
+  }
+  .oo .course-icon { background: linear-gradient(135deg, #2f55d4, #5b3fd6); }
+  .net .course-icon { background: linear-gradient(135deg, #0e7c66, #14b8a6); }
+  .se .course-icon { background: #94a3b8; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 9px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; white-space: nowrap;
+  }
+  .b-ready { background: var(--accent-soft); color: var(--accent); }
+  .b-todo { background: var(--warn-soft); color: var(--warn); }
+  .b-due { background: var(--danger-soft); color: var(--danger); }
+
+  .course-title {
+    margin: 0; font-size: 17px; font-weight: 800; line-height: 1.35;
+  }
+  .course-sub {
+    margin: 4px 0 0; font-size: 12.5px; color: var(--text-muted);
+  }
+  .tag-row {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px;
+  }
+  .mini-tag {
+    font-size: 11.5px; font-weight: 600;
+    padding: 2px 8px; border-radius: 6px;
+    background: var(--surface-alt); border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  .progress-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+  .prog-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    margin-bottom: 6px;
+  }
+  .prog-track {
+    height: 7px; background: var(--border); border-radius: 99px; overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%; border-radius: 99px; transition: width .3s ease;
+  }
+  .oo .prog-fill { background: linear-gradient(90deg, #2f55d4, #5b3fd6); }
+  .net .prog-fill { background: linear-gradient(90deg, #0e7c66, #14b8a6); }
+  .prog-foot {
+    margin-top: 6px; display: flex; justify-content: space-between;
+    font-size: 11px; color: var(--text-muted);
+  }
+
+  .cta-btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 10px 14px; border-radius: var(--radius-sm);
+    font-size: 13.5px; font-weight: 700;
+    transition: opacity .15s;
+  }
+  .oo .cta-btn { background: #2f55d4; color: #fff; }
+  .net .cta-btn { background: #0e7c66; color: #fff; }
+  .se .cta-btn { background: var(--border); color: var(--text-muted); }
+  body.dark .oo .cta-btn { background: #4c6ef5; }
+  body.dark .net .cta-btn { background: #059669; }
+  .course-card:not(.disabled):hover .cta-btn { opacity: 0.92; }
+
+  .tips-card {
+    margin-top: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px 18px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .tips-card strong { color: var(--text); }
+
+  .footer-bar {
+    max-width: 1120px; width: 100%; margin: 0 auto;
+    padding: 0 18px 26px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap;
+    font-size: 12px; color: var(--text-muted);
+  }
+
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: #182230; color: #fff; padding: 10px 20px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; z-index: 200;
+    opacity: 0; pointer-events: none; transition: opacity .2s ease;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-logo">FD</div>
+      <div>
+        <div class="brand-title">fudan计算机第四学期记忆工具</div>
+        <div class="brand-sub">复旦大学计算机第四学期 · 考前简答题速记导航入口 · 压缩间隔重复 + 红字高亮</div>
+      </div>
+    </div>
+    <button class="icon-btn" id="themeBtn" title="切换暗色护眼模式">🌙 夜间</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero-banner">
+    <div>
+      <h1 class="hero-title">fudan计算机第四学期记忆工具</h1>
+      <p class="hero-desc">选择科目直接进入对应的考前速记强化工具（主动回忆闪卡 / 红字渐进挖空 / 费曼默写判分 / 一页小抄）</p>
+    </div>
+    <div class="hero-pills">
+      <span class="stat-pill">已上线：2 / 3 科</span>
+      <span class="stat-pill" id="totalMasteredPill">总掌握：0 / 36 题</span>
+    </div>
+  </section>
+
+  <section class="cards-grid">
+    <!-- Card 1: OO -->
+    <a class="course-card oo" href="./oo.html" id="cardOO">
+      <div>
+        <div class="card-top">
+          <div class="course-icon">OO</div>
+          <span class="badge b-due" id="cdOO">计算倒计时...</span>
+        </div>
+        <h2 class="course-title" style="margin-top:12px;">面向对象系统分析与设计（OO）</h2>
+        <p class="course-sub">OO核心与UML总览 · 用例建模 · 类图四大关系 · 动态行为建模</p>
+        <div class="tag-row">
+          <span class="mini-tag">去重 16 题</span>
+          <span class="mini-tag">4 图 Canvas 手绘</span>
+          <span class="mini-tag">红字聚焦</span>
+        </div>
+      </div>
+      <div>
+        <div class="progress-box" id="progOO">
+          <div class="prog-row">
+            <strong>本机掌握进度（L4–L5）</strong>
+            <span id="ooMasteredText">0 / 16</span>
+          </div>
+          <div class="prog-track"><div class="prog-fill" id="ooProgFill" style="width:0%"></div></div>
+          <div class="prog-foot">
+            <span id="ooReviewsText">累计复习 0 次</span>
+            <span>考试：1月3日 08:30</span>
+          </div>
+        </div>
+        <div class="cta-btn" style="margin-top:12px;">进入 OO 速记工具 →</div>
+      </div>
+    </a>
+
+    <!-- Card 2: Network -->
+    <a class="course-card net" href="./net.html" id="cardNET">
+      <div>
+        <div class="card-top">
+          <div class="course-icon">NET</div>
+          <span class="badge b-due" id="cdNET">计算倒计时...</span>
+        </div>
+        <h2 class="course-title" style="margin-top:12px;">计算机网络与通信（网络）</h2>
+        <p class="course-sub">基础与拓扑 · 交换与路由 · 设备与VLAN · Internet · 安全与病毒</p>
+        <div class="tag-row">
+          <span class="mini-tag">20 题无重复</span>
+          <span class="mini-tag">4 组原理图解</span>
+          <span class="mini-tag">16 题闪电战</span>
+        </div>
+      </div>
+      <div>
+        <div class="progress-box" id="progNET">
+          <div class="prog-row">
+            <strong>本机掌握进度（L4–L5）</strong>
+            <span id="netMasteredText">0 / 20</span>
+          </div>
+          <div class="prog-track"><div class="prog-fill" id="netProgFill" style="width:0%"></div></div>
+          <div class="prog-foot">
+            <span id="netReviewsText">累计复习 0 次</span>
+            <span>考试：1月3日 10:30</span>
+          </div>
+        </div>
+        <div class="cta-btn" style="margin-top:12px;">进入计网速记工具 →</div>
+      </div>
+    </a>
+
+    <!-- Card 3: Software Engineering (Coming Soon) -->
+    <div class="course-card se disabled" id="cardSE" role="button" tabindex="0" aria-disabled="true">
+      <div>
+        <div class="card-top">
+          <div class="course-icon">SE</div>
+          <span class="badge b-todo">🚧 尚未制作</span>
+        </div>
+        <h2 class="course-title" style="margin-top:12px;">软件工程（软工）</h2>
+        <p class="course-sub">软工简答题记忆工具尚未制作，后续完成题库整理后接入此入口。</p>
+        <div class="tag-row">
+          <span class="mini-tag">待接入</span>
+          <span class="mini-tag">敬请期待</span>
+        </div>
+      </div>
+      <div>
+        <div class="progress-box">
+          <div class="prog-row">
+            <strong>制作状态</strong>
+            <span style="color:var(--warn);font-weight:700;">未开始</span>
+          </div>
+          <div class="prog-track"><div class="prog-fill" style="width:0%"></div></div>
+          <div class="prog-foot">
+            <span>暂无本地学习记录</span>
+            <span>待定</span>
+          </div>
+        </div>
+        <div class="cta-btn" style="margin-top:12px;">软工工具尚未制作</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tips-card">
+    <div><strong>💾 进度自动同步：</strong>与各科工具同源部署，学习进度自动保存在当前浏览器 <code>localStorage</code> 中。</div>
+    <div><strong>📱 多端便携：</strong>自适应手机与电脑屏幕，每个工具右上角均有 <code>🏠 导航</code> 可随时返回本页切换科目。</div>
+    <div><strong>🎯 备考建议：</strong>跨设备复习前可使用各工具底部的「导出进度 JSON / 导入进度」迁移记录。</div>
+  </section>
+</main>
+
+<footer class="footer-bar">
+  <div>fudan计算机第四学期记忆工具 · 纯离线静态导航页</div>
+  <div>GitHub Pages：<code>/fudan/</code></div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const THEME_KEY = "fudan_portal_dark";
+const OO_KEY = "oo_sa_study_v1";
+const NET_KEY = "net_sa_study_v1";
+const OO_EXAM = "2027-01-03T08:30:00+08:00";
+const NET_EXAM = "2027-01-03T10:30:00+08:00";
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => t.classList.remove("show"), 2000);
+}
+
+function getInitialDark() {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved !== null) return saved === "1";
+    const oo = JSON.parse(localStorage.getItem(OO_KEY) || "null");
+    if (oo && typeof oo.darkMode === "boolean") return oo.darkMode;
+    const net = JSON.parse(localStorage.getItem(NET_KEY) || "null");
+    if (net && typeof net.darkMode === "boolean") return net.darkMode;
+  } catch (e) {}
+  return false;
+}
+
+let darkMode = getInitialDark();
+function applyTheme() {
+  document.body.classList.toggle("dark", darkMode);
+  document.getElementById("themeBtn").textContent = darkMode ? "☀ 日间" : "🌙 夜间";
+}
+document.getElementById("themeBtn").addEventListener("click", () => {
+  darkMode = !darkMode;
+  try { localStorage.setItem(THEME_KEY, darkMode ? "1" : "0"); } catch (e) {}
+  applyTheme();
+});
+
+function formatCountdown(targetIso) {
+  const diff = new Date(targetIso).getTime() - Date.now();
+  if (isNaN(diff) || diff <= 0) return "考试进行中 / 已过时间";
+  const hrs = Math.floor(diff / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  return `距考试 ${hrs}h ${String(mins).padStart(2, "0")}m`;
+}
+
+function updateCountdowns() {
+  let ooTarget = OO_EXAM;
+  let netTarget = NET_EXAM;
+  try {
+    const oo = JSON.parse(localStorage.getItem(OO_KEY) || "null");
+    if (oo && oo.examTarget) ooTarget = oo.examTarget;
+    const net = JSON.parse(localStorage.getItem(NET_KEY) || "null");
+    if (net && net.examTarget) netTarget = net.examTarget;
+  } catch (e) {}
+  document.getElementById("cdOO").textContent = formatCountdown(ooTarget);
+  document.getElementById("cdNET").textContent = formatCountdown(netTarget);
+}
+
+function readProgress(key, total) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return { mastered: 0, reviews: 0 };
+    const data = JSON.parse(raw);
+    const prog = data && data.progress ? data.progress : {};
+    const mastered = Object.values(prog).filter(p => p && (p.level || 0) >= 4).length;
+    return {
+      mastered: Math.min(total, mastered),
+      reviews: (data && data.totalReviews) || 0
+    };
+  } catch (e) {
+    return { mastered: 0, reviews: 0 };
+  }
+}
+
+function renderProgress() {
+  const oo = readProgress(OO_KEY, 16);
+  const net = readProgress(NET_KEY, 20);
+  document.getElementById("ooMasteredText").textContent = `${oo.mastered} / 16`;
+  document.getElementById("ooProgFill").style.width = `${Math.round((oo.mastered / 16) * 100)}%`;
+  document.getElementById("ooReviewsText").textContent = `累计复习 ${oo.reviews} 次`;
+
+  document.getElementById("netMasteredText").textContent = `${net.mastered} / 20`;
+  document.getElementById("netProgFill").style.width = `${Math.round((net.mastered / 20) * 100)}%`;
+  document.getElementById("netReviewsText").textContent = `累计复习 ${net.reviews} 次`;
+
+  document.getElementById("totalMasteredPill").textContent = `总掌握：${oo.mastered + net.mastered} / 36 题`;
+}
+
+const seCard = document.getElementById("cardSE");
+seCard.addEventListener("click", () => showToast("软工简答题记忆工具尚未制作，敬请期待！"));
+seCard.addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    showToast("软工简答题记忆工具尚未制作，敬请期待！");
+  }
+});
+
+applyTheme();
+updateCountdowns();
+renderProgress();
+setInterval(updateCountdowns, 30000);
+window.addEventListener("storage", () => { updateCountdowns(); renderProgress(); });
+</script>
+</body>
+</html>

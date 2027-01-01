@@ -1,0 +1,2427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>面向对象简答题（去重16题）考前速记强化工具</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --text: #182230;
+    --text-muted: #526074;
+    --border: #dde3ee;
+    --primary: #2f55d4;
+    --primary-hover: #2343b0;
+    --primary-soft: #eaf0ff;
+    --accent: #0e7c66;
+    --accent-soft: #e6f6f2;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
+    --danger: #b91c1c;
+    --danger-soft: #fee2e2;
+    --violet: #6d28d9;
+    --violet-soft: #f3e8ff;
+    --shadow: 0 4px 18px rgba(24, 34, 48, 0.06);
+    --radius: 14px;
+    --radius-sm: 9px;
+    --font: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  body.dark {
+    --bg: #0f1520;
+    --surface: #182030;
+    --surface-alt: #1f2a3e;
+    --text: #e6edf7;
+    --text-muted: #9aaac2;
+    --border: #2c3a52;
+    --primary: #6384ff;
+    --primary-hover: #7c98ff;
+    --primary-soft: rgba(99, 132, 255, 0.16);
+    --accent: #34d399;
+    --accent-soft: rgba(52, 211, 153, 0.14);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --violet: #c4b5fd;
+    --violet-soft: rgba(196, 181, 253, 0.16);
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  .app-header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(24, 34, 48, 0.04);
+  }
+  .header-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .brand-logo {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--primary), #5b3fd6);
+    color: #fff; font-weight: 800; font-size: 14px;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .brand-title { font-weight: 700; font-size: 15px; line-height: 1.2; }
+  .brand-sub { font-size: 11px; color: var(--text-muted); }
+
+  .header-right {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .countdown-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--danger-soft); color: var(--danger);
+    border: 1px solid transparent;
+    padding: 5px 11px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: transform .15s, border-color .15s;
+  }
+  .countdown-pill:hover { border-color: var(--danger); transform: translateY(-1px); }
+  .icon-btn {
+    border: 1px solid var(--border); background: var(--surface-alt);
+    color: var(--text); border-radius: 8px;
+    padding: 5px 10px; font-size: 12px; cursor: pointer;
+    font-family: inherit; transition: all .15s;
+  }
+  .icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+  /* Tabs */
+  .tabs-bar {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 16px;
+    display: flex; gap: 4px; overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs-bar::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    border: none; background: transparent; color: var(--text-muted);
+    padding: 10px 14px; font-size: 13px; font-weight: 600;
+    cursor: pointer; white-space: nowrap; font-family: inherit;
+    border-bottom: 3px solid transparent; transition: all .15s;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+  /* Main Container */
+  .container {
+    max-width: 1200px; margin: 18px auto 48px; padding: 0 16px;
+  }
+  .tab-panel { display: none; animation: fadeIn .18s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  /* Cards & Buttons */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px 20px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 8px 14px; border-radius: var(--radius-sm);
+    font-size: 13px; font-weight: 600; font-family: inherit;
+    cursor: pointer; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text);
+    transition: all .15s;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-hover); color: #fff; }
+  .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-accent:hover:not(:disabled) { opacity: 0.9; color: #fff; }
+  .btn-warn { background: var(--warn-soft); border-color: transparent; color: var(--warn); }
+  .btn-danger { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
+  .btn-lg { padding: 11px 18px; font-size: 14px; }
+
+  /* Badges */
+  .badge {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 2px 7px; border-radius: 6px;
+    font-size: 11px; font-weight: 700; white-space: nowrap;
+  }
+  .b-sss { background: #fee2e2; color: #b91c1c; }
+  .b-ss { background: #ffedd5; color: #c2410c; }
+  .b-s { background: #fef3c7; color: #92400e; }
+  .b-a { background: var(--surface-alt); color: var(--text-muted); border: 1px solid var(--border); }
+  .b-draw { background: var(--violet-soft); color: var(--violet); }
+  .b-due { background: var(--danger-soft); color: var(--danger); }
+  .b-lv-0 { background: #fee2e2; color: #b91c1c; }
+  .b-lv-1 { background: #ffedd5; color: #c2410c; }
+  .b-lv-2 { background: #fef3c7; color: #92400e; }
+  .b-lv-3 { background: #e0f2fe; color: #0369a1; }
+  .b-lv-4 { background: #dcfce7; color: #166534; }
+  .b-lv-5 { background: #d1fae5; color: #065f46; }
+  body.dark .b-sss, body.dark .b-lv-0 { background: rgba(248,113,113,.2); color: #fca5a5; }
+  body.dark .b-ss, body.dark .b-lv-1 { background: rgba(251,146,60,.2); color: #fdba74; }
+  body.dark .b-s, body.dark .b-lv-2 { background: rgba(251,191,36,.2); color: #fde68a; }
+  body.dark .b-lv-3 { background: rgba(56,189,248,.2); color: #7dd3fc; }
+  body.dark .b-lv-4, body.dark .b-lv-5 { background: rgba(52,211,153,.2); color: #6ee7b7; }
+
+  /* Dashboard */
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px; margin-bottom: 16px;
+  }
+  .stat-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+  .stat-label { font-size: 12px; color: var(--text-muted); }
+  .stat-val { font-size: 26px; font-weight: 800; line-height: 1.25; margin-top: 2px; }
+  .stat-hint { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  .sprint-banner {
+    background: linear-gradient(135deg, var(--primary-soft), var(--violet-soft));
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px 18px; margin-bottom: 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+  }
+  .sprint-banner-title { font-weight: 700; font-size: 14px; color: var(--primary); }
+  .sprint-banner-desc { font-size: 12.5px; color: var(--text); margin-top: 2px; }
+
+  .launch-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px; margin-bottom: 18px;
+  }
+  .launch-btn {
+    border: 1px solid var(--border); background: var(--surface);
+    border-radius: var(--radius); padding: 14px 16px;
+    text-align: left; cursor: pointer; font-family: inherit;
+    transition: all .15s; box-shadow: var(--shadow);
+  }
+  .launch-btn:hover { transform: translateY(-2px); border-color: var(--primary); }
+  .launch-btn strong { display: block; font-size: 14px; color: var(--text); }
+  .launch-btn span { display: block; font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+  .launch-btn.primary { background: linear-gradient(135deg, #2f55d4, #4c3fd6); border-color: transparent; color: #fff; }
+  .launch-btn.primary strong, .launch-btn.primary span { color: #fff; }
+  .launch-btn.primary span { opacity: 0.88; }
+
+  .toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+  }
+  .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill {
+    padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+    cursor: pointer; font-family: inherit;
+  }
+  .pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .toggles { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--text-muted); }
+  .toggles label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+
+  .module-block { margin-bottom: 18px; }
+  .module-title {
+    font-size: 14px; font-weight: 700; margin: 0 0 10px;
+    display: flex; align-items: center; gap: 8px; color: var(--text);
+  }
+  .q-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+    gap: 11px;
+  }
+  .q-tile {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 13px 14px;
+    cursor: pointer; transition: all .15s;
+    display: flex; flex-direction: column; gap: 8px;
+    position: relative;
+  }
+  .q-tile:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow); }
+  .q-tile.due-ring { border-left: 4px solid var(--danger); }
+  .q-tile-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .q-tile-id { font-weight: 800; font-size: 13px; color: var(--primary); }
+  .q-tile-title { font-size: 13.5px; font-weight: 700; line-height: 1.4; }
+  .q-tile-mnem {
+    font-size: 11.5px; color: var(--accent); background: var(--accent-soft);
+    padding: 4px 8px; border-radius: 6px; font-weight: 600;
+  }
+  .ret-bar-wrap { height: 6px; border-radius: 99px; background: var(--surface-alt); overflow: hidden; border: 1px solid var(--border); }
+  .ret-bar { height: 100%; border-radius: 99px; transition: width .3s; }
+  .q-tile-foot { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); }
+
+  /* Mode Header / Queue Bar */
+  .mode-top {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
+  }
+  .queue-progress {
+    flex: 1; min-width: 180px; max-width: 420px;
+    display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text-muted);
+  }
+  .qprog-track { flex: 1; height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .qprog-fill { height: 100%; background: var(--primary); border-radius: 99px; transition: width .25s; }
+
+  /* Flashcard */
+  .flashcard {
+    max-width: 860px; margin: 0 auto;
+    min-height: 360px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .fc-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
+  .fc-question { font-size: 21px; font-weight: 800; line-height: 1.45; margin: 4px 0 14px; }
+  .hint-box {
+    border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+    border: 1px dashed var(--border); background: var(--surface-alt);
+    font-size: 13.5px;
+  }
+  .hint-box.mnem { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+  .hint-box.skeleton { background: var(--primary-soft); border-color: var(--primary); }
+  .mnem-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .mnem-text { font-weight: 700; color: var(--accent); font-size: 15px; }
+  .answer-box {
+    border-top: 1px solid var(--border); margin-top: 12px; padding-top: 14px;
+    font-size: 14.5px;
+  }
+  .ans-list { margin: 6px 0 0; padding-left: 18px; }
+  .ans-list li { margin-bottom: 7px; }
+  .ans-note {
+    margin-top: 10px; padding: 8px 12px; border-radius: 8px;
+    background: var(--warn-soft); color: var(--warn); font-size: 12.5px; font-weight: 600;
+  }
+  .fc-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .rate-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px;
+  }
+  .rate-btn {
+    border: 1px solid var(--border); border-radius: 10px; padding: 10px 8px;
+    background: var(--surface-alt); cursor: pointer; font-family: inherit;
+    transition: all .15s; text-align: center;
+  }
+  .rate-btn strong { display: block; font-size: 13.5px; }
+  .rate-btn small { display: block; font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .rate-btn.r1:hover { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+  .rate-btn.r2:hover { border-color: var(--warn); background: var(--warn-soft); color: var(--warn); }
+  .rate-btn.r3:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+  .rate-btn.r4:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .kbd-hint { font-size: 11.5px; color: var(--text-muted); margin-top: 12px; text-align: center; }
+  kbd {
+    background: var(--surface-alt); border: 1px solid var(--border);
+    border-radius: 4px; padding: 1px 5px; font-size: 11px; font-family: Consolas, monospace;
+  }
+
+  /* Diagram box inside card */
+  .diagram-panel {
+    margin-top: 12px; border: 1px solid var(--border); border-radius: 10px;
+    background: #ffffff; padding: 12px; color: #182230;
+  }
+  .diagram-panel img {
+    max-width: 100%; height: auto; display: block; margin: 8px auto;
+    border-radius: 6px; border: 1px solid #e5e7eb;
+  }
+  .diagram-svg-wrap { text-align: center; margin: 8px auto; overflow-x: auto; }
+  .diagram-svg-wrap svg { max-width: 100%; height: auto; }
+  .diagram-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+
+  /* Cloze */
+  /* Red keyword highlight matching final .docx (#DC2D1E) */
+  .kw-red {
+    color: #dc2d1e; font-weight: 700;
+    background: rgba(220, 45, 30, 0.08);
+    padding: 0 2px; border-radius: 3px;
+  }
+  body.dark .kw-red {
+    color: #ff6b6b;
+    background: rgba(255, 107, 107, 0.16);
+  }
+  /* Focus-red mode: dim ordinary text so red keywords pop out */
+  .focus-red { color: #b5bfd0; }
+  body.dark .focus-red { color: #4e5d75; }
+  .focus-red .kw-red {
+    color: #dc2d1e; background: rgba(220, 45, 30, 0.14);
+  }
+  body.dark .focus-red .kw-red {
+    color: #ff7b7b; background: rgba(255, 107, 107, 0.24);
+  }
+  .uml-pts-box {
+    margin-top: 12px; padding: 10px 13px; border-radius: 9px;
+    border: 1px solid var(--border); background: var(--surface-alt);
+    font-size: 13.5px;
+  }
+
+  .cloze-blank {
+    display: inline-block; min-width: 54px;
+    padding: 0 6px; margin: 0 1px;
+    border-radius: 4px; font-weight: 700;
+    cursor: pointer; transition: all .15s;
+    background: var(--primary-soft); color: transparent;
+    border-bottom: 2px solid var(--primary);
+    user-select: none; position: relative;
+    line-height: 1.45; vertical-align: baseline;
+  }
+  .cloze-blank.cb-s { min-width: 24px; padding: 0 4px; }
+  .cloze-blank.cb-m { min-width: 38px; padding: 0 5px; }
+  .cloze-blank.cb-l { min-width: 54px; padding: 0 6px; }
+  .cloze-blank::after {
+    content: "•••"; color: var(--primary); font-size: 11px; font-weight: 700;
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    letter-spacing: 1px;
+  }
+  .cloze-blank.cb-s::after { content: "?"; letter-spacing: 0; }
+  .cloze-blank.cb-m::after { content: "••"; }
+  .cloze-blank.cb-l::after { content: "•••"; }
+  .cloze-blank.revealed {
+    color: #dc2d1e; background: rgba(220, 45, 30, 0.10); border-bottom-color: #dc2d1e;
+    min-width: 0; padding: 0 3px;
+  }
+  body.dark .cloze-blank.revealed {
+    color: #ff6b6b; background: rgba(255, 107, 107, 0.18); border-bottom-color: #ff6b6b;
+  }
+  .cloze-blank.revealed::after { content: none; }
+  .cloze-subtoggle {
+    display: inline-flex; gap: 4px; margin-left: 8px; vertical-align: middle;
+  }
+  .cloze-line-mask {
+    background: var(--surface-alt); border: 1px dashed var(--primary);
+    border-radius: 8px; padding: 9px 12px; margin: 6px 0; cursor: pointer;
+    font-size: 13.5px; color: var(--primary); font-weight: 600;
+  }
+  .cloze-line-mask.revealed {
+    background: var(--surface); border-style: solid; border-color: var(--border);
+    color: var(--text); font-weight: 400; cursor: default;
+  }
+
+  /* Write mode */
+  .write-area {
+    width: 100%; min-height: 155px; padding: 12px 14px;
+    border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-alt); color: var(--text);
+    font-family: inherit; font-size: 14px; line-height: 1.65;
+    resize: vertical;
+  }
+  .write-area:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+  .score-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    flex-wrap: wrap; padding: 12px 16px; border-radius: 10px; margin: 14px 0 10px;
+    background: var(--primary-soft); border: 1px solid var(--primary);
+  }
+  .score-num { font-size: 28px; font-weight: 800; }
+  .rubric-list { display: flex; flex-direction: column; gap: 7px; }
+  .rubric-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 9px 12px; border-radius: 8px;
+    border: 1px solid var(--border); font-size: 13px; cursor: pointer;
+  }
+  .rubric-item.hit { background: var(--accent-soft); border-color: var(--accent); }
+  .rubric-item.miss { background: var(--danger-soft); border-color: var(--danger); }
+  .rubric-tag { font-weight: 800; white-space: nowrap; flex-shrink: 0; }
+  .rubric-item.hit .rubric-tag { color: var(--accent); }
+  .rubric-item.miss .rubric-tag { color: var(--danger); }
+
+  /* UML Lab */
+  .uml-tools {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
+  }
+  .swatch {
+    width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent;
+    cursor: pointer;
+  }
+  .swatch.active { border-color: var(--primary); transform: scale(1.12); }
+  .canvas-wrap {
+    border: 2px dashed var(--border); border-radius: 12px;
+    background: #ffffff; overflow: hidden; touch-action: none;
+    position: relative;
+  }
+  #umlCanvas {
+    display: block; width: 100%; height: 320px; cursor: crosshair;
+  }
+  .checklist { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 7px; margin-top: 10px; }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 7px;
+    font-size: 12.5px; background: var(--surface-alt);
+    padding: 7px 10px; border-radius: 7px; cursor: pointer;
+    border: 1px solid var(--border);
+  }
+
+  /* Quiz */
+  .quiz-box { margin-top: 18px; }
+  .quiz-opts {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 9px; margin-top: 12px;
+  }
+  .quiz-opt {
+    text-align: left; padding: 11px 13px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface-alt);
+    color: var(--text); cursor: pointer; font-family: inherit; font-size: 13px;
+    font-weight: 600; transition: all .15s;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--primary); }
+  .quiz-opt.correct { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .quiz-opt.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+
+  /* Tables & Cram Sheet */
+  .tbl-wrap { overflow-x: auto; margin-top: 8px; }
+  table {
+    width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px;
+  }
+  th, td {
+    border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top;
+  }
+  th { background: var(--surface-alt); font-weight: 700; }
+  .cram-item {
+    border: 1px solid var(--border); border-radius: 10px;
+    margin-bottom: 8px; background: var(--surface); overflow: hidden;
+  }
+  .cram-head {
+    padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; cursor: pointer; flex-wrap: wrap;
+    background: var(--surface-alt);
+  }
+  .cram-body { display: none; padding: 11px 14px; font-size: 13px; border-top: 1px solid var(--border); }
+  .cram-item.open .cram-body { display: block; }
+
+  /* Select & Modal */
+  select {
+    padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-family: inherit; font-size: 13px;
+    max-width: 340px;
+  }
+  .footer-bar {
+    max-width: 1200px; margin: 0 auto 30px; padding: 0 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--text-muted);
+  }
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #182230; color: #fff; padding: 9px 18px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; z-index: 200;
+    opacity: 0; pointer-events: none; transition: opacity .2s;
+  }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 640px) {
+    .rate-bar { grid-template-columns: repeat(2, 1fr); }
+    .fc-question { font-size: 18px; }
+    #umlCanvas { height: 260px; }
+  }
+  @media print {
+    .app-header, .footer-bar, .no-print { display: none !important; }
+    .tab-panel { display: none !important; }
+    #tab-arena { display: block !important; }
+    .cram-body { display: block !important; }
+    .card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-logo">OO</div>
+      <div>
+        <div class="brand-title">面向对象简答题 · 考前速记强化工具</div>
+        <div class="brand-sub">去重 16 题（覆盖原卷 25 题）· 压缩间隔重复 + 艾宾浩斯遗忘引擎 · 纯离线单文件</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <a class="icon-btn" href="./" style="text-decoration:none;">🏠 导航</a>
+      <button class="countdown-pill" id="countdownBtn" title="点击修改考试时间">距考试：<span id="countdownText">计算中...</span></button>
+      <button class="icon-btn" id="themeBtn" title="切换暗色护眼模式">🌙 夜间</button>
+    </div>
+  </div>
+  <nav class="tabs-bar" id="tabsBar">
+    <button class="tab-btn active" data-tab="dash">1. 冲刺总览</button>
+    <button class="tab-btn" data-tab="card">2. 主动回忆闪卡</button>
+    <button class="tab-btn" data-tab="cloze">3. 渐进挖空</button>
+    <button class="tab-btn" data-tab="write">4. 费曼默写判分</button>
+    <button class="tab-btn" data-tab="uml">5. 类图手绘 &amp; 闪电战</button>
+    <button class="tab-btn" data-tab="arena">6. 易混擂台 &amp; 小抄</button>
+  </nav>
+</header>
+
+<main class="container">
+  <!-- TAB 1: DASHBOARD -->
+  <section class="tab-panel active" id="tab-dash">
+    <div class="stats-grid" id="statsGrid"></div>
+    <div class="sprint-banner" id="sprintBanner"></div>
+
+    <div class="launch-grid">
+      <button class="launch-btn primary" id="launchSmart">
+        <strong>⚡ 智能复习（推荐）</strong>
+        <span>按遗忘紧迫度 + 原卷考频动态排序</span>
+      </button>
+      <button class="launch-btn" id="launchHighFreq">
+        <strong>🔥 高频6题保命（60%频次）</strong>
+        <span>Q6(4) Q9(3) Q8(2) Q10(2) Q3(2) Q7(2)</span>
+      </button>
+      <button class="launch-btn" id="launchDraw">
+        <strong>🎨 4大类图画图专项</strong>
+        <span>Canvas手绘默画 Q5/Q10/Q15/Q22</span>
+      </button>
+      <button class="launch-btn" id="launchWeak">
+        <strong>🩹 薄弱攻坚（L0–L2）</strong>
+        <span>优先清零忘了、模糊与未背题目</span>
+      </button>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-pills" id="moduleFilterPills">
+        <button class="pill active" data-mod="all">全部模块 (16)</button>
+        <button class="pill" data-mod="m1">OO核心与UML (5)</button>
+        <button class="pill" data-mod="m2">用例建模 (3)</button>
+        <button class="pill" data-mod="m3">类图四大关系 (4)</button>
+        <button class="pill" data-mod="m4">动态行为建模 (4)</button>
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="chkInterleave" /> 交错乱序出题</label>
+        <label><input type="checkbox" id="chkShowMnemGrid" checked /> 卡片显示口诀</label>
+      </div>
+    </div>
+
+    <div id="matrixContainer"></div>
+  </section>
+
+  <!-- TAB 2: FLASHCARD -->
+  <section class="tab-panel" id="tab-card">
+    <div class="mode-top">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <select id="cardSelect"></select>
+        <button class="btn btn-sm" id="cardShuffleBtn">🔀 切换乱序队列</button>
+      </div>
+      <div class="queue-progress">
+        <span id="cardQueueLabel">队列 1 / 16</span>
+        <div class="qprog-track"><div class="qprog-fill" id="cardQueueFill" style="width:6%"></div></div>
+      </div>
+    </div>
+    <div class="card flashcard" id="flashcardBox"></div>
+    <div class="kbd-hint">快捷键：<kbd>H</kbd> 阶梯提示 &nbsp;|&nbsp; <kbd>Space</kbd> 揭示/隐藏答案 &nbsp;|&nbsp; <kbd>1</kbd> 忘了 <kbd>2</kbd> 模糊 <kbd>3</kbd> 记住 <kbd>4</kbd> 秒杀 &nbsp;|&nbsp; <kbd>←</kbd><kbd>→</kbd> 切题</div>
+  </section>
+
+  <!-- TAB 3: CLOZE -->
+  <section class="tab-panel" id="tab-cloze">
+    <div class="mode-top">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm" id="clozePrev">← 上一题</button>
+        <select id="clozeSelect"></select>
+        <button class="btn btn-sm" id="clozeNext">下一题 →</button>
+      </div>
+      <div class="filter-pills" id="clozeLevelPills">
+        <button class="pill active" data-clv="1">Lv.1 关键词挖空</button>
+        <button class="pill" data-clv="2">Lv.2 仅留骨架</button>
+        <button class="pill" data-clv="3">Lv.3 全文盲背</button>
+      </div>
+    </div>
+    <div class="card" id="clozeBox"></div>
+  </section>
+
+  <!-- TAB 4: WRITE & GRADE -->
+  <section class="tab-panel" id="tab-write">
+    <div class="mode-top">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm" id="writePrev">← 上一题</button>
+        <select id="writeSelect"></select>
+        <button class="btn btn-sm" id="writeNext">下一题 →</button>
+      </div>
+      <div style="font-size:12.5px;color:var(--text-muted);" id="writeBestLabel">历史最佳：未作答</div>
+    </div>
+    <div class="card" id="writeBox"></div>
+  </section>
+
+  <!-- TAB 5: UML LAB -->
+  <section class="tab-panel" id="tab-uml">
+    <div class="card">
+      <div class="mode-top" style="margin-bottom:10px;">
+        <div>
+          <strong style="font-size:16px;">🎨 4大类图手绘默画板</strong>
+          <div style="font-size:12px;color:var(--text-muted);">先闭卷在草稿板画出类框、连线、箭头/菱形与多重性，再点击「揭晓参考图与自检」对照纠错</div>
+        </div>
+        <div class="filter-pills" id="umlQTabs">
+          <button class="pill active" data-uml="Q5">Q5 聚合 (舰队-船只)</button>
+          <button class="pill" data-uml="Q10">Q10 依赖 (2次·课表-课程)</button>
+          <button class="pill" data-uml="Q15">Q15 继承 (运动员子类)</button>
+          <button class="pill" data-uml="Q22">Q22 关联 (学生/教师-课程)</button>
+        </div>
+      </div>
+
+      <div id="umlPromptBox" style="background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:10px;font-size:13.5px;"></div>
+
+      <div class="uml-tools">
+        <button class="btn btn-sm btn-primary" id="toolSolid">━ 实线</button>
+        <button class="btn btn-sm" id="toolDashed">┄ 虚线</button>
+        <button class="btn btn-sm" id="toolClear">清空</button>
+        <button class="btn btn-sm" id="toolUndo">撤销</button>
+        <span style="font-size:12px;color:var(--text-muted);margin-left:4px;">画笔颜色：</span>
+        <button class="swatch active" data-color="#1e293b" style="background:#1e293b;"></button>
+        <button class="swatch" data-color="#2f55d4" style="background:#2f55d4;"></button>
+        <button class="swatch" data-color="#0e7c66" style="background:#0e7c66;"></button>
+        <button class="swatch" data-color="#b91c1c" style="background:#b91c1c;"></button>
+        <label style="font-size:12px;color:var(--text-muted);display:inline-flex;align-items:center;gap:4px;">
+          粗细 <input type="range" id="penSize" min="1.5" max="6" step="0.5" value="2.5" style="width:72px;" />
+        </label>
+        <button class="btn btn-sm btn-accent" id="umlRevealBtn" style="margin-left:auto;">揭晓参考图与自检</button>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="umlCanvas"></canvas>
+      </div>
+
+      <div id="umlRefWrap" style="display:none;margin-top:14px;"></div>
+    </div>
+
+    <div class="card quiz-box">
+      <div class="mode-top" style="margin-bottom:6px;">
+        <div>
+          <strong style="font-size:16px;">⚡ UML 线型 / 箭头方向 / 动态符号闪电战（12题）</strong>
+          <div style="font-size:12px;color:var(--text-muted);">专治泛化/依赖/包含/扩展/聚合箭头方向混淆与状态/活动易错点</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="badge b-s" id="quizTimerBadge">⏱ 未计时</span>
+          <span class="badge b-a" id="quizScoreBadge">得分 0 / 0</span>
+          <button class="btn btn-sm btn-primary" id="quizStartBtn">开始60秒挑战</button>
+          <button class="btn btn-sm" id="quizResetBtn">重置练习</button>
+        </div>
+      </div>
+      <div id="quizBody"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: ARENA & CRAM SHEET -->
+  <section class="tab-panel" id="tab-arena">
+    <div class="card" style="margin-bottom:16px;">
+      <strong style="font-size:16px;">🥊 对比擂台 1：OO三兄弟辨析（原则 vs 思想 vs 优点）</strong>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th style="width:120px;">对比维度</th><th>Q1 面向对象的基本原则</th><th>Q14 面向对象的基本思想</th><th>Q8 面向对象方法的主要优点</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>记忆口诀</strong></td><td><code>抽分, 封继多, 消行控</code></td><td><code>总纲7词 → 8条</code></td><td><code>思·质模程｜封继标=重扩语</code></td></tr>
+            <tr><td><strong>答题角度</strong></td><td>开发遵循的 <strong>7条准则</strong></td><td>构造系统的 <strong>7概念 + 8信念</strong></td><td>相比结构化方法的 <strong>3优势 + 1公式</strong></td></tr>
+            <tr><td><strong>独有关键词</strong></td><td>多态性、行为分析与复杂性控制</td><td>聚合、关联、不可分实体、一般/特殊类</td><td>思维一致、模块性五标准、各阶段无缝衔接</td></tr>
+            <tr><td><strong>防坑提醒</strong></td><td>别把“关联/聚合”混进原则</td><td>别漏总纲7词（对类继聚关消封）</td><td>别漏公式：封装+继承+标识=重用性+可扩展性+丰富的语义</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <strong style="font-size:16px;">🥊 对比擂台 2：类图四大关系（内联矢量箭头速判）</strong>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th style="width:110px;">关系</th><th style="width:185px;">标准 UML 线型与箭头</th><th>方向 / 菱形端</th><th>语义与生命周期</th><th>教材图例</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>依赖 (Q10)</strong><br><span class="badge b-s">2次</span></td>
+              <td><svg width="150" height="26" viewBox="0 0 150 26"><line x1="8" y1="13" x2="136" y2="13" stroke="#2f55d4" stroke-width="2" stroke-dasharray="6,4"/><polyline points="124,6 138,13 124,20" fill="none" stroke="#2f55d4" stroke-width="2"/></svg></td>
+              <td>依赖方 → <strong>被依赖方</strong></td>
+              <td>语义连接，独立元素变化影响依赖元素</td>
+              <td><code>Schedule ---&gt; Course</code></td>
+            </tr>
+            <tr>
+              <td><strong>关联 (Q22)</strong></td>
+              <td><svg width="150" height="36" viewBox="0 0 150 36" style="color:var(--text);"><line x1="8" y1="10" x2="140" y2="10" stroke="currentColor" stroke-width="2"/><text x="74" y="8" font-size="9" text-anchor="middle" fill="currentColor" opacity="0.82">双向</text><line x1="8" y1="26" x2="136" y2="26" stroke="currentColor" stroke-width="2"/><polyline points="124,20 138,26 124,32" fill="none" stroke="currentColor" stroke-width="2"/><text x="74" y="23" font-size="9" text-anchor="middle" fill="currentColor" opacity="0.82">单向</text></svg></td>
+              <td>单向指向<strong>被依赖类</strong></td>
+              <td>结构化静态联系，可标关联名、角色名、多重性</td>
+              <td>学生—选修—课程；教师→讲授→课程</td>
+            </tr>
+            <tr>
+              <td><strong>聚合 (Q5)</strong></td>
+              <td><svg width="150" height="26" viewBox="0 0 150 26"><polygon points="8,13 20,6 32,13 20,20" fill="#fff" stroke="#0e7c66" stroke-width="2"/><line x1="32" y1="13" x2="142" y2="13" stroke="#0e7c66" stroke-width="2"/></svg></td>
+              <td>空心菱形贴 <strong>整体类</strong></td>
+              <td>较弱整体/部分，不同命、可独立、可共享</td>
+              <td><code>舰队 1◇——* 船只</code></td>
+            </tr>
+            <tr>
+              <td><strong>继承 (Q15)</strong></td>
+              <td><svg width="150" height="26" viewBox="0 0 150 26"><line x1="8" y1="13" x2="122" y2="13" stroke="#6d28d9" stroke-width="2"/><polygon points="122,5 140,13 122,21" fill="#fff" stroke="#6d28d9" stroke-width="2"/></svg></td>
+              <td>空心三角指向 <strong>父类</strong></td>
+              <td>泛化=继承；继属性操作、可扩可重写多态</td>
+              <td><code>Swimmer/Golfer —▷ Athlete</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <strong style="font-size:16px;">🥊 对比擂台 3：用例关系方向 &amp; 动态建模防坑卡</strong>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th style="width:140px;">易混组</th><th style="width:190px;">箭头方向速记</th><th>A 项关键区别</th><th>B 项关键区别</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>包含 vs 扩展<br>(Q12)</strong></td>
+              <td>
+                <div style="font-size:11.5px;margin-bottom:3px;"><strong>包</strong>：基 <code>&lt;&lt;include&gt;&gt;</code>→ 包</div>
+                <div style="font-size:11.5px;"><strong>扩</strong>：扩 <code>&lt;&lt;extend&gt;&gt;</code>→ 基</div>
+              </td>
+              <td>包含：基本用例每次执行<strong>必执行</strong>包含用例（依赖版型）</td>
+              <td>扩展：满足特定扩展点条件时<strong>可选插入</strong>基本用例</td>
+            </tr>
+            <tr>
+              <td><strong>动作 vs 活动<br>(Q23)</strong></td>
+              <td><strong>动作原子快<br>活动可分慢</strong></td>
+              <td>动作状态：原子、不可分解、无内部转移/内部活动、简短操作</td>
+              <td>活动状态：可分解、非原子、完成需一定时间、复杂计算/持续事件</td>
+            </tr>
+            <tr>
+              <td><strong>图4部 vs 转5素<br>(Q24)</strong></td>
+              <td><strong>图4（状转事动）<br>转5（起目事警动）</strong></td>
+              <td>状态机图：状态、转移、事件、动作</td>
+              <td>状态转移：起始状态、目标状态、触发事件、警戒条件、转移动作</td>
+            </tr>
+            <tr>
+              <td><strong>属性 vs 状态<br>(Q3)</strong></td>
+              <td><strong>静动 / 挂脱 / 存反</strong></td>
+              <td>属性：静态数据项，记录和存储静态数据</td>
+              <td>状态：动态条件/状况，随事件转移并决定对事件反应</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="mode-top" style="margin-bottom:10px;">
+        <div>
+          <strong style="font-size:16px;">📋 考前30分钟一页小抄（按考频从高到低）</strong>
+          <div style="font-size:12px;color:var(--text-muted);">五句箭头顺口溜：泛实空子指父 · 包虚基指包 · 扩虚扩指基 · 聚空菱指整 · 依虚箭指被</div>
+        </div>
+        <div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-sm" id="cramFocusRedBtn">🎯 红字聚焦</button>
+          <button class="btn btn-sm" id="cramExpandAll">全部展开</button>
+          <button class="btn btn-sm" id="cramCollapseAll">全部折叠</button>
+          <button class="btn btn-sm btn-primary" onclick="window.print()">🖨 打印小抄</button>
+        </div>
+      </div>
+      <div id="cramSheetList"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer-bar no-print">
+  <div>数据来源：<code>面向对象系统分析与设计作业题-26-12最终版261231.docx</code>（25题去重为16题，红字高亮与原文 100% 同步）· 进度自动保存至本地浏览器</div>
+  <div style="display:flex;gap:7px;flex-wrap:wrap;">
+    <button class="btn btn-sm" id="exportBtn">⬇ 导出进度 JSON</button>
+    <button class="btn btn-sm" id="importBtn">⬆ 导入进度</button>
+    <input type="file" id="importFile" accept=".json" style="display:none;" />
+    <button class="btn btn-sm btn-danger" id="resetBtn">↺ 重置全部进度</button>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===================== DATA: 16 DEDUPLICATED QUESTIONS =====================
+const MODULES = [
+  { id: "m1", name: "模块一：OO核心与UML总览", count: 5 },
+  { id: "m2", name: "模块二：用例建模", count: 3 },
+  { id: "m3", name: "模块三：类图四大关系（画图必考）", count: 4 },
+  { id: "m4", name: "模块四：动态行为建模", count: 4 }
+];
+
+const QUESTIONS = [
+  {
+    id: "Q6", origIds: [6, 11, 16, 21], freq: 4, module: "m1", hasDraw: false,
+    title: "简述统一建模语言(UML)",
+    mnemonic: "四动（可详构文）｜五特（统面可独明）｜三构（构规公）",
+    skeleton: ["（1）概念：定义 + 四大作用", "（2）特点：5个特征", "（3）基本构成：三大要素及各自括号内容"],
+    points: [
+      "（1）概念： UML（统一建模语言）是[[面向对象]]领域[[通用]]的[[标准可视化建模语言]]，用于对软件系统的制品进行[[可视化]]、[[详述]]、[[构造]]和[[文档化]]。",
+      "（2）特点： [[统]]一的标准、[[面]]向对象、[[可]]视化、[[独]]立于过程、概念[[明]]确。",
+      "（3）基本构成（三大要素）：[[基]]本构造[[块]]（事物、关系、图）、语义[[规则]]（名字、作用域、可见性、完整性、执行）和[[公]]共[[机]]制（规范说明、修饰、公共划分、扩展机制）。"
+    ],
+    clozeTerms: ["可视化", "详述", "构造", "文档化", "统一的标准", "独立于过程", "概念明确", "基本构造块", "事物、关系、图", "语义规则", "名字、作用域、可见性、完整性、执行", "公共机制", "规范说明、修饰、公共划分、扩展机制"],
+    rubric: [
+      { label: "概念：面向对象标准可视化建模语言", weight: 15, groups: [["面向对象"], ["标准", "统一"], ["可视化"], ["建模语言"]] },
+      { label: "四动：可视化、详述、构造、文档化", weight: 20, groups: [["可视化"], ["详述"], ["构造"], ["文档化"]] },
+      { label: "五特：统一标准/面向对象/可视化/独立于过程/概念明确", weight: 20, groups: [["统一"], ["面向对象"], ["独立于过程", "独立过程"], ["概念明确"]] },
+      { label: "三大要素总纲：基本构造块、语义规则、公共机制", weight: 15, groups: [["构造块"], ["规则"], ["公共机制"]] },
+      { label: "基本构造块含：事物、关系、图", weight: 10, groups: [["事物"], ["关系"], ["图"]] },
+      { label: "语义规则含：名字/作用域/可见性/完整性/执行", weight: 10, groups: [["名字"], ["作用域"], ["可见性"], ["完整性"], ["执行"]] },
+      { label: "公共机制含：规范说明/修饰/公共划分/扩展机制", weight: 10, groups: [["规范说明"], ["修饰"], ["公共划分"], ["扩展机制"]] }
+    ]
+  },
+  {
+    id: "Q9", origIds: [9, 13, 19], freq: 3, module: "m1", hasDraw: false,
+    title: "简述类和对象的概念？",
+    mnemonic: "对象=有形无形+基本单位+静属动行｜类=同属同行集合｜模具与铸件",
+    skeleton: ["（1）对象的概念：存在性/例子 + 基本单位 + 静动构成", "（2）类的概念：集合定义 + 抽象描述 + 类与对象比喻/实例"],
+    points: [
+      "（1）对象的概念： 对象是[[现实世界]]中一个实际[[存在]]的[[事物]]，既可以是[[有形]]的（如一本书），也可以是[[无形]]的（如一项计划）。它是构成系统的[[基本单位]]，由描述静态特征的[[属性]]和描述动态特征的[[行为]]构成。",
+      "（2）类的概念： 类是具有[[相同属]]性和[[行]]为的[[一组对象]]的[[集合]]，它为属于[[该类]]的[[全部对象]]提供了统一的[[抽象描述]]，主要包括[[属]]性和[[行]]为两部分。类与对象的关系犹如[[模具]]与[[铸件]]之间的关系，一个属于某类的对象称为该类的一个实例。"
+    ],
+    clozeTerms: ["实际存在的事物", "有形的", "无形的", "基本单位", "静态特征", "属性", "动态特征", "行为", "相同属性和行为", "集合", "统一的抽象描述", "模具与铸件", "实例"],
+    rubric: [
+      { label: "对象：现实世界实际存在的事物（有形如书/无形如计划）", weight: 20, groups: [["对象"], ["实际存在", "客观"], ["有形"], ["无形"]] },
+      { label: "对象是构成系统的基本单位", weight: 12, groups: [["基本单位"]] },
+      { label: "对象由静态特征（属性）与动态特征（行为）构成", weight: 18, groups: [["静态"], ["属性"], ["动态"], ["行为", "操作"]] },
+      { label: "类：具有相同属性和行为的一组对象的集合", weight: 22, groups: [["相同"], ["属性"], ["行为", "操作"], ["集合"]] },
+      { label: "类提供统一的抽象描述（含属性和行为）", weight: 10, groups: [["抽象"]] },
+      { label: "关系：犹如模具与铸件，对象是类的实例", weight: 18, groups: [["模具"], ["铸件"], ["实例"]] }
+    ]
+  },
+  {
+    id: "Q8", origIds: [8, 18], freq: 2, module: "m1", hasDraw: false,
+    title: "简述面向对象方法的主要优点有哪些？",
+    mnemonic: "思·质模程｜封继标 = 重扩语",
+    skeleton: ["总起：与人类习惯的思维方法一致", "① 对软件质量的支持", "② 对模块性的支持（5项标准）", "③ 对软件开发过程的支持", "公式总结：封装 + 继承 + 标识 = ..."],
+    points: [
+      "面向对象方法与人类习惯的[[思维]]方法一致。具体有以下优点：",
+      "① 对软件[[质]]量的支持：通过[[自底向上]]设计、[[封]]装和[[继]]承 为 软件[[重]]用性、可[[维]]护性和[[互]]操作性 提供了重要支持。",
+      "② 对[[模]]块性的支持：以[[真实对象]]直接[[划分模块]]，满足可[[分]]解性、[[组]]合性、可[[理]]解性、[[连]]续性和模块保[[护]]性。",
+      "③ 对软件开发过[[程]]的支持：可[[平稳]]自然地[[衔接]]软件开发[[过程的分析、设计、实现]]各阶段工作，[[消除]]了[[传统]]结构化方法各阶段之间的[[过渡困难]]，有力支持[[大]]型[[软]]件的[[迭代]]开发。",
+      "简言之，面向对象方法的优点可归纳为：封装 + 继承 + 标识 = 可重用性 + 可扩展性 + 丰富的语义。"
+    ],
+    clozeTerms: ["思维方法一致", "软件质量", "自底向上", "重用性、可维护性和互操作性", "模块性", "可分解性、组合性、可理解性、连续性和模块保护性", "软件开发过程", "分析、设计、实现", "迭代开发", "封装 + 继承 + 标识", "可扩展性", "丰富的语义"],
+    rubric: [
+      { label: "总起：与人类习惯的思维方法一致", weight: 10, groups: [["思维"]] },
+      { label: "软件质量支持：自底向上/封装/继承 → 重用/维护/互操作", weight: 25, groups: [["质量"], ["重用", "复用"], ["可维护"], ["互操作"]] },
+      { label: "模块性支持：可分解/组合/可理解/连续/模块保护性", weight: 25, groups: [["模块"], ["分解"], ["组合"], ["理解"], ["连续"], ["保护"]] },
+      { label: "开发过程支持：平稳衔接分析/设计/实现，支持迭代", weight: 20, groups: [["开发过程", "过程"], ["衔接", "过渡"], ["迭代"]] },
+      { label: "公式：封装+继承+标识 = 可重用性+可扩展性+丰富的语义", weight: 20, groups: [["封装"], ["继承"], ["标识"], ["重用", "复用"], ["扩展"], ["语义"]] }
+    ]
+  },
+  {
+    id: "Q1", origIds: [1], freq: 1, module: "m1", hasDraw: false,
+    title: "简述面向对象的基本原则",
+    mnemonic: "抽分, 封继多, 消行控",
+    skeleton: ["总起：面对客观世界中的事物进行软件开发", "① 抽（抽象）", "② 分（分类）", "③ 封（封装）", "④ 继（继承）", "⑤ 多（多态性）", "⑥ 消（消息通信）", "⑦ 行控（行为分析与复杂性控制）"],
+    points: [
+      "面向对象方法直接[[面对客观]]世界中的[[事物]]进行[[软件开发]]，其基本原则主要有：",
+      "① 抽象：[[忽略次要]]细节，只[[提取]]事物与当前目标相关的[[共同]]本质特征。",
+      "② 分类：把具[[有相同属性]]和[[行为]]的事物归纳、[[划分成一类]]。",
+      "③ 封装：把对象的[[属]]性和[[操]]作[[组成独]]立[[单元]]，[[隐藏]]内部[[实现细节]]，仅[[提供对外接口]]。",
+      "④ 继承：[[特]]殊[[类]]的对象拥[[有]]其[[一般]]类的[[全部属]]性和[[行]]为，实现软件重用，并[[可]]具[[有]]其[[特有]]的[[属]]性和[[行为]]。",
+      "⑤ 多态性：在[[一般]]类[[中]]定义的[[属]]性或[[行为]]，[[被特殊类继承]]之后，可以具[[有不同]]的数据[[类型]]或表现出[[不同的行为]]。",
+      "⑥ 消息通信：[[对象之间只能通过消息]]进行通信，[[不允许]]在对象之外[[直接存取]]对象内部的属性；一个对象通过向另一个对象[[发送消息]]来[[请求]]其[[服务]]。",
+      "⑦ 行为分析与复杂性控制：通过[[识别对象]]的[[行为]]以[[找]]出对象的[[操作]]，并[[借]]助[[抽]]象、[[封]]装、[[模]]块性来[[控制]]大型软件系统的[[复杂性]]。"
+    ],
+    clozeTerms: ["抽象", "共同本质特征", "分类", "相同属性和行为", "封装", "隐藏内部实现细节", "对外接口", "继承", "软件重用", "多态性", "不同的行为", "消息通信", "直接存取对象内部的属性", "行为分析与复杂性控制", "模块性"],
+    rubric: [
+      { label: "① 抽象：忽略次要细节，提取本质特征", weight: 14, groups: [["抽象"], ["本质", "细节"]] },
+      { label: "② 分类：相同属性和行为归纳成一类", weight: 14, groups: [["分类"], ["相同"]] },
+      { label: "③ 封装：属性操作绑定，隐藏细节仅提供接口", weight: 15, groups: [["封装"], ["隐藏", "接口"]] },
+      { label: "④ 继承：特殊类拥有一般类属性行为，实现重用", weight: 15, groups: [["继承"], ["重用", "一般", "特殊"]] },
+      { label: "⑤ 多态性：继承后具有不同数据类型或表现不同行为", weight: 14, groups: [["多态"], ["不同"]] },
+      { label: "⑥ 消息通信：只能通过消息通信请求服务，不直接存取属性", weight: 14, groups: [["消息"]] },
+      { label: "⑦ 行为分析与复杂性控制", weight: 14, groups: [["行为分析", "行为"], ["复杂性"]] }
+    ]
+  },
+  {
+    id: "Q14", origIds: [14], freq: 1, module: "m1", hasDraw: false,
+    title: "简述面向对象的基本思想",
+    mnemonic: "总纲7词（对类继聚关消封）→ 8条：对象/属操/封/类/聚/继/消/关",
+    skeleton: ["总纲：运用哪7个概念和原则构造软件系统", "① 对象及关系", "② 属性(静)/操作(动)", "③ 结合并屏蔽细节（封装）", "④ 抽象分类（类）", "⑤ 复杂对象由简单对象构成（聚合）", "⑥ 一般类与特殊类（继承）", "⑦ 消息通信动态联系（消息）", "⑧ 关联表达静态关系（关联）"],
+    points: [
+      "面向对象方法是一种运用 对象、类、继承、聚合、关联、消息和封装 等概念和原则来构造软件系统的开发方法。基本思想是：",
+      "① [[客观]]世界存在的[[事物]]都是[[对象]]，对象间存在一定的[[关系]]。",
+      "② 用[[对象]]的[[属性]]表示事物的[[数据]]（静态）特征，用对象的[[操作]]表示事物的[[行为]]（动态）特征。",
+      "③ 对象把它的[[属]]性与[[操]]作[[结合]]在一起，成为一个独立的、不可分的实体，并对外屏蔽它的内部细节。（对应“封装”）",
+      "④ 通过[[抽象]]对事物进行[[分类]]。（对应“类”）",
+      "⑤ [[复杂]]的对象可以[[用简单]]的对象作为[[构成]]部分。（对应“聚合”）",
+      "⑥ 通过在[[不同程度]]上运[[用抽象]]原则，可以[[得到]]较[[一般]]的类和较[[特殊]]的类。（对应“继承”）",
+      "⑦ [[对象]]之间通过[[消息]]进行通信，以实现对象之间的[[动态联系]]。（对应“消息”）",
+      "⑧ 通过[[关联]]表达类之间的[[静态关系]]。（对应“关联”）"
+    ],
+    clozeTerms: ["对象、类、继承、聚合、关联、消息和封装", "数据（静态）特征", "行为（动态）特征", "独立的、不可分的实体", "屏蔽它的内部细节", "通过抽象对事物进行分类", "复杂的对象可以用简单的对象作为构成部分", "较一般的类和较特殊的类", "通过消息进行通信", "动态联系", "通过关联表达类之间的静态关系"],
+    rubric: [
+      { label: "总纲7概念：对象/类/继承/聚合/关联/消息/封装", weight: 16, groups: [["对象"], ["类"], ["继承"], ["聚合"], ["关联"], ["消息"], ["封装"]] },
+      { label: "① 客观世界事物都是对象且存在关系", weight: 10, groups: [["客观世界", "事物"], ["对象"]] },
+      { label: "② 属性表示静态/数据特征，操作表示动态/行为特征", weight: 12, groups: [["属性"], ["静态", "数据"], ["操作"], ["动态", "行为"]] },
+      { label: "③ 独立不可分实体并对外屏蔽内部细节（封装）", weight: 12, groups: [["不可分", "独立"], ["屏蔽", "隐藏"]] },
+      { label: "④ 通过抽象对事物进行分类（类）", weight: 10, groups: [["抽象"], ["分类"]] },
+      { label: "⑤ 复杂对象用简单对象作构成部分（聚合）", weight: 10, groups: [["复杂"], ["简单"], ["构成", "组成", "部分"]] },
+      { label: "⑥ 得到较一般类和较特殊类（继承）", weight: 10, groups: [["一般"], ["特殊"]] },
+      { label: "⑦ 消息通信实现对象间动态联系", weight: 10, groups: [["消息"], ["动态"]] },
+      { label: "⑧ 关联表达类间静态关系", weight: 10, groups: [["关联"], ["静态"]] }
+    ]
+  },
+  {
+    id: "Q4", origIds: [4], freq: 1, module: "m2", hasDraw: false,
+    title: "什么叫参与者，参与者有哪些基本特性？",
+    mnemonic: "外 集 交 关",
+    skeleton: ["（1）定义：系统以外 + 外部实体 + 3类例子", "（2）参与者的基本特性（总起）", "① 外部性", "② 集合性", "③ 交互性", "④ 关系性"],
+    points: [
+      "（1）什么叫参与者： 参与者（Actor）是指[[系统以外]]的、需要[[使用]]系统或[[与系统交互]]的[[外部实体]]，包括[[人、设备、外部系统]]等。",
+      "（2）参与者的基本特性：",
+      "① 外部性：参与者位于[[系统之外]]，不是系统本身的组成部分，其内部实现与系统[[无关]]。",
+      "② 集合性：参与者是一个[[集合概念]]，而[[非单]]个具体实例；同一个具体外部实体可以[[充当多种]]不同的[[角色]]（如张三既可以是客户，也可以是管理员）。",
+      "③ 交互性：[[参]]与者与系统边界内的用[[例]]直接[[交互]]。[[一]]个[[参]]与者可执行[[多]]个用[[例]]，[[一]]个用[[例]]也可由[[多]]个[[参]]与者使用。",
+      "④ 关系性：[[参]]与者与用[[例]]之间存在[[通信关联]]关系，[[参]]与者之[[间]]可以存在[[泛化]]关系。"
+    ],
+    clozeTerms: ["系统以外", "外部实体", "人、设备、外部系统", "外部性", "不是系统本身的组成部分", "集合性", "集合概念", "多种不同的角色", "交互性", "直接交互", "关系性", "通信关联关系", "泛化关系"],
+    rubric: [
+      { label: "定义：系统以外的外部实体（人、设备、外部系统）", weight: 24, groups: [["系统以外", "系统之外", "外部"], ["人"], ["设备"], ["外部系统"]] },
+      { label: "① 外部性：位于系统外，非系统组成部分", weight: 19, groups: [["外部性"], ["不是", "非", "无关"]] },
+      { label: "② 集合性：集合概念非单个实例，可充当多角色", weight: 19, groups: [["集合性"], ["集合", "实例", "角色"]] },
+      { label: "③ 交互性：与用例直接交互，多对多", weight: 19, groups: [["交互性"], ["用例", "交互"]] },
+      { label: "④ 关系性：与用例通信关联，参与者间可泛化", weight: 19, groups: [["关系性"], ["关联", "通信"], ["泛化", "继承"]] }
+    ]
+  },
+  {
+    id: "Q12", origIds: [12], freq: 1, module: "m2", hasDraw: false,
+    title: "用例之间有哪几种关系？",
+    mnemonic: "泛包扩 — 实空子指父，虚包基指包，虚扩扩指基",
+    skeleton: ["总起：用例之间存在哪三种关系", "① 泛化关系（继承、线型、方向）", "② 包含关系（必执行、依赖版型、线型、方向）", "③ 扩展关系（条件可选、线型、方向）"],
+    points: [
+      "用例之间存在泛化关系、包含关系、扩展关系：",
+      "① 泛化关系（Generalization）：表示[[一般]]用例与[[特殊]]用例之间的[[继承关系]]。[[子]]用例[[继承父]]用例的[[行为]]与[[含义]]，并[[可新增]]或[[覆盖特定步骤]]；图形为[[实线加空心闭合三角箭头]]，由子用例[[指向父]]用例。",
+      "② 包含关系（Include）：指一个用例的行为[[包含]]另一个用例的行为，一个[[基]]本用例每次[[执]]行时，[[包]]含用例[[一定]]会[[执]]行；属于[[依赖]]关系的版型，图形为[[带 <<include>> 标注的虚线箭头]]，由基本用例[[指向包含]]用例。",
+      "③ 扩展关系（Extend）：指在[[满足]]特定[[扩展点]]条件时，将[[扩展]]用例的行为[[有条件]]地（可选地）[[插入]]到[[基本]]用例[[中执行]]；图形为[[带 <<extend>> 标注的虚线箭头]]，箭头方向由扩展用例[[指向基本]]用例。"
+    ],
+    clozeTerms: ["泛化关系", "一般用例与特殊用例", "实线加空心闭合三角箭头", "子用例指向父用例", "包含关系", "一定会执行", "依赖关系的版型", "<<include>>", "基本用例指向包含用例", "扩展关系", "特定扩展点条件", "有条件地（可选地）", "<<extend>>", "扩展用例指向基本用例"],
+    rubric: [
+      { label: "泛化关系：一般与特殊继承关系", weight: 18, groups: [["泛化"], ["一般", "特殊", "继承"]] },
+      { label: "泛化图形：实线空心闭合三角，子指向父", weight: 15, groups: [["实线"], ["空心", "三角"], ["子", "父"]] },
+      { label: "包含关系：基本每次执行时必执行，属依赖版型", weight: 18, groups: [["包含"], ["一定", "必须", "必"], ["依赖"]] },
+      { label: "包含图形：<<include>>虚线箭头，基本指向包含", weight: 16, groups: [["include"], ["虚线"], ["基本", "包含"]] },
+      { label: "扩展关系：满足扩展点条件可选插入基本用例", weight: 17, groups: [["扩展"], ["条件", "可选", "扩展点"]] },
+      { label: "扩展图形：<<extend>>虚线箭头，扩展指向基本", weight: 16, groups: [["extend"], ["虚线"], ["扩展", "基本"]] }
+    ]
+  },
+  {
+    id: "Q2", origIds: [2], freq: 1, module: "m2", hasDraw: false,
+    title: "用例叙述应该包括哪些基本内容？",
+    mnemonic: "名描参，前后基可，特关",
+    skeleton: ["总起：用例叙述是参与者与系统如何交互的规范说明", "名：① 用例名称与标识符", "描：② 用例描述", "参：③ 参与者", "前：④ 前置条件", "后：⑤ 后置条件", "基：⑥ 基本操作流程", "可：⑦ 可选操作流程", "特：⑧ 特殊需求", "关：⑨ 用例关系", "补充说明：优先级、状态、修改历史等可选项"],
+    points: [
+      "答：用例叙述（描述）是关于[[参]]与者与[[系]]统如何[[交互]]的[[规范说明]]，主要包括以下基本内容：",
+      "① 用例名称与标识符：以[[动宾]]结构或[[主谓]]结构[[命名]]的用例名字（可含标识符）。",
+      "② 用例描述：简要描述[[用例的作用]]、[[目的]]、最终[[任务]]及预期[[结果]]。",
+      "③ 参与者：与该用例相关联并发生[[交互的外部参与者列表]]。",
+      "④ 前置条件：在访问或[[启动]]用例[[之前]]必须得到满足的[[条件列表]]。",
+      "⑤ 后置条件：在用例执行[[完成]]以后将[[得到]]满足的[[条件]]和返回[[结果]]。",
+      "⑥ 基本操作流程：[[正常]]情况下参与者与系统的[[交互动作序列]]、消息传递及实体修改。",
+      "⑦ 可选操作流程：[[变更]]工作方式、出现[[异常]]或发生[[错误]]时所遵循的[[备选路径]]。",
+      "⑧ 特殊需求：[[非功能性]]需求与设计约束。",
+      "⑨ 用例关系：被[[泛化]]、被[[包含]]、被[[扩展]]的用例[[列表]]。",
+      "（另含优先级、状态、修改历史等可选项）。"
+    ],
+    clozeTerms: ["用例名称与标识符", "用例描述", "参与者", "前置条件", "后置条件", "基本操作流程", "可选操作流程", "特殊需求", "非功能性需求", "用例关系", "被泛化、被包含、被扩展"],
+    rubric: [
+      { label: "① 用例名称与标识符", weight: 11, groups: [["名称", "名字"]] },
+      { label: "② 用例描述", weight: 11, groups: [["描述"]] },
+      { label: "③ 参与者", weight: 11, groups: [["参与者", "actor"]] },
+      { label: "④ 前置条件", weight: 11, groups: [["前置条件", "前置"]] },
+      { label: "⑤ 后置条件", weight: 11, groups: [["后置条件", "后置"]] },
+      { label: "⑥ 基本操作流程", weight: 12, groups: [["基本操作流程", "基本流程", "主事件流", "基本"]] },
+      { label: "⑦ 可选操作流程", weight: 11, groups: [["可选操作流程", "可选流程", "备选", "异常", "可选"]] },
+      { label: "⑧ 特殊需求（非功能性/约束）", weight: 11, groups: [["特殊需求", "特殊"]] },
+      { label: "⑨ 用例关系（泛化/包含/扩展）", weight: 11, groups: [["用例关系", "关系"]] }
+    ]
+  },
+  {
+    id: "Q10", origIds: [10, 20], freq: 2, module: "m3", hasDraw: true,
+    title: "简述类的依赖关系，并画图举例说明",
+    mnemonic: "两元素语义连，独变影依｜虚箭指被依｜课表add/remove参课程",
+    skeleton: ["（1）概念：两模型元素语义连接，独立变化影响依赖", "（2）UML图形表示：带箭头虚线指向被依赖类", "（3）举例说明：Schedule 的 add/remove 以 Course 为参数"],
+    points: [
+      "（1）概念： 依赖（Dependency）定义了[[两个模型元素]]之间的[[语义连接]]。其中一个是[[独立]]的模型元素，另一个是[[依赖]]的模型元素。[[独立]]模型元素的[[变化会影响依赖]]模型元素。",
+      "（2）UML 图形表示：依赖用[[带箭头的虚线]]表示，箭头指向被依赖的类（独立的模型元素）。",
+      "举例说明：Schedule（课表）类的 add 和 remove 操作都把 Course（课程）作为参数，一旦 Course 发生变化，Schedule 也会受影响，因此 Schedule 依赖于 Course。"
+    ],
+    clozeTerms: ["语义连接", "独立的模型元素", "依赖的模型元素", "变化会影响", "带箭头的虚线", "被依赖的类", "Schedule", "add 和 remove", "Course", "参数"],
+    rubric: [
+      { label: "概念：两个模型元素间的语义连接", weight: 20, groups: [["语义连接", "语义"]] },
+      { label: "核心规则：独立元素变化会影响依赖元素", weight: 25, groups: [["独立"], ["变化", "改变", "变更"], ["影响"]] },
+      { label: "图形：带开放箭头的虚线", weight: 20, groups: [["虚线"], ["箭头"]] },
+      { label: "方向：箭头指向被依赖的类（独立元素）", weight: 15, groups: [["指向", "被依赖"]] },
+      { label: "图例：Schedule 的 add/remove 操作把 Course 作为参数", weight: 20, groups: [["schedule", "课表"], ["course", "课程"], ["add", "参数"]] }
+    ],
+    mubuUrl: "https://api2.mubu.com/v3/document_image/32105149_53531bee-6d19-4203-dff1-848fb1e4bf49.png",
+    localImg: "./images/sa_q10_q20_dependency.png",
+    svgHtml: `<svg viewBox="0 0 640 172" width="600" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <rect x="16" y="36" width="132" height="86" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+      <line x1="16" y1="64" x2="148" y2="64" stroke="#1e293b" stroke-width="1.5"/>
+      <line x1="16" y1="90" x2="148" y2="90" stroke="#1e293b" stroke-width="1.5"/>
+      <text x="82" y="55" font-size="14" font-weight="700" text-anchor="middle" fill="#1e293b">Teacher</text>
+      <text x="26" y="81" font-size="11" fill="#475569">- name: String</text>
+      <text x="26" y="109" font-size="11" fill="#475569">+ teach(): void</text>
+      <line x1="148" y1="79" x2="218" y2="79" stroke="#2f55d4" stroke-width="2" stroke-dasharray="7,5"/>
+      <polyline points="208,72 221,79 208,86" fill="none" stroke="#2f55d4" stroke-width="2"/>
+      <text x="184" y="68" font-size="10.5" fill="#2f55d4" text-anchor="middle">&lt;&lt;use&gt;&gt;</text>
+      <rect x="222" y="28" width="152" height="104" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+      <line x1="222" y1="56" x2="374" y2="56" stroke="#1e293b" stroke-width="1.5"/>
+      <line x1="222" y1="82" x2="374" y2="82" stroke="#1e293b" stroke-width="1.5"/>
+      <text x="298" y="47" font-size="14" font-weight="700" text-anchor="middle" fill="#1e293b">Schedule</text>
+      <text x="232" y="73" font-size="11" fill="#475569">- term: String</text>
+      <text x="232" y="100" font-size="11" fill="#1e293b">+ add(c: Course)</text>
+      <text x="232" y="118" font-size="11" fill="#1e293b">+ remove(c: Course)</text>
+      <line x1="374" y1="79" x2="484" y2="79" stroke="#2f55d4" stroke-width="2" stroke-dasharray="7,5"/>
+      <polyline points="474,72 487,79 474,86" fill="none" stroke="#2f55d4" stroke-width="2"/>
+      <text x="430" y="68" font-size="10.5" fill="#2f55d4" text-anchor="middle">&lt;&lt;parameter&gt;&gt;</text>
+      <rect x="488" y="36" width="136" height="86" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+      <line x1="488" y1="64" x2="624" y2="64" stroke="#1e293b" stroke-width="1.5"/>
+      <line x1="488" y1="90" x2="624" y2="90" stroke="#1e293b" stroke-width="1.5"/>
+      <text x="556" y="55" font-size="14" font-weight="700" text-anchor="middle" fill="#1e293b">Course</text>
+      <text x="498" y="81" font-size="11" fill="#475569">- courseId: String</text>
+      <text x="498" y="109" font-size="11" fill="#475569">+ getInfo()</text>
+      <text x="320" y="158" font-size="11.5" text-anchor="middle" fill="#526074">考场极简手绘版：虚线 + 开放尖箭头，从依赖方 Schedule 指向被依赖方 Course</text>
+    </svg>`,
+    checkList: [
+      "画出了至少两个三格类框（Schedule 和 Course）",
+      "连线为【虚线】，绝不能画成实线",
+      "箭头为【开放尖箭头】（非空心闭合三角）",
+      "箭头方向从 Schedule 指向被依赖类 Course",
+      "标出 Schedule 的 add(c: Course) / remove(c: Course) 参数"
+    ]
+  },
+  {
+    id: "Q5", origIds: [5], freq: 1, module: "m3", hasDraw: true,
+    title: "简述类的聚合关系，并画图举例说明",
+    mnemonic: "弱整部，不同命，可独享｜空菱指整｜舰队船只",
+    skeleton: ["（1）概念与特点：特殊关联、较弱整体/部分(has-a)、不同生命周期、可独立、可共享", "（2）UML图形表示：末端空心小菱形指向整体类", "（3）画图举例：舰队 1◇——* 船只"],
+    points: [
+      "（1）概念与特点： 聚合是一种[[特殊]]形式的[[关联关系]]，表示类之间[[整体与部分]]（has-a）的关系，表示[[较弱的]]整体/部分关系。 在聚合关系中，整体与部分[[没有相同]]的[[生命周期]]，[[整]]体[[删]]除后，[[部]]分依然[[存]]在。[[部]]分[[可]]以脱离整体而[[独]]立[[存]]在，也可以同时被[[多个整体]]所[[共享]]。",
+      "（2）UML 图形表示： 在关联关系的末端加一个[[空心小菱形]]，空心小菱形[[指向]]具有[[整体]]性质的类。",
+      "（3）画图举例说明：如图所示，一个“舰队”由多艘“船只”聚合而成（空心菱形贴在整体“舰队”这一端）。即使舰队解散了，每一艘船只依然可以独立存在，或者编入其他舰队继续使用。"
+    ],
+    clozeTerms: ["特殊形式的关联关系", "整体与部分（has-a）", "较弱的整体/部分关系", "没有相同的生命周期", "整体删除后，部分依然存在", "脱离整体而独立存在", "被多个整体所共享", "空心小菱形", "指向具有整体性质的类", "舰队", "船只"],
+    rubric: [
+      { label: "特殊关联，较弱整体与部分（has-a）关系", weight: 22, groups: [["关联"], ["整体"], ["部分"]] },
+      { label: "无相同生命周期（整体删除后部分仍存在）", weight: 24, groups: [["生命周期", "不同命", "删除", "解散"], ["存在", "仍在"]] },
+      { label: "部分可独立存在，也可被多个整体共享", weight: 16, groups: [["独立"], ["共享"]] },
+      { label: "图形：实线+空心小菱形，贴在整体类端", weight: 20, groups: [["空心", "菱形"], ["整体"]] },
+      { label: "图例：舰队与船只（或计算机与外设）", weight: 18, groups: [["舰队", "计算机", "computer"], ["船", "键盘", "显示器"]] }
+    ],
+    mubuUrl: "https://api2.mubu.com/v3/document_image/32105149_6fe070fe-9103-49f7-b918-c5df05031f15.png",
+    localImg: "./images/sa_q05_aggregation.png",
+    svgHtml: `<svg viewBox="0 0 560 155" width="540" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <rect x="30" y="30" width="150" height="84" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+      <line x1="30" y1="58" x2="180" y2="58" stroke="#1e293b" stroke-width="1.5"/>
+      <line x1="30" y1="84" x2="180" y2="84" stroke="#1e293b" stroke-width="1.5"/>
+      <text x="105" y="49" font-size="14" font-weight="700" text-anchor="middle" fill="#1e293b">舰队 (Fleet)</text>
+      <text x="40" y="75" font-size="11" fill="#475569">- fleetId: String</text>
+      <text x="40" y="102" font-size="11" fill="#475569">+ dispatch()</text>
+      <polygon points="180,72 194,63 208,72 194,81" fill="#fff" stroke="#0e7c66" stroke-width="2.2"/>
+      <line x1="208" y1="72" x2="380" y2="72" stroke="#0e7c66" stroke-width="2.2"/>
+      <text x="218" y="61" font-size="12" font-weight="700" fill="#1e293b">1</text>
+      <text x="366" y="61" font-size="13" font-weight="700" fill="#1e293b">*</text>
+      <rect x="380" y="30" width="150" height="84" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+      <line x1="380" y1="58" x2="530" y2="58" stroke="#1e293b" stroke-width="1.5"/>
+      <line x1="380" y1="84" x2="530" y2="84" stroke="#1e293b" stroke-width="1.5"/>
+      <text x="455" y="49" font-size="14" font-weight="700" text-anchor="middle" fill="#1e293b">船只 (Ship)</text>
+      <text x="390" y="75" font-size="11" fill="#475569">- shipName: String</text>
+      <text x="390" y="102" font-size="11" fill="#475569">+ sail()</text>
+      <text x="280" y="140" font-size="11.5" text-anchor="middle" fill="#526074">考场极简手绘版：空心菱形贴在整体【舰队】一端，不能涂黑（涂黑是组合）</text>
+    </svg>`,
+    checkList: [
+      "画出了整体类（舰队）和部分类（船只）",
+      "连线为【实线】+【空心小菱形】（不能涂成实心黑菱形）",
+      "空心菱形准确贴在整体【舰队】那一端",
+      "标出多重性 1 与 *（或 0..*）",
+      "文字注明：整体删除后部分依然独立存在、可共享"
+    ]
+  },
+  {
+    id: "Q15", origIds: [15], freq: 1, module: "m3", hasDraw: true,
+    title: "简述类的继承关系，并画图举例说明",
+    mnemonic: "泛化即继承，继属操、可扩可重写｜实空三角指父类｜游高继运动",
+    skeleton: ["（1）概念：一般/特殊分类关系，泛化即继承；实线空心三角指向父类", "（2）举例说明：Swimmer 和 Golfer 继承抽象父类 Athlete"],
+    points: [
+      "（1）概念：泛化定义了[[一般]]元素和[[特殊]]元素之间的[[分类关系]]，从面向对象的角度来说，类与类之间的泛化关系就是[[继承]]关系。[[子]]类继[[承]]了[[父]]类的[[属]]性和[[操]]作，并可[[增加]]自身[[特有]]的属性和操作，或[[重写]]父类操作的多态实现。用一头为[[空心三角形的连线]]表示泛化关系，空心三角[[指向父类]]。",
+      "举例说明：如上图，Swimmer（游泳运动员）和 Golfer（高尔夫球手）均继承自抽象父类 Athlete（运动员），它们自动拥有父类的公共属性和行为，同时各自拓展特有操作。"
+    ],
+    clozeTerms: ["一般元素和特殊元素", "分类关系", "泛化关系就是继承关系", "继承了父类的属性和操作", "特有的属性和操作", "重写父类操作的多态实现", "空心三角形", "指向父类", "Swimmer", "Golfer", "Athlete"],
+    rubric: [
+      { label: "泛化是一般元素与特殊元素间的分类关系", weight: 20, groups: [["泛化"], ["一般"], ["特殊"], ["分类"]] },
+      { label: "类之间的泛化关系就是继承关系", weight: 15, groups: [["泛化"], ["继承"]] },
+      { label: "子类继承父类属性和操作，可新增或重写多态", weight: 25, groups: [["属性"], ["操作", "行为"], ["新增", "增加", "特有"], ["重写", "多态"]] },
+      { label: "图形：实线+空心闭合三角指向父类", weight: 22, groups: [["实线", "连线"], ["空心", "三角"], ["父类"]] },
+      { label: "图例：Swimmer / Golfer 继承 Athlete", weight: 18, groups: [["swimmer", "游泳"], ["golfer", "高尔夫"], ["athlete", "运动员"]] }
+    ],
+    mubuUrl: "https://api2.mubu.com/v3/document_image/32105149_02599e02-0f73-41d4-a9bc-a184ead2c501.png",
+    localImg: "./images/sa_q15_inheritance.png",
+    svgHtml: `<svg viewBox="0 0 560 198" width="540" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <rect x="200" y="14" width="160" height="72" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+      <line x1="200" y1="44" x2="360" y2="44" stroke="#1e293b" stroke-width="1.5"/>
+      <line x1="200" y1="64" x2="360" y2="64" stroke="#1e293b" stroke-width="1.5"/>
+      <text x="280" y="27" font-size="10" text-anchor="middle" fill="#6d28d9">&lt;&lt;abstract&gt;&gt;</text>
+      <text x="280" y="40" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1e293b">Athlete</text>
+      <text x="210" y="59" font-size="11" fill="#475569"># name: String</text>
+      <text x="210" y="80" font-size="11" fill="#475569">+ compete()</text>
+      <line x1="150" y1="116" x2="262" y2="87" stroke="#6d28d9" stroke-width="2"/>
+      <line x1="410" y1="116" x2="298" y2="87" stroke="#6d28d9" stroke-width="2"/>
+      <polygon points="274,86 259,82 263,94" fill="#fff" stroke="#6d28d9" stroke-width="2"/>
+      <polygon points="286,86 301,82 297,94" fill="#fff" stroke="#6d28d9" stroke-width="2"/>
+      <rect x="70" y="116" width="160" height="58" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+      <line x1="70" y1="140" x2="230" y2="140" stroke="#1e293b" stroke-width="1.5"/>
+      <text x="150" y="133" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1e293b">Swimmer</text>
+      <text x="80" y="159" font-size="11" fill="#475569">+ swim()</text>
+      <rect x="330" y="116" width="160" height="58" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+      <line x1="330" y1="140" x2="490" y2="140" stroke="#1e293b" stroke-width="1.5"/>
+      <text x="410" y="133" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1e293b">Golfer</text>
+      <text x="340" y="159" font-size="11" fill="#475569">+ swing()</text>
+      <text x="280" y="191" font-size="11.5" text-anchor="middle" fill="#526074">考场极简手绘版：实线 + 空心闭合三角形，从子类指向父类 Athlete</text>
+    </svg>`,
+    checkList: [
+      "父类 Athlete 放在上方，子类 Swimmer / Golfer 放在下方",
+      "连线为【实线】，绝不能画成虚线（虚线+空心三角是接口实现）",
+      "箭头为【空心闭合三角形】",
+      "三角箭头指向【父类】Athlete，而不是子类",
+      "可补充多继承示例（飞机同时继承飞行器与机动装置）"
+    ]
+  },
+  {
+    id: "Q22", origIds: [22], freq: 1, module: "m3", hasDraw: true,
+    title: "简述类的关联关系，并画图举例说明",
+    mnemonic: "结构静态联，共结行语链｜双无头单指被，标名角重｜学选课、师授课",
+    skeleton: ["（1）概念：结构化静态语义联系，共同结构/行为/语义的链的抽象", "（2）举例说明：双向（学生—选修—课程），单向（教师→讲授→课程）"],
+    points: [
+      "（1）概念：关联（Association）是[[类与类之间]]的一种结构化的静态[[语义联系]]，它是对具有[[共同]]的[[结构]]特性、[[行为]]特性和[[语义]]的[[链]]（link）[[的抽象描述]]。双向关联用不带箭头的实线表示；单向关联用带箭头的实线表示，箭头指向被依赖的类。关联线上可标注关联名、角色名和多重性。",
+      "举例说明：上方是双向关联，表示“学生”和“课程”之间是选修关系，一位学生可选修一门或多门课程，一门课程可被零名或多名（任意多名）位学生选修；下方是单向关联，表示一位教师讲授零门或多门（任意多门）门课程，箭头由教师指向课程。"
+    ],
+    clozeTerms: ["结构化的静态语义联系", "共同的结构特性、行为特性和语义", "链（link）", "抽象描述", "不带箭头的实线", "带箭头的实线", "关联名、角色名和多重性", "学生", "课程", "选修", "教师", "讲授"],
+    rubric: [
+      { label: "概念：类间结构化的静态语义联系", weight: 20, groups: [["结构化", "静态"], ["语义"]] },
+      { label: "对具有共同结构/行为/语义的链（link）的抽象描述", weight: 22, groups: [["共同"], ["结构", "行为"], ["链", "link"], ["抽象"]] },
+      { label: "双向无箭头实线；单向带箭头实线指向被依赖类", weight: 22, groups: [["双向"], ["无箭头", "不带箭头"], ["单向"], ["实线"]] },
+      { label: "关联线上可标注：关联名、角色名、多重性", weight: 16, groups: [["关联名"], ["角色名"], ["多重性", "重数"]] },
+      { label: "图例：学生-选修-课程（双向），教师→讲授→课程（单向）", weight: 20, groups: [["学生"], ["课程"], ["教师", "老师"]] }
+    ],
+    mubuUrl: "https://api2.mubu.com/v3/document_image/32105149_673944c2-3e5e-466e-c75b-3f59aa172226.png",
+    localImg: "./images/sa_q22_association.png",
+    svgHtml: `<svg viewBox="0 0 580 185" width="560" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+      <text x="16" y="20" font-size="11.5" font-weight="700" fill="#2f55d4">(1) 双向关联（无箭头实线）</text>
+      <rect x="20" y="30" width="130" height="52" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+      <text x="85" y="61" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1e293b">学生 (Student)</text>
+      <line x1="150" y1="56" x2="420" y2="56" stroke="#1e293b" stroke-width="2"/>
+      <text x="285" y="48" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">选修</text>
+      <text x="162" y="48" font-size="11.5" fill="#1e293b">0..*</text>
+      <text x="394" y="48" font-size="11.5" fill="#1e293b">1..*</text>
+      <text x="160" y="72" font-size="10.5" fill="#64748b">+learner</text>
+      <text x="372" y="72" font-size="10.5" fill="#64748b">+subject</text>
+      <rect x="420" y="30" width="135" height="52" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+      <text x="487" y="61" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1e293b">课程 (Course)</text>
+      <text x="16" y="110" font-size="11.5" font-weight="700" fill="#2f55d4">(2) 单向关联（带开放箭头实线）</text>
+      <rect x="20" y="120" width="130" height="52" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+      <text x="85" y="151" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1e293b">教师 (Teacher)</text>
+      <line x1="150" y1="146" x2="416" y2="146" stroke="#1e293b" stroke-width="2"/>
+      <polyline points="406,139 419,146 406,153" fill="none" stroke="#1e293b" stroke-width="2"/>
+      <text x="285" y="138" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">讲授</text>
+      <text x="162" y="138" font-size="11.5" fill="#1e293b">1</text>
+      <text x="392" y="138" font-size="11.5" fill="#1e293b">0..*</text>
+      <rect x="420" y="120" width="135" height="52" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+      <text x="487" y="151" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1e293b">课程 (Course)</text>
+    </svg>`,
+    checkList: [
+      "同时画了【双向关联】（无箭头实线）和【单向关联】（带尖箭头实线）",
+      "连线均为【实线】（不是虚线）",
+      "在线上标出了【关联名】（选修 / 讲授）",
+      "在线上标出了【多重性】（0..* / 1..* / 1）",
+      "在双向关联两端标出了【角色名】（+learner / +subject）"
+    ]
+  },
+  {
+    id: "Q3", origIds: [3, 25], freq: 2, module: "m4", hasDraw: false,
+    title: "什么是状态，对象的状态和对象的属性有什么区别？",
+    mnemonic: "条状稳定 — 静动 / 挂脱 / 存反",
+    skeleton: ["（1）什么是状态：条件或状况 + 时间稳定性 + 三件事", "（2）对象的状态与对象的属性的区别（总起）", "性质不同：静态特征 vs 动态条件状况", "对应关系不同（总起）", "“条件”状态：受限关键属性支撑", "“状况”状态：事件驱动、无需特定属性", "作用不同：存储静态数据 vs 对同一事件反应"],
+    points: [
+      "（1）什么是状态：状态是指对象[[生命期中]]的[[某个条件或状况]]，具有一定的[[时间稳定性]]。在此期间，对象[[满足]]某些[[条件]]、[[执行]]某些[[活动]]或[[等待]]某些[[事件]]。",
+      "（2）对象的状态与对象的属性的区别：",
+      "性质不同：属性描述对象的[[静态特征]]（数据项）；状态描述对象在某一[[时间段]]的[[动态条件或状况]]，会[[随事件]]触发而[[转移]]。",
+      "对应关系不同：",
+      "“条件”状态[[需要特定属性来支撑]]，但[[仅限取值较少且变化受规则限制]]的关键属性，如借书证的已借书本数；",
+      "“状况”状态（如开机/停机）由[[事件驱动]]，[[无需依赖]]特定[[属性]]值。",
+      "作用不同：[[属性]]用来记录和[[存]]储静态[[数据]]；而处于相同状态的对象，对同一事件做出相同的反应，处于[[不同状态]]的对象，对[[同一事件]]做出[[不同的反应]]。"
+    ],
+    clozeTerms: ["生命期", "条件或状况", "时间稳定性", "满足某些条件", "执行某些活动", "等待某些事件", "静态特征", "动态条件或状况", "事件触发而转移", "“条件”状态", "借书证的已借书本数", "“状况”状态", "事件驱动", "记录和存储静态数据", "相同", "不同"],
+    rubric: [
+      { label: "状态定义：生命期中的某个条件或状况，具时间稳定性", weight: 22, groups: [["条件"], ["状况"], ["稳定"]] },
+      { label: "期间做三件事：满足条件/执行活动/等待事件", weight: 14, groups: [["满足"], ["活动", "执行"], ["等待", "事件"]] },
+      { label: "区别① 性质：属性静态数据项 vs 状态动态条件随事件转移", weight: 20, groups: [["静态"], ["动态"], ["转移", "事件"]] },
+      { label: "区别② 对应关系：条件状态靠受限关键属性；状况状态由事件驱动无需特定属性", weight: 22, groups: [["条件"], ["属性"], ["状况"], ["无需", "不需要", "脱离", "事件驱动"]] },
+      { label: "区别③ 作用：属性存储静态数据 vs 同状态同反应/不同状态不同反应", weight: 22, groups: [["存储", "记录"], ["相同"], ["不同"], ["反应"]] }
+    ]
+  },
+  {
+    id: "Q7", origIds: [7, 17], freq: 2, module: "m4", hasDraw: false,
+    title: "活动图的作用是什么？",
+    mnemonic: "流与操 → 业（泳道）/ 操（算法）/ 并交（分汇·对象流·信号）",
+    skeleton: ["总起：工作流程建模 + 具体操作建模", "① 对业务过程建模（泳道划职责）", "② 对具体操作建模（算法描述/代程序流程图）", "③ 描述并发与对象交互（分叉汇合、对象流、收发信号）"],
+    points: [
+      "活动图可以对系统的[[工作流程建模]]，也可以对[[具体]]的[[操作建模]]：",
+      "①对业务过程建模：在进行[[用例分析]]时，可以用[[活动图]]来[[描述]]具体的[[工作流程]]，即对系统的业务过程建模。可采用[[泳道]]划[[分]]不同角色或[[部门]]的职责。",
+      "②对具体操作建模：活动图也可以对[[具体]]的[[操作建模]]，即算法描述，[[代替]]传统程序[[流程图]]，用于描述计算过程的细节。",
+      "③描述并发与对象交互：利用[[分叉]]与[[汇合描述并发]]行为；通过[[对象流]]表示[[活动]]与[[对象]]的[[输入输出]]关系；通过[[收发信号]]表示两个[[对象之间]]的[[异步]]通信。"
+    ],
+    clozeTerms: ["工作流程建模", "具体操作建模", "业务过程", "泳道", "算法描述", "传统程序流程图", "分叉与汇合", "并发行为", "对象流", "输入输出关系", "收发信号", "异步通信"],
+    rubric: [
+      { label: "总起：工作流程建模 + 具体操作建模", weight: 16, groups: [["工作流程", "业务流程"], ["操作"]] },
+      { label: "① 业务过程建模：用例分析描述工作流，泳道划分职责", weight: 24, groups: [["业务过程", "工作流程"], ["泳道"], ["职责"]] },
+      { label: "② 具体操作建模：算法描述，代替传统程序流程图", weight: 24, groups: [["算法"], ["流程图"]] },
+      { label: "③ 并发行为：利用分叉与汇合", weight: 14, groups: [["分叉"], ["汇合"], ["并发"]] },
+      { label: "对象流（输入输出）+ 收发信号（异步通信）", weight: 22, groups: [["对象流"], ["信号"], ["异步"]] }
+    ]
+  },
+  {
+    id: "Q23", origIds: [23], freq: 1, module: "m4", hasDraw: false,
+    title: "活动的含义是什么？",
+    mnemonic: "流任务/算语句，圆角即入下｜动作原子无内简短，活动可分耗时复杂",
+    skeleton: ["（1）基本含义：流程任务/算法语句 + 圆角矩形 + 结束立即入下", "（2）活动图中有哪两种类型的活动（总起）", "动作状态：原子、不可分解、无内部转移/活动", "活动状态：可分解、非原子、耗时复杂/持续事件"],
+    points: [
+      "（1）基本含义： 活动（Activity）表示的是某[[流程]]中的[[任务]]的[[执行]]，也可以表示某[[算法]]过程中[[语句]]的[[执行]]。在活动图中用[[圆角矩形]]表示，一个活动结束后通常立即进入下一个活动。",
+      "（2）在活动图中，有[[动作]]状态和[[活动]]状态[[两种]]类型的活动：",
+      "动作状态是[[原子]]的，不能被分解，没有内部转移，没有内部活动。用于描述[[简短]]的操作。",
+      "活动状态是[[可分解]]的，不是原子的，其工作的完成需要一定的时间。用于描述[[复杂]]的计算或[[持续]]事件。"
+    ],
+    clozeTerms: ["任务的执行", "语句的执行", "圆角矩形", "立即进入下一个活动", "动作状态", "原子的", "不能被分解", "没有内部转移，没有内部活动", "简短的操作", "活动状态", "可分解的", "需要一定的时间", "复杂的计算或持续事件"],
+    rubric: [
+      { label: "定义：流程中任务的执行或算法中语句的执行", weight: 22, groups: [["任务"], ["语句"]] },
+      { label: "表示与流转：圆角矩形，结束后通常立即进入下一活动", weight: 18, groups: [["圆角矩形", "圆角"], ["下一", "进入"]] },
+      { label: "动作状态：原子/不可分解/无内部转移与活动/简短操作", weight: 30, groups: [["动作状态"], ["原子"], ["不能被分解", "不可分解", "不能分解"], ["简短"]] },
+      { label: "活动状态：可分解/非原子/需一定时间/复杂计算或持续事件", weight: 30, groups: [["活动状态"], ["可分解"], ["时间"], ["复杂", "持续"]] }
+    ]
+  },
+  {
+    id: "Q24", origIds: [24], freq: 1, module: "m4", hasDraw: false,
+    title: "状态机图通常由哪几部分组成？状态转换的要素有哪些？",
+    mnemonic: "图4部（状转事动）｜转5素（起目事警动）",
+    skeleton: ["（1）状态机图 4 个组成部分（总起）", "① 状态（初/中/终/组合/历史）", "② 转移（带箭头实线指向目标状态）", "③ 事件（触发状态发生转移的事情）", "④ 动作（进入/退出或转移时执行的具体操作）", "（2）状态转移 5 个部分：起始/目标/触发事件/警戒条件/转移动作"],
+    points: [
+      "（1）状态机图（状态图）的主要由[[状态、转移、事件、动作]]4个部分组成：",
+      "①状态：指对象生命期中的某个[[条]]件或[[状]]况。包括[[初]]态（实心黑圆）、[[中]]间状态（圆角矩形）、[[终]]态（含实心圆的圆圈）及组合、历史状态。",
+      "②转移：用[[带箭头的实线]]表示，箭头指向目标状态，表示两个[[状态]]之[[间]]的[[变迁]]关系。",
+      "③事件：[[时空]]中有一定[[位置]]和[[意义]]的[[事情]]的[[详述]]，[[触发]]状态发生[[转移的事情]]。",
+      "④动作：进入/退出状态或发生转移时执行的[[具体操作]]。",
+      "（2）状态转移由 [[起始状态、目标状态、触发事件、警戒条件和转移动作]]5个部分组成。"
+    ],
+    note: "考场防坑：如果选择/填空题问“状态转换三要素”，则答【触发事件、监护条件、转移动作】；本题简答题标准答案完整写 5 个部分！",
+    clozeTerms: ["状态、转移、事件、动作", "某个条件或状况", "实心黑圆", "圆角矩形", "含实心圆的圆圈", "组合、历史状态", "带箭头的实线", "时空中有一定位置和意义的事情的详述", "起始状态、目标状态、触发事件、警戒条件", "转移动作"],
+    rubric: [
+      { label: "状态机图4部分：状态、转移、事件、动作", weight: 28, groups: [["状态"], ["转移"], ["事件"], ["动作"]] },
+      { label: "状态细分：初态(实心黑圆)/中间(圆角矩形)/终态/组合/历史", weight: 22, groups: [["初态", "初始"], ["中间"], ["终态", "终止"], ["历史"]] },
+      { label: "转移图形：带箭头实线指向目标状态", weight: 10, groups: [["实线"], ["箭头"]] },
+      { label: "状态转移5要素：起始/目标/触发事件/警戒条件/转移动作", weight: 40, groups: [["起始"], ["目标"], ["事件"], ["警戒", "监护"], ["动作"]] }
+    ]
+  }
+];
+
+const QUIZ_BANK = [
+  { q: "类图【泛化/继承】关系的连线与箭头是？", opts: ["实线 + 空心闭合三角（子→父）", "虚线 + 空心闭合三角（子→父）", "实线 + 开放尖箭头（子→父）", "虚线 + 开放尖箭头（子→父）"], ans: 0, explain: "记忆：泛实空子指父！虚线+空心三角是接口实现。" },
+  { q: "类图【依赖】关系的连线与箭头是？", opts: ["实线 + 空心菱形", "虚线 + 开放尖箭头（依赖→被依赖）", "实线 + 空心闭合三角", "虚线 + 空心闭合三角"], ans: 1, explain: "记忆：依虚箭指被！Schedule ---&gt; Course。" },
+  { q: "类图【聚合】关系的空心菱形画在哪一端？", opts: ["贴在【部分类】那一端", "贴在【整体类】那一端", "两端各画一个", "画在连线正中间"], ans: 1, explain: "记忆：聚空菱指整！如 舰队 1◇——* 船只。" },
+  { q: "类图【聚合】与【组合】最核心的区别是？", opts: ["聚合用虚线，组合用实线", "聚合空心菱形、可独立共享；组合实心菱形、同生共死", "聚合指部分，组合指整体", "没有区别"], ans: 1, explain: "聚空弱（不同命、可共享），组实强（同生命周期）。" },
+  { q: "用例图【包含 <<include>>】的箭头方向是？", opts: ["包含用例 → 基本用例", "基本用例 → 包含用例", "无箭头实线", "双向箭头"], ans: 1, explain: "记忆：包虚基指包！基本用例每次执行必调用包含用例。" },
+  { q: "用例图【扩展 <<extend>>】的箭头方向是？", opts: ["基本用例 → 扩展用例", "扩展用例 → 基本用例", "实线空心三角", "无箭头虚线"], ans: 1, explain: "记忆：扩虚扩指基！箭头方向与 <<include>> 刚好相反！" },
+  { q: "用例图【泛化】关系属于哪种线型？", opts: ["虚线 + 开放尖箭头", "实线 + 空心闭合三角（子→父）", "实线 + 空心菱形", "无箭头实线"], ans: 1, explain: "与类图继承相同：实线空心闭合三角，子用例指向父用例。" },
+  { q: "【双向关联】和【单向关联】在类图中分别是？", opts: ["都是虚线", "双向不带箭头实线；单向带尖箭头实线", "双向带菱形；单向带三角", "双向带双向三角；单向虚线"], ans: 1, explain: "教材原话：双向无箭头实线，单向带箭头实线指向被依赖类。" },
+  { q: "状态机图中【终态】的标准符号是？", opts: ["实心黑圆", "圆角矩形", "含实心圆的圆圈（牛眼圆）", "菱形"], ans: 2, explain: "初态=实心黑圆；中间状态=圆角矩形；终态=含实心圆的圆圈。" },
+  { q: "活动图中【动作状态】与【活动状态】的区别是？", opts: ["动作状态可分解、耗时；活动状态原子", "动作状态原子、不可分解、无内部转移；活动状态可分解、需时间", "两者完全相同", "动作状态用椭圆表示"], ans: 1, explain: "记忆：动作原子快，活动可分慢。" },
+  { q: "简答 Q24：状态机图由几部分组成？状态转移由几部分组成？", opts: ["图3部、转3素", "图4部（状转事动）、转5素（起目事警动）", "图5部、转4素", "都是4部"], ans: 1, explain: "图4（状转事动），转5（起目事警动）；填空问三要素时答触发事件/监护条件/转移动作。" },
+  { q: "下列哪项是 UML【依赖】关系的典型代码场景？", opts: ["舰队解散船只仍在", "Swimmer 继承 Athlete", "Schedule 的 add/remove 操作把 Course 作为参数", "学生选修课程双向导航"], ans: 2, explain: "操作参数/局部变量引用他类是最典型的依赖关系。" }
+];
+
+// ===================== PURE MEMORY ENGINE (TESTABLE) =====================
+const SRS_INTERVALS_MIN = [1, 5, 20, 120, 480, 1200]; // L0..L5: 1m, 5m, 20m, 2h, 8h, 20h
+const SRS_STABILITY_HR = [0.05, 0.25, 1.0, 5.0, 16.0, 40.0]; // Ebbinghaus S in hours
+
+function createDefaultProgress() {
+  const p = {};
+  QUESTIONS.forEach(q => {
+    p[q.id] = { level: 0, lastReviewed: 0, nextDue: 0, reps: 0, lapses: 0, bestScore: null };
+  });
+  return p;
+}
+
+function calcRetention(entry, nowMs) {
+  if (!entry || !entry.lastReviewed) return 0;
+  const elapsedHr = Math.max(0, (nowMs - entry.lastReviewed) / 3600000);
+  const s = SRS_STABILITY_HR[Math.min(5, Math.max(0, entry.level || 0))];
+  return Math.max(0, Math.min(1, Math.exp(-elapsedHr / s)));
+}
+
+function applyRating(entry, rating, nowMs) {
+  const next = Object.assign({}, entry || { level: 0, lastReviewed: 0, nextDue: 0, reps: 0, lapses: 0, bestScore: null });
+  let lv = next.level || 0;
+  if (rating === 1) {
+    lv = 0;
+    next.lapses = (next.lapses || 0) + 1;
+  } else if (rating === 2) {
+    lv = lv <= 0 ? 0 : Math.max(1, lv - 1);
+  } else if (rating === 3) {
+    lv = next.lastReviewed ? Math.min(5, lv + 1) : 1;
+  } else if (rating === 4) {
+    lv = next.lastReviewed ? Math.min(5, lv + 2) : 2;
+  }
+  const waitMin = rating === 2 && lv === 0 ? 2 : SRS_INTERVALS_MIN[lv];
+  next.level = lv;
+  next.lastReviewed = nowMs;
+  next.nextDue = nowMs + waitMin * 60000;
+  next.reps = (next.reps || 0) + 1;
+  return next;
+}
+
+function previewNextInterval(entry, rating) {
+  const sim = applyRating(entry, rating, 0);
+  const mins = Math.round(sim.nextDue / 60000);
+  if (mins < 60) return mins + "分钟";
+  return (mins / 60).toFixed(mins % 60 === 0 ? 0 : 1) + "小时";
+}
+
+function calcPriorityScore(q, entry, nowMs) {
+  const ret = calcRetention(entry, nowMs);
+  const overdue = entry.lastReviewed && nowMs >= entry.nextDue ? 40 : 0;
+  const unseen = !entry.lastReviewed ? 30 : 0;
+  const freqBoost = q.freq * 12;
+  const weakBoost = (5 - (entry.level || 0)) * 6;
+  return overdue + unseen + (1 - ret) * 35 + freqBoost + weakBoost;
+}
+
+function normalizeText(str) {
+  return String(str || "")
+    .toLowerCase()
+    .replace(/[\s\u3000，。、；：！？（）()【】\[\]“”"'‘’`·—\-+=>→←<>《》]/g, "");
+}
+
+function gradeAnswer(q, rawText) {
+  const norm = normalizeText(rawText);
+  let totalWeight = 0;
+  let earnedWeight = 0;
+  const results = q.rubric.map(r => {
+    totalWeight += r.weight;
+    const matched = norm.length > 0 && r.groups.every(synList =>
+      synList.some(kw => norm.includes(normalizeText(kw)))
+    );
+    if (matched) earnedWeight += r.weight;
+    return { label: r.label, weight: r.weight, hit: matched };
+  });
+  const score = totalWeight > 0 ? Math.round((earnedWeight / totalWeight) * 100) : 0;
+  return { score, earnedWeight, totalWeight, results };
+}
+
+function getFreqBadgeClass(freq) {
+  if (freq >= 4) return ["b-sss", "SSS · 4次"];
+  if (freq === 3) return ["b-ss", "SS · 3次"];
+  if (freq === 2) return ["b-s", "S · 2次"];
+  return ["b-a", "A · 1次"];
+}
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function stripRedMarkup(str) {
+  return String(str || "").replace(/\[\[|\]\]/g, "");
+}
+
+function renderRichPoint(str) {
+  return esc(str || "").replace(/\[\[([\s\S]*?)\]\]/g, '<span class="kw-red">$1</span>');
+}
+
+function maskRedCloze(str) {
+  return esc(str || "").replace(/\[\[([\s\S]*?)\]\]/g, (_, inner) => {
+    const rawLen = inner.replace(/&[a-z]+;/g, "x").length;
+    const cls = rawLen <= 1 ? "cb-s" : rawLen === 2 ? "cb-m" : "cb-l";
+    return `<span class="cloze-blank ${cls}" data-blank="1">${inner}</span>`;
+  });
+}
+
+// Expose for Node.js automated testing
+window.OOStudyEngine = {
+  QUESTIONS, QUIZ_BANK, SRS_INTERVALS_MIN, SRS_STABILITY_HR,
+  createDefaultProgress, calcRetention, applyRating, previewNextInterval,
+  calcPriorityScore, normalizeText, gradeAnswer,
+  esc, stripRedMarkup, renderRichPoint, maskRedCloze
+};
+
+// ===================== APP STATE & STORAGE =====================
+const STORAGE_KEY = "oo_sa_study_v1";
+const DEFAULT_EXAM_TARGET = "2027-01-03T08:30:00+08:00";
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        progress: Object.assign(createDefaultProgress(), parsed.progress || {}),
+        customMnemonics: parsed.customMnemonics || {},
+        examTarget: parsed.examTarget || DEFAULT_EXAM_TARGET,
+        darkMode: !!parsed.darkMode,
+        totalReviews: parsed.totalReviews || 0,
+        interleave: !!parsed.interleave,
+        showMnemGrid: parsed.showMnemGrid !== false,
+        focusRed: !!parsed.focusRed,
+        quizBest: parsed.quizBest || 0
+      };
+    }
+  } catch (e) {}
+  return {
+    progress: createDefaultProgress(),
+    customMnemonics: {},
+    examTarget: DEFAULT_EXAM_TARGET,
+    darkMode: false,
+    totalReviews: 0,
+    interleave: false,
+    showMnemGrid: true,
+    focusRed: false,
+    quizBest: 0
+  };
+}
+
+let state = loadState();
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+let activeTab = "dash";
+let moduleFilter = "all";
+let queue = QUESTIONS.map(q => q.id);
+let queueIdx = 0;
+let cardHintStage = 0; // 0=none, 1=mnem, 2=skeleton, 3=full answer
+let clozeQid = "Q6";
+let clozeLevel = 1;
+let clozeMode = "red"; // "red" (docx red highlights) or "terms" (full term list)
+let writeQid = "Q6";
+let lastGrade = null;
+let umlQid = "Q5";
+
+function getQ(id) { return QUESTIONS.find(q => q.id === id) || QUESTIONS[0]; }
+function getMnem(q) { return state.customMnemonics[q.id] || q.mnemonic; }
+
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => t.classList.remove("show"), 1900);
+}
+
+// ===================== TABS & THEME & COUNTDOWN =====================
+function switchTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tab));
+  if (tab === "dash") renderDashboard();
+  if (tab === "card") renderFlashcard();
+  if (tab === "cloze") renderCloze();
+  if (tab === "write") renderWrite();
+  if (tab === "uml") { resizeCanvasIfNeeded(); renderUmlPrompt(); }
+  if (tab === "arena") renderCramSheet();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.getElementById("tabsBar").addEventListener("click", e => {
+  const btn = e.target.closest(".tab-btn");
+  if (btn) switchTab(btn.dataset.tab);
+});
+
+function applyTheme() {
+  document.body.classList.toggle("dark", state.darkMode);
+  document.getElementById("themeBtn").textContent = state.darkMode ? "☀ 日间" : "🌙 夜间";
+}
+document.getElementById("themeBtn").addEventListener("click", () => {
+  state.darkMode = !state.darkMode;
+  saveState(); applyTheme();
+});
+
+function updateCountdown() {
+  const target = new Date(state.examTarget).getTime();
+  const diff = target - Date.now();
+  const el = document.getElementById("countdownText");
+  if (isNaN(target) || diff <= 0) {
+    el.textContent = "考试进行中 / 已过目标时间";
+    return;
+  }
+  const hrs = Math.floor(diff / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  const secs = Math.floor((diff % 60000) / 1000);
+  el.textContent = `${hrs}小时 ${String(mins).padStart(2, "0")}分 ${String(secs).padStart(2, "0")}秒`;
+}
+document.getElementById("countdownBtn").addEventListener("click", () => {
+  const input = prompt("修改目标考试时间（ISO格式，如 2027-01-03T08:30:00+08:00）：", state.examTarget);
+  if (input && !isNaN(new Date(input).getTime())) {
+    state.examTarget = input.trim();
+    saveState(); updateCountdown(); showToast("已更新考试倒计时");
+  }
+});
+
+// ===================== QUEUE BUILDERS =====================
+function shuffleArr(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQueue(ids, label) {
+  queue = state.interleave ? shuffleArr(ids) : ids.slice();
+  queueIdx = 0;
+  cardHintStage = 0;
+  showToast(label + "（" + queue.length + "题）");
+  switchTab("card");
+}
+
+function buildSmartQueue() {
+  const now = Date.now();
+  return QUESTIONS.slice()
+    .sort((a, b) => calcPriorityScore(b, state.progress[b.id], now) - calcPriorityScore(a, state.progress[a.id], now))
+    .map(q => q.id);
+}
+
+// ===================== TAB 1: DASHBOARD =====================
+function renderDashboard() {
+  const now = Date.now();
+  const mastered = QUESTIONS.filter(q => (state.progress[q.id].level || 0) >= 4).length;
+  const dueCount = QUESTIONS.filter(q => {
+    const p = state.progress[q.id];
+    return !p.lastReviewed || now >= p.nextDue;
+  }).length;
+  const hfIds = QUESTIONS.filter(q => q.freq >= 2);
+  const hfAvg = Math.round(hfIds.reduce((s, q) => s + calcRetention(state.progress[q.id], now), 0) / hfIds.length * 100);
+  const avgRet = Math.round(QUESTIONS.reduce((s, q) => s + calcRetention(state.progress[q.id], now), 0) / QUESTIONS.length * 100);
+
+  document.getElementById("statsGrid").innerHTML = `
+    <div class="stat-card"><div class="stat-label">已牢固掌握（L4–L5）</div><div class="stat-val" style="color:var(--accent)">${mastered}<span style="font-size:14px;color:var(--text-muted)"> / 16</span></div><div class="stat-hint">覆盖原卷高频考题目标：16/16</div></div>
+    <div class="stat-card"><div class="stat-label">当前待复习 / 未背</div><div class="stat-val" style="color:var(--danger)">${dueCount}</div><div class="stat-hint">按艾宾浩斯压缩间隔到期计算</div></div>
+    <div class="stat-card"><div class="stat-label">高频6题保持率（60%频次）</div><div class="stat-val" style="color:var(--primary)">${hfAvg}%</div><div class="stat-hint">全卷平均保持率：${avgRet}%</div></div>
+    <div class="stat-card"><div class="stat-label">累计复习次数 / 闪电战最佳</div><div class="stat-val">${state.totalReviews}<span style="font-size:14px;color:var(--text-muted)"> / ${state.quizBest}</span></div><div class="stat-hint">闪电战满分：12 题</div></div>
+  `;
+
+  const hrsLeft = Math.max(0, (new Date(state.examTarget).getTime() - now) / 3600000);
+  let adviceTitle = "第 1–2 轮：全面建档期", adviceDesc = "先点「高频6题保命」吃透 60% 频次，再把剩余 10 题和 4 张类图过一遍建立记忆锚点。";
+  if (hrsLeft <= 2) {
+    adviceTitle = "最后 2 小时：一页小抄保温期";
+    adviceDesc = "不要再死磕冷僻长句！直接打开「6. 易混擂台 & 小抄」过一遍 16 条口诀和五句箭头顺口溜进考场。";
+  } else if (hrsLeft <= 16) {
+    adviceTitle = "第 5 轮：薄弱攻坚 + 闭卷默画期";
+    adviceDesc = "清空所有待复习队列，重点重做得分率低于 80% 的默写题，并在画图板闭卷默画 4 张类图。";
+  } else if (hrsLeft <= 34) {
+    adviceTitle = "第 3–4 轮：挖空 + 费曼默写检漏期";
+    adviceDesc = "切换「3. 渐进挖空」和「4. 费曼默写判分」切断假熟悉，连刷两轮「箭头闪电战」做到 12 题全对。";
+  }
+  document.getElementById("sprintBanner").innerHTML = `
+    <div>
+      <div class="sprint-banner-title">📍 当前冲刺建议：${adviceTitle}</div>
+      <div class="sprint-banner-desc">${adviceDesc}</div>
+    </div>
+    <button class="btn btn-sm btn-primary" onclick="switchTab('arena')">看一页小抄</button>
+  `;
+
+  document.getElementById("chkInterleave").checked = state.interleave;
+  document.getElementById("chkShowMnemGrid").checked = state.showMnemGrid;
+
+  const mods = moduleFilter === "all" ? MODULES : MODULES.filter(m => m.id === moduleFilter);
+  const html = mods.map(m => {
+    const qs = QUESTIONS.filter(q => q.module === m.id);
+    const tiles = qs.map(q => {
+      const p = state.progress[q.id];
+      const ret = Math.round(calcRetention(p, now) * 100);
+      const isDue = !p.lastReviewed || now >= p.nextDue;
+      const [fCls, fTxt] = getFreqBadgeClass(q.freq);
+      const barColor = ret >= 75 ? "var(--accent)" : ret >= 40 ? "var(--warn)" : "var(--danger)";
+      return `
+        <div class="q-tile ${isDue ? "due-ring" : ""}" data-open-q="${q.id}">
+          <div class="q-tile-top">
+            <span class="q-tile-id">${q.id} <span style="font-weight:400;font-size:11px;color:var(--text-muted)">(原${q.origIds.join("/")})</span></span>
+            <div style="display:flex;gap:4px;flex-wrap:wrap;">
+              <span class="badge ${fCls}">${fTxt}</span>
+              ${q.hasDraw ? '<span class="badge b-draw">🎨画图</span>' : ""}
+              <span class="badge b-lv-${p.level}">L${p.level}</span>
+            </div>
+          </div>
+          <div class="q-tile-title">${esc(q.title)}</div>
+          ${state.showMnemGrid ? `<div class="q-tile-mnem">${esc(getMnem(q))}</div>` : ""}
+          <div class="ret-bar-wrap"><div class="ret-bar" style="width:${ret}%;background:${barColor}"></div></div>
+          <div class="q-tile-foot">
+            <span>保持率 ${ret}% ${p.bestScore !== null ? "· 默写最高" + p.bestScore + "%" : ""}</span>
+            <span>${!p.lastReviewed ? "未背" : isDue ? "⚠ 已到期" : "已复习 " + p.reps + " 次"}</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+    return `<div class="module-block"><h3 class="module-title">${m.name}</h3><div class="q-grid">${tiles}</div></div>`;
+  }).join("");
+  document.getElementById("matrixContainer").innerHTML = html;
+
+  document.querySelectorAll("[data-open-q]").forEach(el => {
+    el.addEventListener("click", () => {
+      const qid = el.dataset.openQ;
+      queue = QUESTIONS.map(q => q.id);
+      queueIdx = Math.max(0, queue.indexOf(qid));
+      cardHintStage = 0;
+      switchTab("card");
+    });
+  });
+}
+
+document.getElementById("launchSmart").addEventListener("click", () => startQueue(buildSmartQueue(), "智能复习队列已生成"));
+document.getElementById("launchHighFreq").addEventListener("click", () => startQueue(QUESTIONS.filter(q => q.freq >= 2).sort((a,b) => b.freq - a.freq).map(q => q.id), "高频6题保命专项"));
+document.getElementById("launchDraw").addEventListener("click", () => { umlQid = "Q10"; switchTab("uml"); showToast("已进入 4 大类图手绘默画专项"); });
+document.getElementById("launchWeak").addEventListener("click", () => {
+  const weak = QUESTIONS.filter(q => (state.progress[q.id].level || 0) <= 2).map(q => q.id);
+  startQueue(weak.length ? weak : buildSmartQueue(), weak.length ? "薄弱攻坚队列" : "全部已达 L3+，切换智能复习");
+});
+
+document.getElementById("moduleFilterPills").addEventListener("click", e => {
+  const p = e.target.closest(".pill");
+  if (!p) return;
+  moduleFilter = p.dataset.mod;
+  document.querySelectorAll("#moduleFilterPills .pill").forEach(x => x.classList.toggle("active", x === p));
+  renderDashboard();
+});
+document.getElementById("chkInterleave").addEventListener("change", e => { state.interleave = e.target.checked; saveState(); });
+document.getElementById("chkShowMnemGrid").addEventListener("change", e => { state.showMnemGrid = e.target.checked; saveState(); renderDashboard(); });
+
+// ===================== SELECT HELPERS =====================
+function populateSelects() {
+  const opts = QUESTIONS.map(q => `<option value="${q.id}">${q.id} [${q.freq}次${q.hasDraw ? "·画图" : ""}] ${esc(q.title)}</option>`).join("");
+  ["cardSelect", "clozeSelect", "writeSelect"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = opts;
+  });
+}
+
+// ===================== TAB 2: FLASHCARD =====================
+function buildDiagramBlock(q) {
+  if (!q.hasDraw) return "";
+  return `
+    <div class="diagram-panel">
+      <div class="diagram-tabs">
+        <button class="btn btn-sm btn-primary" data-dmode="svg">极简手绘 SVG（离线）</button>
+        <button class="btn btn-sm" data-dmode="img">原文档高清参考图</button>
+      </div>
+      <div class="dview-svg diagram-svg-wrap">${q.svgHtml}</div>
+      <div class="dview-img" style="display:none;text-align:center;">
+        <img src="${q.mubuUrl}" data-fallback="${q.localImg}" alt="${esc(q.title)}" onerror="if(!this.dataset.fbDone){this.dataset.fbDone='1';this.src=this.dataset.fallback;}else{this.style.display='none';this.nextElementSibling.style.display='block';}" />
+        <div style="display:none;font-size:12px;color:#b45309;padding:8px;">外链与本地参考图均未加载，请切回「极简手绘 SVG」。</div>
+      </div>
+    </div>
+  `;
+}
+
+function bindDiagramSwitches(root) {
+  root.querySelectorAll(".diagram-panel").forEach(panel => {
+    const svgView = panel.querySelector(".dview-svg");
+    const imgView = panel.querySelector(".dview-img");
+    panel.querySelectorAll("[data-dmode]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const isSvg = btn.dataset.dmode === "svg";
+        svgView.style.display = isSvg ? "block" : "none";
+        imgView.style.display = isSvg ? "none" : "block";
+        panel.querySelectorAll("[data-dmode]").forEach(b => b.classList.toggle("btn-primary", b === btn));
+      });
+    });
+  });
+}
+
+function renderFlashcard() {
+  if (!queue.length) queue = QUESTIONS.map(q => q.id);
+  queueIdx = Math.max(0, Math.min(queue.length - 1, queueIdx));
+  const q = getQ(queue[queueIdx]);
+  const p = state.progress[q.id];
+  const [fCls, fTxt] = getFreqBadgeClass(q.freq);
+  const ret = Math.round(calcRetention(p, Date.now()) * 100);
+
+  document.getElementById("cardSelect").value = q.id;
+  document.getElementById("cardQueueLabel").textContent = `队列 ${queueIdx + 1} / ${queue.length}`;
+  document.getElementById("cardQueueFill").style.width = Math.round(((queueIdx + 1) / queue.length) * 100) + "%";
+
+  const html = `
+    <div>
+      <div class="fc-meta">
+        <span class="badge b-a">${q.id}（原题 ${q.origIds.join("/")}）</span>
+        <span class="badge ${fCls}">${fTxt}</span>
+        ${q.hasDraw ? '<span class="badge b-draw">🎨 必考画图</span>' : ""}
+        <span class="badge b-lv-${p.level}">L${p.level} · 保持率 ${ret}%</span>
+      </div>
+      <div class="fc-question">${esc(q.title)}</div>
+
+      ${cardHintStage >= 1 ? `
+        <div class="hint-box mnem">
+          <div class="mnem-row">
+            <div><span style="font-size:11.5px;color:var(--text-muted);display:block;">提示 1 · 记忆口诀（点击右侧可自定义）</span><span class="mnem-text" id="mnemInline" title="双击编辑">${esc(getMnem(q))}</span></div>
+            <button class="btn btn-sm" id="editMnemBtn">✎ 改口诀</button>
+          </div>
+        </div>` : ""}
+
+      ${cardHintStage >= 2 ? `
+        <div class="hint-box skeleton">
+          <span style="font-size:11.5px;color:var(--primary);font-weight:700;display:block;margin-bottom:4px;">提示 2 · 采分点骨架</span>
+          <div style="font-size:13px;">${q.skeleton.map(s => "<div>• " + esc(s) + "</div>").join("")}</div>
+        </div>` : ""}
+
+      ${cardHintStage >= 3 ? `
+        <div class="answer-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <strong style="color:var(--primary);">标准参考答案（红字 = 文档高亮关键字）：</strong>
+            <button class="btn btn-sm ${state.focusRed ? "btn-primary" : ""}" id="fcFocusRedBtn">${state.focusRed ? "🎯 红字聚焦中" : "🎯 红字聚焦"}</button>
+          </div>
+          <ul class="ans-list ${state.focusRed ? "focus-red" : ""}">${q.points.map(pt => `<li>${renderRichPoint(pt)}</li>`).join("")}</ul>
+          ${q.note ? `<div class="ans-note">⚠ ${esc(q.note)}</div>` : ""}
+          ${buildDiagramBlock(q)}
+        </div>` : ""}
+    </div>
+
+    <div>
+      <div class="fc-controls">
+        <button class="btn btn-sm" id="fcPrev">← 上一题</button>
+        <button class="btn btn-warn" id="fcHintBtn">${cardHintStage === 0 ? "💡 提示 1：口诀" : cardHintStage === 1 ? "🧩 提示 2：骨架" : "已显示全部提示"}</button>
+        <button class="btn btn-primary" id="fcRevealBtn">${cardHintStage >= 3 ? "隐藏答案（重新自测）" : "👀 揭示完整答案"}</button>
+        <button class="btn btn-sm" id="fcNext" style="margin-left:auto;">下一题 →</button>
+      </div>
+      <div class="rate-bar">
+        <button class="rate-btn r1" data-rate="1"><strong>1 忘了</strong><small>${previewNextInterval(p, 1)}后再见</small></button>
+        <button class="rate-btn r2" data-rate="2"><strong>2 模糊</strong><small>${previewNextInterval(p, 2)}后再见</small></button>
+        <button class="rate-btn r3" data-rate="3"><strong>3 记住</strong><small>${previewNextInterval(p, 3)}后复习</small></button>
+        <button class="rate-btn r4" data-rate="4"><strong>4 秒杀</strong><small>${previewNextInterval(p, 4)}后复习</small></button>
+      </div>
+    </div>
+  `;
+
+  const box = document.getElementById("flashcardBox");
+  box.innerHTML = html;
+  bindDiagramSwitches(box);
+
+  box.querySelector("#fcPrev").addEventListener("click", () => { queueIdx = (queueIdx - 1 + queue.length) % queue.length; cardHintStage = 0; renderFlashcard(); });
+  box.querySelector("#fcNext").addEventListener("click", () => { queueIdx = (queueIdx + 1) % queue.length; cardHintStage = 0; renderFlashcard(); });
+  box.querySelector("#fcHintBtn").addEventListener("click", () => { if (cardHintStage < 2) cardHintStage++; renderFlashcard(); });
+  box.querySelector("#fcRevealBtn").addEventListener("click", () => { cardHintStage = cardHintStage >= 3 ? 0 : 3; renderFlashcard(); });
+
+  const editFn = () => {
+    const val = prompt("自定义本题专属口诀（留空恢复默认）：", getMnem(q));
+    if (val === null) return;
+    if (val.trim()) state.customMnemonics[q.id] = val.trim();
+    else delete state.customMnemonics[q.id];
+    saveState(); renderFlashcard(); showToast("口诀已保存");
+  };
+  const editBtn = box.querySelector("#editMnemBtn");
+  if (editBtn) editBtn.addEventListener("click", editFn);
+  const mnemEl = box.querySelector("#mnemInline");
+  if (mnemEl) mnemEl.addEventListener("dblclick", editFn);
+  const focusBtn = box.querySelector("#fcFocusRedBtn");
+  if (focusBtn) focusBtn.addEventListener("click", () => {
+    state.focusRed = !state.focusRed; saveState(); renderFlashcard();
+  });
+
+  box.querySelectorAll("[data-rate]").forEach(btn => {
+    btn.addEventListener("click", () => rateAndAdvance(q.id, Number(btn.dataset.rate)));
+  });
+}
+
+function rateAndAdvance(qid, rating) {
+  state.progress[qid] = applyRating(state.progress[qid], rating, Date.now());
+  state.totalReviews += 1;
+  saveState();
+  const labels = { 1: "已降为 L0，1分钟后再练", 2: "已标模糊，缩短间隔巩固", 3: "记住！已升至 L" + state.progress[qid].level, 4: "秒杀！已跃升至 L" + state.progress[qid].level };
+  showToast(qid + " · " + labels[rating]);
+  if (rating === 1 && queue.length > 1) {
+    // Exam-compressed immediate re-insertion 2 cards later
+    const pos = Math.min(queue.length, queueIdx + 3);
+    queue.splice(pos, 0, qid);
+  }
+  queueIdx = (queueIdx + 1) % queue.length;
+  cardHintStage = 0;
+  renderFlashcard();
+}
+
+document.getElementById("cardSelect").addEventListener("change", e => {
+  const id = e.target.value;
+  const idx = queue.indexOf(id);
+  if (idx >= 0) queueIdx = idx;
+  else { queue = QUESTIONS.map(q => q.id); queueIdx = queue.indexOf(id); }
+  cardHintStage = 0; renderFlashcard();
+});
+document.getElementById("cardShuffleBtn").addEventListener("click", () => {
+  queue = shuffleArr(QUESTIONS.map(q => q.id));
+  queueIdx = 0; cardHintStage = 0;
+  renderFlashcard(); showToast("已切换随机交错队列");
+});
+
+// Keyboard shortcuts
+document.addEventListener("keydown", e => {
+  if (activeTab !== "card") return;
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+  const q = getQ(queue[queueIdx]);
+  if (e.code === "Space") { e.preventDefault(); cardHintStage = cardHintStage >= 3 ? 0 : 3; renderFlashcard(); }
+  else if (e.key === "h" || e.key === "H") { if (cardHintStage < 2) cardHintStage++; renderFlashcard(); }
+  else if (e.key === "ArrowLeft") { queueIdx = (queueIdx - 1 + queue.length) % queue.length; cardHintStage = 0; renderFlashcard(); }
+  else if (e.key === "ArrowRight") { queueIdx = (queueIdx + 1) % queue.length; cardHintStage = 0; renderFlashcard(); }
+  else if (["1","2","3","4"].includes(e.key)) { rateAndAdvance(q.id, Number(e.key)); }
+});
+
+// ===================== TAB 3: PROGRESSIVE CLOZE =====================
+function maskClozeText(text, terms) {
+  const escapedText = esc(text);
+  const cleanTerms = Array.from(new Set(terms.map(t => esc(t)).filter(Boolean)))
+    .sort((a, b) => b.length - a.length);
+  if (!cleanTerms.length) return escapedText;
+  const pattern = cleanTerms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+  const re = new RegExp(pattern, "g");
+  return escapedText.replace(re, match => `<span class="cloze-blank" data-blank="1">${match}</span>`);
+}
+
+function renderCloze() {
+  const q = getQ(clozeQid);
+  document.getElementById("clozeSelect").value = q.id;
+  document.querySelectorAll("#clozeLevelPills .pill").forEach(p => p.classList.toggle("active", Number(p.dataset.clv) === clozeLevel));
+  const [fCls, fTxt] = getFreqBadgeClass(q.freq);
+
+  let bodyHtml = "";
+  if (clozeLevel === 1) {
+    const modeBar = `
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:12px;color:var(--text-muted);">
+        <span>挖空粒度：</span>
+        <button class="pill ${clozeMode === "red" ? "active" : ""}" data-cmode="red">🔴 挖文档红字</button>
+        <button class="pill ${clozeMode === "terms" ? "active" : ""}" data-cmode="terms">📘 挖完整术语词</button>
+      </div>
+    `;
+    const listHtml = clozeMode === "red"
+      ? q.points.map(pt => `<li>${maskRedCloze(pt)}</li>`).join("")
+      : q.points.map(pt => `<li>${maskClozeText(stripRedMarkup(pt), q.clozeTerms)}</li>`).join("");
+    bodyHtml = `${modeBar}<ul class="ans-list">${listHtml}</ul>`;
+  } else if (clozeLevel === 2) {
+    bodyHtml = `
+      <div class="hint-box mnem" style="margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <span>口诀提示：<strong class="mnem-text">${esc(getMnem(q))}</strong></span>
+        <button class="btn btn-sm ${state.focusRed ? "btn-primary" : ""}" id="clozeFocusRedBtn">${state.focusRed ? "🎯 红字聚焦中" : "🎯 红字聚焦"}</button>
+      </div>
+      ${q.points.map((pt, i) => `
+        <div class="cloze-line-mask" data-lmask="${i}">
+          <div>📌 骨架 ${i + 1}：${esc(q.skeleton[i] || ("要点 " + (i + 1)))}（点击展开核对）</div>
+          <div class="lmask-ans ${state.focusRed ? "focus-red" : ""}" style="display:none;margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);">${renderRichPoint(pt)}</div>
+        </div>
+      `).join("")}
+    `;
+  } else {
+    bodyHtml = `
+      <div class="cloze-line-mask" data-lmask="all" style="padding:18px;text-align:center;">
+        <div>🔒 全文盲背模式：请先在脑海/纸上完整复述全部采分点，再点击此处核对！</div>
+        <div class="lmask-ans ${state.focusRed ? "focus-red" : ""}" style="display:none;text-align:left;margin-top:12px;padding-top:12px;border-top:1px dashed var(--border);">
+          <div style="color:var(--accent);font-weight:700;margin-bottom:6px;">口诀：${esc(getMnem(q))}</div>
+          <ul class="ans-list">${q.points.map(pt => `<li>${renderRichPoint(pt)}</li>`).join("")}</ul>
+        </div>
+      </div>
+    `;
+  }
+
+  const box = document.getElementById("clozeBox");
+  box.innerHTML = `
+    <div class="fc-meta">
+      <span class="badge b-a">${q.id}</span>
+      <span class="badge ${fCls}">${fTxt}</span>
+      <span class="badge b-lv-${state.progress[q.id].level}">L${state.progress[q.id].level}</span>
+    </div>
+    <div class="fc-question" style="font-size:19px;">${esc(q.title)}</div>
+    ${bodyHtml}
+    <div class="fc-controls">
+      <button class="btn btn-sm" id="clozeRevealAll">全部显示</button>
+      <button class="btn btn-sm" id="clozeResetAll">重新遮挡</button>
+      <div style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-sm btn-danger" data-crate="1">忘了</button>
+        <button class="btn btn-sm btn-warn" data-crate="2">模糊</button>
+        <button class="btn btn-sm btn-accent" data-crate="3">记住+1级</button>
+      </div>
+    </div>
+  `;
+
+  box.querySelectorAll("[data-cmode]").forEach(btn => {
+    btn.addEventListener("click", () => { clozeMode = btn.dataset.cmode; renderCloze(); });
+  });
+  const cfBtn = box.querySelector("#clozeFocusRedBtn");
+  if (cfBtn) cfBtn.addEventListener("click", () => {
+    state.focusRed = !state.focusRed; saveState(); renderCloze();
+  });
+  box.querySelectorAll(".cloze-blank").forEach(sp => {
+    sp.addEventListener("click", () => sp.classList.toggle("revealed"));
+  });
+  box.querySelectorAll(".cloze-line-mask").forEach(div => {
+    div.addEventListener("click", () => {
+      div.classList.add("revealed");
+      const ans = div.querySelector(".lmask-ans");
+      if (ans) ans.style.display = "block";
+    });
+  });
+  box.querySelector("#clozeRevealAll").addEventListener("click", () => {
+    box.querySelectorAll(".cloze-blank").forEach(sp => sp.classList.add("revealed"));
+    box.querySelectorAll(".cloze-line-mask").forEach(d => { d.classList.add("revealed"); d.querySelector(".lmask-ans").style.display = "block"; });
+  });
+  box.querySelector("#clozeResetAll").addEventListener("click", () => renderCloze());
+  box.querySelectorAll("[data-crate]").forEach(b => {
+    b.addEventListener("click", () => {
+      const r = Number(b.dataset.crate);
+      state.progress[q.id] = applyRating(state.progress[q.id], r, Date.now());
+      state.totalReviews += 1; saveState();
+      showToast(q.id + " 已更新至 L" + state.progress[q.id].level);
+      renderCloze();
+    });
+  });
+}
+
+document.getElementById("clozeSelect").addEventListener("change", e => { clozeQid = e.target.value; renderCloze(); });
+document.getElementById("clozePrev").addEventListener("click", () => {
+  const i = QUESTIONS.findIndex(q => q.id === clozeQid);
+  clozeQid = QUESTIONS[(i - 1 + QUESTIONS.length) % QUESTIONS.length].id; renderCloze();
+});
+document.getElementById("clozeNext").addEventListener("click", () => {
+  const i = QUESTIONS.findIndex(q => q.id === clozeQid);
+  clozeQid = QUESTIONS[(i + 1) % QUESTIONS.length].id; renderCloze();
+});
+document.getElementById("clozeLevelPills").addEventListener("click", e => {
+  const p = e.target.closest(".pill");
+  if (!p) return;
+  clozeLevel = Number(p.dataset.clv); renderCloze();
+});
+
+// ===================== TAB 4: BLIND WRITE & RUBRIC GRADER =====================
+function renderWrite() {
+  const q = getQ(writeQid);
+  const p = state.progress[q.id];
+  document.getElementById("writeSelect").value = q.id;
+  document.getElementById("writeBestLabel").textContent = "历史最佳：" + (p.bestScore === null ? "未作答" : p.bestScore + "%");
+  const [fCls, fTxt] = getFreqBadgeClass(q.freq);
+
+  const box = document.getElementById("writeBox");
+  box.innerHTML = `
+    <div class="fc-meta">
+      <span class="badge b-a">${q.id}</span>
+      <span class="badge ${fCls}">${fTxt}</span>
+      <span class="badge b-lv-${p.level}">L${p.level}</span>
+    </div>
+    <div class="fc-question" style="font-size:19px;">${esc(q.title)}</div>
+    <div style="margin-bottom:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <button class="btn btn-sm" id="writeHintBtn">💡 偷看口诀</button>
+      <span id="writeMnemHint" style="display:none;font-size:13px;font-weight:700;color:var(--accent);">${esc(getMnem(q))}</span>
+    </div>
+    <textarea class="write-area" id="writeInput" placeholder="不看答案，用自己的话把要点默写在这里（按关键词和同义词组自动比对判分）..."></textarea>
+    <div class="fc-controls">
+      <button class="btn btn-primary btn-lg" id="gradeBtn">✅ 提交并自动判分</button>
+      <button class="btn" id="writeClearBtn">清空</button>
+      <button class="btn" id="writeShowRefBtn">查看标准答案</button>
+    </div>
+    <div id="gradeOutput"></div>
+    <div id="writeRefBox" style="display:none;" class="answer-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <strong style="color:var(--primary);">标准参考答案（红字 = 文档高亮关键字）：</strong>
+        <button class="btn btn-sm ${state.focusRed ? "btn-primary" : ""}" id="writeFocusRedBtn">${state.focusRed ? "🎯 红字聚焦中" : "🎯 红字聚焦"}</button>
+      </div>
+      <ul id="writeRefList" class="ans-list ${state.focusRed ? "focus-red" : ""}">${q.points.map(pt => `<li>${renderRichPoint(pt)}</li>`).join("")}</ul>
+      ${q.note ? `<div class="ans-note">⚠ ${esc(q.note)}</div>` : ""}
+    </div>
+  `;
+
+  box.querySelector("#writeHintBtn").addEventListener("click", () => {
+    const h = box.querySelector("#writeMnemHint");
+    h.style.display = h.style.display === "none" ? "inline" : "none";
+  });
+  box.querySelector("#writeClearBtn").addEventListener("click", () => {
+    box.querySelector("#writeInput").value = "";
+    box.querySelector("#gradeOutput").innerHTML = "";
+    lastGrade = null;
+  });
+  box.querySelector("#writeShowRefBtn").addEventListener("click", () => {
+    const r = box.querySelector("#writeRefBox");
+    r.style.display = r.style.display === "none" ? "block" : "none";
+  });
+  box.querySelector("#writeFocusRedBtn").addEventListener("click", () => {
+    state.focusRed = !state.focusRed; saveState();
+    const btn = box.querySelector("#writeFocusRedBtn");
+    const ul = box.querySelector("#writeRefList");
+    btn.classList.toggle("btn-primary", state.focusRed);
+    btn.textContent = state.focusRed ? "🎯 红字聚焦中" : "🎯 红字聚焦";
+    ul.classList.toggle("focus-red", state.focusRed);
+  });
+  box.querySelector("#gradeBtn").addEventListener("click", () => {
+    const txt = box.querySelector("#writeInput").value;
+    lastGrade = gradeAnswer(q, txt);
+    renderGradeOutput(q);
+    box.querySelector("#writeRefBox").style.display = "block";
+  });
+}
+
+function renderGradeOutput(q) {
+  if (!lastGrade) return;
+  const g = lastGrade;
+  const p = state.progress[q.id];
+  if (p.bestScore === null || g.score > p.bestScore) {
+    p.bestScore = g.score;
+    saveState();
+    document.getElementById("writeBestLabel").textContent = "历史最佳：" + p.bestScore + "%";
+  }
+  const color = g.score >= 85 ? "var(--accent)" : g.score >= 60 ? "var(--warn)" : "var(--danger)";
+  const syncRating = g.score >= 90 ? 4 : g.score >= 75 ? 3 : g.score >= 45 ? 2 : 1;
+
+  const out = document.getElementById("gradeOutput");
+  out.innerHTML = `
+    <div class="score-banner">
+      <div>
+        <div style="font-size:12px;color:var(--text-muted);">自动采分点匹配得分（点击下方条目可手动切换判定）</div>
+        <div class="score-num" style="color:${color}">${g.score}% <span style="font-size:13px;font-weight:600;color:var(--text-muted)">(${g.earnedWeight} / ${g.totalWeight} 分)</span></div>
+      </div>
+      <button class="btn btn-accent" id="syncSrsBtn">同步到记忆引擎（建议：${["","忘了","模糊","记住","秒杀"][syncRating]}）</button>
+    </div>
+    <div class="rubric-list">
+      ${g.results.map((r, i) => `
+        <div class="rubric-item ${r.hit ? "hit" : "miss"}" data-ri="${i}">
+          <span class="rubric-tag">${r.hit ? "✓ 已命中" : "✗ 遗漏点"}</span>
+          <span style="flex:1">${esc(r.label)}</span>
+          <span style="font-size:11.5px;color:var(--text-muted);">${r.weight}分</span>
+        </div>
+      `).join("")}
+    </div>
+  `;
+
+  out.querySelectorAll("[data-ri]").forEach(el => {
+    el.addEventListener("click", () => {
+      const idx = Number(el.dataset.ri);
+      const item = lastGrade.results[idx];
+      item.hit = !item.hit;
+      const earned = lastGrade.results.reduce((s, r) => s + (r.hit ? r.weight : 0), 0);
+      lastGrade.earnedWeight = earned;
+      lastGrade.score = Math.round((earned / lastGrade.totalWeight) * 100);
+      renderGradeOutput(q);
+    });
+  });
+  out.querySelector("#syncSrsBtn").addEventListener("click", () => {
+    state.progress[q.id] = applyRating(state.progress[q.id], syncRating, Date.now());
+    state.totalReviews += 1; saveState();
+    showToast(`${q.id} 得分 ${lastGrade.score}% 已同步至 L${state.progress[q.id].level}`);
+  });
+}
+
+document.getElementById("writeSelect").addEventListener("change", e => { writeQid = e.target.value; lastGrade = null; renderWrite(); });
+document.getElementById("writePrev").addEventListener("click", () => {
+  const i = QUESTIONS.findIndex(q => q.id === writeQid);
+  writeQid = QUESTIONS[(i - 1 + QUESTIONS.length) % QUESTIONS.length].id; lastGrade = null; renderWrite();
+});
+document.getElementById("writeNext").addEventListener("click", () => {
+  const i = QUESTIONS.findIndex(q => q.id === writeQid);
+  writeQid = QUESTIONS[(i + 1) % QUESTIONS.length].id; lastGrade = null; renderWrite();
+});
+
+// ===================== TAB 5: UML CANVAS & LIGHTNING QUIZ =====================
+const canvas = document.getElementById("umlCanvas");
+const ctx = canvas.getContext("2d");
+let drawing = false;
+let dashed = false;
+let penColor = "#1e293b";
+let undoStack = [];
+let canvasReady = false;
+
+function resizeCanvasIfNeeded() {
+  const rect = canvas.getBoundingClientRect();
+  if (rect.width === 0) return;
+  const dpr = window.devicePixelRatio || 1;
+  const targetW = Math.round(rect.width * dpr);
+  const targetH = Math.round(rect.height * dpr);
+  if (!canvasReady || canvas.width !== targetW || canvas.height !== targetH) {
+    let backup = null;
+    if (canvasReady && canvas.width > 0 && canvas.height > 0) backup = canvas.toDataURL();
+    canvas.width = targetW;
+    canvas.height = targetH;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, rect.width, rect.height);
+    if (backup) {
+      const img = new Image();
+      img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+      img.src = backup;
+    }
+    canvasReady = true;
+  }
+}
+
+function getCanvasPt(e) {
+  const rect = canvas.getBoundingClientRect();
+  return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+}
+
+canvas.addEventListener("pointerdown", e => {
+  resizeCanvasIfNeeded();
+  canvas.setPointerCapture(e.pointerId);
+  undoStack.push(canvas.toDataURL());
+  if (undoStack.length > 20) undoStack.shift();
+  drawing = true;
+  const pt = getCanvasPt(e);
+  ctx.beginPath();
+  ctx.moveTo(pt.x, pt.y);
+  ctx.strokeStyle = penColor;
+  ctx.lineWidth = Number(document.getElementById("penSize").value);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.setLineDash(dashed ? [8, 6] : []);
+});
+canvas.addEventListener("pointermove", e => {
+  if (!drawing) return;
+  const pt = getCanvasPt(e);
+  ctx.lineTo(pt.x, pt.y);
+  ctx.stroke();
+});
+function stopDraw() { drawing = false; }
+canvas.addEventListener("pointerup", stopDraw);
+canvas.addEventListener("pointercancel", stopDraw);
+
+document.getElementById("toolSolid").addEventListener("click", () => {
+  dashed = false;
+  document.getElementById("toolSolid").classList.add("btn-primary");
+  document.getElementById("toolDashed").classList.remove("btn-primary");
+});
+document.getElementById("toolDashed").addEventListener("click", () => {
+  dashed = true;
+  document.getElementById("toolDashed").classList.add("btn-primary");
+  document.getElementById("toolSolid").classList.remove("btn-primary");
+});
+document.getElementById("toolClear").addEventListener("click", () => {
+  const rect = canvas.getBoundingClientRect();
+  undoStack.push(canvas.toDataURL());
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, rect.width, rect.height);
+});
+document.getElementById("toolUndo").addEventListener("click", () => {
+  if (!undoStack.length) return;
+  const rect = canvas.getBoundingClientRect();
+  const img = new Image();
+  img.onload = () => {
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, rect.width, rect.height);
+    ctx.drawImage(img, 0, 0, rect.width, rect.height);
+  };
+  img.src = undoStack.pop();
+});
+document.querySelectorAll(".swatch").forEach(sw => {
+  sw.addEventListener("click", () => {
+    penColor = sw.dataset.color;
+    document.querySelectorAll(".swatch").forEach(s => s.classList.toggle("active", s === sw));
+  });
+});
+
+function renderUmlPrompt() {
+  const q = getQ(umlQid);
+  document.querySelectorAll("#umlQTabs .pill").forEach(p => p.classList.toggle("active", p.dataset.uml === umlQid));
+  document.getElementById("umlPromptBox").innerHTML = `<strong>${q.id}：${esc(q.title)}</strong><div style="color:var(--accent);font-weight:700;font-size:12.5px;margin-top:3px;">口诀：${esc(getMnem(q))}</div>`;
+  const ref = document.getElementById("umlRefWrap");
+  ref.innerHTML = `
+    ${buildDiagramBlock(q)}
+    <div class="uml-pts-box ${state.focusRed ? "focus-red" : ""}">
+      <strong style="color:var(--primary);display:block;margin-bottom:4px;">文字要点参考（红字 = 文档高亮关键字）：</strong>
+      <ul class="ans-list" style="margin-top:0;">${q.points.map(pt => `<li>${renderRichPoint(pt)}</li>`).join("")}</ul>
+    </div>
+    <div style="margin-top:10px;font-weight:700;font-size:13px;">考场画图自检清单（逐项打钩确认）：</div>
+    <div class="checklist">
+      ${q.checkList.map(c => `<label class="check-item"><input type="checkbox" /> <span>${esc(c)}</span></label>`).join("")}
+    </div>
+    <div class="fc-controls">
+      <button class="btn btn-sm btn-danger" id="umlRate1">画错了 · 降为 L0</button>
+      <button class="btn btn-sm btn-accent" id="umlRate3">画对了 · 记住 +1 级</button>
+    </div>
+  `;
+  bindDiagramSwitches(ref);
+  ref.querySelector("#umlRate1").addEventListener("click", () => {
+    state.progress[q.id] = applyRating(state.progress[q.id], 1, Date.now());
+    state.totalReviews += 1; saveState(); showToast(q.id + " 已标忘了");
+  });
+  ref.querySelector("#umlRate3").addEventListener("click", () => {
+    state.progress[q.id] = applyRating(state.progress[q.id], 3, Date.now());
+    state.totalReviews += 1; saveState(); showToast(q.id + " 画图已掌握，升至 L" + state.progress[q.id].level);
+  });
+}
+
+document.getElementById("umlQTabs").addEventListener("click", e => {
+  const p = e.target.closest(".pill");
+  if (!p) return;
+  umlQid = p.dataset.uml;
+  document.getElementById("umlRefWrap").style.display = "none";
+  renderUmlPrompt();
+});
+document.getElementById("umlRevealBtn").addEventListener("click", () => {
+  const ref = document.getElementById("umlRefWrap");
+  ref.style.display = ref.style.display === "none" ? "block" : "none";
+});
+
+// Quiz Engine
+let quizOrder = QUIZ_BANK.map((_, i) => i);
+let quizIdx = 0, quizCorrect = 0, quizAnswered = 0, quizLocked = false;
+let quizTimer = null, quizSecLeft = 0;
+
+function renderQuiz() {
+  document.getElementById("quizScoreBadge").textContent = `得分 ${quizCorrect} / ${quizAnswered}`;
+  const body = document.getElementById("quizBody");
+  if (quizIdx >= quizOrder.length) {
+    if (quizTimer) { clearInterval(quizTimer); quizTimer = null; }
+    if (quizCorrect > state.quizBest) { state.quizBest = quizCorrect; saveState(); }
+    body.innerHTML = `<div style="padding:18px;text-align:center;background:var(--accent-soft);border-radius:10px;margin-top:10px;">
+      <strong style="font-size:18px;color:var(--accent);">本轮完成！答对 ${quizCorrect} / ${quizOrder.length} 题</strong>
+      <div style="font-size:12.5px;color:var(--text-muted);margin:6px 0 12px;">历史最佳：${state.quizBest} / 12</div>
+      <button class="btn btn-primary btn-sm" id="quizAgainBtn">再来一轮</button>
+    </div>`;
+    body.querySelector("#quizAgainBtn").addEventListener("click", resetQuiz);
+    return;
+  }
+  const item = QUIZ_BANK[quizOrder[quizIdx]];
+  body.innerHTML = `
+    <div style="margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--surface-alt);border:1px solid var(--border);">
+      <div style="font-size:12px;color:var(--text-muted);">第 ${quizIdx + 1} / ${quizOrder.length} 题</div>
+      <div style="font-size:15px;font-weight:700;margin-top:3px;">${esc(item.q)}</div>
+      <div class="quiz-opts">
+        ${item.opts.map((o, i) => `<button class="quiz-opt" data-qi="${i}">${String.fromCharCode(65 + i)}. ${esc(o)}</button>`).join("")}
+      </div>
+      <div id="quizFeedback" style="margin-top:10px;font-size:13px;"></div>
+    </div>
+  `;
+  body.querySelectorAll("[data-qi]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (quizLocked) return;
+      quizLocked = true;
+      const pick = Number(btn.dataset.qi);
+      quizAnswered++;
+      const ok = pick === item.ans;
+      if (ok) quizCorrect++;
+      if (quizCorrect > state.quizBest) { state.quizBest = quizCorrect; saveState(); }
+      body.querySelectorAll("[data-qi]").forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.ans) b.classList.add("correct");
+        else if (i === pick) b.classList.add("wrong");
+      });
+      document.getElementById("quizScoreBadge").textContent = `得分 ${quizCorrect} / ${quizAnswered}`;
+      document.getElementById("quizFeedback").innerHTML = `
+        <span style="font-weight:700;color:${ok ? "var(--accent)" : "var(--danger)"}">${ok ? "✅ 正确！" : "❌ 答错了！"}</span> ${item.explain}
+        <button class="btn btn-sm btn-primary" id="quizNextBtn" style="margin-left:10px;">${quizIdx + 1 >= quizOrder.length ? "查看成绩" : "下一题 →"}</button>
+      `;
+      document.getElementById("quizNextBtn").addEventListener("click", () => {
+        quizIdx++; quizLocked = false; renderQuiz();
+      });
+    });
+  });
+}
+
+function resetQuiz() {
+  if (quizTimer) { clearInterval(quizTimer); quizTimer = null; }
+  document.getElementById("quizTimerBadge").textContent = "⏱ 未计时";
+  quizOrder = shuffleArr(QUIZ_BANK.map((_, i) => i));
+  quizIdx = 0; quizCorrect = 0; quizAnswered = 0; quizLocked = false;
+  renderQuiz();
+}
+document.getElementById("quizResetBtn").addEventListener("click", resetQuiz);
+document.getElementById("quizStartBtn").addEventListener("click", () => {
+  resetQuiz();
+  quizSecLeft = 60;
+  const badge = document.getElementById("quizTimerBadge");
+  badge.textContent = "⏱ 60s";
+  quizTimer = setInterval(() => {
+    quizSecLeft--;
+    badge.textContent = `⏱ ${quizSecLeft}s`;
+    if (quizSecLeft <= 0) {
+      clearInterval(quizTimer); quizTimer = null;
+      quizIdx = quizOrder.length;
+      showToast("60秒时间到！");
+      renderQuiz();
+    }
+  }, 1000);
+});
+
+// ===================== TAB 6: CRAM SHEET =====================
+function renderCramSheet() {
+  const focusBtn = document.getElementById("cramFocusRedBtn");
+  if (focusBtn) {
+    focusBtn.classList.toggle("btn-primary", state.focusRed);
+    focusBtn.textContent = state.focusRed ? "🎯 红字聚焦中" : "🎯 红字聚焦";
+  }
+  const ordered = QUESTIONS.slice().sort((a, b) => b.freq - a.freq || a.id.localeCompare(b.id));
+  const openIds = new Set(Array.from(document.querySelectorAll(".cram-item.open")).map(el => el.dataset.cram));
+  document.getElementById("cramSheetList").innerHTML = ordered.map(q => {
+    const [fCls, fTxt] = getFreqBadgeClass(q.freq);
+    return `
+      <div class="cram-item ${openIds.has(q.id) ? "open" : ""}" data-cram="${q.id}">
+        <div class="cram-head">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong>${q.id}</strong>
+            <span class="badge ${fCls}">${fTxt}</span>
+            ${q.hasDraw ? '<span class="badge b-draw">🎨</span>' : ""}
+            <span style="font-weight:600;font-size:13.5px;">${esc(q.title)}</span>
+          </div>
+          <span style="font-size:12px;color:var(--accent);font-weight:700;">${esc(getMnem(q))}</span>
+        </div>
+        <div class="cram-body">
+          <ul class="ans-list ${state.focusRed ? "focus-red" : ""}" style="margin-top:0;">${q.points.map(pt => `<li>${renderRichPoint(pt)}</li>`).join("")}</ul>
+          ${q.note ? `<div class="ans-note">⚠ ${esc(q.note)}</div>` : ""}
+        </div>
+      </div>
+    `;
+  }).join("");
+  document.querySelectorAll(".cram-head").forEach(h => {
+    h.addEventListener("click", () => h.parentElement.classList.toggle("open"));
+  });
+}
+document.getElementById("cramFocusRedBtn").addEventListener("click", () => {
+  state.focusRed = !state.focusRed; saveState(); renderCramSheet();
+});
+document.getElementById("cramExpandAll").addEventListener("click", () => document.querySelectorAll(".cram-item").forEach(x => x.classList.add("open")));
+document.getElementById("cramCollapseAll").addEventListener("click", () => document.querySelectorAll(".cram-item").forEach(x => x.classList.remove("open")));
+
+// ===================== EXPORT / IMPORT / RESET =====================
+document.getElementById("exportBtn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "OO简答题学习进度_" + new Date().toISOString().slice(0, 10) + ".json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast("已导出进度 JSON");
+});
+document.getElementById("importBtn").addEventListener("click", () => document.getElementById("importFile").click());
+document.getElementById("importFile").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (data && data.progress) {
+        state.progress = Object.assign(createDefaultProgress(), data.progress);
+        state.customMnemonics = data.customMnemonics || {};
+        state.totalReviews = data.totalReviews || 0;
+        state.quizBest = data.quizBest || 0;
+        if (data.examTarget) state.examTarget = data.examTarget;
+        saveState(); renderDashboard(); showToast("进度导入成功！");
+      } else showToast("JSON 格式不正确");
+    } catch (err) { showToast("导入失败：文件无效"); }
+  };
+  reader.readAsText(file);
+  e.target.value = "";
+});
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (!confirm("确定重置全部学习进度、默写得分与自定义口诀吗？此操作不可撤销。")) return;
+  state.progress = createDefaultProgress();
+  state.customMnemonics = {};
+  state.totalReviews = 0;
+  state.quizBest = 0;
+  saveState(); renderDashboard(); showToast("已重置全部进度");
+});
+
+// ===================== INIT =====================
+applyTheme();
+populateSelects();
+updateCountdown();
+setInterval(updateCountdown, 1000);
+renderDashboard();
+renderQuiz();
+window.addEventListener("resize", () => { if (activeTab === "uml") resizeCanvasIfNeeded(); });
+</script>
+</body>
+</html>

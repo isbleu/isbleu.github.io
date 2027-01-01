@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>计算机网络简答题（20题无重复）考前速记强化工具</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --text: #182230;
+    --text-muted: #526074;
+    --border: #dde3ee;
+    --primary: #2f55d4;
+    --primary-hover: #2343b0;
+    --primary-soft: #eaf0ff;
+    --accent: #0e7c66;
+    --accent-soft: #e6f6f2;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
+    --danger: #b91c1c;
+    --danger-soft: #fee2e2;
+    --violet: #6d28d9;
+    --violet-soft: #f3e8ff;
+    --shadow: 0 4px 18px rgba(24, 34, 48, 0.06);
+    --radius: 14px;
+    --radius-sm: 9px;
+    --font: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  body.dark {
+    --bg: #0f1520;
+    --surface: #182030;
+    --surface-alt: #1f2a3e;
+    --text: #e6edf7;
+    --text-muted: #9aaac2;
+    --border: #2c3a52;
+    --primary: #6384ff;
+    --primary-hover: #7c98ff;
+    --primary-soft: rgba(99, 132, 255, 0.16);
+    --accent: #34d399;
+    --accent-soft: rgba(52, 211, 153, 0.14);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --violet: #c4b5fd;
+    --violet-soft: rgba(196, 181, 253, 0.16);
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  .app-header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(24, 34, 48, 0.04);
+  }
+  .header-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .brand-logo {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--primary), #5b3fd6);
+    color: #fff; font-weight: 800; font-size: 12.5px;
+    display: grid; place-items: center; flex-shrink: 0;
+    letter-spacing: 0.5px;
+  }
+  .brand-title { font-weight: 700; font-size: 15px; line-height: 1.2; }
+  .brand-sub { font-size: 11px; color: var(--text-muted); }
+
+  .header-right {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .countdown-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--danger-soft); color: var(--danger);
+    border: 1px solid transparent;
+    padding: 5px 11px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: transform .15s, border-color .15s;
+  }
+  .countdown-pill:hover { border-color: var(--danger); transform: translateY(-1px); }
+  .icon-btn {
+    border: 1px solid var(--border); background: var(--surface-alt);
+    color: var(--text); border-radius: 8px;
+    padding: 5px 10px; font-size: 12px; cursor: pointer;
+    font-family: inherit; transition: all .15s;
+  }
+  .icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+  /* Tabs */
+  .tabs-bar {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 16px;
+    display: flex; gap: 4px; overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs-bar::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    border: none; background: transparent; color: var(--text-muted);
+    padding: 10px 14px; font-size: 13px; font-weight: 600;
+    cursor: pointer; white-space: nowrap; font-family: inherit;
+    border-bottom: 3px solid transparent; transition: all .15s;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+  /* Main Container */
+  .container {
+    max-width: 1200px; margin: 18px auto 48px; padding: 0 16px;
+  }
+  .tab-panel { display: none; animation: fadeIn .18s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  /* Cards & Buttons */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px 20px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 8px 14px; border-radius: var(--radius-sm);
+    font-size: 13px; font-weight: 600; font-family: inherit;
+    cursor: pointer; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text);
+    transition: all .15s;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-hover); color: #fff; }
+  .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-accent:hover:not(:disabled) { opacity: 0.9; color: #fff; }
+  .btn-warn { background: var(--warn-soft); border-color: transparent; color: var(--warn); }
+  .btn-danger { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
+  .btn-lg { padding: 11px 18px; font-size: 14px; }
+
+  /* Badges */
+  .badge {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 2px 7px; border-radius: 6px;
+    font-size: 11px; font-weight: 700; white-space: nowrap;
+  }
+  .b-sss { background: #fee2e2; color: #b91c1c; }
+  .b-ss { background: #ffedd5; color: #c2410c; }
+  .b-s { background: #fef3c7; color: #92400e; }
+  .b-a { background: var(--surface-alt); color: var(--text-muted); border: 1px solid var(--border); }
+  .b-draw { background: var(--violet-soft); color: var(--violet); }
+  .b-lv-0 { background: #fee2e2; color: #b91c1c; }
+  .b-lv-1 { background: #ffedd5; color: #c2410c; }
+  .b-lv-2 { background: #fef3c7; color: #92400e; }
+  .b-lv-3 { background: #e0f2fe; color: #0369a1; }
+  .b-lv-4 { background: #dcfce7; color: #166534; }
+  .b-lv-5 { background: #d1fae5; color: #065f46; }
+  body.dark .b-sss, body.dark .b-lv-0 { background: rgba(248,113,113,.2); color: #fca5a5; }
+  body.dark .b-ss, body.dark .b-lv-1 { background: rgba(251,146,60,.2); color: #fdba74; }
+  body.dark .b-s, body.dark .b-lv-2 { background: rgba(251,191,36,.2); color: #fde68a; }
+  body.dark .b-lv-3 { background: rgba(56,189,248,.2); color: #7dd3fc; }
+  body.dark .b-lv-4, body.dark .b-lv-5 { background: rgba(52,211,153,.2); color: #6ee7b7; }
+
+  /* Dashboard */
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px; margin-bottom: 16px;
+  }
+  .stat-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+  .stat-label { font-size: 12px; color: var(--text-muted); }
+  .stat-val { font-size: 26px; font-weight: 800; line-height: 1.25; margin-top: 2px; }
+  .stat-hint { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  .sprint-banner {
+    background: linear-gradient(135deg, var(--primary-soft), var(--violet-soft));
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px 18px; margin-bottom: 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+  }
+  .sprint-banner-title { font-weight: 700; font-size: 14px; color: var(--primary); }
+  .sprint-banner-desc { font-size: 12.5px; color: var(--text); margin-top: 2px; }
+
+  .launch-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px; margin-bottom: 18px;
+  }
+  .launch-btn {
+    border: 1px solid var(--border); background: var(--surface);
+    border-radius: var(--radius); padding: 14px 16px;
+    text-align: left; cursor: pointer; font-family: inherit;
+    transition: all .15s; box-shadow: var(--shadow);
+  }
+  .launch-btn:hover { transform: translateY(-2px); border-color: var(--primary); }
+  .launch-btn strong { display: block; font-size: 14px; color: var(--text); }
+  .launch-btn span { display: block; font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+  .launch-btn.primary { background: linear-gradient(135deg, #2f55d4, #4c3fd6); border-color: transparent; color: #fff; }
+  .launch-btn.primary strong, .launch-btn.primary span { color: #fff; }
+  .launch-btn.primary span { opacity: 0.88; }
+
+  .toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+  }
+  .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill {
+    padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+    cursor: pointer; font-family: inherit;
+  }
+  .pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .toggles { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--text-muted); }
+  .toggles label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+
+  .module-block { margin-bottom: 18px; }
+  .module-title {
+    font-size: 14px; font-weight: 700; margin: 0 0 10px;
+    display: flex; align-items: center; gap: 8px; color: var(--text);
+  }
+  .q-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+    gap: 11px;
+  }
+  .q-tile {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 13px 14px;
+    cursor: pointer; transition: all .15s;
+    display: flex; flex-direction: column; gap: 8px;
+    position: relative;
+  }
+  .q-tile:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow); }
+  .q-tile.due-ring { border-left: 4px solid var(--danger); }
+  .q-tile-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .q-tile-id { font-weight: 800; font-size: 13px; color: var(--primary); }
+  .q-tile-title { font-size: 13.5px; font-weight: 700; line-height: 1.4; }
+  .q-tile-mnem {
+    font-size: 11.5px; color: var(--accent); background: var(--accent-soft);
+    padding: 4px 8px; border-radius: 6px; font-weight: 600;
+  }
+  .ret-bar-wrap { height: 6px; border-radius: 99px; background: var(--surface-alt); overflow: hidden; border: 1px solid var(--border); }
+  .ret-bar { height: 100%; border-radius: 99px; transition: width .3s; }
+  .q-tile-foot { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); }
+
+  /* Mode Header / Queue Bar */
+  .mode-top {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
+  }
+  .queue-progress {
+    flex: 1; min-width: 180px; max-width: 420px;
+    display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text-muted);
+  }
+  .qprog-track { flex: 1; height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .qprog-fill { height: 100%; background: var(--primary); border-radius: 99px; transition: width .25s; }
+
+  /* Flashcard */
+  .flashcard {
+    max-width: 860px; margin: 0 auto;
+    min-height: 360px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .fc-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
+  .fc-question { font-size: 21px; font-weight: 800; line-height: 1.45; margin: 4px 0 14px; }
+  .hint-box {
+    border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+    border: 1px dashed var(--border); background: var(--surface-alt);
+    font-size: 13.5px;
+  }
+  .hint-box.mnem { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+  .hint-box.skeleton { background: var(--primary-soft); border-color: var(--primary); }
+  .mnem-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .mnem-text { font-weight: 700; color: var(--accent); font-size: 15px; }
+  .answer-box {
+    border-top: 1px solid var(--border); margin-top: 12px; padding-top: 14px;
+    font-size: 14.5px;
+  }
+  .ans-list { margin: 6px 0 0; padding-left: 18px; }
+  .ans-list li { margin-bottom: 7px; }
+  .fc-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .rate-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px;
+  }
+  .rate-btn {
+    border: 1px solid var(--border); border-radius: 10px; padding: 10px 8px;
+    background: var(--surface-alt); cursor: pointer; font-family: inherit;
+    transition: all .15s; text-align: center;
+  }
+  .rate-btn strong { display: block; font-size: 13.5px; }
+  .rate-btn small { display: block; font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .rate-btn.r1:hover { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+  .rate-btn.r2:hover { border-color: var(--warn); background: var(--warn-soft); color: var(--warn); }
+  .rate-btn.r3:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+  .rate-btn.r4:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .kbd-hint { font-size: 11.5px; color: var(--text-muted); margin-top: 12px; text-align: center; }
+  kbd {
+    background: var(--surface-alt); border: 1px solid var(--border);
+    border-radius: 4px; padding: 1px 5px; font-size: 11px; font-family: Consolas, monospace;
+  }
+
+  /* Diagram box */
+  .diagram-panel {
+    margin-top: 10px; border: 1px solid var(--border); border-radius: 10px;
+    background: #ffffff; padding: 12px; color: #182230;
+  }
+  .diagram-svg-wrap { text-align: center; margin: 4px auto; overflow-x: auto; }
+  .diagram-svg-wrap svg { max-width: 100%; height: auto; }
+
+  /* Red keyword highlight matching MD bold (#DC2D1E) */
+  .kw-red {
+    color: #dc2d1e; font-weight: 700;
+    background: rgba(220, 45, 30, 0.08);
+    padding: 0 2px; border-radius: 3px;
+  }
+  body.dark .kw-red {
+    color: #ff6b6b;
+    background: rgba(255, 107, 107, 0.16);
+  }
+  .focus-red { color: #b5bfd0; }
+  body.dark .focus-red { color: #4e5d75; }
+  .focus-red .kw-red {
+    color: #dc2d1e; background: rgba(220, 45, 30, 0.14);
+  }
+  body.dark .focus-red .kw-red {
+    color: #ff7b7b; background: rgba(255, 107, 107, 0.24);
+  }
+  .lab-pts-box {
+    margin-top: 12px; padding: 11px 14px; border-radius: 9px;
+    border: 1px solid var(--border); background: var(--surface-alt);
+    font-size: 13.5px;
+  }
+
+  /* Cloze */
+  .cloze-blank {
+    display: inline-block; min-width: 54px;
+    padding: 0 6px; margin: 0 1px;
+    border-radius: 4px; font-weight: 700;
+    cursor: pointer; transition: all .15s;
+    background: var(--primary-soft); color: transparent;
+    border-bottom: 2px solid var(--primary);
+    user-select: none; position: relative;
+    line-height: 1.45; vertical-align: baseline;
+  }
+  .cloze-blank.cb-s { min-width: 24px; padding: 0 4px; }
+  .cloze-blank.cb-m { min-width: 38px; padding: 0 5px; }
+  .cloze-blank.cb-l { min-width: 54px; padding: 0 6px; }
+  .cloze-blank::after {
+    content: "•••"; color: var(--primary); font-size: 11px; font-weight: 700;
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    letter-spacing: 1px;
+  }
+  .cloze-blank.cb-s::after { content: "?"; letter-spacing: 0; }
+  .cloze-blank.cb-m::after { content: "••"; }
+  .cloze-blank.cb-l::after { content: "•••"; }
+  .cloze-blank.revealed {
+    color: #dc2d1e; background: rgba(220, 45, 30, 0.10); border-bottom-color: #dc2d1e;
+    min-width: 0; padding: 0 3px;
+  }
+  body.dark .cloze-blank.revealed {
+    color: #ff6b6b; background: rgba(255, 107, 107, 0.18); border-bottom-color: #ff6b6b;
+  }
+  .cloze-blank.revealed::after { content: none; }
+  .cloze-line-mask {
+    background: var(--surface-alt); border: 1px dashed var(--primary);
+    border-radius: 8px; padding: 9px 12px; margin: 6px 0; cursor: pointer;
+    font-size: 13.5px; color: var(--primary); font-weight: 600;
+  }
+  .cloze-line-mask.revealed {
+    background: var(--surface); border-style: solid; border-color: var(--border);
+    color: var(--text); font-weight: 400; cursor: default;
+  }
+
+  /* Write mode */
+  .write-area {
+    width: 100%; min-height: 155px; padding: 12px 14px;
+    border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-alt); color: var(--text);
+    font-family: inherit; font-size: 14px; line-height: 1.65;
+    resize: vertical;
+  }
+  .write-area:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+  .score-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    flex-wrap: wrap; padding: 12px 16px; border-radius: 10px; margin: 14px 0 10px;
+    background: var(--primary-soft); border: 1px solid var(--primary);
+  }
+  .score-num { font-size: 28px; font-weight: 800; }
+  .rubric-list { display: flex; flex-direction: column; gap: 7px; }
+  .rubric-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 9px 12px; border-radius: 8px;
+    border: 1px solid var(--border); font-size: 13px; cursor: pointer;
+  }
+  .rubric-item.hit { background: var(--accent-soft); border-color: var(--accent); }
+  .rubric-item.miss { background: var(--danger-soft); border-color: var(--danger); }
+  .rubric-tag { font-weight: 800; white-space: nowrap; flex-shrink: 0; }
+  .rubric-item.hit .rubric-tag { color: var(--accent); }
+  .rubric-item.miss .rubric-tag { color: var(--danger); }
+
+  /* Lab Sketch Canvas */
+  .sketch-tools {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
+  }
+  .swatch {
+    width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent;
+    cursor: pointer;
+  }
+  .swatch.active { border-color: var(--primary); transform: scale(1.12); }
+  .canvas-wrap {
+    border: 2px dashed var(--border); border-radius: 12px;
+    background: #ffffff; overflow: hidden; touch-action: none;
+    position: relative;
+  }
+  #sketchCanvas {
+    display: block; width: 100%; height: 270px; cursor: crosshair;
+  }
+  .checklist { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 7px; margin-top: 10px; }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 7px;
+    font-size: 12.5px; background: var(--surface-alt);
+    padding: 7px 10px; border-radius: 7px; cursor: pointer;
+    border: 1px solid var(--border);
+  }
+
+  /* Quiz */
+  .quiz-box { margin-top: 18px; }
+  .quiz-opts {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 9px; margin-top: 12px;
+  }
+  .quiz-opt {
+    text-align: left; padding: 11px 13px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface-alt);
+    color: var(--text); cursor: pointer; font-family: inherit; font-size: 13px;
+    font-weight: 600; transition: all .15s;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--primary); }
+  .quiz-opt.correct { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .quiz-opt.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+
+  /* Tables & Cram Sheet */
+  .tbl-wrap { overflow-x: auto; margin-top: 8px; }
+  table {
+    width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px;
+  }
+  th, td {
+    border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top;
+  }
+  th { background: var(--surface-alt); font-weight: 700; }
+  .cram-item {
+    border: 1px solid var(--border); border-radius: 10px;
+    margin-bottom: 8px; background: var(--surface); overflow: hidden;
+  }
+  .cram-head {
+    padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; cursor: pointer; flex-wrap: wrap;
+    background: var(--surface-alt);
+  }
+  .cram-body { display: none; padding: 11px 14px; font-size: 13px; border-top: 1px solid var(--border); }
+  .cram-item.open .cram-body { display: block; }
+
+  /* Select & Footer */
+  select {
+    padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-family: inherit; font-size: 13px;
+    max-width: 360px;
+  }
+  .footer-bar {
+    max-width: 1200px; margin: 0 auto 30px; padding: 0 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--text-muted);
+  }
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #182230; color: #fff; padding: 9px 18px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; z-index: 200;
+    opacity: 0; pointer-events: none; transition: opacity .2s;
+  }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 640px) {
+    .rate-bar { grid-template-columns: repeat(2, 1fr); }
+    .fc-question { font-size: 18px; }
+    #sketchCanvas { height: 220px; }
+  }
+  @media print {
+    .app-header, .footer-bar, .no-print { display: none !important; }
+    .tab-panel { display: none !important; }
+    #tab-arena { display: block !important; }
+    .cram-body { display: block !important; }
+    .card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-logo">NET</div>
+      <div>
+        <div class="brand-title">计算机网络简答题 · 考前速记强化工具</div>
+        <div class="brand-sub">20 题全独立无重复 · MD粗体100%红字高亮 · 压缩间隔重复 + 艾宾浩斯遗忘引擎 · 纯离线单文件</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <a class="icon-btn" href="./" style="text-decoration:none;">🏠 导航</a>
+      <button class="countdown-pill" id="countdownBtn" title="点击修改考试时间">距考试：<span id="countdownText">计算中...</span></button>
+      <button class="icon-btn" id="themeBtn" title="切换暗色护眼模式">🌙 夜间</button>
+    </div>
+  </div>
+  <nav class="tabs-bar" id="tabsBar">
+    <button class="tab-btn active" data-tab="dash">1. 冲刺总览</button>
+    <button class="tab-btn" data-tab="card">2. 主动回忆闪卡</button>
+    <button class="tab-btn" data-tab="cloze">3. 渐进挖空</button>
+    <button class="tab-btn" data-tab="write">4. 费曼默写判分</button>
+    <button class="tab-btn" data-tab="lab">5. 架构图解 &amp; 闪电战</button>
+    <button class="tab-btn" data-tab="arena">6. 易混擂台 &amp; 小抄</button>
+  </nav>
+</header>
+
+<main class="container">
+  <!-- TAB 1: DASHBOARD -->
+  <section class="tab-panel active" id="tab-dash">
+    <div class="stats-grid" id="statsGrid"></div>
+    <div class="sprint-banner" id="sprintBanner"></div>
+
+    <div class="launch-grid">
+      <button class="launch-btn primary" id="launchSmart">
+        <strong>⚡ 智能复习（推荐）</strong>
+        <span>按遗忘紧迫度 + 采分密度权重动态排序</span>
+      </button>
+      <button class="launch-btn" id="launchCore">
+        <strong>🔥 多点核心7题攻坚</strong>
+        <span>Q6 Q10 Q12 Q13 Q15 Q19 Q20</span>
+      </button>
+      <button class="launch-btn" id="launchMid">
+        <strong>🥊 易混对比8题专练</strong>
+        <span>拓扑3 + 交换2 + 互联设备3</span>
+      </button>
+      <button class="launch-btn" id="launchWeak">
+        <strong>🩹 薄弱攻坚（L0–L2）</strong>
+        <span>优先清零忘了、模糊与未背题目</span>
+      </button>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-pills" id="moduleFilterPills">
+        <button class="pill active" data-mod="all">全部模块 (20)</button>
+        <button class="pill" data-mod="m1">基础与拓扑 (4)</button>
+        <button class="pill" data-mod="m2">交换与路由 (4)</button>
+        <button class="pill" data-mod="m3">设备与VLAN (4)</button>
+        <button class="pill" data-mod="m4">Internet与协议 (4)</button>
+        <button class="pill" data-mod="m5">安全与病毒 (4)</button>
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="chkInterleave" /> 交错乱序出题</label>
+        <label><input type="checkbox" id="chkShowMnemGrid" checked /> 卡片显示口诀</label>
+      </div>
+    </div>
+
+    <div id="matrixContainer"></div>
+  </section>
+
+  <!-- TAB 2: FLASHCARD -->
+  <section class="tab-panel" id="tab-card">
+    <div class="mode-top">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <select id="cardSelect"></select>
+        <button class="btn btn-sm" id="cardShuffleBtn">🔀 切换乱序队列</button>
+      </div>
+      <div class="queue-progress">
+        <span id="cardQueueLabel">队列 1 / 20</span>
+        <div class="qprog-track"><div class="qprog-fill" id="cardQueueFill" style="width:5%"></div></div>
+      </div>
+    </div>
+    <div class="card flashcard" id="flashcardBox"></div>
+    <div class="kbd-hint">快捷键：<kbd>H</kbd> 阶梯提示 &nbsp;|&nbsp; <kbd>Space</kbd> 揭示/隐藏答案 &nbsp;|&nbsp; <kbd>1</kbd> 忘了 <kbd>2</kbd> 模糊 <kbd>3</kbd> 记住 <kbd>4</kbd> 秒杀 &nbsp;|&nbsp; <kbd>←</kbd><kbd>→</kbd> 切题</div>
+  </section>
+
+  <!-- TAB 3: CLOZE -->
+  <section class="tab-panel" id="tab-cloze">
+    <div class="mode-top">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm" id="clozePrev">← 上一题</button>
+        <select id="clozeSelect"></select>
+        <button class="btn btn-sm" id="clozeNext">下一题 →</button>
+      </div>
+      <div class="filter-pills" id="clozeLevelPills">
+        <button class="pill active" data-clv="1">Lv.1 关键词挖空</button>
+        <button class="pill" data-clv="2">Lv.2 仅留骨架</button>
+        <button class="pill" data-clv="3">Lv.3 全文盲背</button>
+      </div>
+    </div>
+    <div class="card" id="clozeBox"></div>
+  </section>
+
+  <!-- TAB 4: WRITE & GRADE -->
+  <section class="tab-panel" id="tab-write">
+    <div class="mode-top">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm" id="writePrev">← 上一题</button>
+        <select id="writeSelect"></select>
+        <button class="btn btn-sm" id="writeNext">下一题 →</button>
+      </div>
+      <div style="font-size:12.5px;color:var(--text-muted);" id="writeBestLabel">历史最佳：未作答</div>
+    </div>
+    <div class="card" id="writeBox"></div>
+  </section>
+
+  <!-- TAB 5: DIAGRAM LAB & LIGHTNING QUIZ -->
+  <section class="tab-panel" id="tab-lab">
+    <div class="card">
+      <div class="mode-top" style="margin-bottom:10px;">
+        <div>
+          <strong style="font-size:16px;">🧭 4组核心原理矢量图解 + 随手草稿板</strong>
+          <div style="font-size:12px;color:var(--text-muted);">用结构图一次打通拓扑、交换、互联设备与防火墙/VLAN 易混关系，可展开草稿板闭卷默画</div>
+        </div>
+        <div class="filter-pills" id="labTabs">
+          <button class="pill active" data-lab="topo">拓扑三兄弟 (Q2/Q3/Q5)</button>
+          <button class="pill" data-lab="switch">交换三兄弟 (Q4/Q6/Q7)</button>
+          <button class="pill" data-lab="device">互联三巨头 (Q11/Q8/Q17)</button>
+          <button class="pill" data-lab="sec">防火墙与VLAN (Q10/Q14)</button>
+        </div>
+      </div>
+      <div id="labContentBox"></div>
+      <div style="margin-top:12px;">
+        <button class="btn btn-sm" id="toggleSketchBtn">✏ 展开随手默画草稿板</button>
+        <div id="sketchPanel" style="display:none;margin-top:10px;">
+          <div class="sketch-tools">
+            <button class="btn btn-sm btn-primary" id="toolSolid">━ 实线</button>
+            <button class="btn btn-sm" id="toolDashed">┄ 虚线</button>
+            <button class="btn btn-sm" id="toolClear">清空</button>
+            <button class="btn btn-sm" id="toolUndo">撤销</button>
+            <span style="font-size:12px;color:var(--text-muted);margin-left:4px;">画笔颜色：</span>
+            <button class="swatch active" data-color="#1e293b" style="background:#1e293b;"></button>
+            <button class="swatch" data-color="#2f55d4" style="background:#2f55d4;"></button>
+            <button class="swatch" data-color="#0e7c66" style="background:#0e7c66;"></button>
+            <button class="swatch" data-color="#b91c1c" style="background:#b91c1c;"></button>
+            <label style="font-size:12px;color:var(--text-muted);display:inline-flex;align-items:center;gap:4px;">
+              粗细 <input type="range" id="penSize" min="1.5" max="6" step="0.5" value="2.5" style="width:72px;" />
+            </label>
+          </div>
+          <div class="canvas-wrap"><canvas id="sketchCanvas"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card quiz-box">
+      <div class="mode-top" style="margin-bottom:6px;">
+        <div>
+          <strong style="font-size:16px;">⚡ 计网高频易混点闪电战（16题）</strong>
+          <div style="font-size:12px;color:var(--text-muted);">专治拓扑故障边界、交换排队排序、网桥/路由/网关分工、IPv6聚类与病毒两大高频坑</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="badge b-s" id="quizTimerBadge">⏱ 未计时</span>
+          <span class="badge b-a" id="quizScoreBadge">得分 0 / 0</span>
+          <button class="btn btn-sm btn-primary" id="quizStartBtn">开始60秒挑战</button>
+          <button class="btn btn-sm" id="quizResetBtn">重置练习</button>
+        </div>
+      </div>
+      <div id="quizBody"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: ARENA & CRAM SHEET -->
+  <section class="tab-panel" id="tab-arena">
+    <div class="card" style="margin-bottom:16px;">
+      <strong style="font-size:16px;">🥊 对比擂台 1：拓扑三兄弟（Q2 总线型 vs Q3 树形 vs Q5 星形）</strong>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th style="width:110px;">对比维度</th><th>Q2 总线型</th><th>Q3 树形</th><th>Q5 星形</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>微型图示</strong></td>
+              <td><svg width="130" height="32" viewBox="0 0 130 32"><line x1="10" y1="22" x2="120" y2="22" stroke="#2f55d4" stroke-width="3"/><circle cx="28" cy="10" r="5" fill="#fff" stroke="#1e293b" stroke-width="1.5"/><line x1="28" y1="15" x2="28" y2="22" stroke="#1e293b"/><circle cx="65" cy="10" r="5" fill="#fff" stroke="#1e293b" stroke-width="1.5"/><line x1="65" y1="15" x2="65" y2="22" stroke="#1e293b"/><circle cx="102" cy="10" r="5" fill="#fff" stroke="#1e293b" stroke-width="1.5"/><line x1="102" y1="15" x2="102" y2="22" stroke="#1e293b"/></svg></td>
+              <td><svg width="130" height="34" viewBox="0 0 130 34"><line x1="65" y1="8" x2="36" y2="24" stroke="#0e7c66" stroke-width="1.6"/><line x1="65" y1="8" x2="94" y2="24" stroke="#0e7c66" stroke-width="1.6"/><circle cx="65" cy="8" r="5" fill="#fee2e2" stroke="#dc2d1e" stroke-width="1.5"/><circle cx="36" cy="24" r="5" fill="#dcfce7" stroke="#0e7c66" stroke-width="1.5"/><circle cx="94" cy="24" r="5" fill="#dcfce7" stroke="#0e7c66" stroke-width="1.5"/></svg></td>
+              <td><svg width="130" height="34" viewBox="0 0 130 34"><line x1="65" y1="17" x2="32" y2="8" stroke="#6d28d9" stroke-width="1.5"/><line x1="65" y1="17" x2="98" y2="8" stroke="#6d28d9" stroke-width="1.5"/><line x1="65" y1="17" x2="32" y2="26" stroke="#6d28d9" stroke-width="1.5"/><line x1="65" y1="17" x2="98" y2="26" stroke="#6d28d9" stroke-width="1.5"/><circle cx="65" cy="17" r="6" fill="#fee2e2" stroke="#dc2d1e" stroke-width="1.5"/><circle cx="32" cy="8" r="4" fill="#fff" stroke="#1e293b"/><circle cx="98" cy="8" r="4" fill="#fff" stroke="#1e293b"/><circle cx="32" cy="26" r="4" fill="#fff" stroke="#1e293b"/><circle cx="98" cy="26" r="4" fill="#fff" stroke="#1e293b"/></svg></td>
+            </tr>
+            <tr><td><strong>连接结构</strong></td><td>一条高速公用总线连若干节点</td><td>多级星形按层次排列</td><td>中央节点为中心，点对点连接</td></tr>
+            <tr><td><strong>核心优点</strong></td><td>简灵易扩易建、<strong>信道利用率高</strong>、速率高</td><td>简扩低本、<strong>无回路、双向</strong>、扩充寻径方便</td><td>简管控建、<strong>短延迟低误码</strong>、单端不累他</td></tr>
+            <tr><td><strong>核心缺点</strong></td><td>共用易冲突、实时性差、单点瘫痪</td><td><strong>除叶结点外</strong>任一故障影响全网</td><td>共享差、利用率低、<strong>中心重压一瘫全瘫</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <strong style="font-size:16px;">🥊 对比擂台 2：三大交换方式（Q4 线路 vs Q6 分组 vs Q7 报文）</strong>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th style="width:120px;">对比维度</th><th>Q4 线路交换</th><th>Q6 分组交换（数据报 / 虚线路）</th><th>Q7 报文交换</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>是否预建通路</strong></td><td>是（建·传·拆 3阶段）</td><td>数据报否；虚线路先建虚线路</td><td>否（节点存储转发接力）</td></tr>
+            <tr><td><strong>传输单位</strong></td><td>专用连续物理通路</td><td>定长上限小分组 + 地址控制首部</td><td>完整报文（长度不限）</td></tr>
+            <tr><td><strong>选路与排序</strong></td><td>固定通路保序</td><td><strong>数据报</strong>：全址独选需重排<br><strong>虚线路</strong>：不选无须重排</td><td>逐节点排队接力</td></tr>
+            <tr><td><strong>时延与利用</strong></td><td>实时可靠适电话，独占利用低(突发更低)</td><td><strong>时延大大减少</strong>、并行传输、最广泛</td><td>需缓冲排队、不实时、今少用</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <strong style="font-size:16px;">🥊 对比擂台 3：三大互联设备（Q11 网桥 vs Q8 路由器 vs Q17 网关）</strong>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th style="width:120px;">对比维度</th><th>Q11 网桥</th><th>Q8 路由器</th><th>Q17 网关（协议转换器）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>工作层次</strong></td><td>数据链路层（L2）</td><td>网络层（L3）</td><td>传输层或更高层（L4~L7）</td></tr>
+            <tr><td><strong>互联对象</strong></td><td>同协议/介质/寻址的局域网</td><td>多个逻辑上分开的子网</td><td>高层协议不同的异构主机</td></tr>
+            <tr><td><strong>查表与依据</strong></td><td>转发表（<strong>MAC ↔ 端口号</strong>）</td><td>路由表（<strong>目的逻辑地址 → 输出路径</strong>）</td><td>加控重打包 + 双向转换</td></tr>
+            <tr><td><strong>异常/转换</strong></td><td>同网丢弃不转；异网转；未知扩散</td><td>不在路由表作<strong>错误分组丢弃</strong></td><td><strong>信息格式 / 地址 / 协议</strong>三变换</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <strong style="font-size:16px;">🥊 对比擂台 4：网络安全四巨头（风险 vs 目标 vs 病毒 vs 防火墙）</strong>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th style="width:130px;">题号与主题</th><th style="width:240px;">一眼记忆口诀</th><th>核心采分结构与必防坑点</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Q13 安全风险</strong></td><td><code>内+外｜2人—3事—2坑</code></td><td>外部/内部因素 + 7风险：自身失误、恶意访问、信息泄密、服务干扰、病毒传播、固有缺陷、线路质量</td></tr>
+            <tr><td><strong>Q19 安全目标</strong></td><td><code>保完可可不可</code></td><td>6目标：保密性、完整性、可用性、可靠性、不可抵赖性（不可否认）、可控性</td></tr>
+            <tr><td><strong>Q20 病毒特征</strong></td><td><code>非破传隐潜，不预加衍生</code></td><td>7特征；必防坑：<strong>本质特征 = 传染性</strong>，<strong>最基本特征 = 隐蔽性</strong></td></tr>
+            <tr><td><strong>Q10 防火墙技术</strong></td><td><code>包过滤(静/动)+应用代理(代/自)</code></td><td>包过滤：网络+传输层、ACL查包头；应用代理：完全隔离；自适应代理结合动态包过滤</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="mode-top" style="margin-bottom:10px;">
+        <div>
+          <strong style="font-size:16px;">📋 考前30分钟一页小抄（20题按权重排序）</strong>
+          <div style="font-size:12px;color:var(--text-muted);">总顺口溜：通资负安｜大表自简扩Q安｜灵三公低广｜保完可可不可｜非破传隐潜不预衍生</div>
+        </div>
+        <div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-sm" id="cramFocusRedBtn">🎯 红字聚焦</button>
+          <button class="btn btn-sm" id="cramExpandAll">全部展开</button>
+          <button class="btn btn-sm" id="cramCollapseAll">全部折叠</button>
+          <button class="btn btn-sm btn-primary" onclick="window.print()">🖨 打印小抄</button>
+        </div>
+      </div>
+      <div id="cramSheetList"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer-bar no-print">
+  <div>数据来源：<code>计算机网络与通信作业-26-12-解答最终版261231.md</code>（20 题全独立无重复，红字高亮与源 MD 粗体 100% 同步）· 进度自动保存至本地浏览器</div>
+  <div style="display:flex;gap:7px;flex-wrap:wrap;">
+    <button class="btn btn-sm" id="exportBtn">⬇ 导出进度 JSON</button>
+    <button class="btn btn-sm" id="importBtn">⬆ 导入进度</button>
+    <input type="file" id="importFile" accept=".json" style="display:none;" />
+    <button class="btn btn-sm btn-danger" id="resetBtn">↺ 重置全部进度</button>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===================== DATA: 20 UNIQUE QUESTIONS (ZERO DUPLICATES) =====================
+const MODULES = [{"id": "m1", "name": "模块一：网络基础与三大拓扑", "count": 4}, {"id": "m2", "name": "模块二：三大交换与路由算法", "count": 4}, {"id": "m3", "name": "模块三：互联设备与虚拟局域网", "count": 4}, {"id": "m4", "name": "模块四：Internet 与核心协议", "count": 4}, {"id": "m5", "name": "模块五：网络安全与病毒防护", "count": 4}];
+
+const QUESTIONS = [{"id": "Q1", "num": 1, "title": "简述计算机网络的功能", "module": "m1", "tier": "base", "weight": 1, "mnemonic": "通资负安｜数据通信是基础，资(数软硬)，负(均衡分布)，安(冗余可靠)", "hasOrigMnemonic": false, "skeleton": ["① 数据通信（最基本、其他功能基础 + 6项细节）", "② 资源共享（数据 / 软件 / 硬件）", "③ 负荷均衡和分布处理（均匀分配、作业拆解协同）", "④ 提高系统的安全可靠性（冗余部件）"], "points": ["① [[数据通信]]：该功能用于实现计算机之间的[[数据传输]]，是计算机网络最[[基本的功能]]，也是实现[[其他]]功能的[[基础]]。（具体包括：连接的建立和拆除、数据传输控制、出错检测、流量控制、路由选择、多路复用）", "② [[资源共享]]：包括[[数据]]共享、[[软件]]共享、[[硬件]]共享。", "③ [[负荷均衡和分布处理]]：把网络中的[[工作]]负荷[[均匀]]地[[分配]]给网内各计算机，将[[作业拆解]]分配给多台计算机[[协同]]处理。", "④ [[提高系统的安全可靠性]]：计算机通过网络中的[[冗余]]部件可大大[[提高]]系统的可靠性。"], "clozeTerms": ["数据通信", "最基本的功能", "其他功能的基础", "资源共享", "数据共享", "软件共享", "硬件共享", "负荷均衡和分布处理", "作业拆解", "协同处理", "安全可靠性", "冗余部件"], "rubric": [{"label": "① 数据通信：数据传输、最基本功能、其他功能基础", "weight": 30, "groups": [["数据通信"], ["数据传输", "通信"], ["基本"], ["基础"]]}, {"label": "② 资源共享：数据、软件、硬件共享", "weight": 25, "groups": [["资源共享"], ["数据"], ["软件"], ["硬件"]]}, {"label": "③ 负荷均衡和分布处理：均匀分配、作业拆解协同", "weight": 25, "groups": [["负荷均衡", "均衡"], ["分布处理", "协同"], ["分配", "拆解"]]}, {"label": "④ 提高安全可靠性：通过冗余部件提高可靠性", "weight": 20, "groups": [["安全可靠", "可靠性"], ["冗余"]]}]}, {"id": "Q2", "num": 2, "title": "简述总线型网络的优缺点", "module": "m1", "tier": "mid", "weight": 2, "mnemonic": "一根高速公用线｜优：简灵扩建、高利用高速率｜缺：共用冲突、差实时低可靠", "hasOrigMnemonic": false, "skeleton": ["定义：高速公用总线连接若干节点", "① 优点：简灵易扩易建、信道利用率高、传输速率高", "② 缺点：共用冲突、实时性差、可靠性不高（单点瘫痪）"], "points": ["总线型网络是由一条[[高速]]公用[[总线]]连接[[若干]]节点形成的网络。", "①优点：网络[[结]]构[[简]]单[[灵活]]，便于[[扩充]]，容[[易建]]造，[[信道利用率高]]，数据传输[[速率高]]。", "②缺点：由于[[共用一条]]信道，容易产生访问[[冲突]]，[[实时性差]]，[[可靠性不高]]（单点故障引发网络瘫痪）。"], "clozeTerms": ["高速公用总线", "简单灵活", "便于扩充", "容易建造", "信道利用率高", "数据传输速率高", "共用一条信道", "访问冲突", "实时性差", "可靠性不高", "单点故障"], "rubric": [{"label": "定义：一条高速公用总线连接若干节点", "weight": 20, "groups": [["高速"], ["总线"], ["节点"]]}, {"label": "优点：结构简单灵活、易扩充/建造", "weight": 20, "groups": [["简单"], ["扩充", "扩展"], ["建造", "易建"]]}, {"label": "优点：信道利用率高、数据传输速率高", "weight": 20, "groups": [["利用率"], ["速率"]]}, {"label": "缺点：共用一条信道，易产生访问冲突", "weight": 20, "groups": [["共用"], ["冲突"]]}, {"label": "缺点：实时性差、可靠性不高（单点故障瘫痪）", "weight": 20, "groups": [["实时"], ["可靠"]]}]}, {"id": "Q3", "num": 3, "title": "简述树形网络的优缺点", "module": "m1", "tier": "mid", "weight": 2, "mnemonic": "多级星形按层排｜优：简扩低本、无回双向、扩寻便｜缺：非叶故障牵全局", "hasOrigMnemonic": false, "skeleton": ["定义：多级星形网络按层次方式排列", "① 优点：简扩低本、无回路、双向传输、扩充与寻径方便", "② 缺点：除叶结点及相邻链路外，任何故障影响全网"], "points": ["树形网络是将[[多级星形]]网络[[按层次]]方式[[排列]]而形成。", "①优点：[[结]]构比较[[简]]单，[[易]]于[[扩]]展，建网[[成本低]]。网络中任意两个节点之间[[没有回路]]，每个链路都支持[[双向]]传输。网络中[[节点扩充]]方便灵活，[[寻找链路路径]]比较方便。", "②缺点：[[除叶结]]点及其相邻的链路外，任何一个[[节点或链路]]产生的[[故障]]都会影响整个网络。"], "clozeTerms": ["多级星形", "按层次方式排列", "易于扩展", "建网成本低", "没有回路", "双向传输", "节点扩充", "寻找链路路径", "除叶结点", "影响整个网络"], "rubric": [{"label": "定义：多级星形网络按层次排列", "weight": 20, "groups": [["星形", "星型"], ["层次"]]}, {"label": "优点：结构简单、易扩展、建网成本低", "weight": 20, "groups": [["简单"], ["扩展", "扩充"], ["成本低"]]}, {"label": "优点：任意两节点无回路、支持双向传输", "weight": 20, "groups": [["没有回路", "无回路"], ["双向"]]}, {"label": "优点：节点扩充灵活、寻找链路路径方便", "weight": 15, "groups": [["扩充", "灵活"], ["路径", "寻找"]]}, {"label": "缺点：除叶结点及相邻链路外，任一故障影响全网", "weight": 25, "groups": [["叶结", "叶节"], ["故障"], ["整个网络", "全网"]]}]}, {"id": "Q5", "num": 5, "title": "简述星形网络的优缺点", "module": "m1", "tier": "mid", "weight": 2, "mnemonic": "中央点对点｜优：简管控建、短延低误、单点不累他｜缺：共享低利、中心重压一瘫全瘫", "hasOrigMnemonic": false, "skeleton": ["定义：中央节点为中心，点对点连接各节点", "① 优点：简管控建、短延迟低误码、单节点故障不影响他点", "② 缺点：共享能力差、利用率不高、中央节点负荷重/一瘫全瘫"], "points": ["星型网络是以[[中央节点]]为[[中心]]，各节点与中央节点通过[[点对点]]的方式连接。", "①优点：网络[[结]]构[[简]]单，便于[[统一管]]理；[[控]]制[[简]]单，[[建]]网容[[易]]；网络[[延迟]]时间较[[短]]，[[误码率低]]。[[单个]]端节点或分支链路故障[[不影响]]其他节点。", "②缺点：网络线路[[共享能力差]]；线路[[利用率不高]]；[[中央]]节点负荷较[[重]]，一旦故障全网瘫痪。"], "clozeTerms": ["中央节点", "点对点", "统一管理", "控制简单", "建网容易", "延迟时间较短", "误码率低", "不影响其他节点", "共享能力差", "利用率不高", "中央节点负荷较重", "全网瘫痪"], "rubric": [{"label": "定义：以中央节点为中心，点对点连接", "weight": 20, "groups": [["中央节点", "中心节点"], ["点对点"]]}, {"label": "优点：结构简单、便于统一管理、控制简单建网易", "weight": 20, "groups": [["简单"], ["管理"], ["控制"]]}, {"label": "优点：延迟短、误码率低", "weight": 18, "groups": [["延迟", "时延"], ["误码"]]}, {"label": "优点：单个端节点或分支链路故障不影响其他节点", "weight": 17, "groups": [["单个", "端节点", "分支"], ["不影响"]]}, {"label": "缺点：共享能力差、利用率不高、中央负荷重一瘫全瘫", "weight": 25, "groups": [["共享"], ["利用率"], ["中央", "负荷"], ["瘫痪"]]}]}, {"id": "Q4", "num": 4, "title": "简述线路交换方式", "module": "m2", "tier": "mid", "weight": 2, "mnemonic": "直连专用3阶段(建传拆)｜实可靠适电话｜一对独占低利用、突发更低", "hasOrigMnemonic": false, "skeleton": ["定义与3阶段：专用数据通路；线路建立 / 传输 / 拆除", "特点：实时强可靠适电话；一对用户完全占用、利用率低、突发更低"], "points": ["线路交换是将[[发送]]方和[[接收]]方之间的[[一系列链路直]]接[[连]]通，[[建]]立起一条[[专]]用的[[数据通路]]。通信包括[[3]]个阶段：线路[[建立]]阶段、线路[[传输]]阶段、线路[[拆除]]阶段。", "特点是通信[[实时]]性强，数据[[传]]输[[可靠]]，适用于[[电话]]传真等业务，但在线路释放前通路由[[一对]]用户[[完全占用]]，线路[[利用率低]]，特别对于[[突发]]性的通讯[[效率]]更[[低]]。"], "clozeTerms": ["一系列链路直接连通", "专用的数据通路", "线路建立阶段", "线路传输阶段", "线路拆除阶段", "实时性强", "传输可靠", "电话传真", "完全占用", "线路利用率低", "突发性", "效率更低"], "rubric": [{"label": "定义：直接连通一系列链路，建立专用数据通路", "weight": 24, "groups": [["链路", "连通"], ["专用"], ["通路"]]}, {"label": "3阶段：线路建立、线路传输、线路拆除", "weight": 26, "groups": [["建立"], ["传输"], ["拆除"]]}, {"label": "优点：实时性强、传输可靠、适电话传真", "weight": 24, "groups": [["实时"], ["可靠"], ["电话"]]}, {"label": "缺点：一对用户完全占用、利用率低、突发效率更低", "weight": 26, "groups": [["占用", "独占"], ["利用率低", "利用"], ["突发"]]}]}, {"id": "Q6", "num": 6, "title": "简述分组交换方式", "module": "m2", "tier": "core", "weight": 3, "mnemonic": "存转定长加首部、接力并行｜数据报(全址独选需重排) vs 虚线路(先建不选无须排)｜时延大减最广泛", "hasOrigMnemonic": false, "skeleton": ["总述：存储转发、划分小分组限最大长度、加首部接力并行、分两类", "数据报方式：带完整地址、独立选路、目的地重排序组装", "虚线路方式：先建虚线路、不自己选路、无须重新排序", "评价：比报文交换时延大减，应用最广泛"], "points": ["分组交换与报文交换同属[[存储转发]]式交换，但它首先要将报文[[划分]]为成较小的[[分组]]传送，并规[[定了最大]]的分组长度。每个分组[[加]]上[[地址]]和[[控制首部]]，在中间节点[[接力]]存储-转发、[[并行]]传输。分组交换又分为数据报和虚线路交换。", "在[[数据报]]方式中，每一分组[[带]]有[[完整]]的[[地址信息]]，均可[[独立]]地[[选]]择[[路]]径，目的地需要[[重新排序组装]]报文。", "在[[虚线路]]方式中，要先[[建]]立[[虚线路]]，各分组[[不]]需要[[自己选路]]径，目的地[[无须重新排序]]。", "相[[比]]于[[报文]]交换，分组交换的传输[[时延]]大大[[减少]]，是数据网络中最[[广泛使用]]的一种交换技术。"], "clozeTerms": ["存储转发", "较小的分组", "规定的最大", "地址和控制首部", "接力存储-转发", "并行传输", "数据报", "完整的地址信息", "独立地选择路径", "重新排序组装", "虚线路", "无须重新排序", "时延大大减少", "广泛使用"], "rubric": [{"label": "总述：存储转发，报文划为定长小分组并加地址控制首部", "weight": 25, "groups": [["存储转发", "存储-转发"], ["分组"], ["最大", "长度"], ["地址"], ["首部"]]}, {"label": "接力存储转发、并行传输，分数据报和虚线路两类", "weight": 15, "groups": [["并行", "接力"], ["数据报"], ["虚线路", "虚电路"]]}, {"label": "数据报：带完整地址、独立选路、目的地重新排序组装", "weight": 22, "groups": [["数据报"], ["完整"], ["独立"], ["排序", "组装"]]}, {"label": "虚线路：先建虚线路、不自己选路、无须重新排序", "weight": 22, "groups": [["虚线路", "虚电路"], ["建立"], ["选路", "路径"], ["无须", "无需", "不需"]]}, {"label": "评价：相比报文交换时延大大减少，最广泛使用", "weight": 16, "groups": [["报文"], ["时延", "减少"], ["广泛"]]}]}, {"id": "Q7", "num": 7, "title": "简述报文交换方式", "module": "m2", "tier": "mid", "weight": 2, "mnemonic": "免预建、存转接力、一时一链提利用｜需缓冲排队、不实时、适电报今少用", "hasOrigMnemonic": false, "skeleton": ["机制与优点：不预建通路、存储转发接力、任一时刻只占一条链路提利用率", "缺点与适用：需缓冲排队、不能满足实时、用于非计算机如民用电报、现应用较少"], "points": ["报文交换[[不需要]]通信双方[[预先]]建立一条数据通路，[[靠]]交换网各节点计算机[[存储转发]]，[[接力式]]地传送报文。传送时，任一时刻一份报文[[只占用一条链]]路，提高了线路[[利用率]]。", "在交换节点中需要[[缓冲]]存储，报文需[[要排队]]。因此它[[不能]]满足[[实时]]通信的要求，主要应[[用于非]]计算机数据业务，如民用电报。总的来说现在报文交换[[应用较少]]。"], "clozeTerms": ["不需要", "预先建立", "存储转发", "接力式", "只占用一条链路", "线路利用率", "缓冲存储", "需要排队", "不能满足实时", "非计算机数据业务", "民用电报", "应用较少"], "rubric": [{"label": "机制：无需预先建立通路，各节点存储转发接力传送", "weight": 28, "groups": [["不需", "无需"], ["预先", "建立"], ["存储转发"], ["接力"]]}, {"label": "优点：任一时刻只占用一条链路，提高线路利用率", "weight": 22, "groups": [["一条链路", "一条链"], ["利用率"]]}, {"label": "缺点：需缓冲存储、报文排队，不满足实时通信", "weight": 28, "groups": [["缓冲"], ["排队"], ["实时"]]}, {"label": "适用：非计算机业务如民用电报，现应用较少", "weight": 22, "groups": [["电报"], ["少", "较少"]]}]}, {"id": "Q8", "num": 8, "title": "简述路由器的工作原理", "module": "m3", "tier": "mid", "weight": 2, "mnemonic": "网络层连逻辑网｜源组帧→路由查头查表定输出→发目的局网｜无表即错丢弃", "hasOrigMnemonic": false, "skeleton": ["定位：网络层，连接逻辑分开的网络，按逻辑地址传分组", "步骤1：源节点生成带源/目的地址分组并装配成帧发送", "步骤2：路由器检查分组头、按目的地址查路由表定输出路径发往目的局域网", "步骤3：不在路由表则判为“错误分组”并丢弃"], "points": ["路由器工作在[[网络层]]，用于[[连接]]多个[[逻辑]]上[[分开]]的网络。根据网络逻辑[[地址]]在互联的[[子网之间]]传递分组。其原理是：", "[[源节点]]生成多个[[分组]]，它按正常方式将带有[[源地址]]和[[目的地址]]的分组装配[[成帧]]发送出去。", "[[路由器接收]]后，由路由器的网络层[[检查分组头]]，根据分组的[[目的地址查询路由表]]，确定该分组的[[输出路径]]，将该分组[[发]]送到[[目的节点]]所在的[[局]]域网中。", "若目的[[地址不在路由表]]中，路由器则认为这是一个“[[错误]]分组”，将它[[丢弃]]，不再转发。"], "clozeTerms": ["网络层", "逻辑上分开", "逻辑地址", "源节点", "源地址", "目的地址", "装配成帧", "检查分组头", "查询路由表", "输出路径", "目的节点", "错误分组", "丢弃"], "rubric": [{"label": "定位：工作在网络层，连接逻辑分开的网络", "weight": 22, "groups": [["网络层"], ["逻辑"], ["分组"]]}, {"label": "源节点生成带源/目的地址的分组并装配成帧发出", "weight": 24, "groups": [["源节点"], ["源地址"], ["目的地址"], ["成帧"]]}, {"label": "路由器查分组头、按目的地址查路由表定输出路径发往目的网", "weight": 32, "groups": [["分组头", "头"], ["路由表"], ["输出路径", "路径"], ["目的"]]}, {"label": "目的地址不在路由表则认为错误分组并丢弃", "weight": 22, "groups": [["不在路由表", "路由表"], ["错误"], ["丢弃"]]}]}, {"id": "Q9", "num": 9, "title": "简述IP地址与域名的关系", "module": "m4", "tier": "base", "weight": 1, "mnemonic": "等价(唯一地址↔字符等效)｜映射(DNS对照表翻译)｜迁移(一机多域名一IP、迁移换IP保域名)", "hasOrigMnemonic": false, "skeleton": ["等价关系：唯一通讯地址 ↔ 字符表示等效", "映射：送往域名服务器，查对照表翻译成 IP 地址", "迁移：一机可多域名但仅一 IP；迁移换 IP 可保留原域名"], "points": ["等价关系：IP地址是为接入Internet的[[主机]]分配的[[唯一]]通讯[[地址]]。IP地址和主机域名[[相对应]]，主机域名是IP地址的[[字符表示]]，它与IP地址等效。", "映射：使用主机域名时，先将主机域名[[送往域名服务器]]，通过主机域名与IP地址[[对照表]]翻译成相应的IP地址，再访问主机。", "迁移：Internet中[[一台主机]]可以有[[多个]]不同目的的主机[[域名]]，但只能有[[一个IP]]地址，主机[[迁移]]到另一个地方，[[IP]]地址[[更换]]，但可以[[保留]]原来的主机[[域名]]。"], "clozeTerms": ["唯一通讯地址", "相对应", "字符表示", "等效", "送往域名服务器", "对照表", "翻译成相应的IP地址", "多个", "一个IP地址", "IP地址更换", "保留原来的主机域名"], "rubric": [{"label": "等价关系：IP是唯一地址，域名是字符表示与IP等效", "weight": 32, "groups": [["唯一"], ["字符"], ["等效", "对应"]]}, {"label": "映射：经域名服务器（对照表）将域名翻译成IP地址", "weight": 34, "groups": [["域名服务器", "dns"], ["对照表"], ["翻译", "解析"]]}, {"label": "迁移：一机多域名一IP；迁移更换IP但保留原域名", "weight": 34, "groups": [["多个"], ["一个ip", "一"], ["迁移"], ["更换"], ["保留"]]}]}, {"id": "Q10", "num": 10, "title": "简述防火墙的主要技术", "module": "m5", "tier": "core", "weight": 3, "mnemonic": "包过滤(网传层·ACL查包头·静/动) ＋ 应用代理(代理替发完全隔离·代理/自适应)", "hasOrigMnemonic": false, "skeleton": ["总起：包过滤技术 + 应用代理技术", "包过滤技术：网络层和传输层、ACL查包头、转发/丢弃、静态/动态", "应用代理技术：代理服务器替发请求完全隔离、代理防火墙/自适应代理"], "points": ["防火墙的主要技术有包过滤技术和应用代理技术。", "[[包过滤技术]]工作在[[网络层和传输层]]，根据事先定义的[[过滤规则]]（ACL）[[审查]]每个数据包的[[包头信息]]（源/目的 IP、协议类型、端口号等），决定[[转发或丢弃]]数据包，分为[[静态包过滤]]（仅逐包检查包头）和[[动态包过滤]]（动态更新过滤规则）。", "[[应用代理技术]]通过[[代理服务器]]完成请求转发：先[[接收]]并检查内部[[客户]]的请求合法性，再代[[替客户向]]目标[[服务器发请求、取回]]信息[[并转回]]给[[客户]]，从而将[[内部系统与外界完全隔离]]；分为[[代理防火墙]]（工作在应用层，参与 TCP 连接全过程）和[[自适应代理]]（结合动态包过滤技术，兼具更强检测能力与转发效率）。"], "clozeTerms": ["包过滤技术", "网络层和传输层", "过滤规则（ACL）", "包头信息", "转发或丢弃", "静态包过滤", "动态包过滤", "应用代理技术", "代理服务器", "完全隔离", "代理防火墙", "自适应代理"], "rubric": [{"label": "总起：包过滤技术 + 应用代理技术", "weight": 12, "groups": [["包过滤"], ["应用代理"]]}, {"label": "包过滤层次与机制：网络层和传输层、ACL 查包头决定转发/丢弃", "weight": 26, "groups": [["网络层"], ["传输层"], ["acl", "过滤规则"], ["包头"], ["转发", "丢弃"]]}, {"label": "包过滤分类：静态包过滤 + 动态包过滤", "weight": 16, "groups": [["静态"], ["动态"]]}, {"label": "应用代理机制：代理服务器检查合法性、替客户转发并完全隔离", "weight": 28, "groups": [["代理服务器"], ["客户"], ["服务器"], ["隔离"]]}, {"label": "应用代理分类：代理防火墙 + 自适应代理", "weight": 18, "groups": [["代理防火墙"], ["自适应"]]}]}, {"id": "Q11", "num": 11, "title": "简述网桥的工作原理", "module": "m3", "tier": "mid", "weight": 2, "mnemonic": "链路层连同构局网｜查源目：同网丢、异网转｜靠MAC-端口转发表(无则扩散)", "hasOrigMnemonic": false, "skeleton": ["定位：数据链路层，连接相同协议/介质/寻址的局域网", "原理：查源/目的地址（同网丢弃不转、异网转发）+ 转发表（MAC↔端口号映射，无则扩散）"], "points": ["网桥工作在数据链路层，用于连接两个或两个以上具有相同通信协议、传输介质及寻址结构的局域网。其原理是：", "网桥接收到发送帧，在[[检查帧的源地址]]和[[目的地址]]后，如果是[[同一]]局域网的计算机通信就[[不转发帧]]并将它丢弃；如果源地址和目的地址[[不在同一网段]]上，就把[[帧转发到另]]一个网段上。网桥对数据帧的转发或过滤是根据其内部的一个[[转发表]]来实现的。转发表记录了节点的[[MAC]]地址与网桥[[端口号]]的[[映射]]关系。（若目的地址尚不在转发表中，则向其他端口扩散转发）"], "clozeTerms": ["数据链路层", "检查帧的源地址", "目的地址", "同一局域网", "不转发帧", "不在同一网段", "帧转发到另一个网段", "转发表", "MAC地址", "网桥端口号", "映射关系", "扩散转发"], "rubric": [{"label": "定位：数据链路层，连接同构局域网", "weight": 22, "groups": [["数据链路层", "链路层"], ["局域网"], ["相同"]]}, {"label": "检查源地址和目的地址", "weight": 18, "groups": [["源地址"], ["目的地址"]]}, {"label": "同一网段不转发并丢弃；不在同一网段转发出去", "weight": 28, "groups": [["同一"], ["不转发", "丢弃"], ["转发"]]}, {"label": "依据转发表（记录节点 MAC 地址与网桥端口号映射）", "weight": 32, "groups": [["转发表"], ["mac"], ["端口"], ["映射"]]}]}, {"id": "Q12", "num": 12, "title": "简述IPv6 与IPv4的区别", "module": "m4", "tier": "core", "weight": 3, "mnemonic": "大表自，简扩，Q 安（谐音：大表哥自己简装，扩充 Q 版安全屋）", "hasOrigMnemonic": true, "skeleton": ["总起：区别有以下几点", "① 大：更大的地址空间（128位 vs 32位）", "② 表：更小的路由表（聚类原则，一条表一片网）", "③ 自：自动配置（无状态 / 有状态）", "④ 简：报头的简化（减少路由器处理时间）", "⑤ 扩：可扩展性（扩展头机制）", "⑥ Q：服务质量（QoS vs 尽力而为）", "⑦ 安：内置的安全性（标准化安全机制）"], "points": ["区别有以下几点：", "① 更大的地址空间：IPv6地址为128位，代替了IPv4的32位。", "② 更小的路由表：[[IPv6]]的[[地址分配]]一开始就遵循[[聚类]]的原则，使得路由表的[[一条记录表示一片]]子网。", "③ 自动配置：IPv6区别于IPv4的一个重要特征是IPv6支持[[无状态]]和[[有状态]]两种[[地址自动配置]]方式。", "④ 报头的简化：IPv6相比IPv4[[简化了报头]]，减少了路由器处理报头的时间。", "⑤ 可扩展性：IPv6引入[[扩展头]]机制，灵活增加新功能。", "⑥ 服务质量：IPv4是一个无连接协议，采用“尽力而为”的传输，而IPv6有许多机制来满足对QoS的需求。", "⑦ 内置的安全性：IPv6内置标准化安全机制，提供了比IPv4更好的安全保证。"], "clozeTerms": ["128位", "32位", "更小的路由表", "聚类", "一条记录表示一片", "无状态", "有状态", "地址自动配置", "简化了报头", "扩展头", "尽力而为", "QoS", "内置的安全性"], "rubric": [{"label": "① 更大地址空间：128位代替32位", "weight": 15, "groups": [["128"], ["32"], ["空间", "地址"]]}, {"label": "② 更小路由表：聚类原则，一条记录表示一片子网", "weight": 15, "groups": [["路由表"], ["聚类", "一片"]]}, {"label": "③ 自动配置：支持无状态和有状态", "weight": 15, "groups": [["自动配置"], ["无状态"], ["有状态"]]}, {"label": "④ 报头简化：减少路由器处理时间", "weight": 14, "groups": [["报头"], ["简化", "时间"]]}, {"label": "⑤ 可扩展性：引入扩展头机制", "weight": 13, "groups": [["扩展"]]}, {"label": "⑥ 服务质量：满足 QoS 需求", "weight": 14, "groups": [["服务质量", "qos"]]}, {"label": "⑦ 内置安全性：标准化安全机制", "weight": 14, "groups": [["安全"]]}]}, {"id": "Q13", "num": 13, "title": "简述常见的网络安全风险", "module": "m5", "tier": "core", "weight": 3, "mnemonic": "内 + 外｜2 人（失误、恶意）— 3 事（泄密、干扰、病毒）— 2 坑（缺陷、线路）", "hasOrigMnemonic": true, "skeleton": ["影响因素：外部因素（天灾/黑客/病毒/窃听）+ 内部因素（操作/管理/故障）", "① 自身失误（口令泄露、误配置）", "② 恶意访问（未授权越权）", "③ 信息泄密（窃听、泄露）", "④ 服务干扰（篡改/删除/重放/DoS）", "⑤ 病毒传播（病毒/木马/蠕虫）", "⑥ 固有缺陷（组网遗留漏洞）", "⑦ 线路质量（影响联网可靠性）"], "points": ["[[影响因素]]：分[[外部因素]]（自然灾害、黑客、病毒、窃听）和[[内部因素]]（操作不当、管理疏漏、设备故障）。[[7 种常见风险]]：", "[[自身失误]]：[[口令]]泄露、误[[配置]]等内部操作失误；", "[[恶意访问]]：[[未授权]]越权访问或使用资源；", "[[信息泄密]]：[[数据]]在传输或存储中[[被窃听]]、泄露；", "[[服务干扰]]：篡改/删除/重放或拒绝服务攻击，导致系统响应[[减慢]]甚至[[瘫痪]]；", "[[病毒传播]]：病毒、木马、蠕虫感染网络内部[[破坏]]系统；", "[[固有缺陷]]：在组网阶段[[遗留]]下来的安全隐患和漏洞。", "[[线路质量]]：线路质量差可能直接影响到联网的可靠性。"], "clozeTerms": ["外部因素", "内部因素", "自身失误", "恶意访问", "信息泄密", "服务干扰", "病毒传播", "固有缺陷", "线路质量", "未授权", "窃听", "瘫痪", "漏洞"], "rubric": [{"label": "影响因素：外部因素 + 内部因素", "weight": 16, "groups": [["外部"], ["内部"]]}, {"label": "① 自身失误（口令/误配置）", "weight": 12, "groups": [["自身失误", "失误"]]}, {"label": "② 恶意访问（未授权越权）", "weight": 12, "groups": [["恶意访问", "恶意"]]}, {"label": "③ 信息泄密（窃听/泄露）", "weight": 12, "groups": [["泄密", "泄露"]]}, {"label": "④ 服务干扰（拒绝服务/瘫痪）", "weight": 12, "groups": [["服务干扰", "干扰"]]}, {"label": "⑤ 病毒传播（病毒/木马/蠕虫）", "weight": 12, "groups": [["病毒传播", "病毒"]]}, {"label": "⑥ 固有缺陷（隐患漏洞）", "weight": 12, "groups": [["固有缺陷", "缺陷"]]}, {"label": "⑦ 线路质量", "weight": 12, "groups": [["线路质量", "线路"]]}]}, {"id": "Q14", "num": 14, "title": "简述虚拟局域网概念", "module": "m3", "tier": "base", "weight": 1, "mnemonic": "按需划逻辑工作组｜交换机软件实现、不受物理限制｜4方式(口/MAC/网层/IP组)｜防广播风暴+安全+免布线", "hasOrigMnemonic": false, "skeleton": ["定义：按工作性质与需要划若干逻辑工作组", "实现：建在交换机上，软件方式划分管理，不受物理位置限制", "方式：交换机端口号 / MAC地址 / 网络层地址 / IP广播组", "优点：控制广播风暴、提高安全性、免布线好管理"], "points": ["虚拟局域网（VLAN）是指将网络上的节点按[[工作性质与需要]]划分成若干[[逻辑工作组]]，一个逻辑工作组就是一个虚拟局域网。", "在传统局域网中，一个逻辑工作组通常都在一个网段上，而VLAN[[建]]立在局域网[[交换机]]或ATM交换机之上的，以[[软件方式]]来[[实现]]逻辑工作组的[[划分]]和管理，逻辑工作组的节点[[组成不受物理]]位置的[[限制]]。", "有交换机端口号、MAC地址、网络层地址、IP广播组四种划分方式。", "其优点是能[[控制广播风暴、提高安全性，免布线好管理]]（变动时只需软件改配置，无需重拉网线）。"], "clozeTerms": ["工作性质与需要", "逻辑工作组", "交换机", "软件方式", "不受物理位置的限制", "交换机端口号", "MAC地址", "网络层地址", "IP广播组", "控制广播风暴", "提高安全性", "免布线好管理"], "rubric": [{"label": "定义：按工作性质与需要划为逻辑工作组", "weight": 24, "groups": [["工作性质", "需要"], ["逻辑工作组"]]}, {"label": "实现：基于交换机、软件方式实现、不受物理位置限制", "weight": 28, "groups": [["交换机"], ["软件"], ["物理", "限制"]]}, {"label": "四种划分：端口号、MAC地址、网络层地址、IP广播组", "weight": 24, "groups": [["端口"], ["mac"], ["网络层"], ["广播组", "ip"]]}, {"label": "优点：控制广播风暴、提高安全性、免布线好管理", "weight": 24, "groups": [["广播风暴"], ["安全"], ["管理", "免布线", "配置"]]}]}, {"id": "Q15", "num": 15, "title": "简述Internet的特点", "module": "m4", "tier": "core", "weight": 3, "mnemonic": "灵三公低广 ＋ 开放两隐患（灵活TCP/IP、三大技术、公平、低廉、广容长）", "hasOrigMnemonic": false, "skeleton": ["总起：Internet 具有以下 5 个主要特点", "① 灵：灵活多样的入网方式（采用 TCP/IP）", "② 三：三大技术融为一体（网络/多媒体/超文本）", "③ 公：公平性（地位平等无主控机构）", "④ 低：收费低廉", "⑤ 广：信息覆盖面广、容量大、时效长", "补充隐患：开放自治带来安全隐患与信息分散"], "points": ["Internet具有以下5个主要特点：", "① [[灵]]活多样的入网方式：任何终端设备[[只要采用TCP/IP]]就可以接入Internet。", "② [[三]]大技术融为一体：Internet融合了网络、多媒体和超文本技术；提供丰富信息和友好界面。", "③ [[公]]平性：接入Internet的大小网络地位平等，没有一个主控机构。", "④ 收费[[低]]廉：得益于政府对信息网络的大力支持，收费标准能被普通用户接收。", "⑤ 信息覆盖面[[广]]、容量大、时效长。Internet遍及全球，资源海量，信息发布可长期有效。", "[[开放]]自治也带来[[安全隐患]]和[[信息分散]]查找困难。"], "clozeTerms": ["灵活多样", "TCP/IP", "网络、多媒体和超文本", "公平性", "没有一个主控机构", "收费低廉", "覆盖面广", "容量大、时效长", "开放自治", "安全隐患", "信息分散"], "rubric": [{"label": "① 灵活多样入网：采用 TCP/IP 即可接入", "weight": 18, "groups": [["灵活"], ["tcp/ip", "tcpip"]]}, {"label": "② 三大技术融为一体：网络、多媒体、超文本", "weight": 18, "groups": [["网络"], ["多媒体"], ["超文本"]]}, {"label": "③ 公平性：地位平等，没有主控机构", "weight": 16, "groups": [["公平"], ["平等", "主控"]]}, {"label": "④ 收费低廉", "weight": 14, "groups": [["低廉", "收费"]]}, {"label": "⑤ 覆盖面广、容量大、时效长", "weight": 18, "groups": [["广"], ["容量"], ["时效"]]}, {"label": "隐患：开放自治带来安全隐患和信息分散", "weight": 16, "groups": [["安全隐患", "开放"], ["分散"]]}]}, {"id": "Q16", "num": 16, "title": "简述非适应型路由选择算法", "module": "m2", "tier": "base", "weight": 1, "mnemonic": "静态手工配、启动装入不变、拓扑变再手改｜三算法：扩(多路最简)、随(随机选链)、固(最短固定表)", "hasOrigMnemonic": false, "skeleton": ["定义：又称静态，手工配置、启动装入保持不变、变化时再手改", "总起：包括三种路由选择算法", "① 扩散式（多路发送、最简单）", "② 随机式（按随机数值选输出链路）", "③ 固定式（按最短路由算法编制的固定路由表）"], "points": ["非适应型路由选择算法[[又称静态]]路由选择算法，由网络[[管理人员手工配置]]的路由信息，该路由表信息在[[系统启动]]时被[[装入]]各个[[路由器]]，并且在网络的[[运行]]过程[[中]]一直保持[[不变]]，当网络的拓扑[[结构]]或[[链路]]的状态发生[[变化]]时，[[再]]由网络管理人员[[手工修改]]路由表中相关的信息。", "包括三种路由选择算法：", "①扩散式：一种[[多路发送]]的路由选择技术，也是最[[简单]]的。", "②随机式：按某个[[随机数值]]来[[选择]]待发送报文分组的[[输出链路]]。", "③固定式：每个节点上都保存一张事先依据[[最短路由算法]]编制出来的[[固定]]路由表。"], "clozeTerms": ["静态路由选择算法", "管理人员手工配置", "系统启动", "一直保持不变", "手工修改", "扩散式", "多路发送", "最简单", "随机式", "随机数值", "输出链路", "固定式", "最短路由算法", "固定路由表"], "rubric": [{"label": "又称静态路由，管理人员手工配置、运行保持不变、变化再手改", "weight": 34, "groups": [["静态"], ["手工"], ["不变"], ["修改", "变化"]]}, {"label": "① 扩散式：多路发送，最简单", "weight": 22, "groups": [["扩散"], ["多路"], ["简单"]]}, {"label": "② 随机式：按随机数值选择输出链路", "weight": 22, "groups": [["随机"], ["链路"]]}, {"label": "③ 固定式：依据最短路由算法编制的固定路由表", "weight": 22, "groups": [["固定"], ["最短"], ["路由表"]]}]}, {"id": "Q17", "num": 17, "title": "简述网关的工作原理", "module": "m3", "tier": "mid", "weight": 2, "mnemonic": "传输层及以上·协议转换器｜异构高层不通必经网关｜加控重打包+双向转换｜三变：格、址、协", "hasOrigMnemonic": false, "skeleton": ["定义：又称协议转换器，传输层或更高层全方位转换", "情景：异构高层协议主机不能直接访问，须经网关", "作用：加控制信息重打包、转对方格式，反向同理", "转换：信息格式变换、地址变换、协议变换"], "points": ["定义：网关又称[[协议转换器]]，工作在OSI 7层协议的[[传输层或更高]]层。网关提供从传输层到应用层的[[全方位]]的[[转换服务]]。", "情景：一个节点要与另一个局域网中的一台高层网络[[协议不同]]的主机[[通信]]（如NetWare与TCP/IP），这个节点[[不能直接访问]]另一台主机，它们之间的[[通信必须由网关]]来完成。", "作用：网关的作用是为该节点产生的[[报文加上必要的控制信息]]并[[重新打包]]，将它[[转换成另一台主机支持的报文格式]]，[[反向]]通信[[时]]，[[网关]]同样要完成[[反向格式转换]]。", "转换：网关主要转换项目包括[[信息格式]]变换、[[地址变换]]、[[协议变换]]等。"], "clozeTerms": ["协议转换器", "传输层或更高层", "全方位", "转换服务", "协议不同", "不能直接访问", "必须由网关", "控制信息", "重新打包", "反向格式转换", "信息格式变换", "地址变换", "协议变换"], "rubric": [{"label": "定义：又称协议转换器，工作在传输层或更高层", "weight": 26, "groups": [["协议转换器"], ["传输层"], ["更高", "应用层"]]}, {"label": "情景：高层协议不同的主机不能直接访问，必经网关", "weight": 22, "groups": [["协议不同", "不同"], ["不能直接", "网关"]]}, {"label": "作用：加控制信息并重新打包转格式，反向亦转换", "weight": 26, "groups": [["控制信息"], ["打包"], ["格式"], ["反向"]]}, {"label": "三类转换：信息格式变换、地址变换、协议变换", "weight": 26, "groups": [["信息格式", "格式"], ["地址变换", "地址"], ["协议变换", "协议"]]}]}, {"id": "Q18", "num": 18, "title": "简述FTP协议", "module": "m4", "tier": "base", "weight": 1, "mnemonic": "应用层·TCP/IP跨平台传文件(屏蔽系统细节)｜C/S模式｜交互式上传下载几乎全类型", "hasOrigMnemonic": false, "skeleton": ["定义：应用层协议，TCP/IP支持，跨平台传输屏蔽系统细节", "模式：客户机/服务器（C/S）模式", "功能：交互式访问、上传和下载、传输几乎所有类型文件"], "points": ["定义：文件传输协议（FTP）是将[[文件]]从[[一台]]主机[[传输]]到[[另]]一台主机的[[应用层协议]]。FTP由[[TCP/IP支持]]，因而[[任何两台]]互联网中的主机，只要[[装有FTP]]，就能在他们之间进行[[跨平台文件传输]]，[[屏蔽]]各计算机[[系统的细节]]。", "模式：FTP采用[[客户机/服务器]]C/S的模式。提供FTP服务的计算机称为FTP服务器，本地计算机称为客户。", "功能：提供[[交互式]]访问，FTP可以实现[[上传和下载]]两种文件传输方式，可以传输几乎[[所有类型]]的文件。"], "clozeTerms": ["应用层协议", "TCP/IP支持", "跨平台文件传输", "屏蔽", "客户机/服务器", "C/S", "交互式", "上传和下载", "所有类型"], "rubric": [{"label": "定义：应用层协议，由 TCP/IP 支持", "weight": 26, "groups": [["应用层"], ["tcp/ip", "tcpip"]]}, {"label": "跨平台文件传输并屏蔽各系统细节", "weight": 24, "groups": [["跨平台"], ["屏蔽", "细节"]]}, {"label": "模式：客户机/服务器（C/S）模式", "weight": 24, "groups": [["客户机", "服务器", "c/s"]]}, {"label": "功能：交互式访问、上传和下载、几乎所有类型文件", "weight": 26, "groups": [["交互"], ["上传"], ["下载"], ["所有类型", "类型"]]}]}, {"id": "Q19", "num": 19, "title": "简述网络安全目标是什么？", "module": "m5", "tier": "core", "weight": 3, "mnemonic": "保完可可不可（保密、完整、可用、可靠、不可抵赖、可控）", "hasOrigMnemonic": false, "skeleton": ["总起：网络安全目标主要表现在以下 6 方面", "① 保：保密性（不被泄露给非授权用户）", "② 完：完整性（未经授权不能改变删除）", "③ 可：可用性（授权访问合法使用、防拒绝服务）", "④ 可：可靠性（规定条件时间内完成功能）", "⑤ 不：不可抵赖性/不可否认性（不能否认操作承诺）", "⑥ 可：可控性（控制传播范围及内容）"], "points": ["网络安全的目标主要表现在以下6方面：", "① [[保]]密性：网络信息[[不被泄露给非授权]]的用户和实体，以避免信息被非法利用。", "② [[完]]整性：网络信息[[未经授权不能]]进行[[改变、删除等]]，保证信息的原样。", "③ [[可]]用性：网络信息[[可被授权实体]]访问并合法[[使用]]，防止拒绝服务。", "④ [[可]]靠性：网络信息系[[统能]]够[[在规定条件]]下和规定的[[时间]]内[[完成]]规定[[功能]]。", "⑤ [[不]]可抵赖性（不可否认性）：在信息[[交换]]过程[[中]]，确保[[所有参与者]]都[[不]]可能[[否认]]或[[抵赖]]曾经完成的操作和承诺。", "⑥ [[可]]控性：对网络[[信息]]的[[传播范围]]及[[内容]]具有[[控制]]能力。"], "clozeTerms": ["保密性", "不被泄露给非授权", "完整性", "改变、删除", "可用性", "防止拒绝服务", "可靠性", "规定条件", "不可抵赖性", "不可否认性", "可控性", "传播范围及内容"], "rubric": [{"label": "① 保密性：不被泄露给非授权用户", "weight": 17, "groups": [["保密"], ["泄露", "非授权"]]}, {"label": "② 完整性：未经授权不能改变、删除", "weight": 17, "groups": [["完整"], ["改变", "删除"]]}, {"label": "③ 可用性：授权访问使用，防拒绝服务", "weight": 17, "groups": [["可用"], ["拒绝服务", "访问"]]}, {"label": "④ 可靠性：规定条件和时间内完成规定功能", "weight": 17, "groups": [["可靠"], ["规定"]]}, {"label": "⑤ 不可抵赖性（不可否认性）", "weight": 16, "groups": [["不可抵赖", "不可否认", "抵赖"]]}, {"label": "⑥ 可控性：控制传播范围及内容", "weight": 16, "groups": [["可控"], ["传播", "内容"]]}]}, {"id": "Q20", "num": 20, "title": "简述计算机病毒的特征", "module": "m5", "tier": "core", "weight": 3, "mnemonic": "非破传隐潜，不预加衍生（本质=传染性，最基本=隐蔽性）", "hasOrigMnemonic": false, "skeleton": ["总起：人为制造且具破坏性的程序，7 个特征", "① 非法性（未经授权悄悄进行）", "② 破坏性（破坏系统及应用程序）", "③ 传染性（自我复制传播，本质特征）", "④ 隐蔽性（仍能运行无明显异常，最基本特征）", "⑤ 潜伏性（等待特定时间或条件发作）", "⑥ 不可预见性（防毒落后于制毒）", "⑦ 衍生性（易被模仿修改衍生变种）"], "points": ["计算机病毒是人为制造并且具有破坏性的程序，有以下7个特征：", "① 非法性：[[未经用户授权悄悄]]进行，违背用户意愿。", "② 破坏性：任何病毒只要侵入计算机系统，都会[[对系统及应用程序]]产生不同程度的[[破坏。]]", "③ 传染性：也叫[[自我复制或传播]]性，病毒通过某种渠道从[[已感染]]的文件/系统[[传染给未感染]]的目标，是计算机病毒的[[本质特征]]。", "④ 隐蔽性：计算机在感染病毒后[[仍能运行]]，程序也能正常执行，[[用户不会]]感到[[明显的异常]]，是计算机病毒最基本的特征。", "⑤ 潜伏性：计算机在感染病毒后不会即时发作，而是[[长期潜伏]]，[[等待特定时间]]或[[条件]]满足才会启动。", "⑥ 不可预见性：计算机病毒制作[[技术不断提高]]，防病毒技术[[明显落后]]于病毒制造技术。对未来病毒的类型和破坏性难以预测。", "⑦ 衍生性：病毒程序易被他人模仿和修改，[[衍生出多种“同根”]]的变种病毒，可能具有更大的危害。"], "clozeTerms": ["非法性", "破坏性", "传染性", "自我复制", "本质特征", "隐蔽性", "最基本的特征", "潜伏性", "特定时间或条件", "不可预见性", "衍生性", "变种病毒"], "rubric": [{"label": "① 非法性：未经授权悄悄进行", "weight": 12, "groups": [["非法"], ["授权", "悄悄"]]}, {"label": "② 破坏性：对系统及应用程序产生破坏", "weight": 14, "groups": [["破坏"]]}, {"label": "③ 传染性：自我复制传播（本质特征）", "weight": 18, "groups": [["传染"], ["本质"]]}, {"label": "④ 隐蔽性：仍正常运行无异常（最基本特征）", "weight": 18, "groups": [["隐蔽"], ["基本"]]}, {"label": "⑤ 潜伏性：等待特定时间或条件启动", "weight": 14, "groups": [["潜伏"], ["时间", "条件"]]}, {"label": "⑥ 不可预见性：难以预测未来病毒", "weight": 12, "groups": [["不可预见", "预见"]]}, {"label": "⑦ 衍生性：衍生出同根变种病毒", "weight": 12, "groups": [["衍生"], ["变种"]]}]}];
+
+const QUIZ_BANK = [{"q": "三大拓扑中，【除叶结点及其相邻链路外，任一故障影响全网】的是？", "opts": ["总线型网络（Q2）", "树形网络（Q3）", "星形网络（Q5）", "全网状网络"], "ans": 1, "explain": "树形网络按层次排列，非叶结点是下属分支的必经根路径。"}, {"q": "三大拓扑中，【单个端节点或分支链路故障不影响其他节点】但【中央负荷重】的是？", "opts": ["总线型网络", "树形网络", "星形网络", "环型网络"], "ans": 2, "explain": "星形以中央节点为中心点对点连接，单端故障隔离性好但怕中心瘫痪。"}, {"q": "三大拓扑中，【信道利用率高、速率高】但【共用易冲突、实时性差】的是？", "opts": ["总线型网络", "树形网络", "星形网络", "网状网络"], "ans": 0, "explain": "总线型所有节点共用一条高速公用总线，易产生访问冲突。"}, {"q": "线路交换（Q4）的三个阶段依次是？", "opts": ["封装、转发、拆包", "线路建立、线路传输、线路拆除", "寻址、路由、重排", "侦听、访问、冲突检测"], "ans": 1, "explain": "建立专用通路 -> 传输数据 -> 拆除释放，突发性通信效率更低。"}, {"q": "分组交换中，【数据报】和【虚线路】的区别在于？", "opts": ["数据报不带地址，虚线路带完整地址", "数据报先建连接无须重排，虚线路独立选路", "数据报独立选路需重排序组装；虚线路先建虚线路无须重排", "两者完全相同"], "ans": 2, "explain": "记忆：数据报(全址独选需重排) vs 虚线路(先建不选无须排)。"}, {"q": "报文交换（Q7）如今应用较少的主要原因是？", "opts": ["不能提高线路利用率", "必须预先建立专用物理通路", "需缓冲存储、报文排队，不满足实时通信要求", "只能用于电话语音业务"], "ans": 2, "explain": "报文交换任一时刻只占一条链路（提利用），但排队时延大不实时。"}, {"q": "非适应型（静态）路由选择算法（Q16）中，【最简单】的多路发送算法是？", "opts": ["固定式", "随机式", "扩散式", "链路状态算法"], "ans": 2, "explain": "记忆：扩(多路最简)、随(随机选链)、固(最短固定表)。"}, {"q": "网桥（Q11）内部转发表记录的是哪两项的映射关系？", "opts": ["IP地址 与 下一跳IP", "节点 MAC地址 与 网桥端口号", "域名 与 IP地址", "协议类型 与 应用端口"], "ans": 1, "explain": "网桥工作在数据链路层，靠 MAC-端口映射决定同网丢弃还是异网转发。"}, {"q": "路由器（Q8）收到分组后，若发现目的地址【不在路由表中】，会怎么处理？", "opts": ["向所有其他端口扩散广播", "发回给源节点重新选路", "认为是“错误分组”，将它丢弃，不再转发", "转交给默认网关做协议变换"], "ans": 2, "explain": "注意别与网桥混淆！网桥未知扩散，按 Q8 标准答案路由器无表即“错误分组”丢弃。"}, {"q": "网关（Q17）工作在 OSI 哪一层，主要做哪三项变换？", "opts": ["物理层；放大/整形/再生", "链路层；成帧/差错/流控", "网络层；路由/分片/拥塞", "传输层或更高层；信息格式/地址/协议变换"], "ans": 3, "explain": "网关又称协议转换器，口诀：传输层及以上，三变格址协。"}, {"q": "关于 IP 地址与域名（Q9），下列说法正确的是？", "opts": ["一台主机只能有一个域名但可多个 IP", "一台主机可有多个域名但只能有一个 IP；迁移换 IP 可保原域名", "主机迁移后 IP 不变但域名必须重申请", "访问域名时由路由器直接翻译成 MAC"], "ans": 1, "explain": "经域名服务器（DNS）对照表将域名翻译成 IP 地址。"}, {"q": "IPv6 区别于 IPv4 的【更小的路由表】依赖什么原则？", "opts": ["随机哈希原则", "聚类原则（一条记录表示一片子网）", "最短路径原则", "固定长路由表原则"], "ans": 1, "explain": "口诀：大表自，简扩，Q 安。表=聚类原则缩小路由表。"}, {"q": "下列哪项不属于 VLAN（Q14）的四种划分方式？", "opts": ["交换机端口号", "MAC地址", "网络层地址 / IP广播组", "网线物理长度"], "ans": 3, "explain": "VLAN 建在交换机上以软件方式实现，不受物理位置限制。"}, {"q": "防火墙包过滤技术（Q10）工作在哪两层？", "opts": ["物理层和数据链路层", "网络层和传输层", "会话层和表示层", "仅工作在应用层"], "ans": 1, "explain": "包过滤(网传层·ACL查包头·静/动)；代理防火墙工作在应用层完全隔离。"}, {"q": "网络安全目标（Q19）共 6 项，口诀“保完可可不可”里不包含？", "opts": ["保密性、完整性", "可用性、可靠性", "不可抵赖性、可控性", "隐蔽性、传染性"], "ans": 3, "explain": "隐蔽性和传染性是计算机病毒的特征（Q20），不是安全目标！"}, {"q": "计算机病毒（Q20）的【本质特征】和【最基本特征】分别是？", "opts": ["本质=破坏性；最基本=非法性", "本质=传染性；最基本=隐蔽性", "本质=潜伏性；最基本=衍生性", "本质=隐蔽性；最基本=传染性"], "ans": 1, "explain": "必背高频坑：传染性=本质特征；隐蔽性=最基本特征！"}];
+
+const LAB_TOPICS = [{"id": "topo", "label": "拓扑三兄弟 (Q2/Q3/Q5)", "qids": ["Q2", "Q3", "Q5"], "title": "三大基础拓扑结构与故障传播范围对比", "mnem": "总线共用易瘫｜树形非叶牵全局｜星形怕中心不怕端", "svg": "<svg viewBox=\"0 0 760 220\" width=\"740\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Microsoft YaHei,sans-serif\">\n  <!-- Bus -->\n  <rect x=\"8\" y=\"8\" width=\"236\" height=\"204\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <text x=\"126\" y=\"30\" font-size=\"13.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1e293b\">Q2 总线型拓扑</text>\n  <line x1=\"28\" y1=\"108\" x2=\"224\" y2=\"108\" stroke=\"#2f55d4\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\n  <circle cx=\"52\" cy=\"70\" r=\"14\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"52\" y1=\"84\" x2=\"52\" y2=\"108\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <circle cx=\"126\" cy=\"70\" r=\"14\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"126\" y1=\"84\" x2=\"126\" y2=\"108\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <circle cx=\"200\" cy=\"70\" r=\"14\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"200\" y1=\"84\" x2=\"200\" y2=\"108\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <circle cx=\"88\" cy=\"148\" r=\"14\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"88\" y1=\"134\" x2=\"88\" y2=\"108\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <circle cx=\"164\" cy=\"148\" r=\"14\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"164\" y1=\"134\" x2=\"164\" y2=\"108\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <text x=\"126\" y=\"182\" font-size=\"11\" text-anchor=\"middle\" fill=\"#dc2d1e\" font-weight=\"700\">共用总线 → 易冲突/实时差</text>\n  <text x=\"126\" y=\"198\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"#475569\">总线单点故障引发全网瘫痪</text>\n  <!-- Tree -->\n  <rect x=\"262\" y=\"8\" width=\"236\" height=\"204\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <text x=\"380\" y=\"30\" font-size=\"13.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1e293b\">Q3 树形拓扑</text>\n  <line x1=\"380\" y1=\"62\" x2=\"320\" y2=\"106\" stroke=\"#0e7c66\" stroke-width=\"2\"/>\n  <line x1=\"380\" y1=\"62\" x2=\"440\" y2=\"106\" stroke=\"#0e7c66\" stroke-width=\"2\"/>\n  <line x1=\"320\" y1=\"106\" x2=\"290\" y2=\"148\" stroke=\"#0e7c66\" stroke-width=\"2\"/>\n  <line x1=\"320\" y1=\"106\" x2=\"350\" y2=\"148\" stroke=\"#0e7c66\" stroke-width=\"2\"/>\n  <line x1=\"440\" y1=\"106\" x2=\"410\" y2=\"148\" stroke=\"#0e7c66\" stroke-width=\"2\"/>\n  <line x1=\"440\" y1=\"106\" x2=\"470\" y2=\"148\" stroke=\"#0e7c66\" stroke-width=\"2\"/>\n  <circle cx=\"380\" cy=\"60\" r=\"14\" fill=\"#fee2e2\" stroke=\"#dc2d1e\" stroke-width=\"2.2\"/><text x=\"380\" y=\"64\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"#dc2d1e\" font-weight=\"700\">根</text>\n  <circle cx=\"320\" cy=\"106\" r=\"13\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2\"/><text x=\"320\" y=\"110\" font-size=\"9.5\" text-anchor=\"middle\" fill=\"#b45309\" font-weight=\"700\">非叶</text>\n  <circle cx=\"440\" cy=\"106\" r=\"13\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2\"/><text x=\"440\" y=\"110\" font-size=\"9.5\" text-anchor=\"middle\" fill=\"#b45309\" font-weight=\"700\">非叶</text>\n  <circle cx=\"290\" cy=\"148\" r=\"10\" fill=\"#dcfce7\" stroke=\"#0e7c66\" stroke-width=\"1.8\"/>\n  <circle cx=\"350\" cy=\"148\" r=\"10\" fill=\"#dcfce7\" stroke=\"#0e7c66\" stroke-width=\"1.8\"/>\n  <circle cx=\"410\" cy=\"148\" r=\"10\" fill=\"#dcfce7\" stroke=\"#0e7c66\" stroke-width=\"1.8\"/>\n  <circle cx=\"470\" cy=\"148\" r=\"10\" fill=\"#dcfce7\" stroke=\"#0e7c66\" stroke-width=\"1.8\"/>\n  <text x=\"380\" y=\"182\" font-size=\"11\" text-anchor=\"middle\" fill=\"#0e7c66\" font-weight=\"700\">无回路 · 双向 · 易扩充寻径</text>\n  <text x=\"380\" y=\"198\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"#475569\">除叶结点外任一故障影响全网</text>\n  <!-- Star -->\n  <rect x=\"516\" y=\"8\" width=\"236\" height=\"204\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <text x=\"634\" y=\"30\" font-size=\"13.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1e293b\">Q5 星形拓扑</text>\n  <line x1=\"634\" y1=\"104\" x2=\"574\" y2=\"66\" stroke=\"#6d28d9\" stroke-width=\"2\"/>\n  <line x1=\"634\" y1=\"104\" x2=\"694\" y2=\"66\" stroke=\"#6d28d9\" stroke-width=\"2\"/>\n  <line x1=\"634\" y1=\"104\" x2=\"564\" y2=\"128\" stroke=\"#6d28d9\" stroke-width=\"2\"/>\n  <line x1=\"634\" y1=\"104\" x2=\"704\" y2=\"128\" stroke=\"#6d28d9\" stroke-width=\"2\"/>\n  <line x1=\"634\" y1=\"104\" x2=\"634\" y2=\"152\" stroke=\"#6d28d9\" stroke-width=\"2\"/>\n  <circle cx=\"634\" cy=\"104\" r=\"18\" fill=\"#fee2e2\" stroke=\"#dc2d1e\" stroke-width=\"2.2\"/><text x=\"634\" y=\"108\" font-size=\"10\" text-anchor=\"middle\" fill=\"#dc2d1e\" font-weight=\"700\">中央</text>\n  <circle cx=\"574\" cy=\"66\" r=\"11\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <circle cx=\"694\" cy=\"66\" r=\"11\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <circle cx=\"564\" cy=\"128\" r=\"11\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <circle cx=\"704\" cy=\"128\" r=\"11\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <circle cx=\"634\" cy=\"152\" r=\"11\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <text x=\"634\" y=\"182\" font-size=\"11\" text-anchor=\"middle\" fill=\"#6d28d9\" font-weight=\"700\">点对点 · 短延迟 · 低误码</text>\n  <text x=\"634\" y=\"198\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"#475569\">单端故障不累他 · 中心瘫全瘫</text>\n</svg>", "checkList": ["能准确背出总线型优缺点（高利用高速率 vs 冲突/实时差/不可靠）", "能说出树形是【多级星形按层次排列】，无回路、双向、除叶外故障牵全局", "能说出星形是【中央点对点】，短延迟低误码、单端不影响他、中心重压"]}, {"id": "switch", "label": "交换三兄弟 (Q4/Q6/Q7)", "qids": ["Q4", "Q6", "Q7"], "title": "三大数据交换方式（通路 / 接力 / 分组并行）对比", "mnem": "线路3阶段专用｜报文整包排队不实时｜分组切片并行(报独选需排/虚不选不排)", "svg": "<svg viewBox=\"0 0 760 225\" width=\"740\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Microsoft YaHei,sans-serif\">\n  <!-- Circuit -->\n  <rect x=\"8\" y=\"8\" width=\"744\" height=\"62\" rx=\"9\" fill=\"#fef2f2\" stroke=\"#fca5a5\" stroke-width=\"1.3\"/>\n  <text x=\"22\" y=\"34\" font-size=\"12.5\" font-weight=\"700\" fill=\"#b91c1c\">Q4 线路交换</text>\n  <text x=\"22\" y=\"52\" font-size=\"10.5\" fill=\"#7f1d1d\">独占专用 · 实时强</text>\n  <rect x=\"160\" y=\"20\" width=\"150\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#dc2d1e\" stroke-width=\"1.6\"/>\n  <text x=\"235\" y=\"42\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#b91c1c\">① 线路建立</text>\n  <line x1=\"310\" y1=\"38\" x2=\"345\" y2=\"38\" stroke=\"#dc2d1e\" stroke-width=\"2\"/>\n  <rect x=\"345\" y=\"20\" width=\"215\" height=\"36\" rx=\"6\" fill=\"#dc2d1e\"/>\n  <text x=\"452\" y=\"42\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\">② 线路传输（一对独占通路）</text>\n  <line x1=\"560\" y1=\"38\" x2=\"595\" y2=\"38\" stroke=\"#dc2d1e\" stroke-width=\"2\"/>\n  <rect x=\"595\" y=\"20\" width=\"138\" height=\"36\" rx=\"6\" fill=\"#fff\" stroke=\"#dc2d1e\" stroke-width=\"1.6\"/>\n  <text x=\"664\" y=\"42\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#b91c1c\">③ 线路拆除</text>\n  <!-- Message -->\n  <rect x=\"8\" y=\"80\" width=\"744\" height=\"62\" rx=\"9\" fill=\"#fffbeb\" stroke=\"#fcd34d\" stroke-width=\"1.3\"/>\n  <text x=\"22\" y=\"106\" font-size=\"12.5\" font-weight=\"700\" fill=\"#92400e\">Q7 报文交换</text>\n  <text x=\"22\" y=\"124\" font-size=\"10.5\" fill=\"#78350f\">缓冲排队 · 不实时</text>\n  <rect x=\"160\" y=\"92\" width=\"160\" height=\"36\" rx=\"6\" fill=\"#d97706\"/>\n  <text x=\"240\" y=\"114\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\">完整大报文 (长度不限)</text>\n  <text x=\"348\" y=\"115\" font-size=\"12\" fill=\"#92400e\" font-weight=\"700\">→ 存/排 →</text>\n  <rect x=\"415\" y=\"92\" width=\"160\" height=\"36\" rx=\"6\" fill=\"#d97706\"/>\n  <text x=\"495\" y=\"114\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\">节点接力转发 (占1链)</text>\n  <text x=\"600\" y=\"114\" font-size=\"11\" fill=\"#78350f\">民用电报/今少用</text>\n  <!-- Packet -->\n  <rect x=\"8\" y=\"152\" width=\"744\" height=\"65\" rx=\"9\" fill=\"#ecfdf5\" stroke=\"#6ee7b7\" stroke-width=\"1.3\"/>\n  <text x=\"22\" y=\"179\" font-size=\"12.5\" font-weight=\"700\" fill=\"#065f46\">Q6 分组交换</text>\n  <text x=\"22\" y=\"197\" font-size=\"10.5\" fill=\"#065f46\">时延大减 · 最广泛</text>\n  <rect x=\"160\" y=\"164\" width=\"54\" height=\"36\" rx=\"5\" fill=\"#0e7c66\"/><text x=\"187\" y=\"186\" font-size=\"10.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\">P1</text>\n  <rect x=\"220\" y=\"164\" width=\"54\" height=\"36\" rx=\"5\" fill=\"#0e7c66\"/><text x=\"247\" y=\"186\" font-size=\"10.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\">P2</text>\n  <rect x=\"280\" y=\"164\" width=\"54\" height=\"36\" rx=\"5\" fill=\"#0e7c66\"/><text x=\"307\" y=\"186\" font-size=\"10.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\">P3</text>\n  <text x=\"352\" y=\"186\" font-size=\"10.5\" font-weight=\"700\" fill=\"#065f46\">并行接力 →</text>\n  <rect x=\"424\" y=\"161\" width=\"150\" height=\"44\" rx=\"6\" fill=\"#fff\" stroke=\"#0e7c66\" stroke-width=\"1.5\"/>\n  <text x=\"499\" y=\"178\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#065f46\">数据报方式</text>\n  <text x=\"499\" y=\"195\" font-size=\"10\" text-anchor=\"middle\" fill=\"#475569\">全址·独选·需重排组装</text>\n  <rect x=\"586\" y=\"161\" width=\"150\" height=\"44\" rx=\"6\" fill=\"#fff\" stroke=\"#2f55d4\" stroke-width=\"1.5\"/>\n  <text x=\"661\" y=\"178\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#2f55d4\">虚线路方式</text>\n  <text x=\"661\" y=\"195\" font-size=\"10\" text-anchor=\"middle\" fill=\"#475569\">先建·不选·无须重排</text>\n</svg>", "checkList": ["能完整说出线路交换3阶段（建立/传输/拆除）及突发效率更低", "能区分分组交换两大分支：数据报（全址独选需重排）vs 虚线路（先建不选无须排）", "能说明报文交换不需要预建通路、任一时刻只占一条链、但缓冲排队不实时"]}, {"id": "device", "label": "互联三巨头 (Q11/Q8/Q17)", "qids": ["Q11", "Q8", "Q17"], "title": "网桥 vs 路由器 vs 网关：OSI 层次与处理动作", "mnem": "桥2(MAC同丢异转)｜路3(路由表无则丢)｜关4+(格式地址协议三变)", "svg": "<svg viewBox=\"0 0 760 226\" width=\"740\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Microsoft YaHei,sans-serif\">\n  <!-- OSI labels left -->\n  <rect x=\"14\" y=\"18\" width=\"90\" height=\"72\" rx=\"6\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.5\"/>\n  <text x=\"59\" y=\"48\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5b21b6\">L4~L7</text>\n  <text x=\"59\" y=\"66\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"#6d28d9\">传输层及以上</text>\n  <rect x=\"14\" y=\"98\" width=\"90\" height=\"44\" rx=\"6\" fill=\"#eaf0ff\" stroke=\"#2f55d4\" stroke-width=\"1.5\"/>\n  <text x=\"59\" y=\"124\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#2f55d4\">L3 网络层</text>\n  <rect x=\"14\" y=\"150\" width=\"90\" height=\"44\" rx=\"6\" fill=\"#e6f6f2\" stroke=\"#0e7c66\" stroke-width=\"1.5\"/>\n  <text x=\"59\" y=\"176\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0e7c66\">L2 链路层</text>\n  <text x=\"59\" y=\"212\" font-size=\"10\" text-anchor=\"middle\" fill=\"#64748b\">L1 物理层:中继器</text>\n  <!-- Bridge -->\n  <rect x=\"122\" y=\"150\" width=\"194\" height=\"62\" rx=\"9\" fill=\"#e6f6f2\" stroke=\"#0e7c66\" stroke-width=\"2\"/>\n  <text x=\"219\" y=\"172\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#065f46\">Q11 网桥（转发表）</text>\n  <text x=\"219\" y=\"189\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"#1e293b\">MAC ↔ 端口号映射</text>\n  <text x=\"219\" y=\"204\" font-size=\"10\" text-anchor=\"middle\" fill=\"#0e7c66\">同网丢弃 · 异网转发 · 未知扩散</text>\n  <!-- Router -->\n  <rect x=\"332\" y=\"98\" width=\"198\" height=\"114\" rx=\"9\" fill=\"#eaf0ff\" stroke=\"#2f55d4\" stroke-width=\"2\"/>\n  <text x=\"431\" y=\"124\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1e3a8a\">Q8 路由器（路由表）</text>\n  <text x=\"431\" y=\"144\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"#1e293b\">连逻辑分开的子网</text>\n  <text x=\"431\" y=\"162\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"#1e293b\">查分组头目的地址→输出路径</text>\n  <rect x=\"352\" y=\"174\" width=\"158\" height=\"24\" rx=\"5\" fill=\"#fee2e2\"/>\n  <text x=\"431\" y=\"190\" font-size=\"10.2\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#dc2d1e\">不在路由表→错误分组丢弃</text>\n  <!-- Gateway -->\n  <rect x=\"546\" y=\"18\" width=\"200\" height=\"194\" rx=\"9\" fill=\"#f5f3ff\" stroke=\"#6d28d9\" stroke-width=\"2\"/>\n  <text x=\"646\" y=\"48\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5b21b6\">Q17 网关</text>\n  <text x=\"646\" y=\"67\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#6d28d9\">（又称协议转换器）</text>\n  <line x1=\"566\" y1=\"80\" x2=\"726\" y2=\"80\" stroke=\"#c4b5fd\" stroke-width=\"1.2\"/>\n  <text x=\"646\" y=\"102\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"#1e293b\">高层协议不同（NetWare↔TCP/IP）</text>\n  <text x=\"646\" y=\"122\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"#1e293b\">加控制信息 · 重新打包</text>\n  <text x=\"646\" y=\"142\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"#1e293b\">反向通信 → 反向格式转换</text>\n  <rect x=\"564\" y=\"158\" width=\"164\" height=\"40\" rx=\"6\" fill=\"#ede9fe\"/>\n  <text x=\"646\" y=\"175\" font-size=\"10.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#5b21b6\">三大转换项目：</text>\n  <text x=\"646\" y=\"191\" font-size=\"10.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#dc2d1e\">信息格式 · 地址 · 协议</text>\n</svg>", "checkList": ["网桥：L2 链路层，转发表存 MAC↔端口号，同网不转丢弃、异网转", "路由器：L3 网络层，查分组头目的地址与路由表，不在表中作错误分组丢弃", "网关：L4+ 协议转换器，加控重打包双向转换，含格式/地址/协议三变换"]}, {"id": "sec", "label": "防火墙与VLAN (Q10/Q14)", "qids": ["Q10", "Q14"], "title": "防火墙两类技术与 VLAN 软件逻辑工作组示意", "mnem": "包过滤网传层(静/动)｜代理应用层全隔离｜VLAN交换机软件划分控广播风暴", "svg": "<svg viewBox=\"0 0 760 220\" width=\"740\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Microsoft YaHei,sans-serif\">\n  <!-- Firewall -->\n  <rect x=\"8\" y=\"8\" width=\"388\" height=\"204\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <text x=\"202\" y=\"29\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1e293b\">Q10 防火墙主要技术（两类四型）</text>\n  <rect x=\"20\" y=\"64\" width=\"66\" height=\"90\" rx=\"8\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <text x=\"53\" y=\"106\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1e293b\">外部</text>\n  <text x=\"53\" y=\"122\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"#475569\">Internet</text>\n  <rect x=\"108\" y=\"48\" width=\"184\" height=\"62\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1.8\"/>\n  <text x=\"200\" y=\"69\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#92400e\">包过滤（网络层+传输层）</text>\n  <text x=\"200\" y=\"86\" font-size=\"10\" text-anchor=\"middle\" fill=\"#78350f\">ACL查包头 → 转发或丢弃</text>\n  <text x=\"200\" y=\"101\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#b45309\">静态包过滤 / 动态包过滤</text>\n  <rect x=\"108\" y=\"122\" width=\"184\" height=\"66\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2d1e\" stroke-width=\"1.8\"/>\n  <text x=\"200\" y=\"143\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#991b1b\">应用代理（完全隔离）</text>\n  <text x=\"200\" y=\"160\" font-size=\"10\" text-anchor=\"middle\" fill=\"#7f1d1d\">代理服务器替客户收发请求</text>\n  <text x=\"200\" y=\"176\" font-size=\"10\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#dc2d1e\">代理防火墙 / 自适应代理</text>\n  <rect x=\"314\" y=\"64\" width=\"66\" height=\"90\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#0e7c66\" stroke-width=\"1.5\"/>\n  <text x=\"347\" y=\"106\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#065f46\">内部</text>\n  <text x=\"347\" y=\"122\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"#0e7c66\">内网</text>\n  <line x1=\"86\" y1=\"80\" x2=\"108\" y2=\"80\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"292\" y1=\"80\" x2=\"314\" y2=\"80\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <line x1=\"86\" y1=\"150\" x2=\"108\" y2=\"150\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"292\" y1=\"150\" x2=\"314\" y2=\"150\" stroke=\"#64748b\" stroke-width=\"2\"/>\n  <text x=\"202\" y=\"203\" font-size=\"10.2\" text-anchor=\"middle\" fill=\"#475569\">自适应代理 = 应用代理 + 动态包过滤</text>\n  <!-- VLAN -->\n  <rect x=\"412\" y=\"8\" width=\"340\" height=\"204\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n  <text x=\"582\" y=\"29\" font-size=\"13\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1e293b\">Q14 虚拟局域网 VLAN（逻辑划分）</text>\n  <rect x=\"482\" y=\"48\" width=\"200\" height=\"32\" rx=\"6\" fill=\"#2f55d4\"/>\n  <text x=\"582\" y=\"68\" font-size=\"11.5\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#fff\">局域网交换机 / ATM 交换机（软件划分）</text>\n  <rect x=\"430\" y=\"98\" width=\"142\" height=\"66\" rx=\"8\" fill=\"#eaf0ff\" stroke=\"#2f55d4\" stroke-dasharray=\"5,3\" stroke-width=\"1.6\"/>\n  <text x=\"501\" y=\"116\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#2f55d4\">VLAN 10（逻辑组A）</text>\n  <text x=\"501\" y=\"135\" font-size=\"10\" text-anchor=\"middle\" fill=\"#1e293b\">1楼PC1 · 3楼PC4</text>\n  <text x=\"501\" y=\"151\" font-size=\"9.5\" text-anchor=\"middle\" fill=\"#475569\">不受物理位置限制</text>\n  <rect x=\"592\" y=\"98\" width=\"142\" height=\"66\" rx=\"8\" fill=\"#e6f6f2\" stroke=\"#0e7c66\" stroke-dasharray=\"5,3\" stroke-width=\"1.6\"/>\n  <text x=\"663\" y=\"116\" font-size=\"11\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#0e7c66\">VLAN 20（逻辑组B）</text>\n  <text x=\"663\" y=\"135\" font-size=\"10\" text-anchor=\"middle\" fill=\"#1e293b\">2楼PC2 · 5楼PC8</text>\n  <text x=\"663\" y=\"151\" font-size=\"9.5\" text-anchor=\"middle\" fill=\"#475569\">控广播风暴 · 更安全</text>\n  <line x1=\"530\" y1=\"80\" x2=\"501\" y2=\"98\" stroke=\"#2f55d4\" stroke-width=\"1.8\"/>\n  <line x1=\"634\" y1=\"80\" x2=\"663\" y2=\"98\" stroke=\"#0e7c66\" stroke-width=\"1.8\"/>\n  <text x=\"582\" y=\"185\" font-size=\"10.2\" text-anchor=\"middle\" fill=\"#1e293b\" font-weight=\"700\">4种划分：端口 / MAC / 网络层地址 / IP广播组</text>\n  <text x=\"582\" y=\"201\" font-size=\"10\" text-anchor=\"middle\" fill=\"#0e7c66\">优点：控广播风暴 · 提安全 · 免布线好管理</text>\n</svg>", "checkList": ["能区分包过滤（网络+传输层，静态/动态）与应用代理（完全隔离，代理/自适应）", "能说出 VLAN 建在交换机上以软件划分，不受物理位置限制", "能背出 VLAN 4种划分方式及3个优点（控广播风暴/提安全/免布线好管理）"]}];
+
+// ===================== PURE MEMORY ENGINE (TESTABLE) =====================
+const SRS_INTERVALS_MIN = [1, 5, 20, 120, 480, 1200]; // L0..L5: 1m, 5m, 20m, 2h, 8h, 20h
+const SRS_STABILITY_HR = [0.05, 0.25, 1.0, 5.0, 16.0, 40.0]; // Ebbinghaus S in hours
+
+function createDefaultProgress() {
+  const p = {};
+  QUESTIONS.forEach(q => {
+    p[q.id] = { level: 0, lastReviewed: 0, nextDue: 0, reps: 0, lapses: 0, bestScore: null };
+  });
+  return p;
+}
+
+function calcRetention(entry, nowMs) {
+  if (!entry || !entry.lastReviewed) return 0;
+  const elapsedHr = Math.max(0, (nowMs - entry.lastReviewed) / 3600000);
+  const s = SRS_STABILITY_HR[Math.min(5, Math.max(0, entry.level || 0))];
+  return Math.max(0, Math.min(1, Math.exp(-elapsedHr / s)));
+}
+
+function applyRating(entry, rating, nowMs) {
+  const next = Object.assign({}, entry || { level: 0, lastReviewed: 0, nextDue: 0, reps: 0, lapses: 0, bestScore: null });
+  let lv = next.level || 0;
+  if (rating === 1) {
+    lv = 0;
+    next.lapses = (next.lapses || 0) + 1;
+  } else if (rating === 2) {
+    lv = lv <= 0 ? 0 : Math.max(1, lv - 1);
+  } else if (rating === 3) {
+    lv = next.lastReviewed ? Math.min(5, lv + 1) : 1;
+  } else if (rating === 4) {
+    lv = next.lastReviewed ? Math.min(5, lv + 2) : 2;
+  }
+  const waitMin = rating === 2 && lv === 0 ? 2 : SRS_INTERVALS_MIN[lv];
+  next.level = lv;
+  next.lastReviewed = nowMs;
+  next.nextDue = nowMs + waitMin * 60000;
+  next.reps = (next.reps || 0) + 1;
+  return next;
+}
+
+function previewNextInterval(entry, rating) {
+  const sim = applyRating(entry, rating, 0);
+  const mins = Math.round(sim.nextDue / 60000);
+  if (mins < 60) return mins + "分钟";
+  return (mins / 60).toFixed(mins % 60 === 0 ? 0 : 1) + "小时";
+}
+
+function calcPriorityScore(q, entry, nowMs) {
+  const ret = calcRetention(entry, nowMs);
+  const overdue = entry.lastReviewed && nowMs >= entry.nextDue ? 40 : 0;
+  const unseen = !entry.lastReviewed ? 30 : 0;
+  const weightBoost = (q.weight || 1) * 12;
+  const weakBoost = (5 - (entry.level || 0)) * 6;
+  return overdue + unseen + (1 - ret) * 35 + weightBoost + weakBoost;
+}
+
+function normalizeText(str) {
+  return String(str || "")
+    .toLowerCase()
+    .replace(/[\s\u3000，。、；：！？（）()【】\[\]“”"'‘’`·—\-+=>→←<>《》\/]/g, "");
+}
+
+function gradeAnswer(q, rawText) {
+  const norm = normalizeText(rawText);
+  let totalWeight = 0;
+  let earnedWeight = 0;
+  const results = q.rubric.map(r => {
+    totalWeight += r.weight;
+    const matched = norm.length > 0 && r.groups.every(synList =>
+      synList.some(kw => norm.includes(normalizeText(kw)))
+    );
+    if (matched) earnedWeight += r.weight;
+    return { label: r.label, weight: r.weight, hit: matched };
+  });
+  const score = totalWeight > 0 ? Math.round((earnedWeight / totalWeight) * 100) : 0;
+  return { score, earnedWeight, totalWeight, results };
+}
+
+function getTierBadge(tier) {
+  if (tier === "core") return ["b-sss", "★ 多点核心"];
+  if (tier === "mid") return ["b-s", "◆ 易混对比"];
+  return ["b-a", "● 精简速记"];
+}
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function stripRedMarkup(str) {
+  return String(str || "").replace(/\[\[|\]\]/g, "");
+}
+
+function renderRichPoint(str) {
+  return esc(str || "").replace(/\[\[([\s\S]*?)\]\]/g, '<span class="kw-red">$1</span>');
+}
+
+function maskRedCloze(str) {
+  return esc(str || "").replace(/\[\[([\s\S]*?)\]\]/g, (_, inner) => {
+    const rawLen = inner.replace(/&[a-z]+;/g, "x").length;
+    const cls = rawLen <= 1 ? "cb-s" : rawLen === 2 ? "cb-m" : "cb-l";
+    return `<span class="cloze-blank ${cls}" data-blank="1">${inner}</span>`;
+  });
+}
+
+window.NetStudyEngine = {
+  MODULES, QUESTIONS, QUIZ_BANK, LAB_TOPICS, SRS_INTERVALS_MIN, SRS_STABILITY_HR,
+  createDefaultProgress, calcRetention, applyRating, previewNextInterval,
+  calcPriorityScore, normalizeText, gradeAnswer,
+  esc, stripRedMarkup, renderRichPoint, maskRedCloze
+};
+
+// ===================== APP STATE & STORAGE =====================
+const STORAGE_KEY = "net_sa_study_v1";
+const DEFAULT_EXAM_TARGET = "2027-01-03T10:30:00+08:00";
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        progress: Object.assign(createDefaultProgress(), parsed.progress || {}),
+        customMnemonics: parsed.customMnemonics || {},
+        examTarget: parsed.examTarget || DEFAULT_EXAM_TARGET,
+        darkMode: !!parsed.darkMode,
+        totalReviews: parsed.totalReviews || 0,
+        interleave: !!parsed.interleave,
+        showMnemGrid: parsed.showMnemGrid !== false,
+        focusRed: !!parsed.focusRed,
+        quizBest: parsed.quizBest || 0
+      };
+    }
+  } catch (e) {}
+  return {
+    progress: createDefaultProgress(),
+    customMnemonics: {},
+    examTarget: DEFAULT_EXAM_TARGET,
+    darkMode: false,
+    totalReviews: 0,
+    interleave: false,
+    showMnemGrid: true,
+    focusRed: false,
+    quizBest: 0
+  };
+}
+
+let state = loadState();
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+let activeTab = "dash";
+let moduleFilter = "all";
+let queue = QUESTIONS.map(q => q.id);
+let queueIdx = 0;
+let cardHintStage = 0;
+let clozeQid = "Q6";
+let clozeLevel = 1;
+let clozeMode = "red";
+let writeQid = "Q6";
+let lastGrade = null;
+let activeLabId = "topo";
+
+function getQ(id) { return QUESTIONS.find(q => q.id === id) || QUESTIONS[0]; }
+function getMnem(q) { return state.customMnemonics[q.id] || q.mnemonic; }
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => t.classList.remove("show"), 1900);
+}
+
+// ===================== TABS & THEME & COUNTDOWN =====================
+function switchTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tab));
+  if (tab === "dash") renderDashboard();
+  if (tab === "card") renderFlashcard();
+  if (tab === "cloze") renderCloze();
+  if (tab === "write") renderWrite();
+  if (tab === "lab") { renderLab(); if (document.getElementById("sketchPanel").style.display !== "none") resizeCanvasIfNeeded(); }
+  if (tab === "arena") renderCramSheet();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.getElementById("tabsBar").addEventListener("click", e => {
+  const btn = e.target.closest(".tab-btn");
+  if (btn) switchTab(btn.dataset.tab);
+});
+
+function applyTheme() {
+  document.body.classList.toggle("dark", state.darkMode);
+  document.getElementById("themeBtn").textContent = state.darkMode ? "☀ 日间" : "🌙 夜间";
+}
+document.getElementById("themeBtn").addEventListener("click", () => {
+  state.darkMode = !state.darkMode;
+  saveState(); applyTheme();
+});
+
+function updateCountdown() {
+  const target = new Date(state.examTarget).getTime();
+  const diff = target - Date.now();
+  const el = document.getElementById("countdownText");
+  if (isNaN(target) || diff <= 0) {
+    el.textContent = "考试进行中 / 已过目标时间";
+    return;
+  }
+  const hrs = Math.floor(diff / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  const secs = Math.floor((diff % 60000) / 1000);
+  el.textContent = `${hrs}小时 ${String(mins).padStart(2, "0")}分 ${String(secs).padStart(2, "0")}秒`;
+}
+document.getElementById("countdownBtn").addEventListener("click", () => {
+  const input = prompt("修改目标考试时间（ISO格式，如 2027-01-03T10:30:00+08:00）：", state.examTarget);
+  if (input && !isNaN(new Date(input).getTime())) {
+    state.examTarget = input.trim();
+    saveState(); updateCountdown(); showToast("已更新考试倒计时");
+  }
+});
+
+// ===================== QUEUE BUILDERS =====================
+function shuffleArr(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQueue(ids, label) {
+  queue = state.interleave ? shuffleArr(ids) : ids.slice();
+  queueIdx = 0;
+  cardHintStage = 0;
+  showToast(label + "（" + queue.length + "题）");
+  switchTab("card");
+}
+
+function buildSmartQueue() {
+  const now = Date.now();
+  return QUESTIONS.slice()
+    .sort((a, b) => calcPriorityScore(b, state.progress[b.id], now) - calcPriorityScore(a, state.progress[a.id], now))
+    .map(q => q.id);
+}
+
+// ===================== TAB 1: DASHBOARD =====================
+function renderDashboard() {
+  const now = Date.now();
+  const mastered = QUESTIONS.filter(q => (state.progress[q.id].level || 0) >= 4).length;
+  const dueCount = QUESTIONS.filter(q => {
+    const p = state.progress[q.id];
+    return !p.lastReviewed || now >= p.nextDue;
+  }).length;
+  const coreQs = QUESTIONS.filter(q => q.tier === "core");
+  const coreAvg = Math.round(coreQs.reduce((s, q) => s + calcRetention(state.progress[q.id], now), 0) / coreQs.length * 100);
+  const avgRet = Math.round(QUESTIONS.reduce((s, q) => s + calcRetention(state.progress[q.id], now), 0) / QUESTIONS.length * 100);
+
+  document.getElementById("statsGrid").innerHTML = `
+    <div class="stat-card"><div class="stat-label">已牢固掌握（L4–L5）</div><div class="stat-val" style="color:var(--accent)">${mastered}<span style="font-size:14px;color:var(--text-muted)"> / 20</span></div><div class="stat-hint">全卷 20 题均无重复，目标：20/20</div></div>
+    <div class="stat-card"><div class="stat-label">当前待复习 / 未背</div><div class="stat-val" style="color:var(--danger)">${dueCount}</div><div class="stat-hint">按艾宾浩斯压缩间隔到期计算</div></div>
+    <div class="stat-card"><div class="stat-label">多点核心7题保持率</div><div class="stat-val" style="color:var(--primary)">${coreAvg}%</div><div class="stat-hint">全卷平均保持率：${avgRet}%</div></div>
+    <div class="stat-card"><div class="stat-label">累计复习次数 / 闪电战最佳</div><div class="stat-val">${state.totalReviews}<span style="font-size:14px;color:var(--text-muted)"> / ${state.quizBest}</span></div><div class="stat-hint">闪电战满分：16 题</div></div>
+  `;
+
+  const hrsLeft = Math.max(0, (new Date(state.examTarget).getTime() - now) / 3600000);
+  let adviceTitle = "第 1–2 轮：核心建档期", adviceDesc = "先点「多点核心7题攻坚」吃透采分最密的 7 题，再配合架构图解扫完易混对比 8 题与精简 5 题。";
+  if (hrsLeft <= 2) {
+    adviceTitle = "最后 2 小时：一页小抄保温期";
+    adviceDesc = "停止死磕冷僻长句！直接打开「6. 易混擂台 & 小抄」开启红字聚焦，快速扫一遍 20 条口诀进考场。";
+  } else if (hrsLeft <= 14) {
+    adviceTitle = "第 5 轮：薄弱攻坚 + 擂台辨析期";
+    adviceDesc = "清空所有待复习队列，重点重做默写低于 80% 的题目，口头辨析拓扑/交换/设备/安全四张对比表。";
+  } else if (hrsLeft <= 30) {
+    adviceTitle = "第 3–4 轮：红字挖空 + 费曼默写期";
+    adviceDesc = "用「3. 渐进挖空」的 Lv.1 挖MD红字和「4. 费曼默写判分」切断假熟悉，连刷两轮 16 题闪电战。";
+  }
+  document.getElementById("sprintBanner").innerHTML = `
+    <div>
+      <div class="sprint-banner-title">📍 当前冲刺建议：${adviceTitle}</div>
+      <div class="sprint-banner-desc">${adviceDesc}</div>
+    </div>
+    <button class="btn btn-sm btn-primary" onclick="switchTab('arena')">看一页小抄</button>
+  `;
+
+  document.getElementById("chkInterleave").checked = state.interleave;
+  document.getElementById("chkShowMnemGrid").checked = state.showMnemGrid;
+
+  const mods = moduleFilter === "all" ? MODULES : MODULES.filter(m => m.id === moduleFilter);
+  const html = mods.map(m => {
+    const qs = QUESTIONS.filter(q => q.module === m.id);
+    const tiles = qs.map(q => {
+      const p = state.progress[q.id];
+      const ret = Math.round(calcRetention(p, now) * 100);
+      const isDue = !p.lastReviewed || now >= p.nextDue;
+      const [tCls, tTxt] = getTierBadge(q.tier);
+      const barColor = ret >= 75 ? "var(--accent)" : ret >= 40 ? "var(--warn)" : "var(--danger)";
+      return `
+        <div class="q-tile ${isDue ? "due-ring" : ""}" data-open-q="${q.id}">
+          <div class="q-tile-top">
+            <span class="q-tile-id">${q.id}</span>
+            <div style="display:flex;gap:4px;flex-wrap:wrap;">
+              <span class="badge ${tCls}">${tTxt}</span>
+              <span class="badge b-lv-${p.level}">L${p.level}</span>
+            </div>
+          </div>
+          <div class="q-tile-title">${esc(q.title)}</div>
+          ${state.showMnemGrid ? `<div class="q-tile-mnem">${esc(getMnem(q))}</div>` : ""}
+          <div class="ret-bar-wrap"><div class="ret-bar" style="width:${ret}%;background:${barColor}"></div></div>
+          <div class="q-tile-foot">
+            <span>保持率 ${ret}% ${p.bestScore !== null ? "· 默写最高" + p.bestScore + "%" : ""}</span>
+            <span>${!p.lastReviewed ? "未背" : isDue ? "⚠ 已到期" : "已复习 " + p.reps + " 次"}</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+    return `<div class="module-block"><h3 class="module-title">${m.name}（${m.count}题）</h3><div class="q-grid">${tiles}</div></div>`;
+  }).join("");
+  document.getElementById("matrixContainer").innerHTML = html;
+
+  document.querySelectorAll("[data-open-q]").forEach(el => {
+    el.addEventListener("click", () => {
+      const qid = el.dataset.openQ;
+      queue = QUESTIONS.map(q => q.id);
+      queueIdx = Math.max(0, queue.indexOf(qid));
+      cardHintStage = 0;
+      switchTab("card");
+    });
+  });
+}
+
+document.getElementById("launchSmart").addEventListener("click", () => startQueue(buildSmartQueue(), "智能复习队列已生成"));
+document.getElementById("launchCore").addEventListener("click", () => startQueue(QUESTIONS.filter(q => q.tier === "core").map(q => q.id), "多点核心7题攻坚"));
+document.getElementById("launchMid").addEventListener("click", () => startQueue(QUESTIONS.filter(q => q.tier === "mid").map(q => q.id), "易混对比8题专练"));
+document.getElementById("launchWeak").addEventListener("click", () => {
+  const weak = QUESTIONS.filter(q => (state.progress[q.id].level || 0) <= 2).map(q => q.id);
+  startQueue(weak.length ? weak : buildSmartQueue(), weak.length ? "薄弱攻坚队列" : "全部已达 L3+，切换智能复习");
+});
+
+document.getElementById("moduleFilterPills").addEventListener("click", e => {
+  const p = e.target.closest(".pill");
+  if (!p) return;
+  moduleFilter = p.dataset.mod;
+  document.querySelectorAll("#moduleFilterPills .pill").forEach(x => x.classList.toggle("active", x === p));
+  renderDashboard();
+});
+document.getElementById("chkInterleave").addEventListener("change", e => { state.interleave = e.target.checked; saveState(); });
+document.getElementById("chkShowMnemGrid").addEventListener("change", e => { state.showMnemGrid = e.target.checked; saveState(); renderDashboard(); });
+
+// ===================== SELECT HELPERS =====================
+function populateSelects() {
+  const tagMap = { core: "核心", mid: "易混", base: "精简" };
+  const opts = QUESTIONS.map(q => `<option value="${q.id}">${q.id} [${tagMap[q.tier]}] ${esc(q.title)}</option>`).join("");
+  ["cardSelect", "clozeSelect", "writeSelect"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = opts;
+  });
+}
+
+// ===================== TAB 2: FLASHCARD =====================
+function renderFlashcard() {
+  if (!queue.length) queue = QUESTIONS.map(q => q.id);
+  queueIdx = Math.max(0, Math.min(queue.length - 1, queueIdx));
+  const q = getQ(queue[queueIdx]);
+  const p = state.progress[q.id];
+  const [tCls, tTxt] = getTierBadge(q.tier);
+  const ret = Math.round(calcRetention(p, Date.now()) * 100);
+
+  document.getElementById("cardSelect").value = q.id;
+  document.getElementById("cardQueueLabel").textContent = `队列 ${queueIdx + 1} / ${queue.length}`;
+  document.getElementById("cardQueueFill").style.width = Math.round(((queueIdx + 1) / queue.length) * 100) + "%";
+
+  const html = `
+    <div>
+      <div class="fc-meta">
+        <span class="badge b-a">${q.id}</span>
+        <span class="badge ${tCls}">${tTxt}</span>
+        <span class="badge b-lv-${p.level}">L${p.level} · 保持率 ${ret}%</span>
+      </div>
+      <div class="fc-question">${esc(q.title)}</div>
+
+      ${cardHintStage >= 1 ? `
+        <div class="hint-box mnem">
+          <div class="mnem-row">
+            <div><span style="font-size:11.5px;color:var(--text-muted);display:block;">提示 1 · 记忆口诀（点击右侧可自定义）</span><span class="mnem-text" id="mnemInline" title="双击编辑">${esc(getMnem(q))}</span></div>
+            <button class="btn btn-sm" id="editMnemBtn">✎ 改口诀</button>
+          </div>
+        </div>` : ""}
+
+      ${cardHintStage >= 2 ? `
+        <div class="hint-box skeleton">
+          <span style="font-size:11.5px;color:var(--primary);font-weight:700;display:block;margin-bottom:4px;">提示 2 · 采分点骨架</span>
+          <div style="font-size:13px;">${q.skeleton.map(s => "<div>• " + esc(s) + "</div>").join("")}</div>
+        </div>` : ""}
+
+      ${cardHintStage >= 3 ? `
+        <div class="answer-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <strong style="color:var(--primary);">标准参考答案（红字 = MD粗体关键字）：</strong>
+            <button class="btn btn-sm ${state.focusRed ? "btn-primary" : ""}" id="fcFocusRedBtn">${state.focusRed ? "🎯 红字聚焦中" : "🎯 红字聚焦"}</button>
+          </div>
+          <ul class="ans-list ${state.focusRed ? "focus-red" : ""}">${q.points.map(pt => `<li>${renderRichPoint(pt)}</li>`).join("")}</ul>
+        </div>` : ""}
+    </div>
+
+    <div>
+      <div class="fc-controls">
+        <button class="btn btn-sm" id="fcPrev">← 上一题</button>
+        <button class="btn btn-warn" id="fcHintBtn">${cardHintStage === 0 ? "💡 提示 1：口诀" : cardHintStage === 1 ? "🧩 提示 2：骨架" : "已显示全部提示"}</button>
+        <button class="btn btn-primary" id="fcRevealBtn">${cardHintStage >= 3 ? "隐藏答案（重新自测）" : "👀 揭示完整答案"}</button>
+        <button class="btn btn-sm" id="fcNext" style="margin-left:auto;">下一题 →</button>
+      </div>
+      <div class="rate-bar">
+        <button class="rate-btn r1" data-rate="1"><strong>1 忘了</strong><small>${previewNextInterval(p, 1)}后再见</small></button>
+        <button class="rate-btn r2" data-rate="2"><strong>2 模糊</strong><small>${previewNextInterval(p, 2)}后再见</small></button>
+        <button class="rate-btn r3" data-rate="3"><strong>3 记住</strong><small>${previewNextInterval(p, 3)}后复习</small></button>
+        <button class="rate-btn r4" data-rate="4"><strong>4 秒杀</strong><small>${previewNextInterval(p, 4)}后复习</small></button>
+      </div>
+    </div>
+  `;
+
+  const box = document.getElementById("flashcardBox");
+  box.innerHTML = html;
+
+  box.querySelector("#fcPrev").addEventListener("click", () => { queueIdx = (queueIdx - 1 + queue.length) % queue.length; cardHintStage = 0; renderFlashcard(); });
+  box.querySelector("#fcNext").addEventListener("click", () => { queueIdx = (queueIdx + 1) % queue.length; cardHintStage = 0; renderFlashcard(); });
+  box.querySelector("#fcHintBtn").addEventListener("click", () => { if (cardHintStage < 2) cardHintStage++; renderFlashcard(); });
+  box.querySelector("#fcRevealBtn").addEventListener("click", () => { cardHintStage = cardHintStage >= 3 ? 0 : 3; renderFlashcard(); });
+
+  const editFn = () => {
+    const val = prompt("自定义本题专属口诀（留空恢复默认）：", getMnem(q));
+    if (val === null) return;
+    if (val.trim()) state.customMnemonics[q.id] = val.trim();
+    else delete state.customMnemonics[q.id];
+    saveState(); renderFlashcard(); showToast("口诀已保存");
+  };
+  const editBtn = box.querySelector("#editMnemBtn");
+  if (editBtn) editBtn.addEventListener("click", editFn);
+  const mnemEl = box.querySelector("#mnemInline");
+  if (mnemEl) mnemEl.addEventListener("dblclick", editFn);
+  const focusBtn = box.querySelector("#fcFocusRedBtn");
+  if (focusBtn) focusBtn.addEventListener("click", () => {
+    state.focusRed = !state.focusRed; saveState(); renderFlashcard();
+  });
+
+  box.querySelectorAll("[data-rate]").forEach(btn => {
+    btn.addEventListener("click", () => rateAndAdvance(q.id, Number(btn.dataset.rate)));
+  });
+}
+
+function rateAndAdvance(qid, rating) {
+  state.progress[qid] = applyRating(state.progress[qid], rating, Date.now());
+  state.totalReviews += 1;
+  saveState();
+  const labels = { 1: "已降为 L0，1分钟后再练", 2: "已标模糊，缩短间隔巩固", 3: "记住！已升至 L" + state.progress[qid].level, 4: "秒杀！已跃升至 L" + state.progress[qid].level };
+  showToast(qid + " · " + labels[rating]);
+  if (rating === 1 && queue.length > 1) {
+    const pos = Math.min(queue.length, queueIdx + 3);
+    queue.splice(pos, 0, qid);
+  }
+  queueIdx = (queueIdx + 1) % queue.length;
+  cardHintStage = 0;
+  renderFlashcard();
+}
+
+document.getElementById("cardSelect").addEventListener("change", e => {
+  const id = e.target.value;
+  const idx = queue.indexOf(id);
+  if (idx >= 0) queueIdx = idx;
+  else { queue = QUESTIONS.map(q => q.id); queueIdx = queue.indexOf(id); }
+  cardHintStage = 0; renderFlashcard();
+});
+document.getElementById("cardShuffleBtn").addEventListener("click", () => {
+  queue = shuffleArr(QUESTIONS.map(q => q.id));
+  queueIdx = 0; cardHintStage = 0;
+  renderFlashcard(); showToast("已切换随机交错队列");
+});
+
+document.addEventListener("keydown", e => {
+  if (activeTab !== "card") return;
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+  const q = getQ(queue[queueIdx]);
+  if (e.code === "Space") { e.preventDefault(); cardHintStage = cardHintStage >= 3 ? 0 : 3; renderFlashcard(); }
+  else if (e.key === "h" || e.key === "H") { if (cardHintStage < 2) cardHintStage++; renderFlashcard(); }
+  else if (e.key === "ArrowLeft") { queueIdx = (queueIdx - 1 + queue.length) % queue.length; cardHintStage = 0; renderFlashcard(); }
+  else if (e.key === "ArrowRight") { queueIdx = (queueIdx + 1) % queue.length; cardHintStage = 0; renderFlashcard(); }
+  else if (["1","2","3","4"].includes(e.key)) { rateAndAdvance(q.id, Number(e.key)); }
+});
+
+// ===================== TAB 3: PROGRESSIVE CLOZE =====================
+function maskClozeText(text, terms) {
+  const escapedText = esc(text);
+  const cleanTerms = Array.from(new Set(terms.map(t => esc(t)).filter(Boolean)))
+    .sort((a, b) => b.length - a.length);
+  if (!cleanTerms.length) return escapedText;
+  const pattern = cleanTerms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+  const re = new RegExp(pattern, "g");
+  return escapedText.replace(re, match => `<span class="cloze-blank" data-blank="1">${match}</span>`);
+}
+
+function renderCloze() {
+  const q = getQ(clozeQid);
+  document.getElementById("clozeSelect").value = q.id;
+  document.querySelectorAll("#clozeLevelPills .pill").forEach(p => p.classList.toggle("active", Number(p.dataset.clv) === clozeLevel));
+  const [tCls, tTxt] = getTierBadge(q.tier);
+
+  let bodyHtml = "";
+  if (clozeLevel === 1) {
+    const modeBar = `
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:12px;color:var(--text-muted);">
+        <span>挖空粒度：</span>
+        <button class="pill ${clozeMode === "red" ? "active" : ""}" data-cmode="red">🔴 挖MD红字</button>
+        <button class="pill ${clozeMode === "terms" ? "active" : ""}" data-cmode="terms">📘 挖完整术语词</button>
+      </div>
+    `;
+    const listHtml = clozeMode === "red"
+      ? q.points.map(pt => `<li>${maskRedCloze(pt)}</li>`).join("")
+      : q.points.map(pt => `<li>${maskClozeText(stripRedMarkup(pt), q.clozeTerms)}</li>`).join("");
+    bodyHtml = `${modeBar}<ul class="ans-list">${listHtml}</ul>`;
+  } else if (clozeLevel === 2) {
+    bodyHtml = `
+      <div class="hint-box mnem" style="margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <span>口诀提示：<strong class="mnem-text">${esc(getMnem(q))}</strong></span>
+        <button class="btn btn-sm ${state.focusRed ? "btn-primary" : ""}" id="clozeFocusRedBtn">${state.focusRed ? "🎯 红字聚焦中" : "🎯 红字聚焦"}</button>
+      </div>
+      ${q.points.map((pt, i) => `
+        <div class="cloze-line-mask" data-lmask="${i}">
+          <div>📌 骨架 ${i + 1}：${esc(q.skeleton[i] || ("要点 " + (i + 1)))}（点击展开核对）</div>
+          <div class="lmask-ans ${state.focusRed ? "focus-red" : ""}" style="display:none;margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);">${renderRichPoint(pt)}</div>
+        </div>
+      `).join("")}
+    `;
+  } else {
+    bodyHtml = `
+      <div class="cloze-line-mask" data-lmask="all" style="padding:18px;text-align:center;">
+        <div>🔒 全文盲背模式：请先在脑海/纸上完整复述全部采分点，再点击此处核对！</div>
+        <div class="lmask-ans ${state.focusRed ? "focus-red" : ""}" style="display:none;text-align:left;margin-top:12px;padding-top:12px;border-top:1px dashed var(--border);">
+          <div style="color:var(--accent);font-weight:700;margin-bottom:6px;">口诀：${esc(getMnem(q))}</div>
+          <ul class="ans-list">${q.points.map(pt => `<li>${renderRichPoint(pt)}</li>`).join("")}</ul>
+        </div>
+      </div>
+    `;
+  }
+
+  const box = document.getElementById("clozeBox");
+  box.innerHTML = `
+    <div class="fc-meta">
+      <span class="badge b-a">${q.id}</span>
+      <span class="badge ${tCls}">${tTxt}</span>
+      <span class="badge b-lv-${state.progress[q.id].level}">L${state.progress[q.id].level}</span>
+    </div>
+    <div class="fc-question" style="font-size:19px;">${esc(q.title)}</div>
+    ${bodyHtml}
+    <div class="fc-controls">
+      <button class="btn btn-sm" id="clozeRevealAll">全部显示</button>
+      <button class="btn btn-sm" id="clozeResetAll">重新遮挡</button>
+      <div style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-sm btn-danger" data-crate="1">忘了</button>
+        <button class="btn btn-sm btn-warn" data-crate="2">模糊</button>
+        <button class="btn btn-sm btn-accent" data-crate="3">记住+1级</button>
+      </div>
+    </div>
+  `;
+
+  box.querySelectorAll("[data-cmode]").forEach(btn => {
+    btn.addEventListener("click", () => { clozeMode = btn.dataset.cmode; renderCloze(); });
+  });
+  const cfBtn = box.querySelector("#clozeFocusRedBtn");
+  if (cfBtn) cfBtn.addEventListener("click", () => {
+    state.focusRed = !state.focusRed; saveState(); renderCloze();
+  });
+  box.querySelectorAll(".cloze-blank").forEach(sp => {
+    sp.addEventListener("click", () => sp.classList.toggle("revealed"));
+  });
+  box.querySelectorAll(".cloze-line-mask").forEach(div => {
+    div.addEventListener("click", () => {
+      div.classList.add("revealed");
+      const ans = div.querySelector(".lmask-ans");
+      if (ans) ans.style.display = "block";
+    });
+  });
+  box.querySelector("#clozeRevealAll").addEventListener("click", () => {
+    box.querySelectorAll(".cloze-blank").forEach(sp => sp.classList.add("revealed"));
+    box.querySelectorAll(".cloze-line-mask").forEach(d => { d.classList.add("revealed"); d.querySelector(".lmask-ans").style.display = "block"; });
+  });
+  box.querySelector("#clozeResetAll").addEventListener("click", () => renderCloze());
+  box.querySelectorAll("[data-crate]").forEach(b => {
+    b.addEventListener("click", () => {
+      const r = Number(b.dataset.crate);
+      state.progress[q.id] = applyRating(state.progress[q.id], r, Date.now());
+      state.totalReviews += 1; saveState();
+      showToast(q.id + " 已更新至 L" + state.progress[q.id].level);
+      renderCloze();
+    });
+  });
+}
+
+document.getElementById("clozeSelect").addEventListener("change", e => { clozeQid = e.target.value; renderCloze(); });
+document.getElementById("clozePrev").addEventListener("click", () => {
+  const i = QUESTIONS.findIndex(q => q.id === clozeQid);
+  clozeQid = QUESTIONS[(i - 1 + QUESTIONS.length) % QUESTIONS.length].id; renderCloze();
+});
+document.getElementById("clozeNext").addEventListener("click", () => {
+  const i = QUESTIONS.findIndex(q => q.id === clozeQid);
+  clozeQid = QUESTIONS[(i + 1) % QUESTIONS.length].id; renderCloze();
+});
+document.getElementById("clozeLevelPills").addEventListener("click", e => {
+  const p = e.target.closest(".pill");
+  if (!p) return;
+  clozeLevel = Number(p.dataset.clv); renderCloze();
+});
+
+// ===================== TAB 4: BLIND WRITE & RUBRIC GRADER =====================
+function renderWrite() {
+  const q = getQ(writeQid);
+  const p = state.progress[q.id];
+  document.getElementById("writeSelect").value = q.id;
+  document.getElementById("writeBestLabel").textContent = "历史最佳：" + (p.bestScore === null ? "未作答" : p.bestScore + "%");
+  const [tCls, tTxt] = getTierBadge(q.tier);
+
+  const box = document.getElementById("writeBox");
+  box.innerHTML = `
+    <div class="fc-meta">
+      <span class="badge b-a">${q.id}</span>
+      <span class="badge ${tCls}">${tTxt}</span>
+      <span class="badge b-lv-${p.level}">L${p.level}</span>
+    </div>
+    <div class="fc-question" style="font-size:19px;">${esc(q.title)}</div>
+    <div style="margin-bottom:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <button class="btn btn-sm" id="writeHintBtn">💡 偷看口诀</button>
+      <span id="writeMnemHint" style="display:none;font-size:13px;font-weight:700;color:var(--accent);">${esc(getMnem(q))}</span>
+    </div>
+    <textarea class="write-area" id="writeInput" placeholder="不看答案，用自己的话把要点默写在这里（按关键词和同义词组自动比对判分）..."></textarea>
+    <div class="fc-controls">
+      <button class="btn btn-primary btn-lg" id="gradeBtn">✅ 提交并自动判分</button>
+      <button class="btn" id="writeClearBtn">清空</button>
+      <button class="btn" id="writeShowRefBtn">查看标准答案</button>
+    </div>
+    <div id="gradeOutput"></div>
+    <div id="writeRefBox" style="display:none;" class="answer-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <strong style="color:var(--primary);">标准参考答案（红字 = MD粗体关键字）：</strong>
+        <button class="btn btn-sm ${state.focusRed ? "btn-primary" : ""}" id="writeFocusRedBtn">${state.focusRed ? "🎯 红字聚焦中" : "🎯 红字聚焦"}</button>
+      </div>
+      <ul id="writeRefList" class="ans-list ${state.focusRed ? "focus-red" : ""}">${q.points.map(pt => `<li>${renderRichPoint(pt)}</li>`).join("")}</ul>
+    </div>
+  `;
+
+  box.querySelector("#writeHintBtn").addEventListener("click", () => {
+    const h = box.querySelector("#writeMnemHint");
+    h.style.display = h.style.display === "none" ? "inline" : "none";
+  });
+  box.querySelector("#writeClearBtn").addEventListener("click", () => {
+    box.querySelector("#writeInput").value = "";
+    box.querySelector("#gradeOutput").innerHTML = "";
+    lastGrade = null;
+  });
+  box.querySelector("#writeShowRefBtn").addEventListener("click", () => {
+    const r = box.querySelector("#writeRefBox");
+    r.style.display = r.style.display === "none" ? "block" : "none";
+  });
+  box.querySelector("#writeFocusRedBtn").addEventListener("click", () => {
+    state.focusRed = !state.focusRed; saveState();
+    const btn = box.querySelector("#writeFocusRedBtn");
+    const ul = box.querySelector("#writeRefList");
+    btn.classList.toggle("btn-primary", state.focusRed);
+    btn.textContent = state.focusRed ? "🎯 红字聚焦中" : "🎯 红字聚焦";
+    ul.classList.toggle("focus-red", state.focusRed);
+  });
+  box.querySelector("#gradeBtn").addEventListener("click", () => {
+    const txt = box.querySelector("#writeInput").value;
+    lastGrade = gradeAnswer(q, txt);
+    renderGradeOutput(q);
+    box.querySelector("#writeRefBox").style.display = "block";
+  });
+}
+
+function renderGradeOutput(q) {
+  if (!lastGrade) return;
+  const g = lastGrade;
+  const p = state.progress[q.id];
+  if (p.bestScore === null || g.score > p.bestScore) {
+    p.bestScore = g.score;
+    saveState();
+    document.getElementById("writeBestLabel").textContent = "历史最佳：" + p.bestScore + "%";
+  }
+  const color = g.score >= 85 ? "var(--accent)" : g.score >= 60 ? "var(--warn)" : "var(--danger)";
+  const syncRating = g.score >= 90 ? 4 : g.score >= 75 ? 3 : g.score >= 45 ? 2 : 1;
+
+  const out = document.getElementById("gradeOutput");
+  out.innerHTML = `
+    <div class="score-banner">
+      <div>
+        <div style="font-size:12px;color:var(--text-muted);">自动采分点匹配得分（点击下方条目可手动切换判定）</div>
+        <div class="score-num" style="color:${color}">${g.score}% <span style="font-size:13px;font-weight:600;color:var(--text-muted)">(${g.earnedWeight} / ${g.totalWeight} 分)</span></div>
+      </div>
+      <button class="btn btn-accent" id="syncSrsBtn">同步到记忆引擎（建议：${["","忘了","模糊","记住","秒杀"][syncRating]}）</button>
+    </div>
+    <div class="rubric-list">
+      ${g.results.map((r, i) => `
+        <div class="rubric-item ${r.hit ? "hit" : "miss"}" data-ri="${i}">
+          <span class="rubric-tag">${r.hit ? "✓ 已命中" : "✗ 遗漏点"}</span>
+          <span style="flex:1">${esc(r.label)}</span>
+          <span style="font-size:11.5px;color:var(--text-muted);">${r.weight}分</span>
+        </div>
+      `).join("")}
+    </div>
+  `;
+
+  out.querySelectorAll("[data-ri]").forEach(el => {
+    el.addEventListener("click", () => {
+      const idx = Number(el.dataset.ri);
+      const item = lastGrade.results[idx];
+      item.hit = !item.hit;
+      const earned = lastGrade.results.reduce((s, r) => s + (r.hit ? r.weight : 0), 0);
+      lastGrade.earnedWeight = earned;
+      lastGrade.score = Math.round((earned / lastGrade.totalWeight) * 100);
+      renderGradeOutput(q);
+    });
+  });
+  out.querySelector("#syncSrsBtn").addEventListener("click", () => {
+    state.progress[q.id] = applyRating(state.progress[q.id], syncRating, Date.now());
+    state.totalReviews += 1; saveState();
+    showToast(`${q.id} 得分 ${lastGrade.score}% 已同步至 L${state.progress[q.id].level}`);
+  });
+}
+
+document.getElementById("writeSelect").addEventListener("change", e => { writeQid = e.target.value; lastGrade = null; renderWrite(); });
+document.getElementById("writePrev").addEventListener("click", () => {
+  const i = QUESTIONS.findIndex(q => q.id === writeQid);
+  writeQid = QUESTIONS[(i - 1 + QUESTIONS.length) % QUESTIONS.length].id; lastGrade = null; renderWrite();
+});
+document.getElementById("writeNext").addEventListener("click", () => {
+  const i = QUESTIONS.findIndex(q => q.id === writeQid);
+  writeQid = QUESTIONS[(i + 1) % QUESTIONS.length].id; lastGrade = null; renderWrite();
+});
+
+// ===================== TAB 5: DIAGRAM LAB, SKETCH & LIGHTNING QUIZ =====================
+function renderLab() {
+  document.querySelectorAll("#labTabs .pill").forEach(p => p.classList.toggle("active", p.dataset.lab === activeLabId));
+  const topic = LAB_TOPICS.find(t => t.id === activeLabId) || LAB_TOPICS[0];
+  const ptsHtml = topic.qids.map(qid => {
+    const q = getQ(qid);
+    return `
+      <div style="margin-bottom:8px;">
+        <div style="font-weight:700;color:var(--primary);font-size:13px;">${q.id}：${esc(q.title)}</div>
+        <ul class="ans-list" style="margin-top:2px;font-size:13px;">${q.points.map(pt => `<li>${renderRichPoint(pt)}</li>`).join("")}</ul>
+      </div>
+    `;
+  }).join("");
+
+  const box = document.getElementById("labContentBox");
+  box.innerHTML = `
+    <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:10px;font-size:13.5px;">
+      <strong>${esc(topic.title)}</strong>
+      <div style="color:var(--accent);font-weight:700;font-size:12.5px;margin-top:2px;">速记口诀：${esc(topic.mnem)}</div>
+    </div>
+    <div class="diagram-panel"><div class="diagram-svg-wrap">${topic.svg}</div></div>
+    <div class="lab-pts-box ${state.focusRed ? "focus-red" : ""}">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+        <strong style="color:var(--primary);">关联题目红字要点核对：</strong>
+        <button class="btn btn-sm ${state.focusRed ? "btn-primary" : ""}" id="labFocusRedBtn">${state.focusRed ? "🎯 红字聚焦中" : "🎯 红字聚焦"}</button>
+      </div>
+      ${ptsHtml}
+    </div>
+    <div style="margin-top:10px;font-weight:700;font-size:13px;">自检清单（逐项打钩确认）：</div>
+    <div class="checklist">${topic.checkList.map(c => `<label class="check-item"><input type="checkbox" /> <span>${esc(c)}</span></label>`).join("")}</div>
+    <div class="fc-controls" style="margin-top:12px;">
+      <button class="btn btn-sm btn-accent" id="labMarkGood">本组关联题全部「记住 +1 级」</button>
+    </div>
+  `;
+  box.querySelector("#labFocusRedBtn").addEventListener("click", () => {
+    state.focusRed = !state.focusRed; saveState(); renderLab();
+  });
+  box.querySelector("#labMarkGood").addEventListener("click", () => {
+    const now = Date.now();
+    topic.qids.forEach(qid => { state.progress[qid] = applyRating(state.progress[qid], 3, now); state.totalReviews += 1; });
+    saveState(); showToast(`${topic.qids.join("、")} 已全部 +1 级！`);
+  });
+}
+
+document.getElementById("labTabs").addEventListener("click", e => {
+  const p = e.target.closest(".pill");
+  if (!p) return;
+  activeLabId = p.dataset.lab;
+  renderLab();
+});
+
+// Sketch Canvas
+const canvas = document.getElementById("sketchCanvas");
+const ctx = canvas.getContext("2d");
+let drawing = false, dashed = false, penColor = "#1e293b", undoStack = [], canvasReady = false;
+
+function resizeCanvasIfNeeded() {
+  const rect = canvas.getBoundingClientRect();
+  if (rect.width === 0) return;
+  const dpr = window.devicePixelRatio || 1;
+  const targetW = Math.round(rect.width * dpr);
+  const targetH = Math.round(rect.height * dpr);
+  if (!canvasReady || canvas.width !== targetW || canvas.height !== targetH) {
+    let backup = null;
+    if (canvasReady && canvas.width > 0 && canvas.height > 0) backup = canvas.toDataURL();
+    canvas.width = targetW;
+    canvas.height = targetH;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, rect.width, rect.height);
+    if (backup) {
+      const img = new Image();
+      img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+      img.src = backup;
+    }
+    canvasReady = true;
+  }
+}
+
+document.getElementById("toggleSketchBtn").addEventListener("click", () => {
+  const panel = document.getElementById("sketchPanel");
+  const open = panel.style.display === "none";
+  panel.style.display = open ? "block" : "none";
+  document.getElementById("toggleSketchBtn").textContent = open ? "✏ 收起草稿板" : "✏ 展开随手默画草稿板";
+  if (open) setTimeout(resizeCanvasIfNeeded, 20);
+});
+
+function getCanvasPt(e) {
+  const rect = canvas.getBoundingClientRect();
+  return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+}
+canvas.addEventListener("pointerdown", e => {
+  resizeCanvasIfNeeded();
+  canvas.setPointerCapture(e.pointerId);
+  undoStack.push(canvas.toDataURL());
+  if (undoStack.length > 20) undoStack.shift();
+  drawing = true;
+  const pt = getCanvasPt(e);
+  ctx.beginPath(); ctx.moveTo(pt.x, pt.y);
+  ctx.strokeStyle = penColor;
+  ctx.lineWidth = Number(document.getElementById("penSize").value);
+  ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.setLineDash(dashed ? [8, 6] : []);
+});
+canvas.addEventListener("pointermove", e => { if (!drawing) return; const pt = getCanvasPt(e); ctx.lineTo(pt.x, pt.y); ctx.stroke(); });
+canvas.addEventListener("pointerup", () => drawing = false);
+canvas.addEventListener("pointercancel", () => drawing = false);
+document.getElementById("toolSolid").addEventListener("click", () => { dashed = false; document.getElementById("toolSolid").classList.add("btn-primary"); document.getElementById("toolDashed").classList.remove("btn-primary"); });
+document.getElementById("toolDashed").addEventListener("click", () => { dashed = true; document.getElementById("toolDashed").classList.add("btn-primary"); document.getElementById("toolSolid").classList.remove("btn-primary"); });
+document.getElementById("toolClear").addEventListener("click", () => { const rect = canvas.getBoundingClientRect(); undoStack.push(canvas.toDataURL()); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, rect.width, rect.height); });
+document.getElementById("toolUndo").addEventListener("click", () => { if (!undoStack.length) return; const rect = canvas.getBoundingClientRect(); const img = new Image(); img.onload = () => { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, rect.width, rect.height); ctx.drawImage(img, 0, 0, rect.width, rect.height); }; img.src = undoStack.pop(); });
+document.querySelectorAll(".swatch").forEach(sw => { sw.addEventListener("click", () => { penColor = sw.dataset.color; document.querySelectorAll(".swatch").forEach(s => s.classList.toggle("active", s === sw)); }); });
+
+// Quiz Engine
+let quizOrder = QUIZ_BANK.map((_, i) => i);
+let quizIdx = 0, quizCorrect = 0, quizAnswered = 0, quizLocked = false;
+let quizTimer = null, quizSecLeft = 0;
+
+function renderQuiz() {
+  document.getElementById("quizScoreBadge").textContent = `得分 ${quizCorrect} / ${quizAnswered}`;
+  const body = document.getElementById("quizBody");
+  if (quizIdx >= quizOrder.length) {
+    if (quizTimer) { clearInterval(quizTimer); quizTimer = null; }
+    if (quizCorrect > state.quizBest) { state.quizBest = quizCorrect; saveState(); }
+    body.innerHTML = `<div style="padding:18px;text-align:center;background:var(--accent-soft);border-radius:10px;margin-top:10px;">
+      <strong style="font-size:18px;color:var(--accent);">本轮完成！答对 ${quizCorrect} / ${quizOrder.length} 题</strong>
+      <div style="font-size:12.5px;color:var(--text-muted);margin:6px 0 12px;">历史最佳：${state.quizBest} / ${QUIZ_BANK.length}</div>
+      <button class="btn btn-primary btn-sm" id="quizAgainBtn">再来一轮</button>
+    </div>`;
+    body.querySelector("#quizAgainBtn").addEventListener("click", resetQuiz);
+    return;
+  }
+  const item = QUIZ_BANK[quizOrder[quizIdx]];
+  body.innerHTML = `
+    <div style="margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--surface-alt);border:1px solid var(--border);">
+      <div style="font-size:12px;color:var(--text-muted);">第 ${quizIdx + 1} / ${quizOrder.length} 题</div>
+      <div style="font-size:15px;font-weight:700;margin-top:3px;">${esc(item.q)}</div>
+      <div class="quiz-opts">
+        ${item.opts.map((o, i) => `<button class="quiz-opt" data-qi="${i}">${String.fromCharCode(65 + i)}. ${esc(o)}</button>`).join("")}
+      </div>
+      <div id="quizFeedback" style="margin-top:10px;font-size:13px;"></div>
+    </div>
+  `;
+  body.querySelectorAll("[data-qi]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (quizLocked) return;
+      quizLocked = true;
+      const pick = Number(btn.dataset.qi);
+      quizAnswered++;
+      const ok = pick === item.ans;
+      if (ok) quizCorrect++;
+      if (quizCorrect > state.quizBest) { state.quizBest = quizCorrect; saveState(); }
+      body.querySelectorAll("[data-qi]").forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.ans) b.classList.add("correct");
+        else if (i === pick) b.classList.add("wrong");
+      });
+      document.getElementById("quizScoreBadge").textContent = `得分 ${quizCorrect} / ${quizAnswered}`;
+      document.getElementById("quizFeedback").innerHTML = `
+        <span style="font-weight:700;color:${ok ? "var(--accent)" : "var(--danger)"}">${ok ? "✅ 正确！" : "❌ 答错了！"}</span> ${esc(item.explain)}
+        <button class="btn btn-sm btn-primary" id="quizNextBtn" style="margin-left:10px;">${quizIdx + 1 >= quizOrder.length ? "查看成绩" : "下一题 →"}</button>
+      `;
+      document.getElementById("quizNextBtn").addEventListener("click", () => {
+        quizIdx++; quizLocked = false; renderQuiz();
+      });
+    });
+  });
+}
+
+function resetQuiz() {
+  if (quizTimer) { clearInterval(quizTimer); quizTimer = null; }
+  document.getElementById("quizTimerBadge").textContent = "⏱ 未计时";
+  quizOrder = shuffleArr(QUIZ_BANK.map((_, i) => i));
+  quizIdx = 0; quizCorrect = 0; quizAnswered = 0; quizLocked = false;
+  renderQuiz();
+}
+document.getElementById("quizResetBtn").addEventListener("click", resetQuiz);
+document.getElementById("quizStartBtn").addEventListener("click", () => {
+  resetQuiz();
+  quizSecLeft = 60;
+  const badge = document.getElementById("quizTimerBadge");
+  badge.textContent = "⏱ 60s";
+  quizTimer = setInterval(() => {
+    quizSecLeft--;
+    badge.textContent = `⏱ ${quizSecLeft}s`;
+    if (quizSecLeft <= 0) {
+      clearInterval(quizTimer); quizTimer = null;
+      quizIdx = quizOrder.length;
+      showToast("60秒时间到！");
+      renderQuiz();
+    }
+  }, 1000);
+});
+
+// ===================== TAB 6: CRAM SHEET =====================
+function renderCramSheet() {
+  const focusBtn = document.getElementById("cramFocusRedBtn");
+  if (focusBtn) {
+    focusBtn.classList.toggle("btn-primary", state.focusRed);
+    focusBtn.textContent = state.focusRed ? "🎯 红字聚焦中" : "🎯 红字聚焦";
+  }
+  const ordered = QUESTIONS.slice().sort((a, b) => (b.weight - a.weight) || (a.num - b.num));
+  const openIds = new Set(Array.from(document.querySelectorAll(".cram-item.open")).map(el => el.dataset.cram));
+  document.getElementById("cramSheetList").innerHTML = ordered.map(q => {
+    const [tCls, tTxt] = getTierBadge(q.tier);
+    return `
+      <div class="cram-item ${openIds.has(q.id) ? "open" : ""}" data-cram="${q.id}">
+        <div class="cram-head">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong>${q.id}</strong>
+            <span class="badge ${tCls}">${tTxt}</span>
+            <span style="font-weight:600;font-size:13.5px;">${esc(q.title)}</span>
+          </div>
+          <span style="font-size:12px;color:var(--accent);font-weight:700;">${esc(getMnem(q))}</span>
+        </div>
+        <div class="cram-body">
+          <ul class="ans-list ${state.focusRed ? "focus-red" : ""}" style="margin-top:0;">${q.points.map(pt => `<li>${renderRichPoint(pt)}</li>`).join("")}</ul>
+        </div>
+      </div>
+    `;
+  }).join("");
+  document.querySelectorAll(".cram-head").forEach(h => {
+    h.addEventListener("click", () => h.parentElement.classList.toggle("open"));
+  });
+}
+document.getElementById("cramFocusRedBtn").addEventListener("click", () => {
+  state.focusRed = !state.focusRed; saveState(); renderCramSheet();
+});
+document.getElementById("cramExpandAll").addEventListener("click", () => document.querySelectorAll(".cram-item").forEach(x => x.classList.add("open")));
+document.getElementById("cramCollapseAll").addEventListener("click", () => document.querySelectorAll(".cram-item").forEach(x => x.classList.remove("open")));
+
+// ===================== EXPORT / IMPORT / RESET =====================
+document.getElementById("exportBtn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "计网简答题学习进度_" + new Date().toISOString().slice(0, 10) + ".json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast("已导出进度 JSON");
+});
+document.getElementById("importBtn").addEventListener("click", () => document.getElementById("importFile").click());
+document.getElementById("importFile").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (data && data.progress) {
+        state.progress = Object.assign(createDefaultProgress(), data.progress);
+        state.customMnemonics = data.customMnemonics || {};
+        state.totalReviews = data.totalReviews || 0;
+        state.quizBest = data.quizBest || 0;
+        if (data.examTarget) state.examTarget = data.examTarget;
+        saveState(); renderDashboard(); showToast("进度导入成功！");
+      } else showToast("JSON 格式不正确");
+    } catch (err) { showToast("导入失败：文件无效"); }
+  };
+  reader.readAsText(file);
+  e.target.value = "";
+});
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (!confirm("确定重置全部学习进度、默写得分与自定义口诀吗？此操作不可撤销。")) return;
+  state.progress = createDefaultProgress();
+  state.customMnemonics = {};
+  state.totalReviews = 0;
+  state.quizBest = 0;
+  saveState(); renderDashboard(); showToast("已重置全部进度");
+});
+
+// ===================== INIT =====================
+applyTheme();
+populateSelects();
+updateCountdown();
+setInterval(updateCountdown, 1000);
+renderDashboard();
+renderQuiz();
+window.addEventListener("resize", () => { if (activeTab === "lab" && document.getElementById("sketchPanel").style.display !== "none") resizeCanvasIfNeeded(); });
+</script>
+</body>
+</html>
