@@ -148,7 +148,7 @@
   }
   .course-card.oo::before { background: linear-gradient(90deg, #2f55d4, #5b3fd6); }
   .course-card.net::before { background: linear-gradient(90deg, #0e7c66, #2f55d4); }
-  .course-card.se::before { background: var(--border); }
+  .course-card.se::before { background: linear-gradient(90deg, #c2410c, #ea580c); }
 
   .course-card:not(.disabled):hover {
     transform: translateY(-4px);
@@ -176,7 +176,7 @@
   }
   .oo .course-icon { background: linear-gradient(135deg, #2f55d4, #5b3fd6); }
   .net .course-icon { background: linear-gradient(135deg, #0e7c66, #14b8a6); }
-  .se .course-icon { background: #94a3b8; }
+  .se .course-icon { background: linear-gradient(135deg, #c2410c, #ea580c); }
 
   .badge {
     display: inline-flex; align-items: center; gap: 4px;
@@ -222,6 +222,7 @@
   }
   .oo .prog-fill { background: linear-gradient(90deg, #2f55d4, #5b3fd6); }
   .net .prog-fill { background: linear-gradient(90deg, #0e7c66, #14b8a6); }
+  .se .prog-fill { background: linear-gradient(90deg, #c2410c, #ea580c); }
   .prog-foot {
     margin-top: 6px; display: flex; justify-content: space-between;
     font-size: 11px; color: var(--text-muted);
@@ -235,9 +236,10 @@
   }
   .oo .cta-btn { background: #2f55d4; color: #fff; }
   .net .cta-btn { background: #0e7c66; color: #fff; }
-  .se .cta-btn { background: var(--border); color: var(--text-muted); }
+  .se .cta-btn { background: #c2410c; color: #fff; }
   body.dark .oo .cta-btn { background: #4c6ef5; }
   body.dark .net .cta-btn { background: #059669; }
+  body.dark .se .cta-btn { background: #ea580c; }
   .course-card:not(.disabled):hover .cta-btn { opacity: 0.92; }
 
   .tips-card {
@@ -316,8 +318,8 @@
       <p class="hero-desc">选择科目直接进入对应的考前速记强化工具（主动回忆闪卡 / 红字渐进挖空 / 费曼默写判分 / 一页小抄）</p>
     </div>
     <div class="hero-pills">
-      <span class="stat-pill">已上线：2 / 3 科</span>
-      <span class="stat-pill" id="totalMasteredPill">总掌握：0 / 36 题</span>
+      <span class="stat-pill">已上线：3 / 3 科</span>
+      <span class="stat-pill" id="totalMasteredPill">总掌握：0 / 107 题</span>
     </div>
   </section>
 
@@ -384,35 +386,36 @@
       </div>
     </a>
 
-    <!-- Card 3: Software Engineering (Coming Soon) -->
-    <div class="course-card se disabled" id="cardSE" role="button" tabindex="0" aria-disabled="true">
+    <!-- Card 3: Software Engineering -->
+    <a class="course-card se" href="./se.html" id="cardSE">
       <div>
         <div class="card-top">
           <div class="course-icon">SE</div>
-          <span class="badge b-todo">🚧 尚未制作</span>
+          <span class="badge b-due" id="cdSE">计算倒计时...</span>
         </div>
         <h2 class="course-title" style="margin-top:12px;">软件工程（软工）</h2>
-        <p class="course-sub">软工简答题记忆工具尚未制作，后续完成题库整理后接入此入口。</p>
+        <p class="course-sub">三块自测：填空(10%) · 简答(60%) · 问答(30%，含白盒 6 种逻辑覆盖实时判题)</p>
         <div class="tag-row">
-          <span class="mini-tag">待接入</span>
-          <span class="mini-tag">敬请期待</span>
+          <span class="mini-tag">71 题三块</span>
+          <span class="mini-tag">白盒6覆盖判题</span>
+          <span class="mini-tag">15 图离线</span>
         </div>
       </div>
       <div>
-        <div class="progress-box">
+        <div class="progress-box" id="progSE">
           <div class="prog-row">
-            <strong>制作状态</strong>
-            <span style="color:var(--warn);font-weight:700;">未开始</span>
+            <strong>本机掌握进度（L4–L5）</strong>
+            <span id="seMasteredText">0 / 71</span>
           </div>
-          <div class="prog-track"><div class="prog-fill" style="width:0%"></div></div>
+          <div class="prog-track"><div class="prog-fill" id="seProgFill" style="width:0%"></div></div>
           <div class="prog-foot">
-            <span>暂无本地学习记录</span>
-            <span>待定</span>
+            <span id="seReviewsText">累计复习 0 次</span>
+            <span>考试：可在工具内改期</span>
           </div>
         </div>
-        <div class="cta-btn" style="margin-top:12px;">软工工具尚未制作</div>
+        <div class="cta-btn" style="margin-top:12px;">进入软工自测工具 →</div>
       </div>
-    </div>
+    </a>
   </section>
 
   <section class="tips-card">
@@ -433,8 +436,10 @@
 const THEME_KEY = "fudan_portal_dark";
 const OO_KEY = "oo_sa_study_v1";
 const NET_KEY = "net_sa_study_v1";
+const SE_KEY = "se_review_study_v1";
 const OO_EXAM = "2027-01-03T08:30:00+08:00";
 const NET_EXAM = "2027-01-03T10:30:00+08:00";
+const SE_EXAM = "2027-01-03T13:30:00+08:00";
 
 function showToast(msg) {
   const t = document.getElementById("toast");
@@ -478,14 +483,18 @@ function formatCountdown(targetIso) {
 function updateCountdowns() {
   let ooTarget = OO_EXAM;
   let netTarget = NET_EXAM;
+  let seTarget = SE_EXAM;
   try {
     const oo = JSON.parse(localStorage.getItem(OO_KEY) || "null");
     if (oo && oo.examTarget) ooTarget = oo.examTarget;
     const net = JSON.parse(localStorage.getItem(NET_KEY) || "null");
     if (net && net.examTarget) netTarget = net.examTarget;
+    const se = JSON.parse(localStorage.getItem(SE_KEY) || "null");
+    if (se && se.examTarget) seTarget = se.examTarget;
   } catch (e) {}
   document.getElementById("cdOO").textContent = formatCountdown(ooTarget);
   document.getElementById("cdNET").textContent = formatCountdown(netTarget);
+  document.getElementById("cdSE").textContent = formatCountdown(seTarget);
 }
 
 function readProgress(key, total) {
@@ -507,6 +516,7 @@ function readProgress(key, total) {
 function renderProgress() {
   const oo = readProgress(OO_KEY, 16);
   const net = readProgress(NET_KEY, 20);
+  const se = readProgress(SE_KEY, 71);
   document.getElementById("ooMasteredText").textContent = `${oo.mastered} / 16`;
   document.getElementById("ooProgFill").style.width = `${Math.round((oo.mastered / 16) * 100)}%`;
   document.getElementById("ooReviewsText").textContent = `累计复习 ${oo.reviews} 次`;
@@ -515,17 +525,12 @@ function renderProgress() {
   document.getElementById("netProgFill").style.width = `${Math.round((net.mastered / 20) * 100)}%`;
   document.getElementById("netReviewsText").textContent = `累计复习 ${net.reviews} 次`;
 
-  document.getElementById("totalMasteredPill").textContent = `总掌握：${oo.mastered + net.mastered} / 36 题`;
-}
+  document.getElementById("seMasteredText").textContent = `${se.mastered} / 71`;
+  document.getElementById("seProgFill").style.width = `${Math.round((se.mastered / 71) * 100)}%`;
+  document.getElementById("seReviewsText").textContent = `累计复习 ${se.reviews} 次`;
 
-const seCard = document.getElementById("cardSE");
-seCard.addEventListener("click", () => showToast("软工简答题记忆工具尚未制作，敬请期待！"));
-seCard.addEventListener("keydown", e => {
-  if (e.key === "Enter" || e.key === " ") {
-    e.preventDefault();
-    showToast("软工简答题记忆工具尚未制作，敬请期待！");
-  }
-});
+  document.getElementById("totalMasteredPill").textContent = `总掌握：${oo.mastered + net.mastered + se.mastered} / 107 题`;
+}
 
 applyTheme();
 updateCountdowns();

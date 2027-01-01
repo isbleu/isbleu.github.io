@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>软件工程总复习自测工具（填空 / 简答 / 问答）</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --text: #182230;
+    --text-muted: #526074;
+    --border: #dde3ee;
+    --primary: #c2410c;
+    --primary-hover: #9a3412;
+    --primary-soft: #fff7ed;
+    --accent: #0e7c66;
+    --accent-soft: #e6f6f2;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
+    --danger: #b91c1c;
+    --danger-soft: #fee2e2;
+    --violet: #6d28d9;
+    --violet-soft: #f3e8ff;
+    --info: #1d4ed8;
+    --info-soft: #eff6ff;
+    --shadow: 0 4px 18px rgba(24, 34, 48, 0.06);
+    --radius: 14px;
+    --radius-sm: 9px;
+    --font: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  body.dark {
+    --bg: #0f1520;
+    --surface: #182030;
+    --surface-alt: #1f2a3e;
+    --text: #e6edf7;
+    --text-muted: #9aaac2;
+    --border: #2c3a52;
+    --primary: #fb923c;
+    --primary-hover: #fdba74;
+    --primary-soft: rgba(251, 146, 60, 0.16);
+    --accent: #34d399;
+    --accent-soft: rgba(52, 211, 153, 0.14);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.15);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.15);
+    --violet: #c4b5fd;
+    --violet-soft: rgba(196, 181, 253, 0.16);
+    --info: #60a5fa;
+    --info-soft: rgba(96, 165, 250, 0.15);
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  .app-header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(24, 34, 48, 0.04);
+  }
+  .header-inner {
+    max-width: 1220px; margin: 0 auto;
+    padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-logo {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(135deg, #c2410c, #ea580c);
+    color: #fff; font-weight: 800; font-size: 13px;
+    display: grid; place-items: center; flex-shrink: 0;
+    letter-spacing: 0.5px;
+  }
+  .brand-title { font-weight: 700; font-size: 15px; line-height: 1.2; }
+  .brand-sub { font-size: 11px; color: var(--text-muted); }
+
+  .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .countdown-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--danger-soft); color: var(--danger);
+    border: 1px solid transparent;
+    padding: 5px 11px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: transform .15s, border-color .15s;
+    font-family: inherit;
+  }
+  .countdown-pill:hover { border-color: var(--danger); transform: translateY(-1px); }
+  .icon-btn {
+    border: 1px solid var(--border); background: var(--surface-alt);
+    color: var(--text); border-radius: 8px;
+    padding: 5px 10px; font-size: 12px; cursor: pointer;
+    font-family: inherit; transition: all .15s;
+  }
+  .icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+  /* Tabs */
+  .tabs-bar {
+    max-width: 1220px; margin: 0 auto;
+    padding: 0 16px;
+    display: flex; gap: 4px; overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs-bar::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    border: none; background: transparent; color: var(--text-muted);
+    padding: 10px 14px; font-size: 13px; font-weight: 600;
+    cursor: pointer; white-space: nowrap; font-family: inherit;
+    border-bottom: 3px solid transparent; transition: all .15s;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+  .container { max-width: 1220px; margin: 18px auto 48px; padding: 0 16px; }
+  .tab-panel { display: none; animation: fadeIn .18s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 18px 20px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 8px 14px; border-radius: var(--radius-sm);
+    font-size: 13px; font-weight: 600; font-family: inherit;
+    cursor: pointer; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text);
+    transition: all .15s;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-hover); color: #fff; }
+  .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-accent:hover:not(:disabled) { opacity: 0.9; color: #fff; }
+  .btn-warn { background: var(--warn-soft); border-color: transparent; color: var(--warn); }
+  .btn-danger { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
+  .btn-lg { padding: 11px 18px; font-size: 14px; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 2px 7px; border-radius: 6px;
+    font-size: 11px; font-weight: 700; white-space: nowrap;
+  }
+  .b-fill { background: var(--info-soft); color: var(--info); }
+  .b-short { background: var(--primary-soft); color: var(--primary); }
+  .b-essay { background: var(--violet-soft); color: var(--violet); }
+  .b-sss { background: #fee2e2; color: #b91c1c; }
+  .b-s { background: #fef3c7; color: #92400e; }
+  .b-a { background: var(--surface-alt); color: var(--text-muted); border: 1px solid var(--border); }
+  .b-lv-0 { background: #fee2e2; color: #b91c1c; }
+  .b-lv-1 { background: #ffedd5; color: #c2410c; }
+  .b-lv-2 { background: #fef3c7; color: #92400e; }
+  .b-lv-3 { background: #e0f2fe; color: #0369a1; }
+  .b-lv-4 { background: #dcfce7; color: #166534; }
+  .b-lv-5 { background: #d1fae5; color: #065f46; }
+  body.dark .b-sss, body.dark .b-lv-0 { background: rgba(248,113,113,.2); color: #fca5a5; }
+  body.dark .b-s, body.dark .b-lv-2 { background: rgba(251,191,36,.2); color: #fde68a; }
+  body.dark .b-lv-1 { background: rgba(251,146,60,.2); color: #fdba74; }
+  body.dark .b-lv-3 { background: rgba(56,189,248,.2); color: #7dd3fc; }
+  body.dark .b-lv-4, body.dark .b-lv-5 { background: rgba(52,211,153,.2); color: #6ee7b7; }
+
+  .muted { font-size: 12.5px; color: var(--text-muted); }
+
+  /* Dashboard */
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px; margin-bottom: 16px;
+  }
+  .stat-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  .stat-label { font-size: 12px; color: var(--text-muted); }
+  .stat-val { font-size: 25px; font-weight: 800; line-height: 1.25; margin-top: 2px; }
+  .stat-hint { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  .sprint-banner {
+    background: linear-gradient(135deg, var(--primary-soft), var(--violet-soft));
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px 18px; margin-bottom: 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+  }
+  .sprint-banner-title { font-weight: 700; font-size: 14px; color: var(--primary); }
+  .sprint-banner-desc { font-size: 12.5px; color: var(--text); margin-top: 2px; }
+
+  .launch-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 10px; margin-bottom: 18px;
+  }
+  .launch-btn {
+    border: 1px solid var(--border); background: var(--surface);
+    border-radius: var(--radius); padding: 14px 16px;
+    text-align: left; cursor: pointer; font-family: inherit;
+    transition: all .15s; box-shadow: var(--shadow);
+  }
+  .launch-btn:hover { transform: translateY(-2px); border-color: var(--primary); }
+  .launch-btn strong { display: block; font-size: 14px; color: var(--text); }
+  .launch-btn span { display: block; font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+  .launch-btn.primary { background: linear-gradient(135deg, #c2410c, #ea580c); border-color: transparent; color: #fff; }
+  .launch-btn.primary strong, .launch-btn.primary span { color: #fff; }
+  .launch-btn.primary span { opacity: 0.9; }
+
+  .toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+  }
+  .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill {
+    padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+    cursor: pointer; font-family: inherit; transition: all .15s;
+  }
+  .pill:hover { border-color: var(--primary); color: var(--primary); }
+  .pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .toggles { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--text-muted); flex-wrap: wrap; }
+  .toggles label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+
+  .module-block { margin-bottom: 20px; }
+  .module-title {
+    font-size: 14.5px; font-weight: 800; margin: 0 0 10px;
+    display: flex; align-items: center; gap: 8px; color: var(--text);
+  }
+  .q-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
+    gap: 11px;
+  }
+  .q-tile {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 13px 14px;
+    cursor: pointer; transition: all .15s;
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .q-tile:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow); }
+  .q-tile.due-ring { border-left: 4px solid var(--danger); }
+  .q-tile-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .q-tile-id { font-weight: 800; font-size: 13px; color: var(--primary); }
+  .q-tile-title { font-size: 13.5px; font-weight: 700; line-height: 1.4; }
+  .q-tile-mnem {
+    font-size: 11.5px; color: var(--accent); background: var(--accent-soft);
+    padding: 4px 8px; border-radius: 6px; font-weight: 600;
+  }
+  .ret-bar-wrap { height: 6px; border-radius: 99px; background: var(--surface-alt); overflow: hidden; border: 1px solid var(--border); }
+  .ret-bar { height: 100%; border-radius: 99px; transition: width .3s; }
+  .q-tile-foot { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); }
+
+  /* Mode Top & Queue Bar */
+  .mode-top {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
+  }
+  .queue-progress {
+    flex: 1; min-width: 180px; max-width: 380px;
+    display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text-muted);
+  }
+  .qprog-track { flex: 1; height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .qprog-fill { height: 100%; background: var(--primary); border-radius: 99px; transition: width .25s; }
+
+  /* Fill-in-the-blank */
+  .fill-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 16px; margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(24,34,48,0.03);
+  }
+  .fill-stem { font-size: 15.5px; line-height: 2.05; margin: 8px 0; }
+  .fill-input {
+    display: inline-block; min-width: 96px; width: 128px; max-width: 100%;
+    padding: 2px 8px; margin: 0 3px;
+    border: none; border-bottom: 2px solid var(--primary);
+    background: var(--primary-soft); color: var(--text);
+    font-family: inherit; font-size: 14.5px; font-weight: 700;
+    border-radius: 4px 4px 0 0; text-align: center;
+    transition: all .15s;
+  }
+  .fill-input.wide { width: 175px; }
+  .fill-input:focus { outline: none; box-shadow: 0 2px 0 0 var(--primary); }
+  .fill-input.ok { background: var(--accent-soft); border-bottom-color: var(--accent); color: var(--accent); }
+  .fill-input.err { background: var(--danger-soft); border-bottom-color: var(--danger); color: var(--danger); }
+  .fill-mask {
+    display: inline-block; padding: 1px 10px; margin: 0 3px;
+    border-radius: 4px; border-bottom: 2px solid var(--violet);
+    background: var(--violet-soft); color: transparent;
+    font-weight: 700; cursor: pointer; user-select: none;
+    transition: all .15s;
+  }
+  .fill-mask.revealed { color: var(--primary); background: var(--primary-soft); border-bottom-color: var(--primary); }
+  .fill-result-line { font-size: 12.5px; margin-top: 6px; padding: 7px 10px; border-radius: 8px; background: var(--surface-alt); border: 1px solid var(--border); }
+
+  /* Flashcard / Hints / Answer */
+  .flashcard {
+    max-width: 900px; margin: 0 auto; min-height: 360px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .fc-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
+  .fc-question { font-size: 20px; font-weight: 800; line-height: 1.45; margin: 4px 0 14px; }
+  .hint-box {
+    border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+    border: 1px dashed var(--border); background: var(--surface-alt); font-size: 13.5px;
+  }
+  .hint-box.mnem { background: var(--accent-soft); border-color: var(--accent); }
+  .hint-box.skeleton { background: var(--primary-soft); border-color: var(--primary); }
+  .mnem-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .mnem-text { font-weight: 700; color: var(--accent); font-size: 14.5px; }
+  .answer-box { border-top: 1px solid var(--border); margin-top: 12px; padding-top: 14px; font-size: 14.5px; }
+  .ans-list { margin: 6px 0 0; padding-left: 18px; }
+  .ans-list li { margin-bottom: 7px; }
+  .fc-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
+  .rate-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+  .rate-btn {
+    border: 1px solid var(--border); border-radius: 10px; padding: 10px 8px;
+    background: var(--surface-alt); cursor: pointer; font-family: inherit;
+    transition: all .15s; text-align: center; color: var(--text);
+  }
+  .rate-btn strong { display: block; font-size: 13.5px; }
+  .rate-btn small { display: block; font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .rate-btn.r1:hover { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+  .rate-btn.r2:hover { border-color: var(--warn); background: var(--warn-soft); color: var(--warn); }
+  .rate-btn.r3:hover { border-color: var(--info); background: var(--info-soft); color: var(--info); }
+  .rate-btn.r4:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .kbd-hint { font-size: 11.5px; color: var(--text-muted); margin-top: 12px; text-align: center; }
+  kbd { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; font-size: 11px; font-family: Consolas, monospace; }
+
+  /* Red keyword highlight */
+  .kw-red { color: #dc2d1e; font-weight: 700; background: rgba(220,45,30,0.08); padding: 0 2px; border-radius: 3px; }
+  body.dark .kw-red { color: #ff7b7b; background: rgba(255,107,107,0.16); }
+  .focus-red { color: #b5bfd0; }
+  body.dark .focus-red { color: #4e5d75; }
+  .focus-red .kw-red { color: #dc2d1e; background: rgba(220,45,30,0.14); }
+  body.dark .focus-red .kw-red { color: #ff7b7b; background: rgba(255,107,107,0.24); }
+
+  /* Cloze */
+  .cloze-blank {
+    display: inline-block; min-width: 54px; padding: 0 6px; margin: 0 1px;
+    border-radius: 4px; font-weight: 700; cursor: pointer;
+    background: var(--primary-soft); color: transparent;
+    border-bottom: 2px solid var(--primary); user-select: none; position: relative;
+  }
+  .cloze-blank.cb-s { min-width: 24px; padding: 0 4px; }
+  .cloze-blank.cb-m { min-width: 38px; padding: 0 5px; }
+  .cloze-blank::after {
+    content: "•••"; color: var(--primary); font-size: 11px; font-weight: 700;
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  }
+  .cloze-blank.cb-s::after { content: "?"; }
+  .cloze-blank.cb-m::after { content: "••"; }
+  .cloze-blank.revealed { color: #dc2d1e; background: rgba(220,45,30,0.10); border-bottom-color: #dc2d1e; min-width: 0; padding: 0 3px; }
+  body.dark .cloze-blank.revealed { color: #ff7b7b; background: rgba(255,107,107,0.18); border-bottom-color: #ff7b7b; }
+  .cloze-blank.revealed::after { content: none; }
+  .cloze-line-mask {
+    background: var(--surface-alt); border: 1px dashed var(--primary);
+    border-radius: 8px; padding: 9px 12px; margin: 6px 0; cursor: pointer;
+    font-size: 13.5px; color: var(--primary); font-weight: 600;
+  }
+  .cloze-line-mask.revealed { background: var(--surface); border-style: solid; border-color: var(--border); color: var(--text); font-weight: 400; cursor: default; }
+
+  /* Write mode */
+  .write-area {
+    width: 100%; min-height: 150px; padding: 12px 14px;
+    border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-alt); color: var(--text);
+    font-family: inherit; font-size: 14px; line-height: 1.65; resize: vertical;
+  }
+  .write-area:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+  .score-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    flex-wrap: wrap; padding: 12px 16px; border-radius: 10px; margin: 14px 0 10px;
+    background: var(--primary-soft); border: 1px solid var(--primary);
+  }
+  .score-num { font-size: 26px; font-weight: 800; }
+  .rubric-list { display: flex; flex-direction: column; gap: 7px; }
+  .rubric-item { display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 13px; cursor: pointer; }
+  .rubric-item.hit { background: var(--accent-soft); border-color: var(--accent); }
+  .rubric-item.miss { background: var(--danger-soft); border-color: var(--danger); }
+  .rubric-tag { font-weight: 800; white-space: nowrap; flex-shrink: 0; }
+  .rubric-item.hit .rubric-tag { color: var(--accent); }
+  .rubric-item.miss .rubric-tag { color: var(--danger); }
+
+  /* Code / Callouts / Images / Tables */
+  .code-pre {
+    background: #1e293b; color: #e2e8f0; border-radius: 10px;
+    padding: 12px 14px; font-family: Consolas, "JetBrains Mono", monospace;
+    font-size: 13px; line-height: 1.55; overflow-x: auto; margin: 10px 0;
+  }
+  .callout-info { background: var(--info-soft); border-left: 4px solid var(--info); border-radius: 8px; padding: 10px 13px; margin: 10px 0; font-size: 13px; }
+  .callout-warn { background: var(--warn-soft); border-left: 4px solid var(--warn); border-radius: 8px; padding: 10px 13px; margin: 10px 0; font-size: 13px; }
+  .trap-box { background: var(--danger-soft); border-left: 4px solid var(--danger); border-radius: 8px; padding: 10px 13px; margin: 10px 0; font-size: 13px; }
+  .note-box { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 8px; padding: 9px 13px; margin: 10px 0; font-size: 13px; }
+  .img-gallery { display: flex; flex-wrap: wrap; gap: 12px; margin: 10px 0; }
+  .img-figure {
+    margin: 0; border: 1px solid var(--border); border-radius: 10px;
+    background: #fff; padding: 8px; max-width: 100%;
+    flex: 1 1 280px; text-align: center;
+  }
+  .img-figure img { max-width: 100%; height: auto; border-radius: 6px; display: block; margin: 0 auto; }
+  .img-figure figcaption { font-size: 11.5px; color: #475569; margin-top: 6px; font-weight: 600; }
+
+  .tbl-wrap { overflow-x: auto; margin: 8px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 580px; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--surface-alt); font-weight: 700; }
+  .mini-table { min-width: 500px; }
+  code {
+    background: var(--surface-alt); border: 1px solid var(--border);
+    padding: 1px 5px; border-radius: 4px;
+    font-family: Consolas, monospace; font-size: 0.92em;
+  }
+
+  /* White-box Interactive Verifier */
+  .wb-panel {
+    margin: 12px 0; padding: 14px 16px; border-radius: 12px;
+    border: 1.5px solid var(--info); background: var(--surface-alt);
+  }
+  .wb-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .wb-num {
+    width: 60px; padding: 4px 6px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); font-family: Consolas, monospace; font-size: 13px; text-align: center;
+  }
+  .wb-num-exp { width: 64px; }
+  .wb-pass { background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); padding: 9px 12px; border-radius: 8px; font-weight: 700; font-size: 13.5px; margin-top: 10px; }
+  .wb-fail { background: var(--danger-soft); border: 1px solid var(--danger); color: var(--danger); padding: 9px 12px; border-radius: 8px; font-weight: 700; font-size: 13.5px; margin-top: 10px; }
+  .wb-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .wb-chip { padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; border: 1px solid var(--border); }
+  .wb-chip.ok { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .wb-chip.miss { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+
+  /* Canvas Sketch */
+  .sketch-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .swatch { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+  .swatch.active { border-color: var(--primary); transform: scale(1.12); }
+  .canvas-wrap { border: 2px dashed var(--border); border-radius: 12px; background: #fff; overflow: hidden; touch-action: none; }
+  #sketchCanvas { display: block; width: 100%; height: 260px; cursor: crosshair; }
+
+  .checklist { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 7px; margin-top: 10px; }
+  .check-item { display: flex; align-items: flex-start; gap: 7px; font-size: 12.5px; background: var(--surface-alt); padding: 7px 10px; border-radius: 7px; cursor: pointer; border: 1px solid var(--border); }
+
+  /* Quiz */
+  .quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 9px; margin-top: 12px; }
+  .quiz-opt {
+    text-align: left; padding: 11px 13px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface-alt);
+    color: var(--text); cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 600;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--primary); }
+  .quiz-opt.correct { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .quiz-opt.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+
+  /* Cram */
+  .cram-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: var(--surface); overflow: hidden; }
+  .cram-head { padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; flex-wrap: wrap; background: var(--surface-alt); }
+  .cram-body { display: none; padding: 12px 14px; font-size: 13.5px; border-top: 1px solid var(--border); }
+  .cram-item.open .cram-body { display: block; }
+
+  select { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-family: inherit; font-size: 13px; max-width: 420px; }
+  .footer-bar { max-width: 1220px; margin: 0 auto 30px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--text-muted); }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #182230; color: #fff; padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 200; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .toast.show { opacity: 1; }
+
+  /* Optional A+ big font */
+  body.big-font .fc-question { font-size: 24px; }
+  body.big-font .answer-box, body.big-font .ans-list li, body.big-font .cram-body { font-size: 17.5px; line-height: 1.85; }
+  body.big-font .fill-stem { font-size: 18px; line-height: 2.2; }
+  body.big-font .fill-input { font-size: 17px; }
+
+  /* Mobile compact header + auto large font (matching net.html & oo.html) */
+  @media (max-width: 768px) {
+    body { font-size: 15.5px; line-height: 1.72; }
+    .app-header { position: static; }
+    .header-inner { padding: 7px 10px 4px; gap: 6px; }
+    .brand { gap: 7px; min-width: 0; }
+    .brand-logo { width: 26px; height: 26px; font-size: 11px; border-radius: 7px; }
+    .brand-title { font-size: 14.5px; line-height: 1.25; }
+    .brand-sub { display: none; }
+    .header-right { width: 100%; flex-wrap: nowrap; gap: 5px; overflow-x: auto; scrollbar-width: none; }
+    .header-right::-webkit-scrollbar { display: none; }
+    .countdown-pill, .icon-btn { font-size: 11.5px; padding: 4px 7px; white-space: nowrap; flex-shrink: 0; }
+    .tabs-bar { padding: 0 8px; }
+    .tab-btn { font-size: 14px; padding: 8px 10px; }
+    .container { padding: 0 12px; margin-top: 12px; }
+    .card { padding: 15px 13px; }
+    .rate-bar { grid-template-columns: repeat(2, 1fr); }
+    .fc-question { font-size: 20px; }
+    .fill-stem { font-size: 16.5px; line-height: 2.15; }
+    .fill-input { width: 110px; font-size: 15px; }
+    select { max-width: 100%; }
+    .kbd-hint { display: none; }
+    #sketchCanvas { height: 220px; }
+  }
+
+  @media print {
+    .app-header, .footer-bar, .no-print { display: none !important; }
+    .tab-panel { display: none !important; }
+    #tab-cram { display: block !important; }
+    .cram-body { display: block !important; }
+    .card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-logo">SE</div>
+      <div>
+        <div class="brand-title">软件工程总复习 · 三块自测工具</div>
+        <div class="brand-sub">填空(10%) · 简答(60%) · 问答(30%，含白盒 6 种逻辑覆盖实时判题) · 严格对齐 HTML 层次与线下课勘误</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <a class="icon-btn" href="./" style="text-decoration:none;">🏠 导航</a>
+      <button class="countdown-pill" id="countdownBtn" title="点击修改考试时间">距考试：<span id="countdownText">计算中...</span></button>
+      <button class="icon-btn" id="fontBtn" title="切换大字模式">A+ 大字</button>
+      <button class="icon-btn" id="themeBtn" title="切换暗色护眼模式">🌙 夜间</button>
+    </div>
+  </div>
+  <nav class="tabs-bar" id="tabsBar">
+    <button class="tab-btn active" data-tab="dash">1. 冲刺总览</button>
+    <button class="tab-btn" data-tab="fill">2. 填空自测 (24)</button>
+    <button class="tab-btn" data-tab="short">3. 简答自测 (33)</button>
+    <button class="tab-btn" data-tab="essay">4. 问答实战 (14)</button>
+    <button class="tab-btn" data-tab="arena">5. 易混对比 &amp; 闪电战</button>
+    <button class="tab-btn" data-tab="cram">6. 一页小抄 (71)</button>
+  </nav>
+</header>
+
+<main class="container">
+  <!-- TAB 1: DASHBOARD -->
+  <section class="tab-panel active" id="tab-dash">
+    <div class="stats-grid" id="statsGrid"></div>
+    <div class="sprint-banner" id="sprintBanner"></div>
+
+    <div class="launch-grid">
+      <button class="launch-btn primary" id="launchSmart">
+        <strong>⚡ 智能复习简答（推荐）</strong>
+        <span>按遗忘紧迫度 + 第3~5章高权重动态排序</span>
+      </button>
+      <button class="launch-btn" id="launchFillMock">
+        <strong>📝 模拟真题：填空 5 空（10%）</strong>
+        <span>随机抽取 5 题核心空，自动判分即时纠错</span>
+      </button>
+      <button class="launch-btn" id="launchShortMock">
+        <strong>📚 模拟真题：简答 4 题（60%）</strong>
+        <span>按考纲权重抽 4 题进入闪卡/默写冲刺</span>
+      </button>
+      <button class="launch-btn" id="launchWbLab">
+        <strong>🧪 直达白盒 6 覆盖交互判题器</strong>
+        <span>语句/判定/条件/判定条件/条件组合/路径逐一过</span>
+      </button>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-pills" id="dashBlockPills">
+        <button class="pill active" data-blk="all">全部三块 (71)</button>
+        <button class="pill" data-blk="fill">一、填空 (24 · 10%)</button>
+        <button class="pill" data-blk="short">二、简答 (33 · 60%)</button>
+        <button class="pill" data-blk="essay">三、问答 (14 · 30%)</button>
+      </div>
+      <div class="toggles">
+        <select id="dashChFilter" style="padding:4px 8px;font-size:12px;">
+          <option value="all">全部章节</option>
+        </select>
+        <label><input type="checkbox" id="chkInterleave" /> 交错乱序出题</label>
+        <label><input type="checkbox" id="chkShowMnemGrid" checked /> 卡片显示口诀</label>
+      </div>
+    </div>
+
+    <div id="matrixContainer"></div>
+  </section>
+
+  <!-- TAB 2: FILL IN THE BLANK (24) -->
+  <section class="tab-panel" id="tab-fill">
+    <div class="card" style="margin-bottom:14px;">
+      <div class="mode-top" style="margin-bottom:10px;">
+        <div>
+          <strong style="font-size:16px;">一、填空题自测（24 题 · 考卷占 10%，5 个空）</strong>
+          <div class="muted">注意：老师明确提示样题可能换挖其他空，建议先刷「提纲原空」，再切「全关键空」防偷袭！</div>
+        </div>
+        <div class="filter-pills" id="fillModePills">
+          <button class="pill active" data-fmode="type">⌨️ 逐空打字判分</button>
+          <button class="pill" data-fmode="mask">👀 幕布点按遮罩</button>
+        </div>
+      </div>
+      <div class="toolbar" style="margin-bottom:0;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <button class="pill active" id="fillScopePrimary" data-fscope="primary">📌 提纲原空</button>
+          <button class="pill" id="fillScopeAll" data-fscope="all">🎲 全关键空（防换空）</button>
+          <select id="fillChFilter" style="padding:4px 8px;font-size:12px;">
+            <option value="all">全部章节 (24)</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-sm btn-primary" id="fillMock5Btn">⚡ 随机 5 题小测（10%）</button>
+          <button class="btn btn-sm" id="fillShowAllBtn">显示全部</button>
+          <button class="btn btn-sm btn-accent" id="fillGradeAllBtn">✅ 全部交卷判分</button>
+          <button class="btn btn-sm" id="fillResetViewBtn">清空作答</button>
+        </div>
+      </div>
+    </div>
+    <div id="fillScoreSummary"></div>
+    <div id="fillListContainer"></div>
+  </section>
+
+  <!-- TAB 3: SHORT ANSWER (33) -->
+  <section class="tab-panel" id="tab-short">
+    <div class="mode-top">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div class="filter-pills" id="shortSubModePills">
+          <button class="pill active" data-smode="card">🃏 主动回忆闪卡</button>
+          <button class="pill" data-smode="cloze">🔲 渐进挖空</button>
+          <button class="pill" data-smode="write">✍️ 费曼默写判分</button>
+        </div>
+        <select id="shortSelect"></select>
+        <button class="btn btn-sm" id="shortMock4Btn">🎲 抽4题模拟(60%)</button>
+        <button class="btn btn-sm" id="shortShuffleBtn">🔀 乱序</button>
+      </div>
+      <div class="queue-progress">
+        <span id="shortQueueLabel">队列 1 / 33</span>
+        <div class="qprog-track"><div class="qprog-fill" id="shortQueueFill" style="width:3%"></div></div>
+      </div>
+    </div>
+    <div id="shortStageContainer"></div>
+    <div class="kbd-hint" id="shortKbdHint">闪卡快捷键：<kbd>H</kbd> 阶梯提示 &nbsp;|&nbsp; <kbd>Space</kbd> 揭示/隐藏答案 &nbsp;|&nbsp; <kbd>1</kbd> 忘了 <kbd>2</kbd> 模糊 <kbd>3</kbd> 记住 <kbd>4</kbd> 秒杀 &nbsp;|&nbsp; <kbd>←</kbd><kbd>→</kbd> 切题</div>
+  </section>
+
+  <!-- TAB 4: ESSAY / DESIGN / WHITE-BOX 6 COVERAGES / BLACK-BOX (14) -->
+  <section class="tab-panel" id="tab-essay">
+    <div class="card" style="margin-bottom:14px;">
+      <div class="mode-top" style="margin-bottom:8px;">
+        <div>
+          <strong style="font-size:16px;">三、问答实战（14 题 · 考卷占 30%，1 大题）</strong>
+          <div class="muted">含 Ch3 状态图/DFD · Ch4 H图 · <strong>Ch5 白盒 6 种逻辑覆盖逐一拆解 + 实时判题器</strong> · Ch5 黑盒 4 大经典例题（已交叉验证勘误）</div>
+        </div>
+      </div>
+      <div class="toolbar" style="margin-bottom:0;">
+        <div class="filter-pills" id="essayCatPills">
+          <button class="pill active" data-ecat="all">全部 (14)</button>
+          <button class="pill" data-ecat="diagram">Ch3 图表 (2)</button>
+          <button class="pill" data-ecat="design">Ch4 H图 (1)</button>
+          <button class="pill" data-ecat="whitebox">Ch5 白盒6覆盖+例题 (7)</button>
+          <button class="pill" data-ecat="blackbox">Ch5 黑盒4例题 (4)</button>
+        </div>
+        <select id="essaySelect"></select>
+      </div>
+    </div>
+    <div id="essayStageContainer"></div>
+  </section>
+
+  <!-- TAB 5: COMPARISON ARENA & LIGHTNING QUIZ -->
+  <section class="tab-panel" id="tab-arena">
+    <div class="card" style="margin-bottom:16px;">
+      <strong style="font-size:16px;">🥊 对比擂台 1：白盒测试 6 种逻辑覆盖标准与三大“互不包含”陷阱</strong>
+      <div class="img-gallery" style="margin-top:10px;">
+        <figure class="img-figure" style="max-width:780px;">
+          <img src="./images/se_15_logic_hierarchy.png" alt="逻辑覆盖强弱包含关系与三大互不包含陷阱" />
+          <figcaption>白盒逻辑覆盖强弱包含关系与三大反直觉陷阱总图（教材图 5.4 / 第5章 PPT）</figcaption>
+        </figure>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>覆盖标准</th><th>核心要求</th><th>图 5.4 最少用例</th><th>蕴含关系 / 经典反例漏洞</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. 语句覆盖</strong></td><td>每条可执行语句至少执行 1 次</td><td>1 组：<code>(2,0,4)</code></td><td>最弱；假分支未测，AND/OR 写反查不出</td></tr>
+            <tr><td><strong>2. 判定（分支）覆盖</strong></td><td>每条语句 + 每个判定真假分支各至少 1 次</td><td>2 组：<code>(2,0,4),(1,1,1)</code></td><td>蕴含语句；<strong>不含条件覆盖</strong>（例 <code>(3,0,3),(2,1,1)</code>）</td></tr>
+            <tr><td><strong>3. 条件覆盖</strong></td><td>每个原子条件真假各取 1 次<br><span class="muted">（张海藩 P114/PPT S22 明确含语句覆盖）</span></td><td>2 组：<code>(2,0,1),(1,1,2)</code></td><td><strong>不含判定覆盖</strong>（上面 2 组判定2恒真）；通用反例 <code>(2,1,0),(1,0,2)</code> 连 S1 都不执行</td></tr>
+            <tr><td><strong>4. 判定/条件覆盖</strong></td><td>同时满足判定覆盖和条件覆盖</td><td>2 组：<code>(2,0,4),(1,1,1)</code></td><td>蕴含语句+判定+条件；全真配全假掩盖 AND/OR 错及短路</td></tr>
+            <tr><td><strong>5. 条件组合覆盖</strong></td><td>同一判定内所有小条件真假组合全覆盖（4+4=8）</td><td>4 组：<code>(2,0,4),(2,1,1),(1,0,2),(1,1,1)</code></td><td>教材 5.3 最强；<strong>不含路径覆盖</strong>（漏 <code>sacbd/TF</code>）</td></tr>
+            <tr><td><strong>6. 路径覆盖</strong></td><td>入口到出口每条可能路径至少走 1 次</td><td>4 组：<code>(2,0,4),(3,0,3),(2,1,1),(3,1,1)</code></td><td>蕴含判定+语句；<strong>不含条件/条件组合</strong>（A 恒 &gt;1）；循环导致路径爆炸</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <strong style="font-size:16px;">🥊 对比擂台 2：开发模型场景选型速查表（第 2 章核心）</strong>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>场景特征</th><th>推荐模型</th><th>核心关键词</th><th>严禁踩坑</th></tr></thead>
+          <tbody>
+            <tr><td>需求明确稳定、技术成熟、用完即弃</td><td><strong>瀑布模型</strong></td><td>阶段顺序、文档评审、进度可控</td><td>需求模糊题绝对禁选瀑布</td></tr>
+            <tr><td>需求模糊、需多方沟通试验</td><td><strong>快速原型模型</strong></td><td>早建可运行原型、反复试用获取需求</td><td>原型通常不直接当作最终系统</td></tr>
+            <tr><td>多模块可拆分、赶工期、先交核心</td><td><strong>增量模型</strong></td><td>增量构件、并行开发、降低整体风险</td><td>需具备开放的软件体系结构</td></tr>
+            <tr><td>大型复杂、探索性强、高风险</td><td><strong>螺旋模型</strong></td><td>每轮增加风险分析，风险过大可终止</td><td>有严格公开期限时慎选</td></tr>
+            <tr><td>大型面向对象软件开发</td><td><strong>喷泉 / 螺旋模型</strong></td><td>阶段内外反复迭代、概念一致无缝过渡</td><td>结构化各阶段模型不同易断层</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <strong style="font-size:16px;">🥊 对比擂台 3：黑盒测试 5 条启发式规则 &amp; 4 大经典例题核心边界</strong>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>启发式规则（口诀：范·个·集·规·整）</th><th>等价类数量</th><th>经典例题与必写边界锚点</th></tr></thead>
+          <tbody>
+            <tr><td><strong>范</strong>（范围） / <strong>个</strong>（个数）</td><td>1 有效 + 2 无效</td><td><code>strtoint</code>：补码界 <code>-32768 / 32767</code>、越界 <code>-32769 / □32768</code>、长度 <code>0/1/6</code></td></tr>
+            <tr><td><strong>集</strong>（一组值）</td><td>1 有效 + 1 无效</td><td>折半查找：命中5(首/次/中/倒二/尾) + 未命中4 + 空表/单表/偶表</td></tr>
+            <tr><td><strong>规</strong>（遵循规则）</td><td>1 有效 + 若干无效</td><td>等腰三角形：3 种等腰排列 + 等边 + 非三角形 <code>(1,2,3)</code> + 单点违例</td></tr>
+            <tr><td><strong>整</strong>（整型，输出同理）</td><td>3 有效（正、零、负）</td><td>银行转账：<code>-1,0,1</code> / <code>99,100,101</code> / <strong><code>9999,10000,10001</code>(隐藏拐点)</strong> / <code>20000</code> / <code>49999(50元),50000(50元),50001</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <strong style="font-size:16px;">🥊 对比擂台 4：结构化分析/设计 &amp; 项目管理易混对照</strong>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>对照组合</th><th>左方要点</th><th>右方要点</th></tr></thead>
+          <tbody>
+            <tr><td><strong>父子图平衡 vs 数据守恒</strong></td><td>I/O 数据流数量和名字相同（分解合并全体一致）</td><td>输入必需且可算出输出（禁黑洞/奇迹）</td></tr>
+            <tr><td><strong>判定表 vs 判定树</strong></td><td>更简洁（无条件重复）</td><td>更清晰直观（但易重复、受分支顺序影响）</td></tr>
+            <tr><td><strong>扇入 vs 扇出</strong></td><td>直接调用<strong>该模块</strong>的模块数</td><td>该模块直接控制（调用）的模块数</td></tr>
+            <tr><td><strong>桩模块 vs 驱动模块</strong></td><td>假下属（存根）→ 自顶向下集成使用</td><td>假上司 → 自底向上集成使用</td></tr>
+            <tr><td><strong>可靠性 vs 可用性</strong></td><td>时间<strong>间隔</strong> [0,t] 全程成功运行概率</td><td>给定时间<strong>点</strong> t 正常运行的概率</td></tr>
+            <tr><td><strong>植入法 vs 分别测试法</strong></td><td><code>N = Nt·n / nt</code>，剩余 <code>N − n</code>（假错不入总数）</td><td><code>ET = E1·E2 / E0</code>，全改剩余 <code>ET−(E1+E2−E0)</code></td></tr>
+            <tr><td><strong>功能点 vs 代码行</strong></td><td>无关语言、早期可定；但主观、无直观物理意义</td><td>简单直观；但依赖语言、非过程式不适、初期难估</td></tr>
+            <tr><td><strong>PERT 图 vs 甘特图</strong></td><td>显依赖、关键路径、机动潜力；不直观复杂</td><td>简单直观易画；优缺点与 PERT 恰好相反</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="mode-top" style="margin-bottom:6px;">
+        <div>
+          <strong style="font-size:16px;">⚡ 软工高频坑点闪电战（20 题）</strong>
+          <div class="muted">专治填空换空、白盒三大反例、转账隐藏拐点、易混概念秒判！</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="badge b-s" id="quizTimerBadge">⏱ 未计时</span>
+          <span class="badge b-a" id="quizScoreBadge">得分 0 / 0</span>
+          <button class="btn btn-sm btn-primary" id="quizStartBtn">开始60秒挑战</button>
+          <button class="btn btn-sm" id="quizResetBtn">重置练习</button>
+        </div>
+      </div>
+      <div id="quizBody"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: CRAM SHEET -->
+  <section class="tab-panel" id="tab-cram">
+    <div class="card">
+      <div class="mode-top" style="margin-bottom:10px;">
+        <div>
+          <strong style="font-size:16px;">📋 考前 30 分钟一页小抄（全库 71 题，可打印）</strong>
+          <div class="muted">严格按 HTML 展开层次整理 · 高频权重优先排列</div>
+        </div>
+        <div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <button class="pill active" data-crblk="all">全部 (71)</button>
+          <button class="pill" data-crblk="fill">填空 (24)</button>
+          <button class="pill" data-crblk="short">简答 (33)</button>
+          <button class="pill" data-crblk="essay">问答 (14)</button>
+          <button class="btn btn-sm" id="cramFocusRedBtn">🎯 红字聚焦</button>
+          <button class="btn btn-sm" id="cramExpandAll">全部展开</button>
+          <button class="btn btn-sm" id="cramCollapseAll">全部折叠</button>
+          <button class="btn btn-sm btn-primary" onclick="window.print()">🖨 打印</button>
+        </div>
+      </div>
+      <div id="cramSheetList"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer-bar no-print">
+  <div>数据来源：<code>软件工程总复习.html</code>（展开层次为准）+ <code>复习提纲2026.pptx</code> / <code>例题讲解.pdf</code> / 三次线下课交叉验证 · 进度自动保存至本地浏览器</div>
+  <div style="display:flex;gap:7px;flex-wrap:wrap;">
+    <button class="btn btn-sm" id="exportBtn">⬇ 导出进度 JSON</button>
+    <button class="btn btn-sm" id="importBtn">⬆ 导入进度</button>
+    <input type="file" id="importFile" accept=".json" style="display:none;" />
+    <button class="btn btn-sm btn-danger" id="resetBtn">↺ 重置全部进度</button>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===================== DATA =====================
+const CHAPTERS = [{"id": "ch1", "name": "第1章 软件工程概述", "pct": "≤5%"}, {"id": "ch2", "name": "第2章 软件过程", "pct": "≤15%"}, {"id": "ch3", "name": "第3章 结构化分析", "pct": "≤40%"}, {"id": "ch4", "name": "第4章 结构化设计", "pct": "≤40%"}, {"id": "ch5", "name": "第5章 结构化实现", "pct": "≤40%"}, {"id": "ch6", "name": "第6章 面向对象方法学导论", "pct": "≤15%"}, {"id": "ch7", "name": "第7章 面向对象分析", "pct": "≤15%"}, {"id": "ch8", "name": "第8章 面向对象设计", "pct": "≤5%"}, {"id": "ch9", "name": "第9章 面向对象实现", "pct": "≤5%"}, {"id": "ch11", "name": "第11章 计划", "pct": "≤15%"}, {"id": "ch12", "name": "第12章 组织", "pct": "≤5%"}, {"id": "ch13", "name": "第13章 控制", "pct": "≤15%"}];
+const FILL_QUESTIONS = [{"id": "F01", "block": "fill", "ch": "ch1", "chName": "第1章 软件工程概述（≤5%）", "weight": 1, "title": "最典型的两大软件工程方法学", "template": "目前最典型的软件工程方法学是{0}和{1}。", "blanks": [{"ans": "结构化方法学", "alts": ["结构化方法", "传统方法学"], "primary": false}, {"ans": "面向对象方法学", "alts": ["面向对象方法", "OO方法学"], "primary": true}], "mnemonic": "两大学派：结构化 vs 面向对象", "note": "对应《复习提纲2026.pptx》Slide 2，默认挖第 2 空，复习时谨防换挖第 1 空。"}, {"id": "F02", "block": "fill", "ch": "ch1", "chName": "第1章 软件工程概述（≤5%）", "weight": 1, "title": "软件工程研究的两个目标活动", "template": "软件工程从管理和技术两个方面研究怎样更好地{0}和{1}软件。", "blanks": [{"ans": "开发", "alts": [], "primary": false}, {"ans": "维护", "alts": [], "primary": true}], "mnemonic": "管技双驱：开发 + 维护", "note": "对应《复习提纲2026.pptx》Slide 2，软件工程不只管开发，还管全生命周期的维护。"}, {"id": "F03", "block": "fill", "ch": "ch2", "chName": "第2章 软件过程（≤15%）", "weight": 2, "title": "错误引入时机与改正代价规律", "template": "很多错误是在开始{0}前引入的，而越{1}发现和改正错误，代价就会越{2}。", "blanks": [{"ans": "编码", "alts": ["编程", "写代码"], "primary": false}, {"ans": "晚", "alts": ["迟"], "primary": false}, {"ans": "大", "alts": ["高"], "primary": true}], "mnemonic": "编码前引入，越晚越贵（指数级增长）", "note": "对应《复习提纲2026.pptx》Slide 3，原空为“大”，HTML 扩展挖出“编码、晚”。"}, {"id": "F04", "block": "fill", "ch": "ch2", "chName": "第2章 软件过程（≤15%）", "weight": 2, "title": "早发现错误的阶段关口机制", "template": "在软件开发的过程中每个阶段进行严格的{0}，否则不能进入下一阶段，这样可以尽可能早发现错误，尽可能早修改。", "blanks": [{"ans": "评审", "alts": ["复审", "审查"], "primary": true}], "mnemonic": "阶段出口把关靠“评审”", "note": "第 3 次线下课强调：课程核心是过程、里程碑与评审机制。"}, {"id": "F05", "block": "fill", "ch": "ch3", "chName": "第3章 结构化分析（≤40%）", "weight": 2, "title": "常见的访谈技术", "template": "常见的{0}包括{1}和{2}。", "blanks": [{"ans": "访谈技术", "alts": ["需求获取技术"], "primary": false}, {"ans": "调查表", "alts": ["问卷", "问卷调查"], "primary": false}, {"ans": "情景分析", "alts": ["情境分析"], "primary": true}], "mnemonic": "访谈两宝：调查表 + 情景分析", "note": "对应《复习提纲2026.pptx》Slide 7，默认挖“情景分析”。"}, {"id": "F06", "block": "fill", "ch": "ch3", "chName": "第3章 结构化分析（≤40%）", "weight": 3, "title": "结构化分析方法的主要分析结果", "template": "结构化分析方法的分析结果主要包含{0}、{1}和{2}。", "blanks": [{"ans": "数据流图", "alts": ["DFD", "数据流图DFD", "数据流图(DFD)"], "primary": true}, {"ans": "E-R图", "alts": ["ER图", "实体关系图", "实体-关系图", "E-R"], "primary": true}, {"ans": "状态图", "alts": ["状态变迁图", "状态转换图", "STD"], "primary": false}], "mnemonic": "SA 三大图：DFD + E-R + 状态图", "note": "重点章节（≤40%），原空为“数据流图、E-R图”，建议三图同背。"}, {"id": "F07", "block": "fill", "ch": "ch3", "chName": "第3章 结构化分析（≤40%）", "weight": 3, "title": "分析模型的核心与三大侧面模型", "template": "分析模型的核心是“{0}”，围绕这个核心有三个模型，描述系统的不同侧面，包括{1}（一般用实体关系图/E-R图表示）、{2}（一般用数据流图表示）、{3}（一般用状态变迁图表示）。", "blanks": [{"ans": "数据字典", "alts": ["DD"], "primary": false}, {"ans": "数据模型", "alts": [], "primary": true}, {"ans": "功能模型", "alts": [], "primary": true}, {"ans": "行为模型", "alts": ["动态模型"], "primary": true}], "mnemonic": "核心数据字典，围绕数(ER)·功(DFD)·行(STD)", "note": "对应《复习提纲2026.pptx》Slide 7。注意别把“数据字典”和“数据模型”写混！"}, {"id": "F08", "block": "fill", "ch": "ch4", "chName": "第4章 结构化设计（≤40%）", "weight": 3, "title": "结构化程序三种基本控制结构", "template": "仅用{0}、{1}、{2}三种基本控制结构就能构造任何结构化程序。", "blanks": [{"ans": "顺序", "alts": ["顺序结构"], "primary": true}, {"ans": "分支", "alts": ["选择", "分支结构", "选择结构"], "primary": true}, {"ans": "循环", "alts": ["循环结构", "重复"], "primary": true}], "mnemonic": "顺·分·循，皆单入口单出口", "note": "第 2 次线下课补充：三种结构均满足单入口单出口原则。"}, {"id": "F09", "block": "fill", "ch": "ch4", "chName": "第4章 结构化设计（≤40%）", "weight": 3, "title": "好软件结构的模块独立性准则", "template": "好的软件结构一般具有模块内部{0}度高，模块之间{1}度低的特点。", "blanks": [{"ans": "内聚", "alts": [], "primary": true}, {"ans": "耦合", "alts": [], "primary": true}], "mnemonic": "高内聚、低耦合（模块内部高内聚，模块间低耦合）", "note": "高频必背！严防内聚和耦合位置写反。"}, {"id": "F10", "block": "fill", "ch": "ch4", "chName": "第4章 结构化设计（≤40%）", "weight": 3, "title": "结构化设计中的 H 图与 IPO 图", "template": "在结构化设计中，经常用{0}表示模块的层次调用关系，用{1}图表示每个模块的输入-处理-输出。", "blanks": [{"ans": "H图", "alts": ["H", "层次图", "软件结构图", "程序结构图"], "primary": false}, {"ans": "IPO", "alts": ["IPO图"], "primary": true}], "mnemonic": "H 管层次调用，IPO 管输入-处理-输出", "note": "合称 HIPO 图（Hierarchy plus Input-Process-Output）。"}, {"id": "F11", "block": "fill", "ch": "ch4", "chName": "第4章 结构化设计（≤40%）", "weight": 2, "title": "常见的详细设计工具", "template": "程序流程图、{0}等等都是常见的详细设计工具。", "blanks": [{"ans": "判定表", "alts": ["判定树", "PAD图", "PAD", "盒图", "N-S图", "NS图", "伪代码", "PDL"], "primary": true}], "mnemonic": "流·盒·PAD·表·树·伪码", "note": "《复习提纲2026.pptx》Slide 10 明确：判定表 / 判定树 / PAD图 / 盒图 / 伪代码 任写一项均得分。"}, {"id": "F12", "block": "fill", "ch": "ch5", "chName": "第5章 结构化实现（≤40%）", "weight": 3, "title": "单元测试辅助模块", "template": "在进行软件测试时，经常需要编写{0}模块和{1}进行辅助测试。", "blanks": [{"ans": "驱动", "alts": ["驱动模块"], "primary": true}, {"ans": "桩模块", "alts": ["桩", "存根", "存根模块"], "primary": false}], "mnemonic": "驱动 = 假上司（向上调用），桩 = 假下属（向下被调）", "note": "易混：自顶向下需要桩模块，自底向上需要驱动模块。"}, {"id": "F13", "block": "fill", "ch": "ch5", "chName": "第5章 结构化实现（≤40%）", "weight": 3, "title": "白盒测试逻辑覆盖标准名称", "template": "白盒测试可以有多种覆盖标准，如{0}覆盖、{1}覆盖、{2}覆盖等等。", "blanks": [{"ans": "路径", "alts": [], "primary": false}, {"ans": "语句", "alts": [], "primary": false}, {"ans": "条件", "alts": ["判定", "分支", "判定/条件", "判定条件", "条件组合"], "primary": true}], "mnemonic": "语·判(分)·条·判条·条组·路", "note": "《复习提纲2026.pptx》Slide 14 明确：条件、判定、条件组合、分支等均得分。"}, {"id": "F14", "block": "fill", "ch": "ch5", "chName": "第5章 结构化实现（≤40%）", "weight": 3, "title": "保证单入口单出口的详细设计工具", "template": "用详细设计工具{0}图或者{1}图可以保证设计出的程序是单入口单出口的，而使用{2}则不行。", "blanks": [{"ans": "盒", "alts": ["盒图", "N-S", "NS", "NS图", "N-S图"], "primary": true}, {"ans": "PAD", "alts": ["PAD图"], "primary": true}, {"ans": "程序流程图", "alts": ["流程图"], "primary": false}], "mnemonic": "盒图 + PAD 守住单入口单出口，流程图易乱跳", "note": "对应《复习提纲2026.pptx》Slide 14 与第 2 次线下课说明。"}, {"id": "F15", "block": "fill", "ch": "ch5", "chName": "第5章 结构化实现（≤40%）", "weight": 3, "title": "软件测试顺序与开发阶段对应关系", "template": "软件测试工作按顺序包括{0}、{1}、{2}，所发现的错误往往依次对应于软件开发的{3}阶段、{4}阶段、{5}阶段。", "blanks": [{"ans": "单元测试", "alts": [], "primary": false}, {"ans": "集成测试", "alts": [], "primary": true}, {"ans": "确认测试", "alts": ["验收测试"], "primary": true}, {"ans": "详细设计和编码", "alts": ["详细设计及编码", "编码和详细设计", "详细设计、编码"], "primary": false}, {"ans": "概要设计", "alts": [], "primary": false}, {"ans": "需求分析", "alts": [], "primary": false}], "mnemonic": "单→集→确，逆序对 详编→概设→需求", "note": "《复习提纲2026.pptx》Slide 14 & 第 3 次线下课强调，后半句阶段对应关系也可能反过来挖空。"}, {"id": "F16", "block": "fill", "ch": "ch6", "chName": "第6章 面向对象方法学导论（≤15%）", "weight": 2, "title": "面向对象方法最适合的软件开发模型", "template": "面向对象方法最适合的软件开发模型是{0}和{1}。", "blanks": [{"ans": "螺旋模型", "alts": ["螺旋"], "primary": true}, {"ans": "喷泉模型", "alts": ["喷泉"], "primary": true}], "mnemonic": "OO 绝配：螺旋 + 喷泉（无缝迭代）", "note": "第 3 次线下课说明：OO 各阶段均围绕对象，没有结构化的翻译断层，天然支持反复迭代。"}, {"id": "F17", "block": "fill", "ch": "ch7", "chName": "第7章 面向对象分析（≤15%）", "weight": 2, "title": "自然语言需求陈述的词性映射规则", "template": "面向对象分析可以从自然语言书写的需求陈述开始，把其中的{0}词作为类-&-对象的候选者，把其中的{1}词作为确定属性的线索，把{2}词作为服务（操作）的候选者。", "blanks": [{"ans": "名", "alts": ["名词"], "primary": true}, {"ans": "形容", "alts": ["形容词"], "primary": false}, {"ans": "动", "alts": ["动词"], "primary": true}], "mnemonic": "名词找类对象、形容词找属性、动词找服务", "note": "对应《复习提纲2026.pptx》Slide 24；补充：名词词组可能代表对象属性，形容词常表示可枚举属性。"}, {"id": "F18", "block": "fill", "ch": "ch7", "chName": "第7章 面向对象分析（≤15%）", "weight": 2, "title": "最终确定类服务的前置模型", "template": "一般在建立了{0}和{1}后才能最终确定类中应有的服务。", "blanks": [{"ans": "动态模型", "alts": [], "primary": true}, {"ans": "功能模型", "alts": [], "primary": true}], "mnemonic": "先动态 + 功能，后定类服务", "note": "对应《复习提纲2026.pptx》Slide 24，动态模型（事件跟踪图/状态图）+ 功能模型（DFD）。"}, {"id": "F19", "block": "fill", "ch": "ch8", "chName": "第8章 面向对象设计（≤5%）", "weight": 1, "title": "面向对象设计模型的 4 大逻辑子系统", "template": "大多数系统的面向对象设计模型在逻辑上由4大部分组成，对应于组成目标系统的4个子系统及其功能，包括{0}、{1}、{2}、{3}。", "blanks": [{"ans": "问题域子系统", "alts": ["问题域"], "primary": true}, {"ans": "人-机交互子系统", "alts": ["人机交互子系统", "人-机交互", "人机交互"], "primary": true}, {"ans": "任务管理子系统", "alts": ["任务管理"], "primary": true}, {"ans": "数据管理子系统", "alts": ["数据管理"], "primary": true}], "mnemonic": "问(M)·人(V)·任(C)·数(持久化)", "note": "第 3 次线下课类比：问题域≈MVC 的 M，人-机交互≈V，任务管理≈C，数据管理≈持久化层。"}, {"id": "F20", "block": "fill", "ch": "ch9", "chName": "第9章 面向对象实现（≤5%）", "weight": 1, "title": "面向对象单元测试的基本单元", "template": "面向对象的单元测试的含义不同于传统的结构化方法中的单元测试，在面向对象方法中不应再孤立地测试单个操作，而应该把操作作为{0}的一部分来测试。", "blanks": [{"ans": "对象", "alts": ["类", "类/对象"], "primary": true}], "mnemonic": "结构化测函数，OO 测“对象”整体", "note": "对应《复习提纲2026.pptx》Slide 28 与第 3 次线下课讲解。"}, {"id": "F21", "block": "fill", "ch": "ch11", "chName": "第11章 计划（≤15%）", "weight": 2, "title": "软件项目工作量的常用单位", "template": "通常用{0}作为{1}的单位。", "blanks": [{"ans": "人月", "alts": [], "primary": false}, {"ans": "工作量", "alts": [], "primary": true}], "mnemonic": "人月 = 工作量单位（非单纯时间单位）", "note": "对应《复习提纲2026.pptx》Slide 29，默认挖“工作量”，也可反挖“人月”。"}, {"id": "F22", "block": "fill", "ch": "ch12", "chName": "第12章 组织（≤5%）", "weight": 1, "title": "现代程序员组的三种角色", "template": "现代程序员组中的角色包括{0}、{1}和{2}。", "blanks": [{"ans": "行政组长", "alts": [], "primary": false}, {"ans": "技术组长", "alts": [], "primary": true}, {"ans": "程序员", "alts": [], "primary": false}], "mnemonic": "行·技·码三角色", "note": "对应《复习提纲2026.pptx》Slide 35，默认挖“技术组长”。"}, {"id": "F23", "block": "fill", "ch": "ch13", "chName": "第13章 控制（≤15%）", "weight": 2, "title": "软件风险的两个显著特点", "template": "风险的两个显著特点是{0}和{1}。", "blanks": [{"ans": "不确定性", "alts": [], "primary": true}, {"ans": "损失", "alts": [], "primary": false}], "mnemonic": "风险 = 不确定性 + 损失", "note": "对应《复习提纲2026.pptx》Slide 36 & 第13章.pptx Slide 3。"}, {"id": "F24", "block": "fill", "ch": "ch13", "chName": "第13章 控制（≤15%）", "weight": 2, "title": "软件项目的三类常见风险", "template": "软件项目的风险类型包括{0}、{1}、{2}等。", "blanks": [{"ans": "项目风险", "alts": [], "primary": false}, {"ans": "技术风险", "alts": [], "primary": true}, {"ans": "商业风险", "alts": [], "primary": false}], "mnemonic": "风险三兄弟：项目 · 技术 · 商业", "note": "对应《复习提纲2026.pptx》Slide 36，默认挖“技术风险”。"}];
+const SHORT_QUESTIONS = [{"id": "S01", "block": "short", "ch": "ch2", "chName": "第2章 软件过程（≤15%）", "tier": "core", "weight": 3, "title": "场景选型：已被广泛应用的字处理软件新版本开发（严格期限且已公布），选哪种生命周期模型？为什么？", "mnemonic": "可写增量或瀑布｜禁选原型/螺旋/喷泉｜先定合理前提自圆其说", "skeleton": ["推荐增量模型（并行开发加快进度、按期交付）", "选瀑布模型也合理（新版本经验技术成熟、阶段可控按期完成）", "不选原型模型（旧版本已收集足够需求）", "不选螺旋/喷泉模型（探索性强，螺旋风险过大可停止开发）", "附：5大场景开发模型速查对照表"], "points": ["[[增量模型]]能够[[并行开发]]工作，可加快开发进度，符合项目严格按照公布的日期完成开发工作的要求。", "选[[瀑布模型]]也是合理的。因为是新版本开发，开发人员在以往的开发中已经积累了[[足够的经验和技术]]，用瀑布模型能够严格按照公布的日期完成开发工作。", "不选[[原型模型]]，因为旧版本的开发和使用已经收集了[[足够的需求]]，不需要另外建立原型取得需求。", "不选[[螺旋模型、喷泉模型]]，因为这些模型带有[[探索性质]]，螺旋模型在评估风险太大时可以[[停止开发]]，这些都不符合要求。"], "clozeTerms": ["增量模型", "并行开发", "瀑布模型", "足够的经验和技术", "原型模型", "足够的需求", "螺旋模型", "喷泉模型", "探索性质", "停止开发"], "rubric": [{"label": "指出增量模型合理（并行开发/加快进度/按期完成）", "weight": 30, "groups": [["增量"], ["并行", "进度", "按期", "期限"]]}, {"label": "指出瀑布模型合理（旧版本经验成熟/可控）", "weight": 30, "groups": [["瀑布"], ["经验", "成熟", "技术", "新版本"]]}, {"label": "排除原型模型（已有足够需求）", "weight": 20, "groups": [["原型"], ["需求"]]}, {"label": "排除螺旋/喷泉（探索性/可停止开发）", "weight": 20, "groups": [["螺旋", "喷泉"], ["探索", "风险", "停止"]]}], "tableHtml": "<div class=\"tbl-wrap\"><table class=\"mini-table\">\n<thead><tr><th>题目场景特征</th><th>推荐模型</th><th>核心得分理由（必写关键词）</th><th>典型例题</th></tr></thead>\n<tbody>\n<tr><td>需求清晰稳定 + 技术成熟 / 规模小、用完即弃</td><td><strong>瀑布模型</strong></td><td>阶段顺序明确、文档与评审规范、进度可控；若无维护期恰避开后期维护痛点</td><td>字处理软件新版本；开平方小程序（测试后抛弃）</td></tr>\n<tr><td>需求模糊 / 需多方沟通试验 / 新交互或新技术探索</td><td><strong>快速原型模型</strong></td><td>快速构造可运行原型供用户试用反馈，及早准确获取验证需求（⚠️绝不能选瀑布）</td><td>客户交流系统（需与业务员、客户沟通试验）</td></tr>\n<tr><td>架构清晰可拆模块 + 需尽早交付核心功能 / 并行赶工期</td><td><strong>增量模型</strong></td><td>分解为多个增量构件，先交付核心、后续逐步扩充，并行加快进度降低整体风险</td><td>赶工期的多模块产品升级、分期上线业务系统</td></tr>\n<tr><td>大型复杂、探索性强、无先例、风险高（常为内部项目）</td><td><strong>螺旋模型</strong></td><td>结合瀑布与原型迭代，每轮增加风险分析；风险过大可及时中止或裁剪功能</td><td>高风险探索性大型研发项目、关键技术预研系统</td></tr>\n<tr><td>大型面向对象软件开发</td><td><strong>喷泉模型（或螺旋模型）</strong></td><td>强调阶段间及阶段内反复迭代，OO 概念表示一致，实现无缝过渡</td><td>面向对象大型信息系统</td></tr>\n</tbody></table></div>", "note": "第 2/3 次线下课评分原则：模型选择类简答题无唯一标准答案，允许在不违背题意前提下补充合理假设（如若补充需集成全新 AI/多媒体模块则可选原型或增量），逻辑自洽即可拿高分甚至满分。"}, {"id": "S02", "block": "short", "ch": "ch2", "chName": "第2章 软件过程（≤15%）", "tier": "base", "weight": 2, "title": "软件生命周期有哪些阶段？", "mnemonic": "定·可·需·概·详·编单·综测·用维退（8阶段）", "skeleton": ["① 问题定义 ② 可行性研究 ③ 需求分析", "④ 概要设计 ⑤ 详细设计", "⑥ 编码和单元测试 ⑦ 综合测试 ⑧ 使用、维护、退役"], "points": ["软件生命周期共 8 个阶段：[[问题定义]]，[[可行性研究]]，[[需求分析]]，[[概要设计]]，[[详细设计]]，[[编码和单元测试]]，[[综合测试]]，[[使用、维护、退役]]。"], "clozeTerms": ["问题定义", "可行性研究", "需求分析", "概要设计", "详细设计", "编码和单元测试", "综合测试", "使用、维护、退役"], "rubric": [{"label": "问题定义、可行性研究", "weight": 20, "groups": [["问题定义"], ["可行性"]]}, {"label": "需求分析", "weight": 15, "groups": [["需求分析"]]}, {"label": "概要设计、详细设计", "weight": 25, "groups": [["概要设计"], ["详细设计"]]}, {"label": "编码和单元测试、综合测试", "weight": 25, "groups": [["编码"], ["测试"]]}, {"label": "使用、维护、退役", "weight": 15, "groups": [["维护"], ["使用", "运行", "退役"]]}]}, {"id": "S03", "block": "short", "ch": "ch2", "chName": "第2章 软件过程（≤15%）", "tier": "mid", "weight": 2, "title": "介绍 3 种软件开发模型（以下 6 种任选 3 种）", "mnemonic": "瀑(顺序文档评审)·带反(回溯源头)·原(早跑定需)·增(构件分批)·螺(风险循环)·喷(迭代无缝)", "skeleton": ["瀑布模型：顺序性、依赖性、文档驱动、阶段评审、推迟实现", "带反馈的瀑布模型：发现错误回溯到错误源头修改", "快速原型：项目早期快速建可运行程序以准确获需求", "增量模型：分解为一系列增量构件，先核心后扩充", "螺旋模型：循环迭代，每遍增加风险分析", "喷泉模型：强调阶段间及阶段内各步骤的反复迭代"], "points": ["[[瀑布模型]]：软件开发阶段划分与软件生命周期一致，阶段间具有[[顺序性和依赖性]]（前一阶段输出是后一阶段输入、文档驱动与阶段评审、推迟实现）。", "[[带反馈的瀑布模型]]：在瀑布模型基础上，发现错误时要[[回溯到错误的源头]]进行维护修改。", "[[快速原型]]：在项目一开始快速建立起[[可在计算机上运行的程序]]，以便迅速、准确地得到需求（用户试用反复修改）。", "[[增量模型]]：把软件产品分解为一系列的[[增量构件]]来开发（第一个构件交付核心功能、后续逐步扩充、用户尽早使用）。", "[[螺旋模型]]：使用原型及其它方法尽量降低风险，[[循环进行]]；在每一遍循环中增加了[[风险分析]]工作。", "[[喷泉模型]]：强调软件过程中[[各阶段的迭代]]以及在一个阶段内[[各个步骤的迭代]]。"], "clozeTerms": ["瀑布模型", "顺序性和依赖性", "带反馈的瀑布模型", "回溯到错误的源头", "快速原型", "增量模型", "增量构件", "螺旋模型", "风险分析", "喷泉模型"], "rubric": [{"label": "瀑布模型 / 带反馈瀑布（顺序依赖 / 回溯源头）", "weight": 34, "groups": [["瀑布"], ["顺序", "依赖", "回溯", "源头"]]}, {"label": "快速原型 / 增量模型（早建原型获需求 / 增量构件）", "weight": 33, "groups": [["原型", "增量"], ["需求", "构件"]]}, {"label": "螺旋模型 / 喷泉模型（每轮风险分析 / 阶段内外迭代）", "weight": 33, "groups": [["螺旋", "喷泉"], ["风险", "迭代"]]}], "note": "考试任选 3 种作答即可，这里保留全部 6 种方便自由挑选最熟的 3 种。"}, {"id": "S04", "block": "short", "ch": "ch2", "chName": "第2章 软件过程（≤15%）", "tier": "base", "weight": 2, "title": "场景选型：将 73624.9385 开平方（精确到小数点后 4 位），实现测试后即抛弃，选哪种模型？", "mnemonic": "需求明 + 算法熟 + 用完抛弃 → 基本瀑布模型", "skeleton": ["结论：采用基本的瀑布模型", "理由1：需求明确，无需原型模型获取需求", "理由2：算法成熟且开发后抛弃，无需增量或螺旋模型"], "points": ["采用[[基本的瀑布模型]]。", "理由：[[需求明确]]，无需原型模型取得需求；[[算法也很成熟]]，开发测试后就[[抛弃]]，无后续维护演化需求，所以不必用增量或者螺旋模型。"], "clozeTerms": ["基本的瀑布模型", "需求明确", "算法也很成熟", "抛弃"], "rubric": [{"label": "选择基本瀑布模型", "weight": 40, "groups": [["瀑布"]]}, {"label": "需求明确，无需原型", "weight": 30, "groups": [["需求明确", "明确"], ["原型"]]}, {"label": "算法成熟且用完即抛弃，不必用增量/螺旋", "weight": 30, "groups": [["成熟", "抛弃"], ["增量", "螺旋"]]}], "note": "出自《例题讲解》P1–P2。第 2 次线下课补充：若自己补充“需尝试全新交互界面/手写笔输入”前提，也可选原型。"}, {"id": "S05", "block": "short", "ch": "ch2", "chName": "第2章 软件过程（≤15%）", "tier": "mid", "weight": 2, "title": "场景选型：开发客户交流系统，具体需求需与业务人员、客户多方沟通并进行试验才能确定，选哪种模型？", "mnemonic": "需求模糊需试验 → 快速原型（⚠️绝不能选瀑布）", "skeleton": ["结论：应采用快速原型模型（也可答螺旋、喷泉等迭代模型）", "理由1：初期需求高度不明确，需多方沟通试验", "理由2：快速构建可运行原型让用户试用反复修改，准确获需求", "避坑：特别注意不能选瀑布模型！"], "points": ["答：应采用[[快速原型模型]]（也可答螺旋、喷泉等迭代类模型）。", "[[需求不明确]]：本题需多方沟通、试验才能确定需求，初期需求高度模糊。", "[[快速获取需求]]：先快速构建可运行原型，让业务人员和客户试用并反复修改，能迅速准确获取需求、减少后期返工；需求确定后再转入正式开发。", "[[特别注意：不能选瀑布模型]]！瀑布模型要求需求预先清晰稳定，不适合需求需要反复试验探索的项目。"], "clozeTerms": ["快速原型模型", "需求不明确", "快速获取需求", "可运行原型", "不能选瀑布模型"], "rubric": [{"label": "选择快速原型（或螺旋/喷泉）模型", "weight": 35, "groups": [["原型", "螺旋", "喷泉"]]}, {"label": "指出需求不明确，需沟通试验", "weight": 25, "groups": [["需求"], ["不明确", "模糊", "试验", "沟通"]]}, {"label": "说明原型试用反复修改以准确获取需求", "weight": 20, "groups": [["试用", "修改", "获取需求", "返工"]]}, {"label": "明确指出不能选瀑布模型及原因", "weight": 20, "groups": [["不能", "不选", "不宜"], ["瀑布"]]}], "note": "出自《例题讲解》P5–P6。"}, {"id": "S06", "block": "short", "ch": "ch3", "chName": "第3章 结构化分析（≤40%）", "tier": "core", "weight": 3, "title": "数据流图中保持父图与子图的平衡是什么含义？", "mnemonic": "I/O 数量名字一致；子图分解合并后全体正好等于父图", "skeleton": ["定义：父图中某转换的 I/O 数据流必须与子图的 I/O 数据流在数量和名字上相同", "分解特例：父图 1 个 I/O 对应子图多个 I/O 时，子图数据流内容全体正好等于父图该数据流仍算平衡"], "points": ["父图中某[[转换]]的 [[I/O 数据流]]必须与它子图的 I/O 数据流在[[数量]]和[[名字上相同]]。", "如果父图中一个输入（或输出）数据流对应于子图中几个输入（输出）数据流，而且子图中这些数据流的[[内容的全体正好是]]父图中的这一个数据流，那么它们[[仍是平衡的]]。"], "clozeTerms": ["转换", "I/O 数据流", "数量", "名字上相同", "内容的全体正好是", "仍是平衡的"], "rubric": [{"label": "父图转换与子图的 I/O 数据流在数量上相同", "weight": 35, "groups": [["数量", "个数"]]}, {"label": "在名字/名称上相同", "weight": 30, "groups": [["名字", "名称"]]}, {"label": "分解特例：子图多个流内容全体正好等于父图单个流", "weight": 35, "groups": [["对应", "分解"], ["全体", "合并", "一致", "正好"]]}]}, {"id": "S07", "block": "short", "ch": "ch3", "chName": "第3章 结构化分析（≤40%）", "tier": "core", "weight": 3, "title": "数据流图中保持数据守恒是什么含义？", "mnemonic": "不缺原料、不浪费原料｜无输出=黑洞、无输入=奇迹", "skeleton": ["定义：输入是计算输出所必需的（不浪费原料）", "且可以根据输入计算出输出（不缺原料）", "线下课补充：无输出=黑洞，无输入却有输出=奇迹"], "points": ["对于每个[[数据处理]]，输入的数据流都是计算输出数据流所[[必需的]]（不浪费原料），而且可以[[根据输入的数据流计算出输出数据流]]（不缺原料）。", "记忆：[[不缺原料，不浪费原料]]。（线下课补充：只有输入无输出称为“[[黑洞]]”，只有输出无输入称为“[[奇迹]]”，均属严重错误。）"], "clozeTerms": ["数据处理", "必需的", "根据输入的数据流计算出输出数据流", "黑洞", "奇迹"], "rubric": [{"label": "针对每个数据处理/加工", "weight": 20, "groups": [["处理", "加工"]]}, {"label": "输入数据流都是计算输出所必需的（无多余输入）", "weight": 40, "groups": [["必需", "必须", "不浪费"]]}, {"label": "可根据输入计算出输出（不缺原料）", "weight": 40, "groups": [["计算", "推导", "得出", "不缺"]]}]}, {"id": "S08", "block": "short", "ch": "ch4", "chName": "第4章 结构化设计（≤40%）", "tier": "core", "weight": 3, "title": "构造判定表：旅游价格折扣分类（7-9,12月 / 其它时间 × 订票量 >20 / <=20）", "mnemonic": "左上条件、左下动作、右上组合(YY/YN/NY/NN)、右下打√", "skeleton": ["列出所有条件（2个：旅游时间在7-9,12月；订票量>20）", "列齐 2^2 = 4 种条件组合（YY, YN, NY, NN）", "列出 4 种可能动作（5%、15%、20%、30% 折扣）", "在每列组合对应的动作行打 √"], "points": ["条件 1：[[旅游时间在 7–9, 12 月]]；条件 2：[[订票量 > 20]]。", "条件组合共 4 列：列1 ([[Y, Y]]) → [[15%]] 折扣；列2 ([[Y, N]]) → [[5%]] 折扣；列3 ([[N, Y]]) → [[30%]] 折扣；列4 ([[N, N]]) → [[20%]] 折扣。", "四区域结构：左上为[[所有条件]]，右上为[[各种条件组合]]，左下为[[所有可能动作]]，右下为[[各组合对应的动作]]。"], "clozeTerms": ["旅游时间在 7–9, 12 月", "订票量 > 20", "15%", "5%", "30%", "20%", "所有条件", "各种条件组合", "所有可能动作", "各组合对应的动作"], "rubric": [{"label": "列出 2 个条件与 4 种 Y/N 组合", "weight": 35, "groups": [["条件"], ["y", "n", "组合"]]}, {"label": "7-9,12月 组合正确：>20→15%，≤20→5%", "weight": 30, "groups": [["15%"], ["5%"]]}, {"label": "其它时间 组合正确：>20→30%，≤20→20%", "weight": 35, "groups": [["30%"], ["20%"]]}], "tableHtml": "<div class=\"tbl-wrap\"><table class=\"mini-table\" style=\"text-align:center;\">\n<thead><tr><th style=\"text-align:left;\">条件 / 动作</th><th>规则 1</th><th>规则 2</th><th>规则 3</th><th>规则 4</th></tr></thead>\n<tbody>\n<tr><td style=\"text-align:left;\">旅游时间在 7–9，12 月</td><td><strong>Y</strong></td><td><strong>Y</strong></td><td><strong>N</strong></td><td><strong>N</strong></td></tr>\n<tr><td style=\"text-align:left;\">订票量 &gt; 20</td><td><strong>Y</strong></td><td><strong>N</strong></td><td><strong>Y</strong></td><td><strong>N</strong></td></tr>\n<tr><td style=\"text-align:left;\">5% 折扣</td><td></td><td>√</td><td></td><td></td></tr>\n<tr><td style=\"text-align:left;\">15% 折扣</td><td>√</td><td></td><td></td><td></td></tr>\n<tr><td style=\"text-align:left;\">20% 折扣</td><td></td><td></td><td></td><td>√</td></tr>\n<tr><td style=\"text-align:left;\">30% 折扣</td><td></td><td></td><td>√</td><td></td></tr>\n</tbody></table></div>", "images": [{"src": "./images/se_04_travel_table.png", "caption": "题干：旅游价格折扣分类原表"}, {"src": "./images/se_05_travel_decision.png", "caption": "参考答案：判定表画法（注意核对 ≤20 与 >20 对应关系！）"}, {"src": "./images/se_06_textbook_decision.png", "caption": "教材中的判定表标准例子"}], "note": "交叉验证提醒：《例题讲解》P31 原 PPT 表里 Y/Y 处和 Y/N 处折扣打勾位置曾写反（原题干 7-9,12月且订票量>20 为 15%，<=20 为 5%）。上面结构化表格已按原题干逻辑精确校准！"}, {"id": "S09", "block": "short", "ch": "ch4", "chName": "第4章 结构化设计（≤40%）", "tier": "base", "weight": 2, "title": "判定表、判定树的比较", "mnemonic": "树清晰、表简洁；树怕条件重复和顺序，表怕不够直观；俩都不能画循环", "skeleton": ["清晰直观：判定树 > 判定表", "简洁程度：判定表 > 判定树（树同一条件可能多处重复，分支顺序影响简洁度）", "补充：两者都适合多条件组合逻辑，但都不能直接表达循环"], "points": ["判定树比判定表更[[清晰、直观]]。", "判定树不如判定表[[简洁]]：[[同一个条件可能会在多个地方重复]]；画判定树时[[分支的顺序]]可能对最终画出的判定树的简洁程度有较大影响。", "考前速记口诀：“[[树清晰、表简洁]]；树怕条件重复和顺序，表怕不够直观；俩都不能画循环。”"], "clozeTerms": ["清晰、直观", "简洁", "同一个条件可能会在多个地方重复", "分支的顺序"], "rubric": [{"label": "判定树比判定表更清晰/直观", "weight": 35, "groups": [["树"], ["清晰", "直观"]]}, {"label": "判定表更简洁；树中同一条件会重复出现", "weight": 35, "groups": [["简洁"], ["重复"]]}, {"label": "画判定树时分支顺序影响简洁程度", "weight": 30, "groups": [["顺序"], ["简洁", "影响"]]}]}, {"id": "S10", "block": "short", "ch": "ch4", "chName": "第4章 结构化设计（≤40%）", "tier": "mid", "weight": 2, "title": "软件结构中的深度、宽度、扇入、扇出的含义是什么？", "mnemonic": "深=层数，宽=同层最大，入=谁调我，出=我调谁（均看直接）", "skeleton": ["深度：程序结构中控制的层数", "宽度：同一层次上模块总数的最大值", "扇入：可以直接调用该模块的模块数", "扇出：一个模块直接控制（调用）的模块数"], "points": ["[[深度]]：程序结构中[[控制]]的层数。", "[[宽度]]：程序结构中[[同一层次]]上模块总数的最大值。", "[[扇入]]：可以[[直接]]调用该模块的模块数。", "[[扇出]]：一个模块[[直接]]控制（调用）的模块数称为该模块的扇出。"], "clozeTerms": ["深度", "控制的层数", "宽度", "同一层次", "扇入", "直接调用该模块", "扇出", "直接控制（调用）"], "rubric": [{"label": "深度：控制的层数", "weight": 25, "groups": [["深度"], ["层数"]]}, {"label": "宽度：同一层次上模块总数最大值", "weight": 25, "groups": [["宽度"], ["同一层", "同层"], ["最大"]]}, {"label": "扇入：直接调用该模块的模块数", "weight": 25, "groups": [["扇入"], ["直接调用", "调用该"]]}, {"label": "扇出：直接控制（调用）的模块数", "weight": 25, "groups": [["扇出"], ["直接控制", "直接调用"]]}]}, {"id": "S11", "block": "short", "ch": "ch4", "chName": "第4章 结构化设计（≤40%）", "tier": "mid", "weight": 2, "title": "事务流的特点", "mnemonic": "收事务 → 辨类型 → 选一条通路辐射离开", "skeleton": ["核心定义：数据进入到达事务中心，根据计算结果从若干动作路径中选一条离开", "图形特征：多条动作通路以事务中心为起点呈辐射状流出", "3 项任务：接收事务、分析确定类型、选取一条动作通路执行"], "points": ["[[数据]]进入系统，到达[[事务中心]]，根据数据[[计算结果]]从若干动作路径中[[选择一条动作路径]]并离开事务中心。", "图形特征（满分补充）：多条动作通路以事务中心为起点，呈[[辐射状流出]]。", "事务中心的 3 项任务：① [[接收]]输入数据（事务）；② [[分析]]每个事务以确定其类型；③ 根据事务类型[[选取一条动作通路]]去执行。"], "clozeTerms": ["事务中心", "选择一条动作路径", "辐射状流出", "接收", "分析", "选取一条动作通路"], "rubric": [{"label": "数据进入并到达事务中心", "weight": 30, "groups": [["事务中心"], ["数据", "进入"]]}, {"label": "根据计算结果/类型从若干路径选一条离开", "weight": 45, "groups": [["选择", "选取"], ["一条", "路径", "通路"]]}, {"label": "辐射状流出 / 接收-分析-选取3项任务", "weight": 25, "groups": [["辐射", "接收", "分析"]]}]}, {"id": "S12", "block": "short", "ch": "ch4", "chName": "第4章 结构化设计（≤40%）", "tier": "core", "weight": 3, "title": "变换流特点的数据流图怎样转换成对应的程序结构？", "mnemonic": "找逻辑入出 → 划变换中心 → 一级三叉(主控+入/变/出) → 二级向外逐层映射", "skeleton": ["① 从物理 I/O 端向系统中间移，找离物理端最远但仍算 I/O 的流 → 逻辑输入/输出", "② 逻辑输入与输出之间为变换中心", "③ 一级分解：2 层三叉结构（主控 → 输入控制、变换控制、输出控制）", "④ 变换控制二级分解：变换中心每个转换映射为受其控制的低层模块", "⑤ 输入/输出控制二级分解：从变换中心边界向外移动，逐个转换映射为低层模块"], "points": ["从[[物理]]输入/输出端开始，一步步向系统[[中间移动]]，找到离物理输入/输出端[[最远]]的、但仍可被看作软件系统输入/输出的数据流，所经过的部分称为[[逻辑输入/输出]]。", "位于逻辑输入和输出之间的部分是[[变换中心]]，[[一级分解]]的目标是从数据流图推导出具有 [[2 个层次]]的程序结构。", "[[顶层]]为[[主控模块]]，协调下属模块。下属模块执行[[输入控制、变换控制和输出控制]]，简单系统一般是[[三叉结构]]。", "[[变换控制模块]]的分解：把变换中心的每个[[转换映射]]成受变换控制模块控制的一个低层模块。", "[[输入（出）控制模块]]的分解：从变换中心的[[边界]]开始沿输入（出）通路[[向外移动]]，把通路中每个转换映射成软件结构中输入（出）控制模块的一个低层模块。"], "clozeTerms": ["物理", "最远", "逻辑输入/输出", "变换中心", "一级分解", "主控模块", "输入控制", "变换控制", "输出控制", "三叉结构", "向外移动"], "rubric": [{"label": "找逻辑输入/输出并划定变换中心", "weight": 25, "groups": [["逻辑输入", "逻辑输出", "逻辑"], ["变换中心"]]}, {"label": "一级分解：主控模块 + 输入/变换/输出控制（三叉结构）", "weight": 30, "groups": [["主控"], ["输入控制", "输出控制", "变换控制", "三叉"]]}, {"label": "变换控制分解：中心每个转换映射为低层模块", "weight": 20, "groups": [["变换控制", "变换中心"], ["映射"]]}, {"label": "输入/输出控制分解：从边界向外移动逐个映射", "weight": 25, "groups": [["边界", "向外"], ["映射"]]}]}, {"id": "S13", "block": "short", "ch": "ch5", "chName": "第5章 结构化实现（≤40%）", "tier": "base", "weight": 2, "title": "什么是白盒测试？列出三种白盒测试方法的名称。", "mnemonic": "看内部逻辑设计用例｜逻辑覆盖、d-u链、基本路径（还有条件/循环测试）", "skeleton": ["定义：根据程序的内部逻辑设计测试用例", "方法名称（任列 3 种）：逻辑覆盖、基本路径测试、d-u 链（数据流测试）、条件测试、循环测试"], "points": ["[[白盒测试]]：根据程序的[[内部逻辑]]设计测试用例。", "常用方法：[[逻辑覆盖]]（包含语句覆盖、判定/分支覆盖、条件覆盖、判定/条件覆盖、条件组合覆盖等）、[[基本路径测试]]、[[d-u 链（数据流测试）]]、[[条件测试]]、[[循环测试]]。"], "clozeTerms": ["内部逻辑", "逻辑覆盖", "基本路径测试", "d-u 链", "条件测试", "循环测试"], "rubric": [{"label": "定义：根据程序内部逻辑设计测试用例", "weight": 40, "groups": [["内部逻辑", "内部结构"]]}, {"label": "列出至少 3 种白盒测试方法名称", "weight": 60, "groups": [["逻辑覆盖", "语句覆盖", "条件覆盖", "分支覆盖", "判定覆盖"], ["基本路径", "路径", "d-u", "du", "数据流", "循环", "条件测试"]]}]}, {"id": "S14", "block": "short", "ch": "ch5", "chName": "第5章 结构化实现（≤40%）", "tier": "mid", "weight": 2, "title": "什么是边界值分析？（怎样进行边界值分析？）", "mnemonic": "错在边，入出全，配等价，有依据，小等大", "skeleton": ["属于黑盒测试：大多数错误发生在各种边界值上，重点在边界选用例", "同时考虑输入边界值与输出边界值", "通常与等价划分联合使用，以等价类边界为依据", "选取等于、刚好大于、刚好小于边界的值"], "points": ["（属于黑盒测试）大多数[[错误]]发生在各种[[边界值]]上，因此可以重点在（等价类的）边界值上选择测试用例。", "不仅要考虑[[输入]]的边界值，也要考虑[[输出]]的边界值。", "通常[[联合使用等价划分]]和边界值分析；[[等价类的边界]]通常是选择边界值的依据。", "选择[[等于、刚好大于、刚好小于]]边界的值。", "12 字速记口诀：“[[错在边，入出全，配等价，有依据，小等大]]。”"], "clozeTerms": ["边界值", "输入", "输出", "联合使用等价划分", "等价类的边界", "等于", "刚好大于", "刚好小于"], "rubric": [{"label": "大多数错误发生在边界值上，重点在边界选用例", "weight": 25, "groups": [["边界"], ["错误"]]}, {"label": "兼顾输入和输出边界值", "weight": 25, "groups": [["输入"], ["输出"]]}, {"label": "与等价划分联合使用，以等价类边界为依据", "weight": 25, "groups": [["等价"]]}, {"label": "取等于、刚好大于、刚好小于边界的值", "weight": 25, "groups": [["等于"], ["大于"], ["小于"]]}]}, {"id": "S15", "block": "short", "ch": "ch5", "chName": "第5章 结构化实现（≤40%）", "tier": "mid", "weight": 2, "title": "介绍 3 种划分等价类的启发式规则（以下 5 种任选 3 种）", "mnemonic": "范(1有2无)·个(1有2无)·集(1有1无)·规(1有若干无)·整(3有正零负)", "skeleton": ["范（范围）= 1 有效 + 2 无效", "个（个数）= 1 有效 + 2 无效", "集（一组值）= 1 有效 + 1 无效", "规（遵循规则）= 1 有效 + 若干无效（不同角度违反）", "整（整型）= 3 有效（正整数、零、负整数）｜输出同理"], "points": ["① [[范（范围）]]：若规定了输入值的[[范围]]，则划分出 [[1 个有效]]等价类和 [[2 个无效]]等价类。", "② [[个（个数）]]：若规定了输入数据的[[个数]]，则划分出 [[1 个有效]]等价类和 [[2 个无效]]等价类。", "③ [[集（一组值）]]：若规定了输入数据的[[一组（集合）值]]，则所有允许值形成 [[1 个有效]]等价类，所有不允许值形成 [[1 个无效]]等价类。", "④ [[规（遵循规则）]]：若规定了输入数据必须遵循的[[规则]]，则划分出 [[1 个有效]]等价类和[[若干个无效]]等价类（从不同角度违反规则）。", "⑤ [[整（整型）]]：若规定了输入数据为[[整型]]，则划分出[[正整数、零和负整数]] [[3 个有效]]类。（输出同理）"], "clozeTerms": ["范围", "个数", "一组（集合）值", "规则", "若干个无效", "整型", "正整数、零和负整数"], "rubric": [{"label": "任选其一规则描述准确", "weight": 34, "groups": [["范围", "个数", "集合", "一组", "规则", "整型"], ["有效"], ["无效", "正整数"]]}, {"label": "任选第二条规则区分出有效/无效数量", "weight": 33, "groups": [["1", "一", "三", "3"], ["2", "两", "二", "若干"]]}, {"label": "第三条规则完整表述", "weight": 33, "groups": [["等价类"], ["无效", "零", "负"]]}]}, {"id": "S16", "block": "short", "ch": "ch5", "chName": "第5章 结构化实现（≤40%）", "tier": "mid", "weight": 2, "title": "已知一个程序的输入是 1 到 5 之间的整数，用等价分类法应分为哪几个等价类？", "mnemonic": "套“范·个·集·规·整”，至少答出 5 个等价类", "skeleton": ["范围：有效 [1,5] 整数；无效 <1 整数、>5 整数", "个数：有效 1 个整数；无效 无输入、≥2 个整数", "集合：有效 {1,2,3,4,5}；无效 这 5 个数之外", "规则：有效整数；无效 小数、复数、非数字字符等", "整型：正整数、零、负整数三个有效类"], "points": ["（答案不必全覆盖所有角度，给出 [[5 个以上]]合理等价类即可）", "① [[范围]]：有效（1 到 5 之间的整数）；无效（[[小于 1]] 的整数、[[大于 5]] 的整数）。", "② [[个数]]：有效（1 个整数）；无效（无输入、两个或以上整数输入）。", "③ [[集合]]：有效（{1, 2, 3, 4, 5}）；无效（这 5 个数之外的数）。", "④ [[规则]]：有效（合规整数）；无效（从不同角度违反规则，如[[小数、复数、字母/非法字符]]等）。", "⑤ [[整型]]：正整数、零、负整数三个有效类。"], "clozeTerms": ["1 到 5 之间的整数", "小于 1", "大于 5", "无输入", "两个或以上", "小数", "复数"], "rubric": [{"label": "有效等价类：1到5之间的整数", "weight": 30, "groups": [["1"], ["5"], ["有效"]]}, {"label": "无效等价类：<1 与 >5", "weight": 35, "groups": [["小于1", "<1"], ["大于5", ">5"]]}, {"label": "额外无效等价类（个数/小数/非数字/负数等）", "weight": 35, "groups": [["小数", "非数字", "个数", "无输入", "复数", "字符", "负"]]}]}, {"id": "S17", "block": "short", "ch": "ch5", "chName": "第5章 结构化实现（≤40%）", "tier": "core", "weight": 3, "title": "集成测试中模块的集成方式", "mnemonic": "非增量(乱) vs 增量：自顶向下(用桩不用驱动) / 自底向上(用驱动不用桩) / 混合法", "skeleton": ["非增量式（大爆炸）：同时面对所有错误，易混乱", "增量式—自顶向下：从主控模块向下逐步组合（深搜/广搜）；需桩模块，不需驱动模块", "增量式—自底向上：从原子模块向上逐步组合；需驱动模块，不需桩模块", "注：实践常用混合法（上层自顶向下、下层自底向上）"], "points": ["[[非增量式]]：[[同时面对所有]]的错误，容易出现混乱。", "[[增量式 — 自顶向下集成]]：从[[主控模块]]开始，沿着软件的[[控制层次向下]]移动，逐渐组合各模块（可采用[[深度优先或广度优先]]）。需要[[桩模块]]（存根，假下属），[[不需要驱动模块]]。", "[[增量式 — 自底向上集成]]：从[[原子模块]]（最底层模块）开始组装和测试，沿着软件结构逐渐[[向上移动]]。需要[[驱动模块]]（假上司），[[不需要桩模块]]。", "（注：实践中常结合采用[[混合法]]，上层自顶向下、下层自底向上。）"], "clozeTerms": ["非增量式", "自顶向下集成", "主控模块", "深度优先", "广度优先", "桩模块", "自底向上集成", "原子模块", "驱动模块", "混合法"], "rubric": [{"label": "非增量式：同时面对所有错误易混乱", "weight": 20, "groups": [["非增量"], ["混乱", "所有错误", "同时"]]}, {"label": "自顶向下：从主控向下，深搜/广搜，用桩不用驱动", "weight": 40, "groups": [["自顶向下"], ["主控"], ["桩", "存根"]]}, {"label": "自底向上：从原子模块向上，用驱动不用桩", "weight": 40, "groups": [["自底向上"], ["原子", "底层"], ["驱动"]]}]}, {"id": "S18", "block": "short", "ch": "ch5", "chName": "第5章 结构化实现（≤40%）", "tier": "core", "weight": 3, "title": "介绍软件可靠性和软件可用性及其区别", "mnemonic": "可靠看“间隔”(0~t全程无错)，可用看“时间点”(时刻t正常)", "skeleton": ["软件可靠性：给定时间间隔内，按规格说明成功运行的概率", "软件可用性：给定时间点上，按规格说明成功运行的概率", "区别：可靠性要求 [0, t] 全都正常运行；可用性只要求时刻 t 正常运行"], "points": ["[[软件可靠性]]是指在给定[[时间间隔]]内，程序按需求规格说明[[成功运行的概率]]。", "[[软件可用性]]是程序在给定的[[时间点]]，按规格说明书的规定[[成功运行的概率]]。", "区别：[[可靠性]]意味着 [[0–t]] 都没有失效（都正常运行），而[[可用性]]只意味着[[时刻 t]] 系统正常运行。"], "clozeTerms": ["软件可靠性", "时间间隔", "软件可用性", "时间点", "0–t", "时刻 t"], "rubric": [{"label": "可靠性定义：给定时间间隔内成功运行的概率", "weight": 35, "groups": [["可靠性"], ["间隔", "时间段"], ["概率"]]}, {"label": "可用性定义：给定时间点成功运行的概率", "weight": 35, "groups": [["可用性"], ["时间点", "时刻"], ["概率"]]}, {"label": "区别：0-t 全程无失效 vs 仅时刻 t 正常", "weight": 30, "groups": [["0"], ["t", "时刻", "全程"]]}]}, {"id": "S19", "block": "short", "ch": "ch5", "chName": "第5章 结构化实现（≤40%）", "tier": "mid", "weight": 2, "title": "故障植入法怎样估算剩余错误数？", "mnemonic": "放假鱼法：N/n = Nt/nt → N = Nt·n/nt → 剩余 = N − n", "skeleton": ["设植入故障数 Nt，测试发现 nt 个植入故障和 n 个原有故障", "比例方程：N / n = Nt / nt  ⇒  N = Nt × n / nt", "剩余错误数：N剩余 = N − n"], "points": ["设植入故障数为 [[Nt]]，测试后发现了 [[nt]] 个植入故障和 [[n]] 个原有故障。", "假设两类故障发现概率相同，原有故障总数 N 满足：[[N / n = Nt / nt ⇒ N = Nt × n / nt]]。", "[[剩余错误数]]：[[N剩余 = N − n]]。（速记：植入的“假错”不算原有总数，所以分子用扣掉植入错后的原有发现数 n。）"], "clozeTerms": ["Nt", "nt", "N = Nt × n / nt", "N剩余 = N − n"], "rubric": [{"label": "定义变量 Nt、nt、n", "weight": 25, "groups": [["植入"], ["发现"]]}, {"label": "比例公式 N = Nt * n / nt", "weight": 45, "groups": [["nt"], ["n"], ["="]]}, {"label": "剩余错误数 = N - n", "weight": 30, "groups": [["剩余"], ["n", "减", "-"]]}]}, {"id": "S20", "block": "short", "ch": "ch5", "chName": "第5章 结构化实现（≤40%）", "tier": "mid", "weight": 2, "title": "分别测试法怎样估算剩余错误数？", "mnemonic": "标志重捕法：ET = E1·E2/E0｜全改剩余 = ET−(E1+E2−E0)", "skeleton": ["设两组在 [0,t] 内分别发现 E1、E2 个错误，相同错误数为 E0", "原有错误总数：ET = E1 × E2 / E0", "剩余错误数（全部改正）：E剩余 = ET − (E1 + E2 − E0)", "注：若仅改了第一组发现的 E1 个，则剩余 = ET − E1"], "points": ["设 [[E1]] 为第一组在 [0, t] 时间内发现的错误数，[[E2]] 为第二组在 [0, t] 时间内发现的错误数，[[E0]] 为两组发现的[[相同错误数]]。", "原有错误总数：[[ET = E1 × E2 / E0]]。（速记：甲发现的真错也是原有总数的一部分，所以分子 E2 不减去 E0。）", "若两组已发现错误全部改正，不重复错误数为 [[E1 + E2 − E0]]，剩余错误数为：[[E剩余 = ET − (E1 + E2 − E0)]]。（注：若题干仅改正了第一组 E1 个，则剩余为 ET − E1。）"], "clozeTerms": ["E1", "E2", "E0", "相同错误数", "ET = E1 × E2 / E0", "E1 + E2 − E0"], "rubric": [{"label": "定义 E1、E2、E0", "weight": 25, "groups": [["第一组", "e1"], ["第二组", "e2"], ["相同", "e0"]]}, {"label": "总错误公式 ET = E1 * E2 / E0", "weight": 45, "groups": [["et"], ["e1"], ["e2"], ["e0"]]}, {"label": "剩余公式扣除并集 E1+E2-E0", "weight": 30, "groups": [["剩余"], ["-", "减"]]}]}, {"id": "S21", "block": "short", "ch": "ch5", "chName": "第5章 结构化实现（≤40%）", "tier": "mid", "weight": 2, "title": "计算例题：24000 条指令，甲改 20 错使 MTTF=10h，乙发现 24 错含 6 相同。求：(1)原有错误数 (2)MTTF=60h 需再改几错？", "mnemonic": "ET/20=24/6→80｜代入10h求K=40｜代入60h求EC=70→还需50", "skeleton": ["(1) ET / 20 = 24 / 6  ⇒  ET = 80 个", "(2) 10 = 1 / (K × (80/24000 − 20/24000))  ⇒  K = 40", "60 = 1 / (40 × (80/24000 − EC/24000))  ⇒  EC = 70", "还需改正：70 − 20 = 50 个错"], "points": ["（1）设原有错误数为 ET，则 [[ET / 20 = 24 / 6]]，得到 [[ET = 80]] 个。", "（2）已知 [[MTTF = 1 / (K(ET/IT − EC/IT))]]，改正 20 个错后 MTTF=10h：10 = 1 / (K(80/24000 − 20/24000))，解得 [[K = 40]]。", "为使 MTTF 达到 60h：60 = 1 / (40(80/24000 − EC/24000))，解得 [[EC = 70]]。减去已改正的 20 个，还需要再发现并改正 [[50 个错]]。"], "clozeTerms": ["ET = 80", "K = 40", "EC = 70", "50 个错"], "rubric": [{"label": "(1) 估算原有错误数 ET = 80", "weight": 45, "groups": [["80"]]}, {"label": "(2) 求解常数 K = 40", "weight": 25, "groups": [["40"]]}, {"label": "(2) 求解 EC = 70 及再改 50 个", "weight": 30, "groups": [["70", "50"]]}], "note": "出自《例题讲解》P46–P47。第 3 次线下课明确：考试估计错误只考第 (1) 问估算，MTTF 公式仅供完整理解。"}, {"id": "S22", "block": "short", "ch": "ch6", "chName": "第6章 面向对象方法学导论（≤15%）", "tier": "core", "weight": 3, "title": "面向对象方法比结构化方法有哪些优点？", "mnemonic": "思、稳、重、大、维", "skeleton": ["① 思：与人类习惯的思维方法一致", "② 稳：稳定性好（各阶段都是对象，无翻译断层）", "③ 重：可重用性好（封装/继承/多态，低耦合）", "④ 大：较易开发大型软件产品", "⑤ 维：可维护性好（局部修改不牵连全局）"], "points": ["① 与人类习惯的[[思维方法一致]]：直接把现实事物当“对象”，更易理解沟通。", "② [[稳定性好]]：每个阶段都是对象，不像结构化各阶段模型与概念体系不一致。", "③ [[可重用性好]]：借助封装、继承、多态，对象独立性好、耦合度低，便于重用。", "④ 较易开发[[大型软件产品]]：可自然分解为独立的对象与子系统，便于分工迭代。", "⑤ [[可维护性好]]：细节封装在对象内部，修改只动局部、不牵连全局。"], "clozeTerms": ["思维方法一致", "稳定性好", "可重用性好", "大型软件产品", "可维护性好"], "rubric": [{"label": "与人类习惯思维方法一致", "weight": 20, "groups": [["思维"]]}, {"label": "稳定性好", "weight": 20, "groups": [["稳定"]]}, {"label": "可重用性好", "weight": 20, "groups": [["重用"]]}, {"label": "较易开发大型软件产品", "weight": 20, "groups": [["大型"]]}, {"label": "可维护性好", "weight": 20, "groups": [["维护"]]}]}, {"id": "S23", "block": "short", "ch": "ch7", "chName": "第7章 面向对象分析（≤15%）", "tier": "mid", "weight": 2, "title": "事件跟踪图怎样表示各个对象的协作关系？（相当于 UML 时序图）", "mnemonic": "竖线=类/对象，水平箭头=事件（发→收），从上到下=时间先后", "skeleton": ["一条竖线代表一个类与对象", "每个事件用一条水平箭头线表示", "箭头方向：发出对象 → 接收对象", "排列顺序：按事件发生先后从上到下排列"], "points": ["在事件跟踪图中，一条[[竖线]]代表一个[[类和对象]]。", "每个事件用一条[[水平的箭头线]]表示，箭头从事件的[[发出对象]]指向事件的[[接收对象]]。", "箭头线按照[[事件先后从上到下]]排列。"], "clozeTerms": ["竖线", "类和对象", "水平的箭头线", "发出对象", "接收对象", "从上到下"], "rubric": [{"label": "一条竖线代表类/对象", "weight": 30, "groups": [["竖线"], ["类", "对象"]]}, {"label": "水平箭头从发出对象指向接收对象", "weight": 40, "groups": [["箭头"], ["发出", "发送"], ["接收"]]}, {"label": "从上到下表示事件先后顺序", "weight": 30, "groups": [["上到下", "从上"], ["先后", "顺序", "时间"]]}], "images": [{"src": "./images/se_11_event_trace.png", "caption": "事件跟踪图示例（类似 UML 时序图）"}]}, {"id": "S24", "block": "short", "ch": "ch7", "chName": "第7章 面向对象分析（≤15%）", "tier": "mid", "weight": 2, "title": "复杂系统的对象模型由哪 5 个层次组成？", "mnemonic": "主、类、结、属、服（逐层细化）", "skeleton": ["① 主题层（子系统） ② 类与对象层", "③ 结构层（继承/组合） ④ 属性层 ⑤ 服务层"], "points": ["复杂系统的对象模型由五个层次组成，体现逐层细化的过程：[[主题层]]（表示子系统）、[[类与对象层]]、[[结构层]]（继承/组合关系）、[[属性层]]、[[服务层]]。"], "clozeTerms": ["主题层", "类与对象层", "结构层", "属性层", "服务层"], "rubric": [{"label": "主题层", "weight": 20, "groups": [["主题"]]}, {"label": "类与对象层", "weight": 20, "groups": [["类"], ["对象"]]}, {"label": "结构层", "weight": 20, "groups": [["结构"]]}, {"label": "属性层", "weight": 20, "groups": [["属性"]]}, {"label": "服务层", "weight": 20, "groups": [["服务"]]}]}, {"id": "S25", "block": "short", "ch": "ch7", "chName": "第7章 面向对象分析（≤15%）", "tier": "mid", "weight": 2, "title": "介绍面向对象分析的大致过程。", "mnemonic": "寻类→识结→识主→定属→建动态→建功能→定服（反复迭代）", "skeleton": ["7 项活动：寻找类与对象、识别结构、识别主题、定义属性、建立动态模型、建立功能模型、定义服务", "非严格线性顺序，大型复杂系统需反复构造多遍（先子集后扩充）"], "points": ["[[寻找类与对象]]、[[识别结构]]、[[识别主题]]、[[定义属性]]、[[建立动态模型]]（事件跟踪图与状态变迁图）、[[建立功能模型]]（DFD）、[[定义服务]]。", "[[并不是严格的工作顺序]]，大型、复杂系统的模型需要[[反复构造多遍]]才能建成；通常先构造出模型的子集，再逐渐扩充，直到全面理解问题。"], "clozeTerms": ["寻找类与对象", "识别结构", "识别主题", "定义属性", "建立动态模型", "建立功能模型", "定义服务", "反复构造多遍"], "rubric": [{"label": "寻类、识结、识主、定属", "weight": 40, "groups": [["类"], ["结构"], ["主题"], ["属性"]]}, {"label": "建立动态模型、功能模型、定义服务", "weight": 40, "groups": [["动态"], ["功能"], ["服务"]]}, {"label": "强调非严格线性，需反复迭代/先子集后扩充", "weight": 20, "groups": [["迭代", "反复", "不是严格", "多遍", "子集"]]}]}, {"id": "S26", "block": "short", "ch": "ch11", "chName": "第11章 计划（≤15%）", "tier": "mid", "weight": 2, "title": "功能点方法的优缺点是什么？", "mnemonic": "优：无关语言、早期可定｜缺：太主观、无直观物理意义", "skeleton": ["定位：常用的软件规模度量方法", "优点：与具体编程语言无关；所需数据项目初期基本确定", "缺点：复杂级别及技术因素判断主观因素太多；无直观物理意义"], "points": ["是常用的软件[[规模度量方法]]。", "优点：[[与具体编程语言无关]]；所需要的数据在[[项目初期就能基本确定]]。", "缺点：判断信息域特性复杂级别及技术因素影响程度时涉及[[主观因素太多]]；功能点[[没有直观的物理意义]]。"], "clozeTerms": ["与具体编程语言无关", "项目初期就能基本确定", "主观因素太多", "没有直观的物理意义"], "rubric": [{"label": "定位：软件规模度量方法", "weight": 15, "groups": [["规模", "度量"]]}, {"label": "优点：与语言无关 + 项目初期可确定", "weight": 45, "groups": [["语言无关", "无关"], ["初期", "早期"]]}, {"label": "缺点：主观因素多 + 无直观物理意义", "weight": 40, "groups": [["主观"], ["物理意义", "直观"]]}]}, {"id": "S27", "block": "short", "ch": "ch11", "chName": "第11章 计划（≤15%）", "tier": "mid", "weight": 2, "title": "基于代码行的软件度量方法的优缺点是什么？", "mnemonic": "与功能点恰好相反：优=简单直观｜缺=依赖语言、非过程式不适用、不利精巧、初期难估", "skeleton": ["优点：简单、直观", "缺点：① 依赖具体语言表达能力 ② 不适用非过程式语言 ③ 不利于设计精巧的软件 ④ 项目初期不易估计行数"], "points": ["是常用的软件[[规模度量方法]]。", "优点：[[简单、直观]]。", "缺点：[[依赖于具体的程序设计语言]]的表达能力，且[[不适用于非过程式]]程序设计语言；[[不利于设计精巧]]的软件；在[[项目初期不易估计]]代码行数。"], "clozeTerms": ["简单、直观", "依赖于具体的程序设计语言", "不适用于非过程式", "不利于设计精巧", "项目初期不易估计"], "rubric": [{"label": "优点：简单、直观", "weight": 25, "groups": [["简单", "直观"]]}, {"label": "缺点：依赖具体语言 / 不适用非过程式", "weight": 30, "groups": [["语言", "依赖"], ["非过程"]]}, {"label": "缺点：不利于精巧软件 + 初期难估计", "weight": 45, "groups": [["精巧"], ["初期", "估计"]]}]}, {"id": "S28", "block": "short", "ch": "ch11", "chName": "第11章 计划（≤15%）", "tier": "core", "weight": 3, "title": "什么是工程网络（PERT 图）中的机动时间？", "mnemonic": "非关键作业的余地｜关键路径机动=0｜LET结束 − EET开始 − 持续时间", "skeleton": ["不在关键路径上的作业有一定机动余地，在此范围内推迟或延长不影响总工期", "关键路径就是机动时间为 0 的任务流", "公式：作业机动时间 = LET结束事件 − EET开始事件 − 作业持续时间"], "points": ["不在[[关键路径]]上的作业有一定程度的[[机动余地]]。在这个范围内[[推迟开始]]或者[[延长时间]]不会影响整个工程的结束时间。", "[[关键路径]]就是机动时间为 [[0]] 的任务流。", "计算公式：[[作业机动时间 = LET结束事件 − EET开始事件 − 作业持续时间]]。"], "clozeTerms": ["关键路径", "机动余地", "推迟开始", "延长时间", "0", "LET结束事件", "EET开始事件", "作业持续时间"], "rubric": [{"label": "非关键路径作业的余地，不影响总工期", "weight": 40, "groups": [["关键路径"], ["不影响", "推迟", "延长", "余地"]]}, {"label": "关键路径机动时间为 0", "weight": 25, "groups": [["0", "零"]]}, {"label": "计算公式 LET结束 - EET开始 - 持续时间", "weight": 35, "groups": [["let"], ["eet"], ["持续时间", "时间"]]}]}, {"id": "S29", "block": "short", "ch": "ch11", "chName": "第11章 计划（≤15%）", "tier": "mid", "weight": 2, "title": "简单介绍工程网络图（PERT 图）的用法。", "mnemonic": "有向图：实箭=任务(含耗时资源)、结点=事件(时间点不耗)、虚箭=虚任务(仅依赖不耗)", "skeleton": ["PERT 图是充分考虑任务之间依赖关系的有向图", "实线箭头：表示任务，标注所需时间和资源", "结点（事件）：不消耗时间资源，代表时间点", "虚线箭头（虚任务）：表达依赖/同步，不消耗时间资源"], "points": ["PERT 图（Program Evaluation and Review Technique）是一个充分考虑了任务之间[[依赖关系的有向图]]。", "图中[[箭头]]表示[[任务]]，上面标识该任务完成所需的[[时间和资源]]。", "[[结点]]称为[[事件]]，事件[[不消耗]]资源和时间，代表一个[[时间点]]。", "[[虚线]]表示[[虚任务]]，表达作业之间的[[依赖（同步）]]，不消耗资源和时间。"], "clozeTerms": ["依赖关系的有向图", "箭头", "任务", "事件", "不消耗", "虚线", "虚任务"], "rubric": [{"label": "考虑任务依赖关系的有向图", "weight": 25, "groups": [["有向图"], ["依赖"]]}, {"label": "箭头表示任务（耗时和资源）", "weight": 25, "groups": [["箭头"], ["任务"]]}, {"label": "结点称事件，不消耗时间资源", "weight": 25, "groups": [["结点", "节点"], ["事件"], ["不消耗"]]}, {"label": "虚线表虚任务/依赖同步，不消耗时间资源", "weight": 25, "groups": [["虚线", "虚任务"], ["依赖", "同步"]]}], "images": [{"src": "./images/se_12_pert.png", "caption": "PERT 工程网络图示例"}]}, {"id": "S30", "block": "short", "ch": "ch11", "chName": "第11章 计划（≤15%）", "tier": "base", "weight": 1, "title": "简单介绍甘特图（Gantt 图）的用法。", "mnemonic": "水平线段：起=开工、终=完成、长=耗时", "skeleton": ["用水平线段表示任务的工作阶段", "起点对应开工时间，终点对应完成时间", "线段长度表示完成任务所需的时间"], "points": ["用[[水平线段]]表示任务的[[工作阶段]]。", "线段的[[起点]]和[[终点]]分别对应任务的[[开工时间]]和[[完成时间]]。", "线段的[[长度]]表示完成任务所需的[[时间]]。"], "clozeTerms": ["水平线段", "工作阶段", "起点", "终点", "开工时间", "完成时间", "长度"], "rubric": [{"label": "用水平线段表示工作阶段", "weight": 35, "groups": [["水平", "线段", "横条"]]}, {"label": "起终点对应开工和完成时间", "weight": 35, "groups": [["起点", "开始"], ["终点", "完成", "结束"]]}, {"label": "长度表示所需时间", "weight": 30, "groups": [["长度"], ["时间"]]}], "images": [{"src": "./images/se_13_gantt.png", "caption": "甘特图（Gantt 图）示例"}]}, {"id": "S31", "block": "short", "ch": "ch11", "chName": "第11章 计划（≤15%）", "tier": "core", "weight": 3, "title": "比较工程网络图（PERT 图）和甘特图（Gantt 图）的优缺点。", "mnemonic": "PERT 优=依·关·潜，缺=不直观/复杂；甘特图完全相反！", "skeleton": ["工程网络图优点：①明确任务依赖关系 ②明确关键部分 ③明确识别各部分潜力大小", "工程网络图缺点：不够直观、不够简单、画图复杂", "甘特图：优缺点正好与工程网络图相反"], "points": ["两者都是项目进度计划时常用的工具。", "[[工程网络图（PERT）]]优点：能明确表示各项任务之间的[[依赖关系]]；能明确确定进度计划的[[关键部分]]；能明确识别计划中各部分的[[潜力大小]]。", "[[工程网络图（PERT）]]缺点：[[不够直观]]，不够简单，[[画图复杂]]。", "[[甘特图（Gantt）]]：优缺点正好与工程网络图[[相反]]（简单直观易画，但不易表示任务间依赖、关键路径和机动潜力）。"], "clozeTerms": ["依赖关系", "关键部分", "潜力大小", "不够直观", "画图复杂", "相反"], "rubric": [{"label": "PERT 优点：依赖关系、关键部分、潜力大小", "weight": 45, "groups": [["依赖"], ["关键"], ["潜力", "机动"]]}, {"label": "PERT 缺点：不直观、不简单、画图复杂", "weight": 25, "groups": [["直观", "复杂", "简单"]]}, {"label": "甘特图优缺点与之相反", "weight": 30, "groups": [["甘特"], ["相反", "直观"]]}]}, {"id": "S32", "block": "short", "ch": "ch13", "chName": "第13章 控制（≤15%）", "tier": "core", "weight": 3, "title": "怎样主动应对软件项目的风险？", "mnemonic": "四步：识·估·评·管｜工具：检测表｜三策：避(缓解)·监·管&PlanB", "skeleton": ["四个部分工作：风险识别、风险估算、风险评价、风险管理", "辅助工具：设计并使用各类风险检测表", "有效策略三方面：风险避免（或缓解）、风险监控、风险管理和意外事件计划（Plan B）"], "points": ["主动应对软件项目风险包括四个部分的工作：[[风险识别]]、[[风险估算]]、[[风险评价]]、[[风险管理]]。", "设计并使用各类[[风险检测表]]有助于全面了解和识别风险。", "主动应对风险的一个有效策略包括三方面：[[风险避免（或缓解）]]、[[风险监控]]、[[风险管理和意外事件计划（Plan B）]]。"], "clozeTerms": ["风险识别", "风险估算", "风险评价", "风险管理", "风险检测表", "风险避免（或缓解）", "风险监控", "意外事件计划"], "rubric": [{"label": "四部分工作：识别、估算、评价、管理", "weight": 45, "groups": [["识别"], ["估算"], ["评价"], ["管理"]]}, {"label": "使用风险检测表", "weight": 15, "groups": [["检测表", "检查表"]]}, {"label": "三方面策略：避免/缓解、监控、管理与意外事件计划", "weight": 40, "groups": [["避免", "缓解"], ["监控"], ["意外", "应急", "plan"]]}]}, {"id": "S33", "block": "short", "ch": "ch13", "chName": "第13章 控制（≤15%）", "tier": "core", "weight": 3, "title": "什么是基线？", "mnemonic": "配置管理 + 正式复审 + 开发基础(里程碑) + 正式变化控制才能改", "skeleton": ["归属：软件配置管理的概念", "是什么：通过正式复审的规格说明或中间产品（软件配置项）", "作用：作为进一步开发的基础，开发过程中的里程碑", "怎么改：只有通过正式的变化控制过程才能改变它"], "points": ["基线是[[软件配置管理]]的概念。", "基线是已经通过了[[正式复审]]的[[规格说明或中间产品]]（即通过正式复审的[[软件配置项]]）。", "它可以作为[[进一步开发的基础]]，是软件工程开发过程中的[[里程碑]]。", "并且[[只有通过正式的变化控制过程]]（申请、评估、审批、复审）才能改变它。"], "clozeTerms": ["软件配置管理", "正式复审", "规格说明或中间产品", "软件配置项", "进一步开发的基础", "里程碑", "正式的变化控制过程"], "rubric": [{"label": "归属软件配置管理概念", "weight": 15, "groups": [["配置管理"]]}, {"label": "通过正式复审的规格说明/中间产品/配置项", "weight": 35, "groups": [["复审", "审核"], ["规格", "中间产品", "配置项"]]}, {"label": "作为进一步开发基础/里程碑", "weight": 20, "groups": [["基础", "里程碑"]]}, {"label": "只有通过正式的变化控制过程才能改变", "weight": 30, "groups": [["变化控制", "变更", "审批", "正式"]]}]}];
+const ESSAY_QUESTIONS = [{"id": "W01", "block": "essay", "subcat": "diagram", "ch": "ch3", "chName": "第3章 结构化分析（≤40%）", "tier": "core", "weight": 3, "title": "画状态（变迁）图：办公室复印机行为建模", "mnemonic": "4状态：闲置 / 复印 / 缺纸(警告) / 卡纸(警告)｜循环系统可不画起止点", "promptHtml": "办公室复印机的工作过程大致如下：未接收到复印命令时处于<strong>闲置</strong>状态，一旦接收到复印命令则进入<strong>复印</strong>状态，完成一个复印命令规定的工作后又回到闲置状态，等待下一个复印命令；如果执行复印命令时发现缺纸，则进入<strong>缺纸状态，发出警告</strong>，等待装纸，装满纸后进入闲置状态，准备接收复印命令；如果复印时发生故障，则进入<strong>卡纸状态，发出警告</strong>等待维修人员来，故障排除后回到闲置状态。请用状态转换图描绘复印机的行为。", "templateSteps": ["圈出所有状态（圆或圆角矩形）：闲置、复印、缺纸、卡纸。", "找出状态间的转移箭头及触发事件：收到复印命令、复印完成、缺纸/发出警告、装满纸、卡纸(故障)/发出警告、故障排除。", "若题目为持续循环系统，可省略起止点；若有起点用实心圆，终点用同心圆（外圈套实心圆）。", "如忘记符号规范，按第3次线下课说明：在图旁明确定义符号含义并全文一致。"], "answerHtml": "<p>核心转移关系（<code>事件 / 动作</code>）：</p>\n<ul>\n  <li><code>闲置</code> —(收到复印命令)→ <code>复印</code></li>\n  <li><code>复印</code> —(完成复印任务)→ <code>闲置</code></li>\n  <li><code>复印</code> —(发现缺纸 / 发出警告)→ <code>缺纸</code> —(装满纸)→ <code>闲置</code></li>\n  <li><code>复印</code> —(发生故障 / 发出警告)→ <code>卡纸</code> —(故障排除)→ <code>闲置</code></li>\n</ul>\n<p class=\"note-box\">💡 线下课提醒（《例题讲解》P19）：原图中“缺纸/警告”表示进入缺纸状态后执行发出警告的动作，“卡纸/警告”含义类似；闲置作为默认稳态。</p>", "answerImages": [{"src": "./images/se_01_copier_state.png", "caption": "标准答案：第2次线下课复印机状态转换图"}], "checklist": ["包含 4 个核心状态：闲置、复印、缺纸、卡纸", "闲置 → 复印（收到复印命令）与 复印 → 闲置（完成复印）闭环正确", "复印 → 缺纸 → 闲置，且标出“发出警告”动作和“装满纸”事件", "复印 → 卡纸 → 闲置，且标出“发出警告”动作和“故障排除”事件", "箭头方向无误、符号统一清晰"], "allowSketch": true}, {"id": "W02", "block": "essay", "subcat": "diagram", "ch": "ch3", "chName": "第3章 结构化分析（≤40%）", "tier": "base", "weight": 1, "title": "（大概率不考·保底掌握）画数据流图：银行计算机储蓄系统", "mnemonic": "只画信息流不画操作步骤｜名词做流·动词做处理｜禁外部实体直连存储", "promptHtml": "银行计算机储蓄系统的工作过程大致如下：储户填写的存款单或取款单由业务员键入系统，如果是存款则系统记录存款人姓名、住址（或电话号码）、身份证号码、存款类型、存款日期、到期日期、利率及密码（可选）等信息，并印出存款单给用户；如果是取款而且存款时留有密码，则系统首先核对用户密码，若密码正确或存款时未留密码，则系统计算利息并打印出利息清单给储户。请用数据流图描绘本系统的功能。", "templateSteps": ["先画顶级 DFD（上下文图）：外部实体“储户” ↔ 加工“储蓄系统”，标出输入流（存款单、取款单）与输出流（存款存单、利息清单）。", "再画细化 DFD：拆解为检查存款信息、核对密码、计算利息、打印存款存单、打印利息单、更新等加工，接入数据存储“账户/存单数据”。", "自检四大铁律：层间平衡、数据守恒（无黑洞无奇迹）、外部实体严禁直连存储、不画误操作出错处理。"], "answerHtml": "<p>第 1、2 次线下课避坑铁律：</p>\n<ul>\n  <li><strong>符号正确</strong>：外部实体用矩形，加工用圆/圆角矩形，数据存储用双横线，数据流用带名箭头。</li>\n  <li><strong>命名规范</strong>：数据流用<strong>确切名词</strong>（如存款单、利息清单），不用“事务/系统信息”等泛词，也不用动词或物理对象（如“资金”）；处理用<strong>动宾词组</strong>。</li>\n  <li><strong>禁画直连</strong>：外部实体不能直接读写数据存储；画信息流而非操作步骤。</li>\n  <li><strong>原题注明</strong>：原 HTML 中“并用 E-R 图描绘数据对象”已划掉，且第 3 次线下课明确“不考画数据流图大题”，掌握看图纠错与平衡/守恒概念即可。</li>\n</ul>", "answerImages": [{"src": "./images/se_02_bank_dfd_top.png", "caption": "顶级数据流图（上下文图）"}, {"src": "./images/se_03_bank_dfd_detail.png", "caption": "细化的数据流图"}], "checklist": ["顶级图外部实体为储户，输入存款单/取款单，输出存款存单/利息清单", "父子图输入输出流数量与名称保持平衡", "每个加工均有输入和输出，满足数据守恒", "外部实体未直接连接任何数据存储", "数据流为名词、处理为动宾词组"], "allowSketch": true}, {"id": "W03", "block": "essay", "subcat": "design", "ch": "ch4", "chName": "第4章 结构化设计（≤40%）", "tier": "core", "weight": 3, "title": "根据数据流图设计软件 H 图：图 3.17 工资支付系统", "mnemonic": "先判变换流 → 一级三叉(主控+入/处/出) → 二级逐加工映射", "promptHtml": "根据教材中图 3.17 的工资支付系统数据流图进行概要设计，画出得到的 <strong>H 图</strong>（即软件结构图，又称程序结构图）。<br/><span class='muted'>（考场提示：真题会大幅简化，且题目通常已经划定了数据流的事务中心或变换中心。）</span>", "promptImages": [{"src": "./images/se_07_payroll_dfd.png", "caption": "题干：教材图 3.17 工资支付系统数据流图"}], "templateSteps": ["判断流类型：工资支付按固定流程依次处理，无事务分支选择 → 属于典型的【变换流】。", "划定逻辑输入、变换中心、逻辑输出边界（从物理端向内用排除法推进）。", "一级分解：顶层主控模块“工资支付控制”，下挂三叉结构：输入控制、处理控制（变换控制）、输出控制。", "二级分解：把变换中心各加工挂在“处理控制”下，把输入/输出通路各加工从边界向外逐一映射挂在“输入控制 / 输出控制”下。"], "answerHtml": "<p>映射结果层次结构（对照《例题讲解》P29）：</p>\n<ul>\n  <li><strong>顶层主控</strong>：<code>工资支付控制</code></li>\n  <li><strong>输入控制</strong> → 取数据、更新人事数据、收集数据、审核数据</li>\n  <li><strong>处理控制（变换控制）</strong> → 计算正常工资、计算超额课时费、更新年度数据</li>\n  <li><strong>输出控制</strong> → 印表格、更新分类账、分发工资明细表</li>\n</ul>", "answerImages": [{"src": "./images/se_08_payroll_hchart.png", "caption": "标准答案：图 3.17 对应的软件结构图（H 图）"}], "checklist": ["正确识别该 DFD 为变换流而非事务流", "顶层设置主控模块（工资支付控制）", "一级分解为输入控制、处理控制（变换控制）、输出控制三叉结构", "各子模块与 DFD 加工一一对应无遗漏", "模块调用箭头自上而下层次清晰"], "allowSketch": true}, {"id": "W04", "block": "essay", "subcat": "whitebox", "ch": "ch5", "chName": "第5章 结构化实现（≤40%）", "tier": "core", "weight": 3, "title": "白盒逻辑覆盖 ①：语句覆盖（Statement Coverage）", "mnemonic": "最弱覆盖：只求每条可执行语句至少执行 1 次（打卡式旅游）", "promptHtml": "给定教材图 5.4 的程序模块，请按<strong>语句覆盖</strong>标准设计<strong>最少</strong>的测试用例，并写出每个用例的输入、执行路径、预期输出及该标准的局限性。（课上明确：基本路径测试不考）", "codeBlock": "输入 A, B, X\n判定 1 (结点 a)：if (A > 1 AND B == 0)    // 小条件 C1: A>1,  C2: B==0\n                    X = X / A;            // 语句 S1 (边 a→c)\n判定 2 (结点 b)：if (A == 2 OR X > 1)     // 小条件 C3: A==2, C4: X>1（注意用更新后的 X！）\n                    X = X + 1;            // 语句 S2 (边 b→e)\n结束 (结点 d)\n\n路径命名：sacbed (TT) ｜ sacbd (TF) ｜ sabed (FT) ｜ sabd (FF)", "promptImages": [{"src": "./images/se_09_fig54_flow.png", "caption": "HTML 原配图：图 5.4 程序流程图"}, {"src": "./images/se_14_logic_flowchart.png", "caption": "高清重绘版：图 5.4 逻辑覆盖经典模块（标出结点 s,a,c,b,e,d）"}], "templateSteps": ["先标出全部可执行语句：S1（X = X / A）和 S2（X = X + 1）。", "寻找能让 S1 与 S2 同时执行的最简路径：sacbed（判定1=T 且 判定2=T）。", "配出输入值并手算中间变量 X 与最终输出 X。", "点出漏洞：假分支未测，AND/OR 写反或 X>1 写成 X>0 均测不出。"], "answerHtml": "<p><strong>定义</strong>：选择足够多的测试数据，使被测程序中<strong>每条可执行语句至少执行一次</strong>。</p>\n<div class=\"tbl-wrap\"><table class=\"mini-table\">\n<thead><tr><th>用例</th><th>输入 (A, B, X)</th><th>判定1：A&gt;1 AND B==0</th><th>中间 X</th><th>判定2：A==2 OR X&gt;1</th><th>路径</th><th>预期输出 X</th><th>覆盖语句</th></tr></thead>\n<tbody>\n<tr><td>1</td><td><code>(2, 0, 4)</code></td><td>T AND T → <strong>T</strong></td><td>2</td><td>T OR T → <strong>T</strong></td><td><code>sacbed</code></td><td><strong>3</strong></td><td>S1、S2（全部）</td></tr>\n</tbody></table></div>\n<div class=\"trap-box\"><strong>⚠️ 致命漏洞：</strong>语句覆盖是<strong>最弱</strong>的逻辑覆盖标准。若把 <code>AND</code> 错写成 <code>OR</code>，或把 <code>X &gt; 1</code> 错写成 <code>X &gt; 0</code>，此用例完全查不出！且两个 <code>if</code> 的假分支一次都没执行。</div>", "checklist": ["写出语句覆盖精确定义（每条可执行语句至少执行 1 次）", "给出最少 1 组用例，例如 A=2, B=0, X=4", "正确手算中间 X=2 及预期输出 X=3", "标出执行路径 sacbed 且 S1、S2 均执行", "说明局限性（假分支未测、逻辑算符错测不出）"], "simPreset": {"programId": "fig54", "criterion": "statement", "rows": [{"A": 2, "B": 0, "X": 4, "expX": "3"}]}}, {"id": "W05", "block": "essay", "subcat": "whitebox", "ch": "ch5", "chName": "第5章 结构化实现（≤40%）", "tier": "core", "weight": 3, "title": "白盒逻辑覆盖 ②：判定覆盖 / 分支覆盖（Decision Coverage）", "mnemonic": "每个 if 的真分支、假分支至少各走 1 次（最少 2 用例）", "promptHtml": "给定教材图 5.4 的程序模块，请按<strong>判定覆盖（又称分支覆盖）</strong>标准设计测试用例，写出输入、各判定结果、路径与预期输出，并说明为什么它<strong>不包含条件覆盖</strong>。", "codeBlock": "输入 A, B, X\n判定 1 (结点 a)：if (A > 1 AND B == 0)    // 小条件 C1: A>1,  C2: B==0\n                    X = X / A;            // 语句 S1 (边 a→c)\n判定 2 (结点 b)：if (A == 2 OR X > 1)     // 小条件 C3: A==2, C4: X>1（注意用更新后的 X！）\n                    X = X + 1;            // 语句 S2 (边 b→e)\n结束 (结点 d)\n\n路径命名：sacbed (TT) ｜ sacbd (TF) ｜ sabed (FT) ｜ sabd (FF)", "promptImages": [{"src": "./images/se_14_logic_flowchart.png", "caption": "图 5.4 逻辑覆盖模块流程图"}], "templateSteps": ["明确要求：每条语句至少执行一次，且判定 1（T/F）和判定 2（T/F）的两个分支均至少走一次。", "方案 A 最直观：TT + FF 两组用例即可全覆盖。", "教材方案 B：TF + FT 两组用例同样满足判定覆盖，且恰好用来暴露“不包含条件覆盖”的漏洞！"], "answerHtml": "<p><strong>定义</strong>：不仅每条语句至少执行一次，而且<strong>每个判定的每种可能结果（真分支、假分支）至少执行一次</strong>。</p>\n<p><strong>方案 A（TT + FF，最直观 2 用例）：</strong></p>\n<div class=\"tbl-wrap\"><table class=\"mini-table\">\n<thead><tr><th>用例</th><th>输入 (A, B, X)</th><th>判定1</th><th>中间 X</th><th>判定2</th><th>路径</th><th>预期输出 X</th></tr></thead>\n<tbody>\n<tr><td>1</td><td><code>(2, 0, 4)</code></td><td>T AND T → <strong>T</strong></td><td>2</td><td>T OR T → <strong>T</strong></td><td><code>sacbed</code></td><td><strong>3</strong></td></tr>\n<tr><td>2</td><td><code>(1, 1, 1)</code></td><td>F AND F → <strong>F</strong></td><td>1</td><td>F OR F → <strong>F</strong></td><td><code>sabd</code></td><td><strong>1</strong></td></tr>\n</tbody></table></div>\n<p style=\"margin-top:8px;\"><strong>方案 B（TF + FT，暴露漏洞的教材经典解）：</strong></p>\n<div class=\"tbl-wrap\"><table class=\"mini-table\">\n<thead><tr><th>用例</th><th>输入 (A, B, X)</th><th>判定1 (C1,C2)</th><th>中间 X</th><th>判定2 (C3,C4)</th><th>路径</th><th>预期输出 X</th></tr></thead>\n<tbody>\n<tr><td>1</td><td><code>(3, 0, 3)</code></td><td>(T, T) → <strong>T</strong></td><td>1</td><td>(F, F) → <strong>F</strong></td><td><code>sacbd</code></td><td><strong>1</strong></td></tr>\n<tr><td>2</td><td><code>(2, 1, 1)</code></td><td>(T, F) → <strong>F</strong></td><td>1</td><td>(T, F) → <strong>T</strong></td><td><code>sabed</code></td><td><strong>2</strong></td></tr>\n</tbody></table></div>\n<div class=\"trap-box\"><strong>⚠️ 致命漏洞：</strong>在方案 B 中，两个大判定的 T/F 都覆盖了，但小条件 <code>A &gt; 1</code> 两次全为真、<code>X &gt; 1</code> 两次全为假！证明<strong>判定覆盖不蕴含条件覆盖</strong>。</div>", "checklist": ["写出判定覆盖定义（每条语句+每个判定真假分支各至少一次）", "至少给出 2 组有效用例（如 TT+FF 或 TF+FT）", "判定 1 的 T/F 和判定 2 的 T/F 均出现", "手算中间 X 与预期输出 X 完全正确", "指出漏洞：不保证每个小条件都取到真假值"], "simPreset": {"programId": "fig54", "criterion": "decision", "rows": [{"A": 3, "B": 0, "X": 3, "expX": "1"}, {"A": 2, "B": 1, "X": 1, "expX": "2"}]}}, {"id": "W06", "block": "essay", "subcat": "whitebox", "ch": "ch5", "chName": "第5章 结构化实现（≤40%）", "tier": "core", "weight": 3, "title": "白盒逻辑覆盖 ③：条件覆盖（Condition Coverage）［含教材口径校准］", "mnemonic": "4个小条件真假各取1次｜教材P114含语句覆盖｜与判定覆盖互不包含！", "promptHtml": "给定教材图 5.4 的程序模块，请按<strong>条件覆盖</strong>标准设计测试用例，并举出反例说明：<strong>满足条件覆盖不一定满足判定覆盖</strong>。（请同时区分张海藩教材 P114 口径与通用口径！）", "codeBlock": "输入 A, B, X\n判定 1 (结点 a)：if (A > 1 AND B == 0)    // 小条件 C1: A>1,  C2: B==0\n                    X = X / A;            // 语句 S1 (边 a→c)\n判定 2 (结点 b)：if (A == 2 OR X > 1)     // 小条件 C3: A==2, C4: X>1（注意用更新后的 X！）\n                    X = X + 1;            // 语句 S2 (边 b→e)\n结束 (结点 d)\n\n路径命名：sacbed (TT) ｜ sacbd (TF) ｜ sabed (FT) ｜ sabd (FF)", "promptImages": [{"src": "./images/se_14_logic_flowchart.png", "caption": "图 5.4 逻辑覆盖模块流程图"}], "templateSteps": ["拆出 4 个原子条件：C1 (A>1)、C2 (B==0)、C3 (A==2)、C4 (X>1)。", "要求每个条件的 T 与 F 至少各取一次（注意 C4 用执行完判定1后的 X 值判断！）。", "【教材 P114 / PPT Slide 22 精确口径】要求“每条语句至少执行一次 + 每个条件取遍真假”，经典反例为 (2,0,1) 与 (1,1,2)。", "【通用口径】不要求语句覆盖，反例 (2,1,0) 与 (1,0,2) 甚至连 S1 都不执行。"], "answerHtml": "<div class=\"callout-info\"><strong>📚 交叉验证口径校准（必读！）：</strong><br/>张海藩《软件工程（第4版）》P114 与《第5章.pptx》Slide 22 明确将<strong>“不仅每条语句至少执行一次”</strong>写入条件覆盖定义！做本课程考试题请优先以教材口径为准；下面把两种反例都列清楚，确保满分。</div>\n<p><strong>1. 教材 P114 标准反例（满足语句 + 条件覆盖，但不满足判定覆盖）：</strong></p>\n<div class=\"tbl-wrap\"><table class=\"mini-table\">\n<thead><tr><th>用例</th><th>输入 (A, B, X)</th><th>C1: A&gt;1</th><th>C2: B==0</th><th>判定1</th><th>中间 X</th><th>C3: A==2</th><th>C4: X&gt;1</th><th>判定2</th><th>路径</th><th>输出 X</th></tr></thead>\n<tbody>\n<tr><td>I</td><td><code>(2, 0, 1)</code></td><td><strong>T</strong></td><td><strong>T</strong></td><td>T</td><td>0.5</td><td><strong>T</strong></td><td><strong>F</strong></td><td><strong>T</strong></td><td><code>sacbed</code></td><td><strong>1.5</strong></td></tr>\n<tr><td>II</td><td><code>(1, 1, 2)</code></td><td><strong>F</strong></td><td><strong>F</strong></td><td>F</td><td>2</td><td><strong>F</strong></td><td><strong>T</strong></td><td><strong>T</strong></td><td><code>sabed</code></td><td><strong>3</strong></td></tr>\n</tbody></table></div>\n<p>结果：4 个小条件全部取遍 T/F 且 S1、S2 均已执行，但<strong>判定 2 永远为真（假分支未执行）</strong>！</p>\n<p style=\"margin-top:8px;\"><strong>2. 通用测试教材反例（仅满足条件覆盖，连语句 S1 都不执行）：</strong></p>\n<div class=\"tbl-wrap\"><table class=\"mini-table\">\n<thead><tr><th>用例</th><th>输入 (A, B, X)</th><th>C1, C2 → 判定1</th><th>C3, C4 → 判定2</th><th>输出 X</th></tr></thead>\n<tbody>\n<tr><td>I'</td><td><code>(2, 1, 0)</code></td><td>(T, F) → <strong>F</strong></td><td>(T, F) → <strong>T</strong></td><td>1</td></tr>\n<tr><td>II'</td><td><code>(1, 0, 2)</code></td><td>(F, T) → <strong>F</strong></td><td>(F, T) → <strong>T</strong></td><td>3</td></tr>\n</tbody></table></div>\n<div class=\"trap-box\"><strong>⚠️ 核心结论（考场第一大反直觉陷阱）：</strong>判定覆盖与条件覆盖<strong>互不包含</strong>！</div>", "checklist": ["准确列出 4 个小条件 C1~C4（且 C4 用更新后的 X 判断）", "说明张海藩教材 P114 口径包含“每条语句至少执行一次”", "用 (2,0,1) 和 (1,1,2) 验证：全语句+全条件，但判定2恒真", "正确算出 1/2=0.5 → 0.5+1=1.5", "得出结论：判定覆盖与条件覆盖互不包含"], "simPreset": {"programId": "fig54", "criterion": "condition", "strictTextbook": true, "rows": [{"A": 2, "B": 0, "X": 1, "expX": "1.5"}, {"A": 1, "B": 1, "X": 2, "expX": "3"}]}}, {"id": "W07", "block": "essay", "subcat": "whitebox", "ch": "ch5", "chName": "第5章 结构化实现（≤40%）", "tier": "core", "weight": 3, "title": "白盒逻辑覆盖 ④：判定/条件覆盖（Decision/Condition Coverage）", "mnemonic": "我全都要：2用例全真+全假｜但查不出 AND/OR 写反及短路！", "promptHtml": "给定教材图 5.4 的程序模块，请按<strong>判定/条件覆盖</strong>标准设计最少测试用例，并分析它的<strong>主要缺陷</strong>（逻辑运算符错误与短路求值问题）。", "codeBlock": "输入 A, B, X\n判定 1 (结点 a)：if (A > 1 AND B == 0)    // 小条件 C1: A>1,  C2: B==0\n                    X = X / A;            // 语句 S1 (边 a→c)\n判定 2 (结点 b)：if (A == 2 OR X > 1)     // 小条件 C3: A==2, C4: X>1（注意用更新后的 X！）\n                    X = X + 1;            // 语句 S2 (边 b→e)\n结束 (结点 d)\n\n路径命名：sacbed (TT) ｜ sacbd (TF) ｜ sabed (FT) ｜ sabd (FF)", "promptImages": [{"src": "./images/se_14_logic_flowchart.png", "caption": "图 5.4 逻辑覆盖模块流程图"}], "templateSteps": ["同时满足判定覆盖（两判定 T/F 全覆盖）和条件覆盖（4 小条件 T/F 全覆盖）。", "只需 2 组“全真 + 全假”用例：(2,0,4) 与 (1,1,1)。", "剖析缺陷：① 把 AND 错写成 OR 时结果不变测不出；② 语言短路求值使第二个条件被跳过。"], "answerHtml": "<p><strong>定义</strong>：同时满足判定覆盖和条件覆盖，使每个条件取到各种可能的值，且每个判定也取到各种可能的结果。</p>\n<div class=\"tbl-wrap\"><table class=\"mini-table\">\n<thead><tr><th>用例</th><th>输入 (A, B, X)</th><th>C1, C2 → 判定1</th><th>中间 X</th><th>C3, C4 → 判定2</th><th>路径</th><th>输出 X</th></tr></thead>\n<tbody>\n<tr><td>1</td><td><code>(2, 0, 4)</code></td><td>(T, T) → <strong>T</strong></td><td>2</td><td>(T, T) → <strong>T</strong></td><td><code>sacbed</code></td><td><strong>3</strong></td></tr>\n<tr><td>2</td><td><code>(1, 1, 1)</code></td><td>(F, F) → <strong>F</strong></td><td>1</td><td>(F, F) → <strong>F</strong></td><td><code>sabd</code></td><td><strong>1</strong></td></tr>\n</tbody></table></div>\n<div class=\"trap-box\"><strong>⚠️ 缺陷（短路/掩盖问题）：</strong>由于是“全真”配“全假”，若程序员把 <code>AND</code> 误写成 <code>OR</code>：全真下 <code>T AND T</code> 与 <code>T OR T</code> 都为真，全假下 <code>F AND F</code> 与 <code>F OR F</code> 都为假——<strong>完全查不出运算符错误</strong>！且受短路求值影响，<code>F1 AND F2</code> 直接跳过 <code>F2</code>。</div>", "checklist": ["说明判定/条件覆盖同时满足判定与条件覆盖", "给出 2 组有效用例（如 (2,0,4) 与 (1,1,1)）", "验证 4 小条件 T/F 与 2 大判定 T/F 全部出现", "说明测不出 AND/OR 误写（全真全假对称掩盖）", "提及逻辑短路求值可能跳过第二条件"], "simPreset": {"programId": "fig54", "criterion": "decision_condition", "rows": [{"A": 2, "B": 0, "X": 4, "expX": "3"}, {"A": 1, "B": 1, "X": 1, "expX": "1"}]}}, {"id": "W08", "block": "essay", "subcat": "whitebox", "ch": "ch5", "chName": "第5章 结构化实现（≤40%）", "tier": "core", "weight": 3, "title": "白盒逻辑覆盖 ⑤：条件组合覆盖（Condition Combination Coverage）", "mnemonic": "判定内 2^2=4 种全跑遍（共8组合只需4用例！）｜不蕴含路径覆盖！", "promptHtml": "给定教材图 5.4 的程序模块，请按<strong>条件组合覆盖</strong>标准设计最少测试用例（列出完整 8 种条件组合的覆盖明细），并说明它是否蕴含<strong>路径覆盖</strong>。", "codeBlock": "输入 A, B, X\n判定 1 (结点 a)：if (A > 1 AND B == 0)    // 小条件 C1: A>1,  C2: B==0\n                    X = X / A;            // 语句 S1 (边 a→c)\n判定 2 (结点 b)：if (A == 2 OR X > 1)     // 小条件 C3: A==2, C4: X>1（注意用更新后的 X！）\n                    X = X + 1;            // 语句 S2 (边 b→e)\n结束 (结点 d)\n\n路径命名：sacbed (TT) ｜ sacbd (TF) ｜ sabed (FT) ｜ sabd (FF)", "promptImages": [{"src": "./images/se_14_logic_flowchart.png", "caption": "图 5.4 逻辑覆盖模块流程图"}], "templateSteps": ["列出判定 1 内部 4 种组合：(T1,T2)、(T1,F2)、(F1,T2)、(F1,F2)。", "列出判定 2 内部 4 种组合：(T3,T4)、(T3,F4)、(F3,T4)、(F3,F4)。", "注意只需各判定内部凑齐 4 种，不需要跨判定相乘（不是 16 个，最少 4 个用例！）。", "核对路径：教材标准 4 组用例走了 TT、FT、FT、FF，恰好漏掉了 TF（sacbd）！"], "answerHtml": "<p><strong>定义</strong>：使<strong>每个判定表达式内部</strong>的所有可能条件真假组合至少出现一次（教材 5.3 节 5 种标准中<strong>最强</strong>）。</p>\n<div class=\"tbl-wrap\"><table class=\"mini-table\">\n<thead><tr><th>用例</th><th>输入 (A, B, X)</th><th>判定1 (C1,C2)</th><th>中间 X</th><th>判定2 (C3,C4)</th><th>路径</th><th>输出 X</th></tr></thead>\n<tbody>\n<tr><td>I</td><td><code>(2, 0, 4)</code></td><td>(<strong>T, T</strong>) → T</td><td>2</td><td>(<strong>T, T</strong>) → T</td><td><code>sacbed</code> (TT)</td><td><strong>3</strong></td></tr>\n<tr><td>II</td><td><code>(2, 1, 1)</code></td><td>(<strong>T, F</strong>) → F</td><td>1</td><td>(<strong>T, F</strong>) → T</td><td><code>sabed</code> (FT)</td><td><strong>2</strong></td></tr>\n<tr><td>III</td><td><code>(1, 0, 2)</code></td><td>(<strong>F, T</strong>) → F</td><td>2</td><td>(<strong>F, T</strong>) → T</td><td><code>sabed</code> (FT)</td><td><strong>3</strong></td></tr>\n<tr><td>IV</td><td><code>(1, 1, 1)</code></td><td>(<strong>F, F</strong>) → F</td><td>1</td><td>(<strong>F, F</strong>) → F</td><td><code>sabd</code> (FF)</td><td><strong>1</strong></td></tr>\n</tbody></table></div>\n<div class=\"trap-box\"><strong>⚠️ 核心结论（考场第二大反直觉陷阱）：</strong>条件组合覆盖蕴含了语句、判定、条件、判定/条件覆盖，但<strong>仍然不一定包含路径覆盖</strong>！上述 4 组用例完全漏掉了路径 <code>sacbd</code>（TF）。另外，若单判定含 <em>n</em> 个条件需 2<sup>n</sup> 种组合，条件多会组合爆炸。</div>", "checklist": ["明确只需每个判定内部组合（4+4=8种），最少 4 组用例而非 16 组", "正确给出 4 组用例（如教材 P115 标准解）并覆盖全部 8 组合", "手算中间 X 与预期输出 X 全部正确", "指出漏掉的路径 sacbd (TF)", "得出结论：条件组合覆盖不蕴含路径覆盖"], "simPreset": {"programId": "fig54", "criterion": "condition_combo", "rows": [{"A": 2, "B": 0, "X": 4, "expX": "3"}, {"A": 2, "B": 1, "X": 1, "expX": "2"}, {"A": 1, "B": 0, "X": 2, "expX": "3"}, {"A": 1, "B": 1, "X": 1, "expX": "1"}]}}, {"id": "W09", "block": "essay", "subcat": "whitebox", "ch": "ch5", "chName": "第5章 结构化实现（≤40%）", "tier": "core", "weight": 3, "title": "白盒逻辑覆盖 ⑥：路径覆盖（Path Coverage）", "mnemonic": "4条路径 TT/TF/FT/FF 全走一遍｜不蕴含条件覆盖｜循环导致路径爆炸", "promptHtml": "给定教材图 5.4 的程序模块，请按<strong>路径覆盖</strong>标准设计测试用例（覆盖全部 4 条执行路径），并举出反例说明它<strong>不一定包含条件覆盖</strong>。", "codeBlock": "输入 A, B, X\n判定 1 (结点 a)：if (A > 1 AND B == 0)    // 小条件 C1: A>1,  C2: B==0\n                    X = X / A;            // 语句 S1 (边 a→c)\n判定 2 (结点 b)：if (A == 2 OR X > 1)     // 小条件 C3: A==2, C4: X>1（注意用更新后的 X！）\n                    X = X + 1;            // 语句 S2 (边 b→e)\n结束 (结点 d)\n\n路径命名：sacbed (TT) ｜ sacbd (TF) ｜ sabed (FT) ｜ sabd (FF)", "promptImages": [{"src": "./images/se_14_logic_flowchart.png", "caption": "图 5.4 逻辑覆盖模块流程图"}, {"src": "./images/se_15_logic_hierarchy.png", "caption": "白盒逻辑覆盖强弱包含与三对“互不包含”陷阱总图"}], "templateSteps": ["枚举从入口到出口的全部可能路径：2 × 2 = 4 条（sacbed/TT、sacbd/TF、sabed/FT、sabd/FF）。", "为每条路径设计 1 组输入，例如取 A=2 或 3、X=4 或 1。", "观察 A 的取值：全部满足 A>1（C1 恒真），证明路径覆盖不蕴含条件覆盖/条件组合覆盖。", "补充现实限制：程序若含循环，路径数量可能天文数字甚至无穷大，无法穷举。"], "answerHtml": "<p><strong>定义</strong>：选取足够多的测试用例，覆盖程序中从入口到出口的<strong>每一条可能路径</strong>至少一次。</p>\n<div class=\"tbl-wrap\"><table class=\"mini-table\">\n<thead><tr><th>路径</th><th>输入 (A, B, X)</th><th>C1: A&gt;1</th><th>判定1</th><th>中间 X</th><th>判定2</th><th>输出 X</th></tr></thead>\n<tbody>\n<tr><td><code>sacbed</code> (TT)</td><td><code>(2, 0, 4)</code></td><td><strong>T</strong></td><td>T</td><td>2</td><td>T</td><td><strong>3</strong></td></tr>\n<tr><td><code>sacbd</code> (TF)</td><td><code>(3, 0, 3)</code></td><td><strong>T</strong></td><td>T</td><td>1</td><td>F</td><td><strong>1</strong></td></tr>\n<tr><td><code>sabed</code> (FT)</td><td><code>(2, 1, 1)</code></td><td><strong>T</strong></td><td>F</td><td>1</td><td>T</td><td><strong>2</strong></td></tr>\n<tr><td><code>sabd</code> (FF)</td><td><code>(3, 1, 1)</code></td><td><strong>T</strong></td><td>F</td><td>1</td><td>F</td><td><strong>1</strong></td></tr>\n</tbody></table></div>\n<div class=\"trap-box\"><strong>⚠️ 核心结论（考场第三大反直觉陷阱）：</strong>上述 4 组用例走完了全部 4 条路径（TT/TF/FT/FF），但 A 的取值是 2、3、2、3，小条件 <code>A &gt; 1</code> <strong>永远为真（从未取假）</strong>！因此<strong>路径覆盖不蕴含条件覆盖（更不包含条件组合覆盖）</strong>。且含循环时路径数量爆炸，现实中无法穷举。</div>", "checklist": ["准确列出 4 条完整路径（sacbed、sacbd、sabed、sabd）", "为 4 条路径各配出正确输入并算对输出 X", "能通过该组用例（A=2,3）证明 C1 从未取假", "得出结论：路径覆盖不蕴含条件覆盖与条件组合覆盖", "提到循环会导致路径爆炸/无法穷举"], "simPreset": {"programId": "fig54", "criterion": "path", "rows": [{"A": 2, "B": 0, "X": 4, "expX": "3"}, {"A": 3, "B": 0, "X": 3, "expX": "1"}, {"A": 2, "B": 1, "X": 1, "expX": "2"}, {"A": 3, "B": 1, "X": 1, "expX": "1"}]}}, {"id": "W10", "block": "essay", "subcat": "whitebox", "ch": "ch5", "chName": "第5章 结构化实现（≤40%）", "tier": "core", "weight": 3, "title": "白盒实战（第 2 次线下课例题）：设计分支覆盖 / 条件组合覆盖 / 路径覆盖测试用例", "mnemonic": "先标判定条件 → 按标准配最简用例 → 手算 (X,Y) → 画表格（不含基本路径）", "promptHtml": "给定下列伪码程序，请设计相应的<strong>分支覆盖</strong>测试用例（考前也应一并掌握其<strong>条件组合覆盖</strong>与<strong>路径覆盖</strong>设计）。<em>注：课上明确不含基本路径测试。</em>", "codeBlock": "START\nINPUT(A, B, C, D)\nIF (A > 0) AND (B > 0)        // 判定 1：C1: A>0, C2: B>0\n   THEN X = A + B\n   ELSE X = A - B\nEND\nIF (C > A) OR (D < B)         // 判定 2：C3: C>A, C4: D<B\n   THEN Y = C - D\n   ELSE Y = C + D\nEND\nPRINT(X, Y)\nSTOP", "templateSteps": ["先拆分：判定 1 为 (A>0) AND (B>0)，判定 2 为 (C>A) OR (D<B)。", "分支覆盖：至少 2 组数据，令两个判定各自取 T 和 F 至少一次（如全真 + 全假）。", "条件组合覆盖：判定 1 的 4 种组合 (TT, TF, FT, FF) 与判定 2 的 4 种组合 (TT, TF, FT, FF) 刚好配对 4 组用例。", "手算每组对应的 X 和 Y，严格写成规范表格！"], "answerHtml": "<p><strong>1. 分支覆盖（至少 2 组用例）：</strong></p>\n<div class=\"tbl-wrap\"><table class=\"mini-table\">\n<thead><tr><th>用例</th><th>输入 (A,B,C,D)</th><th>判定1：(A&gt;0) AND (B&gt;0)</th><th>判定2：(C&gt;A) OR (D&lt;B)</th><th>预期输出 (X,Y)</th></tr></thead>\n<tbody>\n<tr><td>1</td><td><code>(1, 1, 2, 0)</code></td><td>T AND T → <strong>真</strong>，X=1+1=2</td><td>T OR T → <strong>真</strong>，Y=2-0=2</td><td><strong>(2, 2)</strong></td></tr>\n<tr><td>2</td><td><code>(-1, -1, -2, 0)</code></td><td>F AND F → <strong>假</strong>，X=-1-(-1)=0</td><td>F OR F → <strong>假</strong>，Y=-2+0=-2</td><td><strong>(0, -2)</strong></td></tr>\n</tbody></table></div>\n<p class=\"muted\" style=\"margin:4px 0 8px;\">（《例题讲解》P36 原版也可取：<code>(1, 2, 3, 1) → (3, 2)</code> 与 <code>(-1, -2, -3, 1) → (1, -2)</code>。）</p>\n<p><strong>2. 条件组合覆盖（4 组用例覆盖 4+4=8 种组合）：</strong></p>\n<div class=\"tbl-wrap\"><table class=\"mini-table\">\n<thead><tr><th>用例</th><th>输入 (A,B,C,D)</th><th>判定1组合 → 分支</th><th>判定2组合 → 分支</th><th>预期输出 (X,Y)</th></tr></thead>\n<tbody>\n<tr><td>1</td><td><code>(1, 1, 2, 0)</code></td><td>(T, T) → T (X=2)</td><td>(T, T) → T (Y=2)</td><td><strong>(2, 2)</strong></td></tr>\n<tr><td>2</td><td><code>(1, -1, 2, 0)</code></td><td>(T, F) → F (X=2)</td><td>(T, F) → T (Y=2)</td><td><strong>(2, 2)</strong></td></tr>\n<tr><td>3</td><td><code>(-1, 1, -2, 0)</code></td><td>(F, T) → F (X=-2)</td><td>(F, T) → T (Y=-2)</td><td><strong>(-2, -2)</strong></td></tr>\n<tr><td>4</td><td><code>(-1, -1, -2, 0)</code></td><td>(F, F) → F (X=0)</td><td>(F, F) → F (Y=-2)</td><td><strong>(0, -2)</strong></td></tr>\n</tbody></table></div>\n<p style=\"margin-top:8px;\"><strong>3. 路径覆盖补充：</strong>上面条件组合 4 组走了 TT、FT、FT、FF，还差 <strong>TF</strong> 路径——只需补 1 组如 <code>(1, 1, 0, 2)</code>（判定1=T，判定2=F，输出 X=2, Y=2）即可凑齐 4 条路径！</p>", "checklist": ["正确拆出判定 1 (A>0 AND B>0) 和判定 2 (C>A OR D<B)", "分支覆盖 2 组用例完整写出输入与预期输出 (X, Y)", "条件组合覆盖 4 组用例准确配齐 (T,T)/(T,F)/(F,T)/(F,F)", "路径覆盖识别出需补充 TF 路径", "全部 X=A±B 与 Y=C±D 计算零误差"], "simPreset": {"programId": "offline2", "criterion": "condition_combo", "rows": [{"A": 1, "B": 1, "C": 2, "D": 0, "expX": "2", "expY": "2"}, {"A": 1, "B": -1, "C": 2, "D": 0, "expX": "2", "expY": "2"}, {"A": -1, "B": 1, "C": -2, "D": 0, "expX": "-2", "expY": "-2"}, {"A": -1, "B": -1, "C": -2, "D": 0, "expX": "0", "expY": "-2"}]}}, {"id": "W11", "block": "essay", "subcat": "blackbox", "ch": "ch5", "chName": "第5章 结构化实现（≤40%）", "tier": "core", "weight": 3, "title": "黑盒实战 ①：教材 5.5.1/5.5.2 strtoint（16 位补码数字串转整数）", "mnemonic": "算范围(-32768~32767) → 分4类(入/出×有/无) → 有效合并无效单测 → 补边界", "promptHtml": "假设有一个把数字串转变成整数的函数。运行程序的计算机字长 16 位，用二进制补码表示整数。PASCAL 语言说明：<br/><code>function strtoint (dstr: shortstr): integer;</code><br/><code>type shortstr = array[1..6] of char;</code><br/>数字串右对齐（不足 6 字符左边补空格）；若是负数，负号与最高位数字紧相邻。考虑到 PASCAL 编译程序固有检错功能，不测长度≠6 及非字符数组。请用<strong>等价划分法联合边界值分析</strong>设计测试用例。", "templateSteps": ["算出输出值范围：16 位二进制补码整数 = -32768 ～ 32767。", "划分 4 维度 13 个等价类：有效输入 V1–V3、无效输入 I1–I5、合法输出 VO1–VO3、非法输出 IO1–IO2。", "写 11 个基础测试用例（有效尽量合并，每个无效单独设计 1 个用例！）。", "补边界值：新增 -32768 和 □32767；将用例 5/6 改为紧邻越界 -32769 和 □32768；说明长度界 0/1/6 已覆盖。"], "answerHtml": "<p><strong>第一步：划分 13 个等价类</strong>（<code>□</code> 表示 1 个空格，严格占满 6 字符）</p>\n<ul>\n  <li><strong>有效输入 (3)</strong>：<code>V1</code> 1~6 位数字串（首位非0左补空格）；<code>V2</code> 首位为 0；<code>V3</code> 负号紧邻最高位数字。</li>\n  <li><strong>无效输入 (5)</strong>：<code>I1</code> 全空格空串；<code>I2</code> 左填充既非 0 也非空格；<code>I3</code> 数字右侧混空格；<code>I4</code> 数字右侧混其他非法字符；<code>I5</code> 负号与最高位间有空格。</li>\n  <li><strong>合法输出 (3)</strong>：<code>VO1</code> 负整数 (-32768~-1)；<code>VO2</code> 零 (0)；<code>VO3</code> 正整数 (1~32767)。</li>\n  <li><strong>非法输出 (2)</strong>：<code>IO1</code> 下溢 (&lt;-32768)；<code>IO2</code> 上溢 (&gt;32767)。</li>\n</ul>\n<p><strong>第二步 & 第三步：11 个基础用例 + 边界值补充/替换</strong></p>\n<div class=\"tbl-wrap\"><table class=\"mini-table\">\n<thead><tr><th>编号</th><th>覆盖等价类 / 边界说明</th><th>输入 (6字符)</th><th>预期输出</th></tr></thead>\n<tbody>\n<tr><td>1</td><td>V1 + VO3（1位数字边界）</td><td><code>'□□□□□1'</code></td><td>1</td></tr>\n<tr><td>2</td><td>V2 + VO3（首位0，满6位）</td><td><code>'000001'</code></td><td>1</td></tr>\n<tr><td>3</td><td>V3 + VO1（负号紧邻，满6位）</td><td><code>'-00001'</code></td><td>-1</td></tr>\n<tr><td>4</td><td>V2 + VO2（输出0）</td><td><code>'000000'</code></td><td>0</td></tr>\n<tr><td>5(改)</td><td>IO1 刚好小于下界（原 <code>'-47561'</code>）</td><td><code>'-32769'</code></td><td>错误—无效输入</td></tr>\n<tr><td>6(改)</td><td>IO2 刚好大于上界（原 <code>'□52767'</code>）</td><td><code>'□32768'</code></td><td>错误—无效输入</td></tr>\n<tr><td>7</td><td>I1 全空格空串（长度0边界）</td><td><code>'□□□□□□'</code></td><td>错误—没有数字</td></tr>\n<tr><td>8</td><td>I2 左填充非法字符</td><td><code>'XXXXX1'</code></td><td>错误—填充错</td></tr>\n<tr><td>9</td><td>I3 最高位右侧混空格</td><td><code>'□□1□□2'</code></td><td>错误—无效输入</td></tr>\n<tr><td>10</td><td>I4 最高位右侧混非法字符</td><td><code>'□1XX25'</code></td><td>错误—无效输入</td></tr>\n<tr><td>11</td><td>I5 负号与最高位间有空格</td><td><code>'-□□125'</code></td><td>错误—负号位置错</td></tr>\n<tr><td><strong>12(增)</strong></td><td><strong>刚好等于最小负整数边界</strong></td><td><code>'-32768'</code></td><td><strong>-32768</strong></td></tr>\n<tr><td><strong>13(增)</strong></td><td><strong>刚好等于最大正整数边界</strong></td><td><code>'□32767'</code></td><td><strong>32767</strong></td></tr>\n</tbody></table></div>\n<p class=\"muted\" style=\"margin-top:6px;\">有效数字长度边界 0、1、6 字符已由用例 7、1、2/3/4/12 全部覆盖。</p>", "checklist": ["算出 16 位补码范围 -32768 ～ 32767", "同时覆盖输入与输出的有效/无效等价类", "每个无效等价类单独配 1 个用例（不混合出错）", "补充刚好等于边界的 -32768、□32767 及紧邻越界 -32769、□32768", "每个测试输入严格 6 字符且写明预期输出"]}, {"id": "W12", "block": "essay", "subcat": "blackbox", "ch": "ch5", "chName": "第5章 结构化实现（≤40%）", "tier": "core", "weight": 3, "title": "黑盒实战 ②（第 2 次线下课例题）：等腰三角形判定程序", "mnemonic": "3维度(个数/合法性/等腰判定)｜无效单测｜别漏3种等腰排列与等边", "promptHtml": "一个判定三角形类型的程序，可以根据输入的三角形的三边长来判定可构成的三角形是否为等腰三角形。请用<strong>等价类划分法</strong>设计测试用例。", "templateSteps": ["按 3 个维度划分等价类：输入个数（3个 / <3 / >3）、边长合法性（正数 / ≤0 / 非数字）、三角形判定（等腰 / 非等腰 / 非三角形）。", "写标准 4 列表格（编号、输入数据、预期输出、覆盖等价类）。", "严谨加分：测全等腰的 3 种相等边位置 (3,3,4)/(3,4,3)/(4,3,3)、等边 (3,3,3) 及两边之和等于第三边 (1,2,3)。"], "answerHtml": "<p><strong>评分要点（老师明确无唯一标准答案）：</strong>① 分类规则清晰合理；② 有效和无效类都有；③ 写全“输入 + 预期输出”，且每个无效类单独测 1 种错误。</p>\n<div class=\"tbl-wrap\"><table class=\"mini-table\">\n<thead><tr><th>用例</th><th>输入数据</th><th>预期输出</th><th>覆盖等价类</th></tr></thead>\n<tbody>\n<tr><td>1</td><td><code>3, 3, 4</code></td><td><strong>是等腰三角形</strong></td><td>V1(3个), V2(正数), V3(一般等腰；可补 3,4,3 与 4,3,3)</td></tr>\n<tr><td>2</td><td><code>3, 3, 3</code></td><td><strong>是等腰三角形</strong>（等边）</td><td>V1, V2, V3（特殊等腰：三边相等）</td></tr>\n<tr><td>3</td><td><code>3, 4, 5</code></td><td><strong>不是等腰三角形</strong></td><td>V1, V2, V4（一般不等边三角形）</td></tr>\n<tr><td>4</td><td><code>1, 2, 5</code>（或 <code>1,2,3</code>）</td><td><strong>不能构成三角形</strong></td><td>I5（两边之和 ≤ 第三边；1,2,3 顺测边界）</td></tr>\n<tr><td>5</td><td><code>3, 4</code></td><td><strong>输入错误</strong>（边数不足）</td><td>I1（少于 3 个输入）</td></tr>\n<tr><td>6</td><td><code>3, 4, 5, 6</code></td><td><strong>输入错误</strong>（边数过多）</td><td>I2（多于 3 个输入）</td></tr>\n<tr><td>7</td><td><code>0, 3, 3</code>（或 <code>-2,3,3</code>）</td><td><strong>输入错误</strong>（边长必须为正）</td><td>I3（存在 ≤0 非正边长）</td></tr>\n<tr><td>8</td><td><code>a, 3, 3</code></td><td><strong>输入错误</strong>（非法字符）</td><td>I4（非数字输入）</td></tr>\n</tbody></table></div>", "checklist": ["涵盖有效和无效等价类（个数、正数性、非数字、三角形判定）", "包含一般等腰、等边（特殊等腰）、不等边三角形", "每个无效用例只违反 1 个规则（不把“边数错”和“负数”混一起）", "每个用例都写全了“输入数据 + 预期输出”", "可考虑 1,2,3 等“两边之和=第三边”边界及 3 种等腰排列"]}, {"id": "W13", "block": "essay", "subcat": "blackbox", "ch": "ch5", "chName": "第5章 结构化实现（≤40%）", "tier": "core", "weight": 3, "title": "黑盒实战 ③（第 2 次线下课例题）：银行转账手续费（等价类 + 边界值）", "mnemonic": "必抓隐藏输出拐点 10000｜5大锚点：0 / 100 / 10000 / 20000 / 50000｜四舍五入取整", "promptHtml": "银行的转账功能一次可以输入的转账金额为 <strong>100–50000</strong>，不包含小数。每笔<strong>大于等于 20000</strong> 的转账手续费为 <strong>0.1%</strong>，每笔 <strong>20000 以内</strong>的转账手续费为 <strong>0.2%</strong>，但<strong>最高不能超过每笔 20 元</strong>，手续费通过四舍五入保留整数部分。转账成功完成后将向用户显示手续费总额，否则报告错误。请用<strong>等价类划分配合边界值法</strong>设计测试用例。", "templateSteps": ["先划定输入等价类：无效 <100、有效 [100,19999] (0.2%)、有效 [20000,50000] (0.1%)、无效 >50000、小数/非数字。", "反推出隐藏输出边界：20000 以内 0.2% 最高 20 元 ⇒ x × 0.2% = 20 ⇒ x = 10000！", "围绕 5 大锚点做“左、中、右”三连拍：0 (-1,0,1)、100 (99,100,101)、10000 (9999,10000,10001)、20000 (19999,20000,20001)、50000 (49999,50000,50001)。", "加分项：补 249 (0.498→0) 与 250 (0.5→1) 验证四舍五入，以及 500.5（小数）、abc（非数字）。"], "answerHtml": "<div class=\"callout-warn\"><strong>🔍 交叉验证勘误说明（必看！）：</strong><br/>原 HTML 笔记表格中把 <code>49999</code>、<code>50000</code> 的手续费误写为“20 元封顶”。经逐页核对 <strong>《例题讲解_17933648420731797907385.pdf》P42–P43 官方答案</strong>及原 docx 底部锚点表，<strong>“最高不超过 20 元”仅修饰 20000 以内（0.2%）这一档</strong>，因此官方标准答案中 <strong><code>49999 → 50 元</code></strong>、<strong><code>50000 → 50 元</code></strong>！（答题时按题干断句理解亦可注明假设，以官方答案为准。）</div>\n<div class=\"tbl-wrap\"><table class=\"mini-table\">\n<thead><tr><th>编号</th><th>输入金额</th><th>预期输出</th><th>覆盖等价类 / 边界说明</th></tr></thead>\n<tbody>\n<tr><td>1</td><td><code>-1, 0, 1</code></td><td>报错（金额无效）</td><td>I1 + 整数符号分界点（负/零/正）</td></tr>\n<tr><td>2</td><td><code>99</code></td><td>报错（低于下限）</td><td>I1 + 刚好小于下界 100</td></tr>\n<tr><td>3</td><td><code>100</code></td><td>成功，手续费 <strong>0 元</strong> <em>(0.2 四舍五入)</em></td><td>V1 + 刚好等于下界 100</td></tr>\n<tr><td>4</td><td><code>101</code></td><td>成功，手续费 <strong>0 元</strong> <em>(0.202 四舍五入)</em></td><td>V1 + 刚好大于下界 100</td></tr>\n<tr><td>5(加分)</td><td><code>249 / 250</code></td><td>成功，<strong>0 元 / 1 元</strong></td><td>验证四舍 (0.498→0) 与五入 (0.5→1)</td></tr>\n<tr><td>6</td><td><code>9999</code></td><td>成功，手续费 <strong>20 元</strong> <em>(19.998→20)</em></td><td>V1 + 刚好小于封顶拐点 10000</td></tr>\n<tr><td>7</td><td><code>10000</code></td><td>成功，手续费 <strong>20 元</strong> <em>(10000×0.2%=20)</em></td><td><strong>⭐ 隐藏输出封顶拐点</strong></td></tr>\n<tr><td>8</td><td><code>10001</code></td><td>成功，手续费 <strong>20 元</strong> <em>(20.002 封顶)</em></td><td>V2 + 刚好大于封顶拐点 10000</td></tr>\n<tr><td>9</td><td><code>19999</code></td><td>成功，手续费 <strong>20 元</strong> <em>(39.998 封顶)</em></td><td>V2 + 刚好小于分段边界 20000</td></tr>\n<tr><td>10</td><td><code>20000</code></td><td>成功，手续费 <strong>20 元</strong> <em>(20000×0.1%=20)</em></td><td>V3 + 刚好等于分段边界 20000</td></tr>\n<tr><td>11</td><td><code>20001</code></td><td>成功，手续费 <strong>20 元</strong> <em>(20.001→20)</em></td><td>V3 + 刚好大于分段边界 20000</td></tr>\n<tr><td>12</td><td><code>49999</code></td><td>成功，手续费 <strong>50 元</strong> <em>(49.999→50)</em></td><td>V3 + 刚好小于上界 50000（官方 P43）</td></tr>\n<tr><td>13</td><td><code>50000</code></td><td>成功，手续费 <strong>50 元</strong> <em>(50.0)</em></td><td>V3 + 刚好等于上界 50000（官方 P43）</td></tr>\n<tr><td>14</td><td><code>50001</code></td><td>报错（高于上限）</td><td>I2 + 刚好大于上界 50000</td></tr>\n<tr><td>15</td><td><code>500.5</code></td><td>报错（不支持小数）</td><td>I3（违反“不包含小数”）</td></tr>\n<tr><td>16</td><td><code>abc / 空</code></td><td>报错（非法字符）</td><td>I4（违反数值类型规则）</td></tr>\n</tbody></table></div>", "checklist": ["反推出并测试了隐藏输出边界 10000（9999、10000、10001）", "测齐下界 100、费率切换 20000、上界 50000 的左/中/右值", "所有手续费均为四舍五入后的整数（如 100→0元，而非 0.2元）", "核对 49999/50000 官方答案（50元）并明确规则理解", "补充了小数 (500.5) 和非数字/空输入无效用例"]}, {"id": "W14", "block": "essay", "subcat": "blackbox", "ch": "ch5", "chName": "第5章 结构化实现（≤40%）", "tier": "core", "weight": 3, "title": "黑盒实战 ④（第 2 次线下课例题）：折半查找有序名字列表", "mnemonic": "5个命中(首/次/中/倒二/尾) + 4个未命中(首前/首后/尾前/尾后) + 空表/单表/偶表", "promptHtml": "一个折半查找程序可搜索按字母顺序排列的名字列表，如果查找的名字在列表中则返回真，否则返回假。请用<strong>等价类划分配合边界值法</strong>设计对它进行功能测试的测试用例。", "templateSteps": ["划分等价类：按待查名字是否在表中（命中 TRUE / 未命中 FALSE）+ 按表长（空表、单元素、多元素奇/偶）+ 可选无效输入。", "熟记老师 PPT 的 9 类位置边界：命中 5 个（首、次、中、倒二、尾）+ 未命中 4 个（首前、首后、尾前、尾后）。", "具体化示例列表 L = [\"Bob\", \"Dave\", \"Frank\", \"Helen\", \"Lucy\"] 写出清晰表格和预期输出！"], "answerHtml": "<p>设标准有序列表 <code>L = [\"Bob\", \"Dave\", \"Frank\", \"Helen\", \"Lucy\"]</code>（5 元素，B &lt; D &lt; F &lt; H &lt; L）：</p>\n<div class=\"tbl-wrap\"><table class=\"mini-table\">\n<thead><tr><th>编号</th><th>列表输入</th><th>待查名字</th><th>预期输出</th><th>覆盖等价类与边界说明</th></tr></thead>\n<tbody>\n<tr><td>1</td><td>L（5元素）</td><td><code>\"Bob\"</code></td><td><strong>True</strong></td><td>命中：第一个名字（左边界）</td></tr>\n<tr><td>2</td><td>L（5元素）</td><td><code>\"Dave\"</code></td><td><strong>True</strong></td><td>命中：紧邻首元素之后</td></tr>\n<tr><td>3</td><td>L（5元素）</td><td><code>\"Frank\"</code></td><td><strong>True</strong></td><td>命中：正中间名字（首次命中）</td></tr>\n<tr><td>4</td><td>L（5元素）</td><td><code>\"Helen\"</code></td><td><strong>True</strong></td><td>命中：紧邻尾元素之前</td></tr>\n<tr><td>5</td><td>L（5元素）</td><td><code>\"Lucy\"</code></td><td><strong>True</strong></td><td>命中：最后一个名字（右边界）</td></tr>\n<tr><td>6</td><td>L（5元素）</td><td><code>\"Alice\"</code></td><td><strong>False</strong></td><td>未命中：字母序在第一个之前</td></tr>\n<tr><td>7</td><td>L（5元素）</td><td><code>\"Carl\"</code></td><td><strong>False</strong></td><td>未命中：字母序在第一个之后</td></tr>\n<tr><td>8</td><td>L（5元素）</td><td><code>\"Kate\"</code></td><td><strong>False</strong></td><td>未命中：字母序在最后一个之前</td></tr>\n<tr><td>9</td><td>L（5元素）</td><td><code>\"Mike\"</code></td><td><strong>False</strong></td><td>未命中：字母序在最后一个之后</td></tr>\n<tr><td>10</td><td><code>[]</code>（空表）</td><td><code>\"Bob\"</code></td><td><strong>False</strong></td><td>表长下界：空列表（0 元素）</td></tr>\n<tr><td>11</td><td><code>[\"Bob\"]</code></td><td><code>\"Bob\"</code></td><td><strong>True</strong></td><td>表长边界：单元素表命中</td></tr>\n<tr><td>12</td><td><code>[\"Bob\"]</code></td><td><code>\"Alice\"</code></td><td><strong>False</strong></td><td>表长边界：单元素表未命中</td></tr>\n<tr><td>13</td><td>4元素表</td><td><code>\"Helen\"</code></td><td><strong>True</strong></td><td>偶数长度表（验证 mid 取整不漏）</td></tr>\n</tbody></table></div>", "answerImages": [{"src": "./images/se_10_bsearch_bounds.png", "caption": "PPT 配图：折半查找 9 类核心位置边界示意"}], "checklist": ["覆盖 5 个命中位置（首、首后、中、尾前、尾）", "覆盖 4 个未命中位置（首前、首后、尾前、尾后）", "补充空表（0元素）、单元素表（命中/未命中）边界", "考虑偶数长度表验证折半 mid 取整", "每个用例均写清具体输入与预期输出 True/False"]}];
+const QUIZ_BANK = [{"q": "【填空高频】目前最典型的两大软件工程方法学是结构化方法学和什么？", "opts": ["敏捷开发方法学", "面向对象方法学", "快速原型方法学", "净室软件工程"], "ans": 1, "explain": "第1章填空样题：结构化方法学和面向对象方法学。"}, {"q": "【模型选型】开发需求高度模糊、需与业务人员和客户多方沟通试验的客户交流系统，绝不能选哪种模型？", "opts": ["快速原型模型", "螺旋模型", "瀑布模型", "喷泉模型"], "ans": 2, "explain": "瀑布模型要求需求预先清晰稳定，绝对不能用于需求需反复试验的项目！"}, {"q": "【模型选型】面向对象方法最适合的软件开发模型是？", "opts": ["基本瀑布模型和增量模型", "螺旋模型和喷泉模型", "快速原型和变换模型", "大爆炸模型"], "ans": 1, "explain": "第6章填空样题：OO 各阶段均围绕对象无翻译断层，最适合螺旋模型和喷泉模型。"}, {"q": "【SA 核心】分析模型的核心是“什么”，围绕它有数据、功能、行为三个模型？", "opts": ["需求规格说明书", "数据字典", "流程图", "HIPO 图"], "ans": 1, "explain": "第3章核心：数据字典；围绕它的是 E-R 图(数据)、DFD(功能)、状态变迁图(行为)。"}, {"q": "【DFD 规则】某加工只有输入数据流没有输出数据流，这种违反数据守恒的错误称为？", "opts": ["奇迹", "黑洞", "灰洞", "层间失衡"], "ans": 1, "explain": "第3次线下课：无输出=黑洞；无输入却有输出=奇迹；两者均严重违反数据守恒！"}, {"q": "【SD 准则】好的软件结构一般具有模块内部（ ）度高、模块之间（ ）度低的特点？", "opts": ["耦合、内聚", "内聚、耦合", "扇入、扇出", "深度、宽度"], "ans": 1, "explain": "高频必背：高内聚、低耦合，严防写反！"}, {"q": "【详细设计】以下哪组工具能保证设计出的程序是单入口单出口的？", "opts": ["程序流程图和判定表", "盒图（N-S图）和 PAD 图", "判定树和 H 图", "E-R 图和状态图"], "ans": 1, "explain": "第5章填空样题：盒图或 PAD 图保证单入口单出口，程序流程图不行。"}, {"q": "【SD 概念】一个模块直接控制（调用）的模块数称为该模块的？", "opts": ["深度", "宽度", "扇入", "扇出"], "ans": 3, "explain": "扇出=我直接调用别人；扇入=别人直接调用我。"}, {"q": "【测试顺序】确认测试发现的错误，往往主要对应于软件开发的哪个阶段？", "opts": ["编码阶段", "详细设计阶段", "概要设计阶段", "需求分析阶段"], "ans": 3, "explain": "单元→详设和编码；集成→概要设计；确认→需求分析。"}, {"q": "【集成测试】自顶向下集成测试时需要编写辅助的什么模块？", "opts": ["仅需驱动模块", "仅需桩模块（存根）", "驱动和桩都不需要", "必须同时编写所有原子模块"], "ans": 1, "explain": "自顶向下从主控开始向下组装，需要假下属（桩模块），不需驱动模块。"}, {"q": "【白盒反例】张海藩教材 P114 逻辑覆盖中，下面哪对覆盖标准“互不包含”？", "opts": ["条件组合覆盖与判定覆盖", "判定覆盖与语句覆盖", "判定覆盖与条件覆盖", "判定/条件覆盖与语句覆盖"], "ans": 2, "explain": "三对互不包含必背：① 判定 vs 条件；② 条件组合 vs 路径；③ 路径 vs 条件！"}, {"q": "【白盒图5.4】对于 if (A>1 AND B==0) X=X/A; if (A==2 OR X>1) X=X+1;，用例 (2,0,1) 与 (1,1,2) 满足？", "opts": ["判定覆盖但不满足条件覆盖", "语句+条件覆盖但不满足判定覆盖", "条件组合覆盖", "路径覆盖"], "ans": 1, "explain": "两用例判定 2 恒为真（缺假分支），但 4 小条件全取遍 T/F 且两语句都跑了！"}, {"q": "【白盒图5.4】条件组合覆盖的 4 组教材标准用例 (2,0,4)(2,1,1)(1,0,2)(1,1,1) 漏掉了哪条路径？", "opts": ["sacbed (TT)", "sacbd (TF)", "sabed (FT)", "sabd (FF)"], "ans": 1, "explain": "所以条件组合覆盖仍不蕴含路径覆盖！"}, {"q": "【白盒图5.4】路径覆盖 4 组用例 (2,0,4)(3,0,3)(2,1,1)(3,1,1) 证明路径覆盖不包含条件覆盖，原因是？", "opts": ["C1 (A>1) 永远为真", "C2 (B==0) 永远为假", "判定 1 永远为假", "S1 从未执行"], "ans": 0, "explain": "A 取值 2,3,2,3 始终 > 1，从未测到 A<=1。"}, {"q": "【黑盒转账】银行转账 100~50000，20000 以内 0.2% 最高 20 元，≥20000 为 0.1%。“隐藏的输出封顶拐点”是？", "opts": ["100 元", "5000 元", "10000 元", "25000 元"], "ans": 2, "explain": "解方程 x × 0.2% = 20 ⇒ x = 10000！另外按官方 P43 答案 50000 手续费为 50 元。"}, {"q": "【黑盒规则】规定输入数据为整型，按启发式规则应划分为哪几个有效等价类？", "opts": ["1有效 + 2无效", "1有效 + 1无效", "正整数、零、负整数 3 个有效类", "无需划分"], "ans": 2, "explain": "口诀“范个集规整”：整 = 3 有效（正、零、负）。"}, {"q": "【可靠性】软件可靠性与软件可用性的核心区别在于？", "opts": ["可靠性看时间点 t，可用性看间隔 [0,t]", "可靠性看时间间隔 [0,t] 全程无失效，可用性只看时刻 t 正常", "两者含义完全相同", "可靠性属于黑盒测试技术"], "ans": 1, "explain": "可靠=区间 0-t 都不失效；可用=时刻 t 正常。"}, {"q": "【错误估算】甲测出 20 错，乙测出 24 错且与甲重合 6 个，用分别测试法估算原有错误总数 ET 为？", "opts": ["38", "44", "80", "120"], "ans": 2, "explain": "ET = E1 × E2 / E0 = 20 × 24 / 6 = 80（注意分子不减去 E0）。"}, {"q": "【OOA】在面向对象分析中，从自然语言需求陈述里找“类与对象”的候选者通常看什么词？", "opts": ["动词", "形容词", "名词", "副词"], "ans": 2, "explain": "名词找类-&-对象，形容词找属性线索，动词找服务（操作）。"}, {"q": "【项目管理】PERT 图中作业机动时间的计算公式是？", "opts": ["EET结束 − LET开始 − 持续时间", "LET结束 − EET开始 − 作业持续时间", "LET开始 − EET开始 + 持续时间", "EET结束 − EET开始"], "ans": 1, "explain": "第11章核心：机动时间 = LET结束事件 − EET开始事件 − 作业持续时间，关键路径为 0。"}];
+const ALL_QUESTIONS = [...FILL_QUESTIONS, ...SHORT_QUESTIONS, ...ESSAY_QUESTIONS];
+
+// ===================== PURE ENGINE (EXPORTED FOR NODE TESTS) =====================
+const SRS_INTERVALS_MIN = [1, 5, 20, 120, 480, 1200];
+const SRS_STABILITY_HR = [0.05, 0.25, 1.0, 5.0, 16.0, 40.0];
+
+function createDefaultProgress() {
+  const p = {};
+  ALL_QUESTIONS.forEach(q => {
+    p[q.id] = { level: 0, lastReviewed: 0, nextDue: 0, reps: 0, lapses: 0, bestScore: null };
+  });
+  return p;
+}
+
+function calcRetention(entry, nowMs) {
+  if (!entry || !entry.lastReviewed) return 0;
+  const elapsedHr = Math.max(0, (nowMs - entry.lastReviewed) / 3600000);
+  const s = SRS_STABILITY_HR[Math.min(5, Math.max(0, entry.level || 0))];
+  return Math.max(0, Math.min(1, Math.exp(-elapsedHr / s)));
+}
+
+function applyRating(entry, rating, nowMs) {
+  const next = Object.assign({}, entry || { level: 0, lastReviewed: 0, nextDue: 0, reps: 0, lapses: 0, bestScore: null });
+  let lv = next.level || 0;
+  if (rating === 1) { lv = 0; next.lapses = (next.lapses || 0) + 1; }
+  else if (rating === 2) { lv = lv <= 0 ? 0 : Math.max(1, lv - 1); }
+  else if (rating === 3) { lv = next.lastReviewed ? Math.min(5, lv + 1) : 1; }
+  else if (rating === 4) { lv = next.lastReviewed ? Math.min(5, lv + 2) : 2; }
+  const waitMin = rating === 2 && lv === 0 ? 2 : SRS_INTERVALS_MIN[lv];
+  next.level = lv;
+  next.lastReviewed = nowMs;
+  next.nextDue = nowMs + waitMin * 60000;
+  next.reps = (next.reps || 0) + 1;
+  return next;
+}
+
+function previewNextInterval(entry, rating) {
+  const sim = applyRating(entry, rating, 0);
+  const mins = Math.round(sim.nextDue / 60000);
+  if (mins < 60) return mins + "分钟";
+  return (mins / 60).toFixed(mins % 60 === 0 ? 0 : 1) + "小时";
+}
+
+function calcPriorityScore(q, entry, nowMs) {
+  const ret = calcRetention(entry, nowMs);
+  const overdue = entry.lastReviewed && nowMs >= entry.nextDue ? 40 : 0;
+  const unseen = !entry.lastReviewed ? 30 : 0;
+  const weightBoost = (q.weight || 1) * 14;
+  const weakBoost = (5 - (entry.level || 0)) * 6;
+  return overdue + unseen + (1 - ret) * 35 + weightBoost + weakBoost;
+}
+
+function normalizeText(str) {
+  return String(str || "")
+    .toLowerCase()
+    .replace(/[\s\u3000，。、；：！？（）()【】\[\]“”"'‘’`·—\-+=→←<>《》\/.,;:!?&]/g, "");
+}
+
+function gradeFillBlank(blank, userVal) {
+  const norm = normalizeText(userVal);
+  if (!norm) return false;
+  const accepted = [blank.ans, ...(blank.alts || [])].map(normalizeText);
+  return accepted.includes(norm);
+}
+
+function gradeFillQuestion(q, answersMap, scope) {
+  const targetIndices = q.blanks
+    .map((b, i) => (scope === "primary" && !b.primary ? -1 : i))
+    .filter(i => i >= 0);
+  const finalIndices = targetIndices.length ? targetIndices : q.blanks.map((_, i) => i);
+  let correct = 0;
+  const details = finalIndices.map(idx => {
+    const val = answersMap[idx] || "";
+    const ok = gradeFillBlank(q.blanks[idx], val);
+    if (ok) correct++;
+    return { index: idx, user: val, ans: q.blanks[idx].ans, alts: q.blanks[idx].alts || [], ok };
+  });
+  const score = Math.round((correct / finalIndices.length) * 100);
+  return { correct, total: finalIndices.length, score, details };
+}
+
+function gradeShortAnswer(q, rawText) {
+  const norm = normalizeText(rawText);
+  let totalWeight = 0, earnedWeight = 0;
+  const results = q.rubric.map(r => {
+    totalWeight += r.weight;
+    const matched = norm.length > 0 && r.groups.every(synList =>
+      synList.some(kw => norm.includes(normalizeText(kw)))
+    );
+    if (matched) earnedWeight += r.weight;
+    return { label: r.label, weight: r.weight, hit: matched };
+  });
+  const score = totalWeight > 0 ? Math.round((earnedWeight / totalWeight) * 100) : 0;
+  return { score, earnedWeight, totalWeight, results };
+}
+
+// White-box live simulator for fig54 and offline2 (supports all 6 logic coverages)
+function runWhiteBoxTrace(programId, row) {
+  if (programId === "fig54") {
+    const A = Number(row.A), B = Number(row.B), X0 = Number(row.X);
+    if ([A, B, X0].some(v => Number.isNaN(v))) return { valid: false, error: "输入需为数字" };
+    const c1 = A > 1, c2 = B === 0;
+    const d1 = c1 && c2;
+    if (d1 && A === 0) return { valid: false, error: "除数为 0" };
+    const midX = d1 ? X0 / A : X0;
+    const c3 = A === 2, c4 = midX > 1;
+    const d2 = c3 || c4;
+    const outX = d2 ? midX + 1 : midX;
+    const pathCode = (d1 ? "T" : "F") + (d2 ? "T" : "F");
+    const pathName = d1 ? (d2 ? "sacbed" : "sacbd") : (d2 ? "sabed" : "sabd");
+    const round = n => Number(Number(n).toFixed(6));
+    const userExp = row.expX !== undefined && String(row.expX).trim() !== "" ? Number(row.expX) : null;
+    const expMatch = userExp === null ? null : (!Number.isNaN(userExp) && Math.abs(userExp - outX) < 1e-4);
+    return {
+      valid: true, A, B, X0,
+      c1, c2, c3, c4, d1, d2,
+      midX: round(midX), outX: round(outX),
+      stmts: [d1, d2],
+      combo1: (c1 ? "T" : "F") + (c2 ? "T" : "F"),
+      combo2: (c3 ? "T" : "F") + (c4 ? "T" : "F"),
+      pathCode, pathName,
+      expMatch,
+    };
+  } else {
+    const A = Number(row.A), B = Number(row.B), C = Number(row.C), D = Number(row.D);
+    if ([A, B, C, D].some(v => Number.isNaN(v))) return { valid: false, error: "输入需为数字" };
+    const c1 = A > 0, c2 = B > 0;
+    const d1 = c1 && c2;
+    const outX = d1 ? A + B : A - B;
+    const c3 = C > A, c4 = D < B;
+    const d2 = c3 || c4;
+    const outY = d2 ? C - D : C + D;
+    const pathCode = (d1 ? "T" : "F") + (d2 ? "T" : "F");
+    const pathName = pathCode;
+    const round = n => Number(Number(n).toFixed(6));
+    const ux = row.expX !== undefined && String(row.expX).trim() !== "" ? Number(row.expX) : null;
+    const uy = row.expY !== undefined && String(row.expY).trim() !== "" ? Number(row.expY) : null;
+    let expMatch = null;
+    if (ux !== null || uy !== null) {
+      expMatch = (ux === null || (!Number.isNaN(ux) && Math.abs(ux - outX) < 1e-4)) &&
+                 (uy === null || (!Number.isNaN(uy) && Math.abs(uy - outY) < 1e-4));
+    }
+    return {
+      valid: true, A, B, C, D,
+      c1, c2, c3, c4, d1, d2,
+      outX: round(outX), outY: round(outY),
+      stmts: [d1, !d1, d2, !d2],
+      combo1: (c1 ? "T" : "F") + (c2 ? "T" : "F"),
+      combo2: (c3 ? "T" : "F") + (c4 ? "T" : "F"),
+      pathCode, pathName,
+      expMatch,
+    };
+  }
+}
+
+function evaluateWhiteBox(programId, criterion, rows, strictTextbookCondition = true) {
+  const traces = rows.map(r => runWhiteBoxTrace(programId, r));
+  const validTraces = traces.filter(t => t.valid);
+  const stmtLabels = programId === "fig54" ? ["S1 (X=X/A)", "S2 (X=X+1)"] : ["X=A+B", "X=A-B", "Y=C-D", "Y=C+D"];
+  const cLabels = programId === "fig54"
+    ? ["C1:A>1", "C2:B==0", "C3:A==2", "C4:X>1"]
+    : ["C1:A>0", "C2:B>0", "C3:C>A", "C4:D<B"];
+  const pLabels = programId === "fig54"
+    ? [{ code: "TT", name: "sacbed (TT)" }, { code: "TF", name: "sacbd (TF)" }, { code: "FT", name: "sabed (FT)" }, { code: "FF", name: "sabd (FF)" }]
+    : [{ code: "TT", name: "TT" }, { code: "TF", name: "TF" }, { code: "FT", name: "FT" }, { code: "FF", name: "FF" }];
+
+  const stmtsCovered = stmtLabels.map((_, i) => validTraces.some(t => t.stmts[i]));
+  const d1T = validTraces.some(t => t.d1), d1F = validTraces.some(t => !t.d1);
+  const d2T = validTraces.some(t => t.d2), d2F = validTraces.some(t => !t.d2);
+  const condCovered = ["c1","c2","c3","c4"].flatMap((k, i) => [
+    { label: cLabels[i] + "=T", ok: validTraces.some(t => t[k] === true) },
+    { label: cLabels[i] + "=F", ok: validTraces.some(t => t[k] === false) },
+  ]);
+  const comboCovered = [
+    { label: "D1(T,T)", ok: validTraces.some(t => t.combo1 === "TT") },
+    { label: "D1(T,F)", ok: validTraces.some(t => t.combo1 === "TF") },
+    { label: "D1(F,T)", ok: validTraces.some(t => t.combo1 === "FT") },
+    { label: "D1(F,F)", ok: validTraces.some(t => t.combo1 === "FF") },
+    { label: "D2(T,T)", ok: validTraces.some(t => t.combo2 === "TT") },
+    { label: "D2(T,F)", ok: validTraces.some(t => t.combo2 === "TF") },
+    { label: "D2(F,T)", ok: validTraces.some(t => t.combo2 === "FT") },
+    { label: "D2(F,F)", ok: validTraces.some(t => t.combo2 === "FF") },
+  ];
+  const pathCovered = pLabels.map(p => ({ label: p.name, code: p.code, ok: validTraces.some(t => t.pathCode === p.code) }));
+
+  const stmtPass = stmtsCovered.every(Boolean);
+  const decPass = stmtPass && d1T && d1F && d2T && d2F;
+  const condRawPass = condCovered.every(x => x.ok);
+  const condPass = strictTextbookCondition ? (stmtPass && condRawPass) : condRawPass;
+  const dcPass = decPass && condRawPass;
+  const comboPass = comboCovered.every(x => x.ok);
+  const pathPass = pathCovered.every(x => x.ok);
+
+  const items = [];
+  if (criterion === "statement") {
+    stmtLabels.forEach((lbl, i) => items.push({ label: lbl, ok: stmtsCovered[i] }));
+  } else if (criterion === "decision") {
+    stmtLabels.forEach((lbl, i) => items.push({ label: lbl, ok: stmtsCovered[i] }));
+    items.push({ label: "判定1=T", ok: d1T }, { label: "判定1=F", ok: d1F }, { label: "判定2=T", ok: d2T }, { label: "判定2=F", ok: d2F });
+  } else if (criterion === "condition") {
+    if (strictTextbookCondition) stmtLabels.forEach((lbl, i) => items.push({ label: lbl + " (教材口径)", ok: stmtsCovered[i] }));
+    condCovered.forEach(x => items.push(x));
+  } else if (criterion === "decision_condition") {
+    items.push({ label: "判定1=T", ok: d1T }, { label: "判定1=F", ok: d1F }, { label: "判定2=T", ok: d2T }, { label: "判定2=F", ok: d2F });
+    condCovered.forEach(x => items.push(x));
+  } else if (criterion === "condition_combo") {
+    comboCovered.forEach(x => items.push(x));
+  } else if (criterion === "path") {
+    pathCovered.forEach(x => items.push({ label: x.label, ok: x.ok }));
+  }
+
+  const passedMap = {
+    statement: stmtPass,
+    decision: decPass,
+    condition: condPass,
+    decision_condition: dcPass,
+    condition_combo: comboPass,
+    path: pathPass,
+  };
+  const coveredCount = items.filter(x => x.ok).length;
+  const missing = items.filter(x => !x.ok).map(x => x.label);
+  const expMismatch = validTraces.filter(t => t.expMatch === false).length;
+
+  return {
+    criterion,
+    strictTextbookCondition,
+    traces,
+    items,
+    coveredCount,
+    totalCount: items.length,
+    missing,
+    passed: !!passedMap[criterion],
+    allStatuses: passedMap,
+    expMismatch,
+    summary: {
+      stmtPass, decPass, condRawPass, condPass, dcPass, comboPass, pathPass,
+      missingPaths: pathCovered.filter(p => !p.ok).map(p => p.label),
+      missingConds: condCovered.filter(c => !c.ok).map(c => c.label),
+      missingCombos: comboCovered.filter(c => !c.ok).map(c => c.label),
+    }
+  };
+}
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function stripRedMarkup(str) { return String(str || "").replace(/\[\[|\]\]/g, ""); }
+function renderRichPoint(str) { return esc(str || "").replace(/\[\[([\s\S]*?)\]\]/g, '<span class="kw-red">$1</span>'); }
+function maskRedCloze(str) {
+  return esc(str || "").replace(/\[\[([\s\S]*?)\]\]/g, (_, inner) => {
+    const rawLen = inner.replace(/&[a-z]+;/g, "x").length;
+    const cls = rawLen <= 1 ? "cb-s" : rawLen === 2 ? "cb-m" : "";
+    return `<span class="cloze-blank ${cls}" data-blank="1">${inner}</span>`;
+  });
+}
+function getTierBadge(tier) {
+  if (tier === "core") return ["b-sss", "★ 高频核心"];
+  if (tier === "mid") return ["b-s", "◆ 重点常考"];
+  return ["b-a", "● 精简速记"];
+}
+
+window.SeStudyEngine = {
+  CHAPTERS, FILL_QUESTIONS, SHORT_QUESTIONS, ESSAY_QUESTIONS, ALL_QUESTIONS, QUIZ_BANK,
+  SRS_INTERVALS_MIN, SRS_STABILITY_HR,
+  createDefaultProgress, calcRetention, applyRating, previewNextInterval, calcPriorityScore,
+  normalizeText, gradeFillBlank, gradeFillQuestion, gradeShortAnswer,
+  runWhiteBoxTrace, evaluateWhiteBox, esc, stripRedMarkup, renderRichPoint, maskRedCloze
+};
+
+// ===================== APP STATE =====================
+const STORAGE_KEY = "se_review_study_v1";
+const DEFAULT_EXAM_TARGET = "2027-01-03T13:30:00+08:00";
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        progress: Object.assign(createDefaultProgress(), p.progress || {}),
+        customMnemonics: p.customMnemonics || {},
+        examTarget: p.examTarget || DEFAULT_EXAM_TARGET,
+        darkMode: !!p.darkMode,
+        totalReviews: p.totalReviews || 0,
+        interleave: !!p.interleave,
+        showMnemGrid: p.showMnemGrid !== false,
+        focusRed: !!p.focusRed,
+        bigFont: !!p.bigFont,
+        quizBest: p.quizBest || 0,
+      };
+    }
+  } catch (e) {}
+  return {
+    progress: createDefaultProgress(),
+    customMnemonics: {},
+    examTarget: DEFAULT_EXAM_TARGET,
+    darkMode: false,
+    totalReviews: 0,
+    interleave: false,
+    showMnemGrid: true,
+    focusRed: false,
+    bigFont: false,
+    quizBest: 0,
+  };
+}
+
+let state = loadState();
+function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+let activeTab = "dash";
+let dashBlock = "all";
+let dashCh = "all";
+
+// Fill state
+let fillMode = "type"; // type | mask
+let fillScope = "primary"; // primary | all
+let fillCh = "all";
+let fillSubset = null; // null = all filtered, or array of ids for mock 5
+let fillInputs = {}; // { qid: { blankIdx: val } }
+let fillGraded = {}; // { qid: gradeResult }
+
+// Short state
+let shortSubMode = "card"; // card | cloze | write
+let shortQueue = SHORT_QUESTIONS.map(q => q.id);
+let shortIdx = 0;
+let cardHintStage = 0;
+let clozeLevel = 1;
+let clozeMode = "red";
+let lastShortGrade = null;
+
+// Essay state
+let essayCat = "all";
+let essayQid = "W04";
+let essayShowAnswer = false;
+let essayShowHint = false;
+let wbState = {
+  programId: "fig54",
+  criterion: "statement",
+  strictTextbook: true,
+  rows: [{ A: 2, B: 0, X: 4, expX: "3" }],
+};
+
+// Cram state
+let cramBlock = "all";
+
+function getAnyQ(id) { return ALL_QUESTIONS.find(q => q.id === id) || ALL_QUESTIONS[0]; }
+function getShortQ(id) { return SHORT_QUESTIONS.find(q => q.id === id) || SHORT_QUESTIONS[0]; }
+function getEssayQ(id) { return ESSAY_QUESTIONS.find(q => q.id === id) || ESSAY_QUESTIONS[0]; }
+function getMnem(q) { return state.customMnemonics[q.id] || q.mnemonic || ""; }
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => t.classList.remove("show"), 2000);
+}
+function shuffleArr(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ===================== TABS / THEME / FONT / COUNTDOWN =====================
+function switchTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tab));
+  if (tab === "dash") renderDashboard();
+  if (tab === "fill") renderFillTab();
+  if (tab === "short") renderShortTab();
+  if (tab === "essay") renderEssayTab();
+  if (tab === "cram") renderCramSheet();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.getElementById("tabsBar").addEventListener("click", e => {
+  const btn = e.target.closest(".tab-btn");
+  if (btn) switchTab(btn.dataset.tab);
+});
+
+function applyTheme() {
+  document.body.classList.toggle("dark", state.darkMode);
+  document.getElementById("themeBtn").textContent = state.darkMode ? "☀ 日间" : "🌙 夜间";
+}
+document.getElementById("themeBtn").addEventListener("click", () => {
+  state.darkMode = !state.darkMode; saveState(); applyTheme();
+});
+
+function applyFontSize() {
+  document.body.classList.toggle("big-font", !!state.bigFont);
+  document.getElementById("fontBtn").textContent = state.bigFont ? "A- 标准" : "A+ 大字";
+}
+document.getElementById("fontBtn").addEventListener("click", () => {
+  state.bigFont = !state.bigFont; saveState(); applyFontSize();
+  showToast(state.bigFont ? "已开启大字模式" : "已恢复标准字号");
+});
+
+function updateCountdown() {
+  const target = new Date(state.examTarget).getTime();
+  const diff = target - Date.now();
+  const el = document.getElementById("countdownText");
+  if (isNaN(target) || diff <= 0) { el.textContent = "考试进行中 / 已过时间"; return; }
+  const hrs = Math.floor(diff / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  const secs = Math.floor((diff % 60000) / 1000);
+  el.textContent = `${hrs}h ${String(mins).padStart(2,"0")}m ${String(secs).padStart(2,"0")}s`;
+}
+document.getElementById("countdownBtn").addEventListener("click", () => {
+  const input = prompt("修改软工目标考试时间（ISO格式，如 2027-01-03T13:30:00+08:00）：", state.examTarget);
+  if (input && !isNaN(new Date(input).getTime())) {
+    state.examTarget = input.trim(); saveState(); updateCountdown(); showToast("已更新考试倒计时");
+  }
+});
+
+// Populate chapter & question selects
+function populateSelects() {
+  const chOpts = CHAPTERS.map(c => `<option value="${c.id}">${esc(c.name)}（${c.pct}）</option>`).join("");
+  document.getElementById("dashChFilter").innerHTML = `<option value="all">全部章节</option>` + chOpts;
+
+  const fillChIds = Array.from(new Set(FILL_QUESTIONS.map(q => q.ch)));
+  document.getElementById("fillChFilter").innerHTML = `<option value="all">全部章节 (${FILL_QUESTIONS.length})</option>` +
+    CHAPTERS.filter(c => fillChIds.includes(c.id)).map(c => {
+      const cnt = FILL_QUESTIONS.filter(q => q.ch === c.id).length;
+      return `<option value="${c.id}">${esc(c.name)} (${cnt})</option>`;
+    }).join("");
+
+  document.getElementById("shortSelect").innerHTML = SHORT_QUESTIONS.map(q =>
+    `<option value="${q.id}">${q.id} [${q.ch.toUpperCase()}] ${esc(q.title.slice(0, 34))}${q.title.length>34?"…":""}</option>`
+  ).join("");
+
+  refreshEssaySelect();
+}
+
+function refreshEssaySelect() {
+  const list = essayCat === "all" ? ESSAY_QUESTIONS : ESSAY_QUESTIONS.filter(q => q.subcat === essayCat);
+  document.getElementById("essaySelect").innerHTML = list.map(q =>
+    `<option value="${q.id}">${q.id} [${q.ch.toUpperCase()}] ${esc(q.title.slice(0, 36))}${q.title.length>36?"…":""}</option>`
+  ).join("");
+  if (list.length && !list.some(q => q.id === essayQid)) essayQid = list[0].id;
+  document.getElementById("essaySelect").value = essayQid;
+}
+
+// ===================== TAB 1: DASHBOARD =====================
+function renderDashboard() {
+  const now = Date.now();
+  const cntM = arr => arr.filter(q => (state.progress[q.id].level || 0) >= 4).length;
+  const fM = cntM(FILL_QUESTIONS), sM = cntM(SHORT_QUESTIONS), wM = cntM(ESSAY_QUESTIONS);
+  const totalM = fM + sM + wM;
+  const dueCount = ALL_QUESTIONS.filter(q => { const p = state.progress[q.id]; return !p.lastReviewed || now >= p.nextDue; }).length;
+  const coreQs = ALL_QUESTIONS.filter(q => ["ch3","ch4","ch5"].includes(q.ch));
+  const coreAvg = Math.round(coreQs.reduce((s, q) => s + calcRetention(state.progress[q.id], now), 0) / coreQs.length * 100);
+
+  document.getElementById("statsGrid").innerHTML = `
+    <div class="stat-card"><div class="stat-label">总掌握进度（L4–L5）</div><div class="stat-val" style="color:var(--accent)">${totalM}<span style="font-size:14px;color:var(--text-muted)"> / ${ALL_QUESTIONS.length}</span></div><div class="stat-hint">填空 ${fM}/24 · 简答 ${sM}/33 · 问答 ${wM}/14</div></div>
+    <div class="stat-card"><div class="stat-label">当前待复习 / 未背</div><div class="stat-val" style="color:var(--danger)">${dueCount}</div><div class="stat-hint">按艾宾浩斯压缩间隔到期计算</div></div>
+    <div class="stat-card"><div class="stat-label">Ch3–Ch5 核心保持率</div><div class="stat-val" style="color:var(--primary)">${coreAvg}%</div><div class="stat-hint">结构化分析/设计/测试占比最高</div></div>
+    <div class="stat-card"><div class="stat-label">累计复习 / 闪电战最佳</div><div class="stat-val">${state.totalReviews}<span style="font-size:14px;color:var(--text-muted)"> / ${state.quizBest}</span></div><div class="stat-hint">闪电战满分：${QUIZ_BANK.length} 题</div></div>
+  `;
+
+  document.getElementById("sprintBanner").innerHTML = `
+    <div>
+      <div class="sprint-banner-title">📍 考卷结构与策略提醒（第 3 次线下课官方口径）</div>
+      <div class="sprint-banner-desc"><strong>一、填空 10%（5空）</strong>重准确与换空 ｜ <strong>二、简答 60%（4题）</strong>每题15分不可留空/抄题 ｜ <strong>三、问答 30%（1题）</strong>重点攻克白盒 6 覆盖、黑盒等价类+边界值与 H 图！</div>
+    </div>
+    <button class="btn btn-sm btn-primary" onclick="switchTab('cram')">打开一页小抄</button>
+  `;
+
+  document.getElementById("chkInterleave").checked = state.interleave;
+  document.getElementById("chkShowMnemGrid").checked = state.showMnemGrid;
+
+  const blocks = [
+    { key: "fill", name: "一、填空题（10%，5空）", badge: "b-fill", list: FILL_QUESTIONS },
+    { key: "short", name: "二、简答题（60%，4题）", badge: "b-short", list: SHORT_QUESTIONS },
+    { key: "essay", name: "三、问答题（30%，1题 · 含白盒 6 种逻辑覆盖全拆解）", badge: "b-essay", list: ESSAY_QUESTIONS },
+  ].filter(b => dashBlock === "all" || dashBlock === b.key);
+
+  const html = blocks.map(b => {
+    const filtered = b.list.filter(q => dashCh === "all" || q.ch === dashCh);
+    if (!filtered.length) return "";
+    const tiles = filtered.map(q => {
+      const p = state.progress[q.id];
+      const ret = Math.round(calcRetention(p, now) * 100);
+      const isDue = !p.lastReviewed || now >= p.nextDue;
+      const barColor = ret >= 75 ? "var(--accent)" : ret >= 40 ? "var(--warn)" : "var(--danger)";
+      return `
+        <div class="q-tile ${isDue ? "due-ring" : ""}" data-open-q="${q.id}" data-open-blk="${q.block}">
+          <div class="q-tile-top">
+            <span class="q-tile-id">${q.id} · ${q.ch.toUpperCase()}</span>
+            <div style="display:flex;gap:4px;">
+              <span class="badge ${b.badge}">${q.block==="fill"?"填空":q.block==="short"?"简答":"问答"}</span>
+              <span class="badge b-lv-${p.level}">L${p.level}</span>
+            </div>
+          </div>
+          <div class="q-tile-title">${esc(q.title)}</div>
+          ${state.showMnemGrid && q.mnemonic ? `<div class="q-tile-mnem">${esc(getMnem(q))}</div>` : ""}
+          <div class="ret-bar-wrap"><div class="ret-bar" style="width:${ret}%;background:${barColor}"></div></div>
+          <div class="q-tile-foot">
+            <span>保持率 ${ret}% ${p.bestScore !== null ? "· 最高" + p.bestScore + "%" : ""}</span>
+            <span>${!p.lastReviewed ? "未测" : isDue ? "⚠ 待复习" : "已练 " + p.reps + " 次"}</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+    return `<div class="module-block"><h3 class="module-title">${b.name}（${filtered.length}题）</h3><div class="q-grid">${tiles}</div></div>`;
+  }).join("");
+
+  document.getElementById("matrixContainer").innerHTML = html || `<div class="card muted">当前筛选条件下暂无题目。</div>`;
+  document.querySelectorAll("[data-open-q]").forEach(el => {
+    el.addEventListener("click", () => {
+      const id = el.dataset.openQ, blk = el.dataset.openBlk;
+      if (blk === "fill") {
+        fillSubset = [id]; fillCh = "all"; document.getElementById("fillChFilter").value = "all";
+        switchTab("fill");
+      } else if (blk === "short") {
+        shortQueue = SHORT_QUESTIONS.map(q => q.id);
+        shortIdx = Math.max(0, shortQueue.indexOf(id));
+        cardHintStage = 0; lastShortGrade = null;
+        switchTab("short");
+      } else {
+        essayCat = "all";
+        document.querySelectorAll("#essayCatPills .pill").forEach(p => p.classList.toggle("active", p.dataset.ecat === "all"));
+        essayQid = id; essayShowAnswer = false; essayShowHint = false;
+        refreshEssaySelect();
+        const eq = getEssayQ(id);
+        if (eq.simPreset) loadWbPreset(eq.simPreset);
+        switchTab("essay");
+      }
+    });
+  });
+}
+
+document.getElementById("dashBlockPills").addEventListener("click", e => {
+  const p = e.target.closest(".pill"); if (!p) return;
+  dashBlock = p.dataset.blk;
+  document.querySelectorAll("#dashBlockPills .pill").forEach(x => x.classList.toggle("active", x === p));
+  renderDashboard();
+});
+document.getElementById("dashChFilter").addEventListener("change", e => { dashCh = e.target.value; renderDashboard(); });
+document.getElementById("chkInterleave").addEventListener("change", e => { state.interleave = e.target.checked; saveState(); });
+document.getElementById("chkShowMnemGrid").addEventListener("change", e => { state.showMnemGrid = e.target.checked; saveState(); renderDashboard(); });
+
+document.getElementById("launchSmart").addEventListener("click", () => {
+  const now = Date.now();
+  const ordered = SHORT_QUESTIONS.slice().sort((a, b) => calcPriorityScore(b, state.progress[b.id], now) - calcPriorityScore(a, state.progress[a.id], now)).map(q => q.id);
+  shortQueue = state.interleave ? shuffleArr(ordered) : ordered;
+  shortIdx = 0; shortSubMode = "card"; cardHintStage = 0;
+  showToast("已生成简答智能复习队列（33题）");
+  switchTab("short");
+});
+document.getElementById("launchFillMock").addEventListener("click", () => {
+  fillSubset = shuffleArr(FILL_QUESTIONS.map(q => q.id)).slice(0, 5);
+  fillMode = "type"; fillGraded = {};
+  showToast("已随机抽取 5 道填空题模拟考（10分）");
+  switchTab("fill");
+});
+document.getElementById("launchShortMock").addEventListener("click", () => {
+  const hi = SHORT_QUESTIONS.filter(q => ["ch3","ch4","ch5","ch2","ch11","ch13"].includes(q.ch)).map(q => q.id);
+  shortQueue = shuffleArr(hi).slice(0, 4);
+  shortIdx = 0; shortSubMode = "card"; cardHintStage = 0;
+  showToast("已随机抽取 4 道简答题模拟考（60分）");
+  switchTab("short");
+});
+document.getElementById("launchWbLab").addEventListener("click", () => {
+  essayCat = "whitebox";
+  document.querySelectorAll("#essayCatPills .pill").forEach(p => p.classList.toggle("active", p.dataset.ecat === "whitebox"));
+  essayQid = "W04"; essayShowAnswer = false; essayShowHint = false;
+  refreshEssaySelect();
+  loadWbPreset(getEssayQ("W04").simPreset);
+  switchTab("essay");
+});
+
+// ===================== TAB 2: FILL IN THE BLANK =====================
+function getVisibleFillList() {
+  if (fillSubset) return fillSubset.map(id => FILL_QUESTIONS.find(q => q.id === id)).filter(Boolean);
+  return fillCh === "all" ? FILL_QUESTIONS : FILL_QUESTIONS.filter(q => q.ch === fillCh);
+}
+
+function renderFillTab() {
+  document.querySelectorAll("#fillModePills .pill").forEach(p => p.classList.toggle("active", p.dataset.fmode === fillMode));
+  document.getElementById("fillScopePrimary").classList.toggle("active", fillScope === "primary");
+  document.getElementById("fillScopeAll").classList.toggle("active", fillScope === "all");
+
+  const list = getVisibleFillList();
+  const gradedArr = list.map(q => fillGraded[q.id]).filter(Boolean);
+  const sumBox = document.getElementById("fillScoreSummary");
+  if (gradedArr.length) {
+    const cSum = gradedArr.reduce((s, r) => s + r.correct, 0);
+    const tSum = gradedArr.reduce((s, r) => s + r.total, 0);
+    const pct = tSum ? Math.round((cSum / tSum) * 100) : 0;
+    sumBox.innerHTML = `<div class="score-banner" style="margin-top:0;">
+      <div><strong>本次已判分 ${gradedArr.length} / ${list.length} 题</strong> · 共答对 <strong>${cSum} / ${tSum}</strong> 空</div>
+      <div class="score-num" style="color:${pct>=80?"var(--accent)":pct>=60?"var(--warn)":"var(--danger)"}">${pct}%</div>
+    </div>`;
+  } else {
+    sumBox.innerHTML = "";
+  }
+
+  const container = document.getElementById("fillListContainer");
+  container.innerHTML = list.map(q => {
+    const p = state.progress[q.id];
+    const g = fillGraded[q.id];
+    const ansMap = fillInputs[q.id] || {};
+    const stemHtml = esc(q.template).replace(/\{(\d+)\}/g, (_, idxStr) => {
+      const idx = Number(idxStr);
+      const b = q.blanks[idx];
+      const showBlank = fillScope === "all" || b.primary || q.blanks.every(x => !x.primary);
+      if (!showBlank) return `<strong style="color:var(--text);"><u>${esc(b.ans)}</u></strong>`;
+      if (fillMode === "mask") {
+        return `<span class="fill-mask" data-fmask="${q.id}-${idx}" title="点击揭示">${esc(b.ans)}</span>`;
+      }
+      const det = g ? g.details.find(d => d.index === idx) : null;
+      const cls = det ? (det.ok ? "ok" : "err") : "";
+      const wide = b.ans.length >= 6 ? "wide" : "";
+      const val = ansMap[idx] || "";
+      return `<input type="text" class="fill-input ${cls} ${wide}" data-fq="${q.id}" data-fi="${idx}" value="${esc(val)}" placeholder="填第${idx+1}空" />`;
+    });
+
+    const feedbackHtml = g ? `
+      <div class="fill-result-line">
+        <strong>判分：${g.correct}/${g.total}（${g.score}%）</strong>
+        ${g.details.map(d => `<span style="margin-left:10px;color:${d.ok?"var(--accent)":"var(--danger)"};">${d.ok?"✓":"✗"} 空${d.index+1}：<code>${esc(d.ans)}</code>${d.alts.length?` <span class="muted">(可答:${esc(d.alts.slice(0,3).join("/"))})</span>`:""}</span>`).join("")}
+      </div>` : "";
+
+    return `
+      <div class="fill-card" data-fcard="${q.id}">
+        <div class="q-tile-top">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="q-tile-id">${q.id}</span>
+            <span class="badge b-a">${esc(q.chName)}</span>
+            <span class="badge b-lv-${p.level}">L${p.level}</span>
+            <strong style="font-size:13.5px;">${esc(q.title)}</strong>
+          </div>
+          <span class="muted">${esc(q.mnemonic)}</span>
+        </div>
+        <div class="fill-stem">${stemHtml}</div>
+        ${feedbackHtml}
+        <div class="fc-controls" style="margin-top:8px;">
+          ${fillMode === "type"
+            ? `<button class="btn btn-sm btn-primary" data-fgrade="${q.id}">判分</button>`
+            : `<button class="btn btn-sm" data-freveal="${q.id}">显示本题全部答案</button>`}
+          <button class="btn btn-sm btn-accent" data-frate="${q.id}:3">记住 +1级</button>
+          <button class="btn btn-sm btn-danger" data-frate="${q.id}:1">忘了 重置</button>
+          ${q.note ? `<span class="muted" style="margin-left:auto;">💡 ${esc(q.note)}</span>` : ""}
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  container.querySelectorAll(".fill-input").forEach(inp => {
+    inp.addEventListener("input", () => {
+      const qid = inp.dataset.fq, idx = Number(inp.dataset.fi);
+      if (!fillInputs[qid]) fillInputs[qid] = {};
+      fillInputs[qid][idx] = inp.value;
+    });
+    inp.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        const qid = inp.dataset.fq;
+        gradeSingleFill(qid);
+      }
+    });
+  });
+  container.querySelectorAll(".fill-mask").forEach(sp => sp.addEventListener("click", () => sp.classList.toggle("revealed")));
+  container.querySelectorAll("[data-freveal]").forEach(btn => btn.addEventListener("click", () => {
+    const card = btn.closest(".fill-card");
+    card.querySelectorAll(".fill-mask").forEach(sp => sp.classList.add("revealed"));
+  }));
+  container.querySelectorAll("[data-fgrade]").forEach(btn => btn.addEventListener("click", () => gradeSingleFill(btn.dataset.fgrade)));
+  container.querySelectorAll("[data-frate]").forEach(btn => btn.addEventListener("click", () => {
+    const [qid, r] = btn.dataset.frate.split(":");
+    state.progress[qid] = applyRating(state.progress[qid], Number(r), Date.now());
+    state.totalReviews += 1; saveState();
+    showToast(`${qid} 已更新至 L${state.progress[qid].level}`);
+    renderFillTab();
+  }));
+}
+
+function gradeSingleFill(qid) {
+  const q = FILL_QUESTIONS.find(x => x.id === qid); if (!q) return;
+  const res = gradeFillQuestion(q, fillInputs[qid] || {}, fillScope);
+  fillGraded[qid] = res;
+  const p = state.progress[qid];
+  if (p.bestScore === null || res.score > p.bestScore) p.bestScore = res.score;
+  const rating = res.score === 100 ? 4 : res.score >= 70 ? 3 : res.score > 0 ? 2 : 1;
+  state.progress[qid] = applyRating(p, rating, Date.now());
+  state.totalReviews += 1; saveState();
+  renderFillTab();
+}
+
+document.getElementById("fillModePills").addEventListener("click", e => {
+  const p = e.target.closest(".pill"); if (!p) return;
+  fillMode = p.dataset.fmode; renderFillTab();
+});
+document.getElementById("fillScopePrimary").addEventListener("click", () => { fillScope = "primary"; fillGraded = {}; renderFillTab(); });
+document.getElementById("fillScopeAll").addEventListener("click", () => { fillScope = "all"; fillGraded = {}; renderFillTab(); });
+document.getElementById("fillChFilter").addEventListener("change", e => { fillCh = e.target.value; fillSubset = null; renderFillTab(); });
+document.getElementById("fillMock5Btn").addEventListener("click", () => {
+  fillSubset = shuffleArr(FILL_QUESTIONS.map(q => q.id)).slice(0, 5);
+  fillMode = "type"; fillGraded = {}; renderFillTab();
+  showToast("已抽 5 道填空题模拟考");
+});
+document.getElementById("fillShowAllBtn").addEventListener("click", () => { fillSubset = null; fillCh = "all"; document.getElementById("fillChFilter").value = "all"; renderFillTab(); });
+document.getElementById("fillGradeAllBtn").addEventListener("click", () => {
+  const list = getVisibleFillList();
+  list.forEach(q => {
+    const res = gradeFillQuestion(q, fillInputs[q.id] || {}, fillScope);
+    fillGraded[q.id] = res;
+    const p = state.progress[q.id];
+    if (p.bestScore === null || res.score > p.bestScore) p.bestScore = res.score;
+  });
+  saveState(); renderFillTab(); showToast("全部填空题判分完成！");
+});
+document.getElementById("fillResetViewBtn").addEventListener("click", () => { fillInputs = {}; fillGraded = {}; renderFillTab(); });
+
+// ===================== TAB 3: SHORT ANSWER (33) =====================
+function renderImagesHtml(imgs) {
+  if (!imgs || !imgs.length) return "";
+  return `<div class="img-gallery">${imgs.map(im =>
+    `<figure class="img-figure"><img src="${im.src}" alt="${esc(im.caption||"")}" /><figcaption>${esc(im.caption||"")}</figcaption></figure>`
+  ).join("")}</div>`;
+}
+
+function maskClozeTerms(text, terms) {
+  const escapedText = esc(text);
+  const clean = Array.from(new Set((terms || []).map(t => esc(t)).filter(Boolean))).sort((a, b) => b.length - a.length);
+  if (!clean.length) return escapedText;
+  const pat = clean.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+  return escapedText.replace(new RegExp(pat, "g"), m => `<span class="cloze-blank" data-blank="1">${m}</span>`);
+}
+
+function renderShortTab() {
+  document.querySelectorAll("#shortSubModePills .pill").forEach(p => p.classList.toggle("active", p.dataset.smode === shortSubMode));
+  document.getElementById("shortKbdHint").style.display = shortSubMode === "card" ? "block" : "none";
+  if (!shortQueue.length) shortQueue = SHORT_QUESTIONS.map(q => q.id);
+  shortIdx = Math.max(0, Math.min(shortQueue.length - 1, shortIdx));
+  const q = getShortQ(shortQueue[shortIdx]);
+  const p = state.progress[q.id];
+  const [tCls, tTxt] = getTierBadge(q.tier);
+  const ret = Math.round(calcRetention(p, Date.now()) * 100);
+
+  document.getElementById("shortSelect").value = q.id;
+  document.getElementById("shortQueueLabel").textContent = `队列 ${shortIdx + 1} / ${shortQueue.length}`;
+  document.getElementById("shortQueueFill").style.width = Math.round(((shortIdx + 1) / shortQueue.length) * 100) + "%";
+
+  const stage = document.getElementById("shortStageContainer");
+  if (shortSubMode === "card") {
+    stage.innerHTML = `<div class="card flashcard">
+      <div>
+        <div class="fc-meta">
+          <span class="badge b-short">${q.id}</span>
+          <span class="badge b-a">${esc(q.chName)}</span>
+          <span class="badge ${tCls}">${tTxt}</span>
+          <span class="badge b-lv-${p.level}">L${p.level} · 保持率 ${ret}%</span>
+        </div>
+        <div class="fc-question">${esc(q.title)}</div>
+        ${cardHintStage >= 1 ? `
+          <div class="hint-box mnem"><div class="mnem-row">
+            <div><span class="muted">提示 1 · 记忆口诀</span><br/><span class="mnem-text" id="mnemInline">${esc(getMnem(q))}</span></div>
+            <button class="btn btn-sm" id="editMnemBtn">✎ 改口诀</button>
+          </div></div>` : ""}
+        ${cardHintStage >= 2 ? `
+          <div class="hint-box skeleton"><strong style="color:var(--primary);">提示 2 · 采分点骨架</strong>
+            <div style="margin-top:4px;">${q.skeleton.map(s => `<div>• ${esc(s)}</div>`).join("")}</div>
+          </div>` : ""}
+        ${cardHintStage >= 3 ? `
+          <div class="answer-box">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <strong style="color:var(--primary);">标准参考答案（红字 = 核心采分关键词）：</strong>
+              <button class="btn btn-sm ${state.focusRed?"btn-primary":""}" id="fcFocusRedBtn">${state.focusRed?"🎯 红字聚焦中":"🎯 红字聚焦"}</button>
+            </div>
+            <ul class="ans-list ${state.focusRed?"focus-red":""}">${q.points.map(pt => `<li>${renderRichPoint(pt)}</li>`).join("")}</ul>
+            ${q.tableHtml || ""}
+            ${renderImagesHtml(q.images)}
+            ${q.note ? `<div class="note-box">💡 ${esc(q.note)}</div>` : ""}
+          </div>` : ""}
+      </div>
+      <div>
+        <div class="fc-controls">
+          <button class="btn btn-sm" id="fcPrev">← 上一题</button>
+          <button class="btn btn-warn" id="fcHintBtn">${cardHintStage===0?"💡 提示1：口诀":cardHintStage===1?"🧩 提示2：骨架":"已显示全部提示"}</button>
+          <button class="btn btn-primary" id="fcRevealBtn">${cardHintStage>=3?"隐藏答案":"👀 揭示完整答案"}</button>
+          <button class="btn btn-sm" id="fcNext" style="margin-left:auto;">下一题 →</button>
+        </div>
+        <div class="rate-bar">
+          <button class="rate-btn r1" data-srate="1"><strong>1 忘了</strong><small>${previewNextInterval(p,1)}后再见</small></button>
+          <button class="rate-btn r2" data-srate="2"><strong>2 模糊</strong><small>${previewNextInterval(p,2)}后再见</small></button>
+          <button class="rate-btn r3" data-srate="3"><strong>3 记住</strong><small>${previewNextInterval(p,3)}后复习</small></button>
+          <button class="rate-btn r4" data-srate="4"><strong>4 秒杀</strong><small>${previewNextInterval(p,4)}后复习</small></button>
+        </div>
+      </div>
+    </div>`;
+
+    stage.querySelector("#fcPrev").addEventListener("click", () => { shortIdx = (shortIdx - 1 + shortQueue.length) % shortQueue.length; cardHintStage = 0; renderShortTab(); });
+    stage.querySelector("#fcNext").addEventListener("click", () => { shortIdx = (shortIdx + 1) % shortQueue.length; cardHintStage = 0; renderShortTab(); });
+    stage.querySelector("#fcHintBtn").addEventListener("click", () => { if (cardHintStage < 2) cardHintStage++; renderShortTab(); });
+    stage.querySelector("#fcRevealBtn").addEventListener("click", () => { cardHintStage = cardHintStage >= 3 ? 0 : 3; renderShortTab(); });
+    const editBtn = stage.querySelector("#editMnemBtn");
+    if (editBtn) editBtn.addEventListener("click", () => {
+      const val = prompt("自定义本题记忆口诀（留空恢复默认）：", getMnem(q));
+      if (val === null) return;
+      if (val.trim()) state.customMnemonics[q.id] = val.trim(); else delete state.customMnemonics[q.id];
+      saveState(); renderShortTab();
+    });
+    const fr = stage.querySelector("#fcFocusRedBtn");
+    if (fr) fr.addEventListener("click", () => { state.focusRed = !state.focusRed; saveState(); renderShortTab(); });
+    stage.querySelectorAll("[data-srate]").forEach(btn => btn.addEventListener("click", () => rateShortAndAdvance(q.id, Number(btn.dataset.srate))));
+  } else if (shortSubMode === "cloze") {
+    let bodyHtml = "";
+    if (clozeLevel === 1) {
+      const listHtml = clozeMode === "red"
+        ? q.points.map(pt => `<li>${maskRedCloze(pt)}</li>`).join("")
+        : q.points.map(pt => `<li>${maskClozeTerms(stripRedMarkup(pt), q.clozeTerms)}</li>`).join("");
+      bodyHtml = `<div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;flex-wrap:wrap;" class="muted">
+        <span>挖空粒度：</span>
+        <button class="pill ${clozeMode==="red"?"active":""}" data-cmode="red">🔴 挖红字</button>
+        <button class="pill ${clozeMode==="terms"?"active":""}" data-cmode="terms">📘 挖完整术语</button>
+      </div><ul class="ans-list">${listHtml}</ul>`;
+    } else if (clozeLevel === 2) {
+      bodyHtml = `<div class="hint-box mnem">口诀：<strong class="mnem-text">${esc(getMnem(q))}</strong></div>` +
+        q.points.map((pt, i) => `<div class="cloze-line-mask" data-lmask="${i}">
+          <div>📌 骨架 ${i+1}：${esc(q.skeleton[i] || ("要点 "+(i+1)))}（点击展开）</div>
+          <div class="lmask-ans" style="display:none;margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);">${renderRichPoint(pt)}</div>
+        </div>`).join("");
+    } else {
+      bodyHtml = `<div class="cloze-line-mask" data-lmask="all" style="padding:18px;text-align:center;">
+        <div>🔒 全文盲背：先完整口头复述，再点击展开核对！</div>
+        <div class="lmask-ans" style="display:none;text-align:left;margin-top:12px;padding-top:12px;border-top:1px dashed var(--border);">
+          <div style="color:var(--accent);font-weight:700;margin-bottom:6px;">口诀：${esc(getMnem(q))}</div>
+          <ul class="ans-list">${q.points.map(pt => `<li>${renderRichPoint(pt)}</li>`).join("")}</ul>
+          ${q.tableHtml || ""}${renderImagesHtml(q.images)}
+        </div>
+      </div>`;
+    }
+    stage.innerHTML = `<div class="card">
+      <div class="mode-top" style="margin-bottom:8px;">
+        <div class="fc-meta" style="margin:0;"><span class="badge b-short">${q.id}</span><span class="badge b-a">${esc(q.chName)}</span><span class="badge b-lv-${p.level}">L${p.level}</span></div>
+        <div class="filter-pills">
+          <button class="pill ${clozeLevel===1?"active":""}" data-clv="1">Lv.1 关键词挖空</button>
+          <button class="pill ${clozeLevel===2?"active":""}" data-clv="2">Lv.2 仅留骨架</button>
+          <button class="pill ${clozeLevel===3?"active":""}" data-clv="3">Lv.3 全文盲背</button>
+        </div>
+      </div>
+      <div class="fc-question">${esc(q.title)}</div>
+      ${bodyHtml}
+      <div class="fc-controls">
+        <button class="btn btn-sm" id="clPrev">← 上一题</button>
+        <button class="btn btn-sm" id="clRevealAll">全部显示</button>
+        <button class="btn btn-sm" id="clReset">重新遮挡</button>
+        <button class="btn btn-sm btn-accent" id="clGood" style="margin-left:auto;">记住 +1级</button>
+        <button class="btn btn-sm" id="clNext">下一题 →</button>
+      </div>
+    </div>`;
+    stage.querySelectorAll("[data-clv]").forEach(b => b.addEventListener("click", () => { clozeLevel = Number(b.dataset.clv); renderShortTab(); }));
+    stage.querySelectorAll("[data-cmode]").forEach(b => b.addEventListener("click", () => { clozeMode = b.dataset.cmode; renderShortTab(); }));
+    stage.querySelectorAll(".cloze-blank").forEach(sp => sp.addEventListener("click", () => sp.classList.toggle("revealed")));
+    stage.querySelectorAll(".cloze-line-mask").forEach(d => d.addEventListener("click", () => { d.classList.add("revealed"); const a = d.querySelector(".lmask-ans"); if (a) a.style.display = "block"; }));
+    stage.querySelector("#clRevealAll").addEventListener("click", () => {
+      stage.querySelectorAll(".cloze-blank").forEach(sp => sp.classList.add("revealed"));
+      stage.querySelectorAll(".cloze-line-mask").forEach(d => { d.classList.add("revealed"); const a = d.querySelector(".lmask-ans"); if (a) a.style.display = "block"; });
+    });
+    stage.querySelector("#clReset").addEventListener("click", renderShortTab);
+    stage.querySelector("#clPrev").addEventListener("click", () => { shortIdx = (shortIdx - 1 + shortQueue.length) % shortQueue.length; renderShortTab(); });
+    stage.querySelector("#clNext").addEventListener("click", () => { shortIdx = (shortIdx + 1) % shortQueue.length; renderShortTab(); });
+    stage.querySelector("#clGood").addEventListener("click", () => rateShortAndAdvance(q.id, 3));
+  } else {
+    stage.innerHTML = `<div class="card">
+      <div class="fc-meta"><span class="badge b-short">${q.id}</span><span class="badge b-a">${esc(q.chName)}</span><span class="badge b-lv-${p.level}">L${p.level}</span><span class="muted">历史最佳：${p.bestScore===null?"未作答":p.bestScore+"%"}</span></div>
+      <div class="fc-question">${esc(q.title)}</div>
+      <div style="margin-bottom:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <button class="btn btn-sm" id="wHintBtn">💡 偷看口诀</button>
+        <span id="wMnem" style="display:none;color:var(--accent);font-weight:700;">${esc(getMnem(q))}</span>
+      </div>
+      <textarea class="write-area" id="wInput" placeholder="不看答案，把要点默写在这里（按关键词和同义词组自动比对判分）..."></textarea>
+      <div class="fc-controls">
+        <button class="btn btn-primary btn-lg" id="wGradeBtn">✅ 提交并自动判分</button>
+        <button class="btn" id="wShowRef">查看标准答案</button>
+        <button class="btn btn-sm" id="wPrev" style="margin-left:auto;">← 上一题</button>
+        <button class="btn btn-sm" id="wNext">下一题 →</button>
+      </div>
+      <div id="wGradeOut"></div>
+      <div id="wRefBox" style="display:none;" class="answer-box">
+        <strong style="color:var(--primary);">标准参考答案：</strong>
+        <ul class="ans-list">${q.points.map(pt => `<li>${renderRichPoint(pt)}</li>`).join("")}</ul>
+        ${q.tableHtml || ""}${renderImagesHtml(q.images)}
+      </div>
+    </div>`;
+    stage.querySelector("#wHintBtn").addEventListener("click", () => {
+      const m = stage.querySelector("#wMnem"); m.style.display = m.style.display === "none" ? "inline" : "none";
+    });
+    stage.querySelector("#wShowRef").addEventListener("click", () => {
+      const r = stage.querySelector("#wRefBox"); r.style.display = r.style.display === "none" ? "block" : "none";
+    });
+    stage.querySelector("#wPrev").addEventListener("click", () => { shortIdx = (shortIdx - 1 + shortQueue.length) % shortQueue.length; lastShortGrade = null; renderShortTab(); });
+    stage.querySelector("#wNext").addEventListener("click", () => { shortIdx = (shortIdx + 1) % shortQueue.length; lastShortGrade = null; renderShortTab(); });
+    stage.querySelector("#wGradeBtn").addEventListener("click", () => {
+      lastShortGrade = gradeShortAnswer(q, stage.querySelector("#wInput").value);
+      renderShortGradeOut(q);
+      stage.querySelector("#wRefBox").style.display = "block";
+    });
+  }
+}
+
+function renderShortGradeOut(q) {
+  if (!lastShortGrade) return;
+  const g = lastShortGrade;
+  const p = state.progress[q.id];
+  if (p.bestScore === null || g.score > p.bestScore) { p.bestScore = g.score; saveState(); }
+  const syncRating = g.score >= 90 ? 4 : g.score >= 75 ? 3 : g.score >= 45 ? 2 : 1;
+  const out = document.getElementById("wGradeOut");
+  if (!out) return;
+  out.innerHTML = `<div class="score-banner">
+    <div><div class="muted">自动采分点匹配（点击条目可手动改判）</div><div class="score-num" style="color:${g.score>=80?"var(--accent)":g.score>=60?"var(--warn)":"var(--danger)"}">${g.score}% <span class="muted">(${g.earnedWeight}/${g.totalWeight}分)</span></div></div>
+    <button class="btn btn-accent" id="syncShortSrs">同步到记忆引擎（建议：${["","忘了","模糊","记住","秒杀"][syncRating]}）</button>
+  </div>
+  <div class="rubric-list">${g.results.map((r,i) => `<div class="rubric-item ${r.hit?"hit":"miss"}" data-ri="${i}">
+    <span class="rubric-tag">${r.hit?"✓ 命中":"✗ 遗漏"}</span><span style="flex:1">${esc(r.label)}</span><span class="muted">${r.weight}分</span>
+  </div>`).join("")}</div>`;
+  out.querySelectorAll("[data-ri]").forEach(el => el.addEventListener("click", () => {
+    const it = lastShortGrade.results[Number(el.dataset.ri)];
+    it.hit = !it.hit;
+    lastShortGrade.earnedWeight = lastShortGrade.results.reduce((s, r) => s + (r.hit ? r.weight : 0), 0);
+    lastShortGrade.score = Math.round((lastShortGrade.earnedWeight / lastShortGrade.totalWeight) * 100);
+    renderShortGradeOut(q);
+  }));
+  out.querySelector("#syncShortSrs").addEventListener("click", () => {
+    state.progress[q.id] = applyRating(state.progress[q.id], syncRating, Date.now());
+    state.totalReviews += 1; saveState();
+    showToast(`${q.id} 已同步至 L${state.progress[q.id].level}`);
+  });
+}
+
+function rateShortAndAdvance(qid, rating) {
+  state.progress[qid] = applyRating(state.progress[qid], rating, Date.now());
+  state.totalReviews += 1; saveState();
+  showToast(`${qid} · ${["","忘了→L0","模糊→巩固","记住→+1级","秒杀→+2级"][rating]}`);
+  if (rating === 1 && shortQueue.length > 1) shortQueue.splice(Math.min(shortQueue.length, shortIdx + 3), 0, qid);
+  shortIdx = (shortIdx + 1) % shortQueue.length;
+  cardHintStage = 0; lastShortGrade = null;
+  renderShortTab();
+}
+
+document.getElementById("shortSubModePills").addEventListener("click", e => {
+  const p = e.target.closest(".pill"); if (!p) return;
+  shortSubMode = p.dataset.smode; renderShortTab();
+});
+document.getElementById("shortSelect").addEventListener("change", e => {
+  const id = e.target.value;
+  if (!shortQueue.includes(id)) shortQueue = SHORT_QUESTIONS.map(q => q.id);
+  shortIdx = Math.max(0, shortQueue.indexOf(id));
+  cardHintStage = 0; lastShortGrade = null; renderShortTab();
+});
+document.getElementById("shortMock4Btn").addEventListener("click", () => {
+  shortQueue = shuffleArr(SHORT_QUESTIONS.map(q => q.id)).slice(0, 4);
+  shortIdx = 0; cardHintStage = 0; lastShortGrade = null; renderShortTab();
+  showToast("已抽 4 道简答题模拟考（60分）");
+});
+document.getElementById("shortShuffleBtn").addEventListener("click", () => {
+  shortQueue = shuffleArr(SHORT_QUESTIONS.map(q => q.id));
+  shortIdx = 0; cardHintStage = 0; renderShortTab(); showToast("已乱序重排简答题队列");
+});
+document.addEventListener("keydown", e => {
+  if (activeTab !== "short" || shortSubMode !== "card") return;
+  if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+  const q = getShortQ(shortQueue[shortIdx]);
+  if (e.code === "Space") { e.preventDefault(); cardHintStage = cardHintStage >= 3 ? 0 : 3; renderShortTab(); }
+  else if (e.key === "h" || e.key === "H") { if (cardHintStage < 2) cardHintStage++; renderShortTab(); }
+  else if (e.key === "ArrowLeft") { shortIdx = (shortIdx - 1 + shortQueue.length) % shortQueue.length; cardHintStage = 0; renderShortTab(); }
+  else if (e.key === "ArrowRight") { shortIdx = (shortIdx + 1) % shortQueue.length; cardHintStage = 0; renderShortTab(); }
+  else if (["1","2","3","4"].includes(e.key)) { rateShortAndAdvance(q.id, Number(e.key)); }
+});
+
+// ===================== TAB 4: ESSAY + LIVE WHITE-BOX VERIFIER + CANVAS =====================
+function loadWbPreset(preset) {
+  if (!preset) return;
+  wbState = {
+    programId: preset.programId,
+    criterion: preset.criterion,
+    strictTextbook: preset.strictTextbook !== undefined ? preset.strictTextbook : true,
+    rows: preset.rows.map(r => Object.assign({}, r)),
+  };
+}
+
+function getWbPresetCases(programId, type) {
+  if (programId === "fig54") {
+    if (type === "statement") return [{ A: 2, B: 0, X: 4, expX: "3" }];
+    if (type === "decision") return [{ A: 3, B: 0, X: 3, expX: "1" }, { A: 2, B: 1, X: 1, expX: "2" }];
+    if (type === "condition") return [{ A: 2, B: 0, X: 1, expX: "1.5" }, { A: 1, B: 1, X: 2, expX: "3" }];
+    if (type === "condition_general_trap") return [{ A: 2, B: 1, X: 0, expX: "1" }, { A: 1, B: 0, X: 2, expX: "3" }];
+    if (type === "decision_condition") return [{ A: 2, B: 0, X: 4, expX: "3" }, { A: 1, B: 1, X: 1, expX: "1" }];
+    if (type === "condition_combo") return [
+      { A: 2, B: 0, X: 4, expX: "3" }, { A: 2, B: 1, X: 1, expX: "2" },
+      { A: 1, B: 0, X: 2, expX: "3" }, { A: 1, B: 1, X: 1, expX: "1" }
+    ];
+    if (type === "path") return [
+      { A: 2, B: 0, X: 4, expX: "3" }, { A: 3, B: 0, X: 3, expX: "1" },
+      { A: 2, B: 1, X: 1, expX: "2" }, { A: 3, B: 1, X: 1, expX: "1" }
+    ];
+  } else {
+    if (type === "decision") return [
+      { A: 1, B: 1, C: 2, D: 0, expX: "2", expY: "2" },
+      { A: -1, B: -1, C: -2, D: 0, expX: "0", expY: "-2" },
+    ];
+    if (type === "condition_combo") return [
+      { A: 1, B: 1, C: 2, D: 0, expX: "2", expY: "2" },
+      { A: 1, B: -1, C: 2, D: 0, expX: "2", expY: "2" },
+      { A: -1, B: 1, C: -2, D: 0, expX: "-2", expY: "-2" },
+      { A: -1, B: -1, C: -2, D: 0, expX: "0", expY: "-2" },
+    ];
+    if (type === "path") return [
+      { A: 1, B: 1, C: 2, D: 0, expX: "2", expY: "2" },
+      { A: 1, B: 1, C: 0, D: 2, expX: "2", expY: "2" },
+      { A: 1, B: -1, C: 2, D: 0, expX: "2", expY: "2" },
+      { A: -1, B: -1, C: -2, D: 0, expX: "0", expY: "-2" },
+    ];
+  }
+  return [];
+}
+
+function renderEssayTab() {
+  refreshEssaySelect();
+  const q = getEssayQ(essayQid);
+  const p = state.progress[q.id];
+  const [tCls, tTxt] = getTierBadge(q.tier);
+  const catLabel = { diagram: "Ch3 图表", design: "Ch4 H图", whitebox: "Ch5 白盒", blackbox: "Ch5 黑盒" }[q.subcat];
+
+  const wbHtml = q.simPreset ? `<div class="wb-panel" id="wbPanel"></div>` : "";
+  const sketchHtml = q.allowSketch ? `
+    <div style="margin:12px 0;">
+      <button class="btn btn-sm" id="toggleSketchBtn">✏ 展开随手默画草稿板</button>
+      <div id="sketchPanel" style="display:none;margin-top:8px;">
+        <div class="sketch-tools">
+          <button class="btn btn-sm btn-primary" id="toolSolid">━ 实线</button>
+          <button class="btn btn-sm" id="toolDashed">┄ 虚线</button>
+          <button class="btn btn-sm" id="toolUndo">撤销</button>
+          <button class="btn btn-sm" id="toolClear">清空</button>
+          <button class="swatch active" data-color="#1e293b" style="background:#1e293b;"></button>
+          <button class="swatch" data-color="#c2410c" style="background:#c2410c;"></button>
+          <button class="swatch" data-color="#0e7c66" style="background:#0e7c66;"></button>
+          <button class="swatch" data-color="#1d4ed8" style="background:#1d4ed8;"></button>
+        </div>
+        <div class="canvas-wrap"><canvas id="sketchCanvas"></canvas></div>
+      </div>
+    </div>` : "";
+
+  const stage = document.getElementById("essayStageContainer");
+  stage.innerHTML = `<div class="card">
+    <div class="fc-meta">
+      <span class="badge b-essay">${q.id}</span>
+      <span class="badge b-a">${catLabel}</span>
+      <span class="badge ${tCls}">${tTxt}</span>
+      <span class="badge b-lv-${p.level}">L${p.level}</span>
+    </div>
+    <div class="fc-question">${esc(q.title)}</div>
+    <div style="font-size:14.5px;line-height:1.7;">${q.promptHtml}</div>
+    ${q.codeBlock ? `<pre class="code-pre">${esc(q.codeBlock)}</pre>` : ""}
+    ${renderImagesHtml(q.promptImages)}
+
+    ${essayShowHint ? `<div class="hint-box skeleton" style="margin-top:10px;">
+      <strong style="color:var(--primary);">💡 解题模板 &amp; 速记口诀：</strong><span style="color:var(--accent);font-weight:700;">${esc(q.mnemonic)}</span>
+      <ol style="margin:6px 0 0;padding-left:20px;">${q.templateSteps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+    </div>` : ""}
+
+    ${wbHtml}
+    ${sketchHtml}
+
+    <div class="fc-controls">
+      <button class="btn btn-sm" id="esPrev">← 上一题</button>
+      <button class="btn btn-warn" id="esHintBtn">${essayShowHint?"隐藏解题模板":"💡 解题模板提示"}</button>
+      <button class="btn btn-primary" id="esAnsBtn">${essayShowAnswer?"隐藏标准答案":"👀 揭示完整标准答案 & 自检"}</button>
+      <button class="btn btn-sm" id="esNext" style="margin-left:auto;">下一题 →</button>
+    </div>
+
+    ${essayShowAnswer ? `<div class="answer-box">
+      <strong style="color:var(--primary);font-size:15px;">标准参考答案与评分要点：</strong>
+      <div style="margin-top:8px;">${q.answerHtml}</div>
+      ${renderImagesHtml(q.answerImages)}
+      <div style="margin-top:12px;font-weight:700;font-size:13.5px;">考场满分自检清单（逐项打钩确认）：</div>
+      <div class="checklist">${q.checklist.map(c => `<label class="check-item"><input type="checkbox" /> <span>${esc(c)}</span></label>`).join("")}</div>
+    </div>` : ""}
+
+    <div class="rate-bar">
+      <button class="rate-btn r1" data-erate="1"><strong>1 忘了</strong><small>${previewNextInterval(p,1)}后再见</small></button>
+      <button class="rate-btn r2" data-erate="2"><strong>2 模糊</strong><small>${previewNextInterval(p,2)}后再见</small></button>
+      <button class="rate-btn r3" data-erate="3"><strong>3 记住</strong><small>${previewNextInterval(p,3)}后复习</small></button>
+      <button class="rate-btn r4" data-erate="4"><strong>4 秒杀</strong><small>${previewNextInterval(p,4)}后复习</small></button>
+    </div>
+  </div>`;
+
+  const list = essayCat === "all" ? ESSAY_QUESTIONS : ESSAY_QUESTIONS.filter(x => x.subcat === essayCat);
+  stage.querySelector("#esPrev").addEventListener("click", () => {
+    const i = list.findIndex(x => x.id === q.id);
+    essayQid = list[(i - 1 + list.length) % list.length].id; essayShowAnswer = false; essayShowHint = false;
+    const nq = getEssayQ(essayQid); if (nq.simPreset) loadWbPreset(nq.simPreset); renderEssayTab();
+  });
+  stage.querySelector("#esNext").addEventListener("click", () => {
+    const i = list.findIndex(x => x.id === q.id);
+    essayQid = list[(i + 1) % list.length].id; essayShowAnswer = false; essayShowHint = false;
+    const nq = getEssayQ(essayQid); if (nq.simPreset) loadWbPreset(nq.simPreset); renderEssayTab();
+  });
+  stage.querySelector("#esHintBtn").addEventListener("click", () => { essayShowHint = !essayShowHint; renderEssayTab(); });
+  stage.querySelector("#esAnsBtn").addEventListener("click", () => { essayShowAnswer = !essayShowAnswer; renderEssayTab(); });
+  stage.querySelectorAll("[data-erate]").forEach(btn => btn.addEventListener("click", () => {
+    const r = Number(btn.dataset.erate);
+    state.progress[q.id] = applyRating(state.progress[q.id], r, Date.now());
+    state.totalReviews += 1; saveState();
+    showToast(`${q.id} 已更新至 L${state.progress[q.id].level}`);
+    renderEssayTab();
+  }));
+
+  if (q.simPreset) renderWbPanel();
+  if (q.allowSketch) initSketchControls();
+}
+
+function renderWbPanel() {
+  const panel = document.getElementById("wbPanel"); if (!panel) return;
+  const ev = evaluateWhiteBox(wbState.programId, wbState.criterion, wbState.rows, wbState.strictTextbook);
+  const isF = wbState.programId === "fig54";
+  const critNames = {
+    statement: "1. 语句覆盖", decision: "2. 判定/分支覆盖", condition: "3. 条件覆盖",
+    decision_condition: "4. 判定/条件覆盖", condition_combo: "5. 条件组合覆盖", path: "6. 路径覆盖"
+  };
+
+  panel.innerHTML = `
+    <div class="wb-header">
+      <div>
+        <strong style="color:var(--info);font-size:14.5px;">⚡ 白盒逻辑覆盖实时判题器（${isF?"教材图 5.4: A,B,X":"线下课例题: A,B,C,D"}）</strong>
+        <div class="muted">自行修改输入数据或新增用例行，系统自动推演 T/F、路径与输出，实时校验是否达标！</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <select id="wbCritSel" style="padding:4px 8px;font-size:12.5px;">
+          ${Object.entries(critNames).map(([k,v]) => `<option value="${k}" ${wbState.criterion===k?"selected":""}>${v}</option>`).join("")}
+        </select>
+        <label class="muted" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+          <input type="checkbox" id="wbStrictChk" ${wbState.strictTextbook?"checked":""} /> 教材口径(条件含语句)
+        </label>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table class="mini-table">
+        <thead><tr>
+          <th>#</th>
+          ${isF ? "<th>A</th><th>B</th><th>X</th><th>手算输出X(可选)</th>" : "<th>A</th><th>B</th><th>C</th><th>D</th><th>手算X</th><th>手算Y</th>"}
+          <th>原子条件 (C1,C2 / C3,C4)</th>
+          <th>判定 (D1 / D2)</th>
+          <th>路径</th>
+          <th>实际输出</th>
+          <th>删</th>
+        </tr></thead>
+        <tbody>
+          ${wbState.rows.map((r, i) => {
+            const t = ev.traces[i];
+            const tf = v => v ? "T" : "F";
+            return `<tr>
+              <td>${i+1}</td>
+              ${isF
+                ? `<td><input class="wb-num" type="number" step="any" data-wbi="${i}" data-wbk="A" value="${r.A}"></td>
+                   <td><input class="wb-num" type="number" step="any" data-wbi="${i}" data-wbk="B" value="${r.B}"></td>
+                   <td><input class="wb-num" type="number" step="any" data-wbi="${i}" data-wbk="X" value="${r.X}"></td>
+                   <td><input class="wb-num wb-num-exp" type="text" data-wbi="${i}" data-wbk="expX" value="${esc(r.expX??"")}" placeholder="校验">${t.expMatch===true?" ✅":t.expMatch===false?" ❌":""}</td>`
+                : `<td><input class="wb-num" type="number" step="any" data-wbi="${i}" data-wbk="A" value="${r.A}"></td>
+                   <td><input class="wb-num" type="number" step="any" data-wbi="${i}" data-wbk="B" value="${r.B}"></td>
+                   <td><input class="wb-num" type="number" step="any" data-wbi="${i}" data-wbk="C" value="${r.C}"></td>
+                   <td><input class="wb-num" type="number" step="any" data-wbi="${i}" data-wbk="D" value="${r.D}"></td>
+                   <td><input class="wb-num wb-num-exp" type="text" data-wbi="${i}" data-wbk="expX" value="${esc(r.expX??"")}" placeholder="X"></td>
+                   <td><input class="wb-num wb-num-exp" type="text" data-wbi="${i}" data-wbk="expY" value="${esc(r.expY??"")}" placeholder="Y">${t.expMatch===true?" ✅":t.expMatch===false?" ❌":""}</td>`
+              }
+              <td>${t.valid ? `<code>(${tf(t.c1)},${tf(t.c2)})</code> / <code>(${tf(t.c3)},${tf(t.c4)})</code>` : `<span style="color:var(--danger)">${esc(t.error)}</span>`}</td>
+              <td>${t.valid ? `<strong>${tf(t.d1)}</strong> / <strong>${tf(t.d2)}</strong>` : "-"}</td>
+              <td>${t.valid ? `<code>${t.pathName}</code>` : "-"}</td>
+              <td>${t.valid ? (isF ? `<strong>X=${t.outX}</strong> <span class="muted">(中:${t.midX})</span>` : `<strong>(${t.outX}, ${t.outY})</strong>`) : "-"}</td>
+              <td><button class="btn btn-sm btn-danger" data-wbdel="${i}" ${wbState.rows.length<=1?"disabled":""}>×</button></td>
+            </tr>`;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+      <button class="btn btn-sm" id="wbAddRow">＋ 新增用例行</button>
+      <button class="btn btn-sm btn-primary" id="wbLoadRef">载入当前标准参考用例</button>
+      ${isF ? `<button class="btn btn-sm btn-warn" id="wbLoadTrap">载入经典陷阱反例</button>` : ""}
+    </div>
+    <div class="${ev.passed?"wb-pass":"wb-fail"}">
+      ${ev.passed ? `✅ 已满足「${critNames[wbState.criterion]}」！(${ev.coveredCount}/${ev.totalCount})`
+                  : `❌ 尚未满足「${critNames[wbState.criterion]}」(${ev.coveredCount}/${ev.totalCount})，缺少：${ev.missing.join("、")}`}
+      ${ev.expMismatch ? ` ｜ ⚠️ 有 ${ev.expMismatch} 组手算预期输出不正确` : ""}
+    </div>
+    <div class="wb-chips">${ev.items.map(it => `<span class="wb-chip ${it.ok?"ok":"miss"}">${it.ok?"✓":"✗"} ${esc(it.label)}</span>`).join("")}</div>
+    <div class="muted" style="margin-top:8px;">
+      全标准横向体检：
+      语${ev.allStatuses.statement?"✅":"❌"} · 判${ev.allStatuses.decision?"✅":"❌"} · 条${ev.allStatuses.condition?"✅":"❌"} · 判/条${ev.allStatuses.decision_condition?"✅":"❌"} · 条组${ev.allStatuses.condition_combo?"✅":"❌"} · 路${ev.allStatuses.path?"✅":"❌"}
+    </div>
+  `;
+
+  panel.querySelector("#wbCritSel").addEventListener("change", e => { wbState.criterion = e.target.value; renderWbPanel(); });
+  panel.querySelector("#wbStrictChk").addEventListener("change", e => { wbState.strictTextbook = e.target.checked; renderWbPanel(); });
+  panel.querySelectorAll("[data-wbi]").forEach(inp => inp.addEventListener("change", () => {
+    const i = Number(inp.dataset.wbi), k = inp.dataset.wbk;
+    wbState.rows[i][k] = k.startsWith("exp") ? inp.value : inp.value;
+    renderWbPanel();
+  }));
+  panel.querySelectorAll("[data-wbdel]").forEach(btn => btn.addEventListener("click", () => {
+    wbState.rows.splice(Number(btn.dataset.wbdel), 1); renderWbPanel();
+  }));
+  panel.querySelector("#wbAddRow").addEventListener("click", () => {
+    wbState.rows.push(isF ? { A: 1, B: 1, X: 1, expX: "" } : { A: 0, B: 0, C: 0, D: 0, expX: "", expY: "" });
+    renderWbPanel();
+  });
+  panel.querySelector("#wbLoadRef").addEventListener("click", () => {
+    const cases = getWbPresetCases(wbState.programId, wbState.criterion);
+    if (cases.length) { wbState.rows = cases; renderWbPanel(); showToast("已载入参考最简用例"); }
+  });
+  const trapBtn = panel.querySelector("#wbLoadTrap");
+  if (trapBtn) trapBtn.addEventListener("click", () => {
+    if (wbState.criterion === "decision") wbState.rows = getWbPresetCases("fig54", "decision");
+    else if (wbState.criterion === "condition") wbState.rows = wbState.strictTextbook ? getWbPresetCases("fig54", "condition") : getWbPresetCases("fig54", "condition_general_trap");
+    else if (wbState.criterion === "condition_combo") wbState.rows = getWbPresetCases("fig54", "condition_combo");
+    else if (wbState.criterion === "path") wbState.rows = getWbPresetCases("fig54", "path");
+    else wbState.rows = getWbPresetCases("fig54", "statement");
+    renderWbPanel(); showToast("已载入反例，请观察底部全标准体检红叉！");
+  });
+}
+
+function initSketchControls() {
+  const toggleBtn = document.getElementById("toggleSketchBtn");
+  const panel = document.getElementById("sketchPanel");
+  const canvas = document.getElementById("sketchCanvas");
+  if (!toggleBtn || !canvas) return;
+  const ctx = canvas.getContext("2d");
+  let drawing = false, dashed = false, penColor = "#1e293b", undoStack = [], ready = false;
+  const resize = () => {
+    const rect = canvas.getBoundingClientRect(); if (!rect.width) return;
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(rect.width * dpr); canvas.height = Math.round(rect.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, rect.width, rect.height);
+    ready = true;
+  };
+  toggleBtn.addEventListener("click", () => {
+    const open = panel.style.display === "none";
+    panel.style.display = open ? "block" : "none";
+    toggleBtn.textContent = open ? "✏ 收起草稿板" : "✏ 展开随手默画草稿板";
+    if (open && !ready) setTimeout(resize, 20);
+  });
+  const pt = e => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  canvas.addEventListener("pointerdown", e => {
+    if (!ready) resize();
+    canvas.setPointerCapture(e.pointerId);
+    undoStack.push(canvas.toDataURL()); if (undoStack.length > 15) undoStack.shift();
+    drawing = true; const p = pt(e);
+    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.strokeStyle = penColor;
+    ctx.lineWidth = 2.5; ctx.lineCap = "round"; ctx.setLineDash(dashed ? [8,5] : []);
+  });
+  canvas.addEventListener("pointermove", e => { if (!drawing) return; const p = pt(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+  canvas.addEventListener("pointerup", () => drawing = false);
+  canvas.addEventListener("pointercancel", () => drawing = false);
+  document.getElementById("toolSolid").addEventListener("click", () => { dashed = false; document.getElementById("toolSolid").classList.add("btn-primary"); document.getElementById("toolDashed").classList.remove("btn-primary"); });
+  document.getElementById("toolDashed").addEventListener("click", () => { dashed = true; document.getElementById("toolDashed").classList.add("btn-primary"); document.getElementById("toolSolid").classList.remove("btn-primary"); });
+  document.getElementById("toolClear").addEventListener("click", () => { const r = canvas.getBoundingClientRect(); undoStack.push(canvas.toDataURL()); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, r.width, r.height); });
+  document.getElementById("toolUndo").addEventListener("click", () => { if (!undoStack.length) return; const r = canvas.getBoundingClientRect(); const im = new Image(); im.onload = () => { ctx.fillStyle="#fff"; ctx.fillRect(0,0,r.width,r.height); ctx.drawImage(im,0,0,r.width,r.height); }; im.src = undoStack.pop(); });
+  panel.querySelectorAll(".swatch").forEach(sw => sw.addEventListener("click", () => { penColor = sw.dataset.color; panel.querySelectorAll(".swatch").forEach(s => s.classList.toggle("active", s === sw)); }));
+}
+
+document.getElementById("essayCatPills").addEventListener("click", e => {
+  const p = e.target.closest(".pill"); if (!p) return;
+  essayCat = p.dataset.ecat;
+  document.querySelectorAll("#essayCatPills .pill").forEach(x => x.classList.toggle("active", x === p));
+  essayShowAnswer = false; essayShowHint = false;
+  refreshEssaySelect();
+  const eq = getEssayQ(essayQid); if (eq.simPreset) loadWbPreset(eq.simPreset);
+  renderEssayTab();
+});
+document.getElementById("essaySelect").addEventListener("change", e => {
+  essayQid = e.target.value; essayShowAnswer = false; essayShowHint = false;
+  const eq = getEssayQ(essayQid); if (eq.simPreset) loadWbPreset(eq.simPreset);
+  renderEssayTab();
+});
+
+// ===================== TAB 5: LIGHTNING QUIZ (20) =====================
+let quizOrder = QUIZ_BANK.map((_, i) => i);
+let quizIdx = 0, quizCorrect = 0, quizAnswered = 0, quizLocked = false, quizTimer = null, quizSecLeft = 0;
+
+function renderQuiz() {
+  document.getElementById("quizScoreBadge").textContent = `得分 ${quizCorrect} / ${quizAnswered}`;
+  const body = document.getElementById("quizBody");
+  if (quizIdx >= quizOrder.length) {
+    if (quizTimer) { clearInterval(quizTimer); quizTimer = null; }
+    if (quizCorrect > state.quizBest) { state.quizBest = quizCorrect; saveState(); }
+    body.innerHTML = `<div style="padding:18px;text-align:center;background:var(--accent-soft);border-radius:10px;margin-top:10px;">
+      <strong style="font-size:18px;color:var(--accent);">本轮完成！答对 ${quizCorrect} / ${quizOrder.length} 题</strong>
+      <div class="muted" style="margin:6px 0 12px;">历史最佳：${state.quizBest} / ${QUIZ_BANK.length}</div>
+      <button class="btn btn-primary btn-sm" id="quizAgainBtn">再来一轮</button>
+    </div>`;
+    body.querySelector("#quizAgainBtn").addEventListener("click", resetQuiz);
+    return;
+  }
+  const item = QUIZ_BANK[quizOrder[quizIdx]];
+  body.innerHTML = `<div style="margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--surface-alt);border:1px solid var(--border);">
+    <div class="muted">第 ${quizIdx+1} / ${quizOrder.length} 题</div>
+    <div style="font-size:15px;font-weight:700;margin-top:3px;">${esc(item.q)}</div>
+    <div class="quiz-opts">${item.opts.map((o,i) => `<button class="quiz-opt" data-qi="${i}">${String.fromCharCode(65+i)}. ${esc(o)}</button>`).join("")}</div>
+    <div id="quizFb" style="margin-top:10px;font-size:13px;"></div>
+  </div>`;
+  body.querySelectorAll("[data-qi]").forEach(btn => btn.addEventListener("click", () => {
+    if (quizLocked) return; quizLocked = true;
+    const pick = Number(btn.dataset.qi); quizAnswered++;
+    const ok = pick === item.ans; if (ok) quizCorrect++;
+    if (quizCorrect > state.quizBest) { state.quizBest = quizCorrect; saveState(); }
+    body.querySelectorAll("[data-qi]").forEach((b,i) => { b.disabled = true; if (i===item.ans) b.classList.add("correct"); else if (i===pick) b.classList.add("wrong"); });
+    document.getElementById("quizScoreBadge").textContent = `得分 ${quizCorrect} / ${quizAnswered}`;
+    document.getElementById("quizFb").innerHTML = `<strong style="color:${ok?"var(--accent)":"var(--danger)"}">${ok?"✅ 正确！":"❌ 答错了！"}</strong> ${esc(item.explain)}
+      <button class="btn btn-sm btn-primary" id="quizNextBtn" style="margin-left:10px;">${quizIdx+1>=quizOrder.length?"查看成绩":"下一题 →"}</button>`;
+    document.getElementById("quizNextBtn").addEventListener("click", () => { quizIdx++; quizLocked = false; renderQuiz(); });
+  }));
+}
+function resetQuiz() {
+  if (quizTimer) { clearInterval(quizTimer); quizTimer = null; }
+  document.getElementById("quizTimerBadge").textContent = "⏱ 未计时";
+  quizOrder = shuffleArr(QUIZ_BANK.map((_, i) => i)); quizIdx = 0; quizCorrect = 0; quizAnswered = 0; quizLocked = false;
+  renderQuiz();
+}
+document.getElementById("quizResetBtn").addEventListener("click", resetQuiz);
+document.getElementById("quizStartBtn").addEventListener("click", () => {
+  resetQuiz(); quizSecLeft = 60;
+  const badge = document.getElementById("quizTimerBadge"); badge.textContent = "⏱ 60s";
+  quizTimer = setInterval(() => {
+    quizSecLeft--; badge.textContent = `⏱ ${quizSecLeft}s`;
+    if (quizSecLeft <= 0) { clearInterval(quizTimer); quizTimer = null; quizIdx = quizOrder.length; showToast("60秒时间到！"); renderQuiz(); }
+  }, 1000);
+});
+
+// ===================== TAB 6: CRAM SHEET =====================
+function renderCramSheet() {
+  const focusBtn = document.getElementById("cramFocusRedBtn");
+  focusBtn.classList.toggle("btn-primary", state.focusRed);
+  focusBtn.textContent = state.focusRed ? "🎯 红字聚焦中" : "🎯 红字聚焦";
+  document.querySelectorAll("[data-crblk]").forEach(p => p.classList.toggle("active", p.dataset.crblk === cramBlock));
+
+  const list = ALL_QUESTIONS.filter(q => cramBlock === "all" || q.block === cramBlock)
+    .slice().sort((a, b) => (b.weight - a.weight));
+  document.getElementById("cramSheetList").innerHTML = list.map(q => {
+    let body = "";
+    if (q.block === "fill") {
+      body = `<div style="line-height:1.9;">${esc(q.template).replace(/\{(\d+)\}/g, (_, i) => `<span class="kw-red">${esc(q.blanks[Number(i)].ans)}</span>`)}</div>`;
+    } else if (q.block === "short") {
+      body = `<ul class="ans-list ${state.focusRed?"focus-red":""}" style="margin-top:0;">${q.points.map(pt => `<li>${renderRichPoint(pt)}</li>`).join("")}</ul>${q.tableHtml||""}`;
+    } else {
+      body = `${q.answerHtml}${renderImagesHtml(q.answerImages)}`;
+    }
+    const bCls = q.block==="fill"?"b-fill":q.block==="short"?"b-short":"b-essay";
+    const bTxt = q.block==="fill"?"填空":q.block==="short"?"简答":"问答";
+    return `<div class="cram-item" data-cram="${q.id}">
+      <div class="cram-head">
+        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+          <strong>${q.id}</strong><span class="badge ${bCls}">${bTxt}</span><span class="badge b-a">${q.ch.toUpperCase()}</span>
+          <strong style="font-size:13.5px;">${esc(q.title)}</strong>
+        </div>
+        <span style="font-size:12px;color:var(--accent);font-weight:700;">${esc(getMnem(q))}</span>
+      </div>
+      <div class="cram-body">${body}</div>
+    </div>`;
+  }).join("");
+  document.querySelectorAll(".cram-head").forEach(h => h.addEventListener("click", () => h.parentElement.classList.toggle("open")));
+}
+document.querySelectorAll("[data-crblk]").forEach(p => p.addEventListener("click", () => { cramBlock = p.dataset.crblk; renderCramSheet(); }));
+document.getElementById("cramFocusRedBtn").addEventListener("click", () => { state.focusRed = !state.focusRed; saveState(); renderCramSheet(); });
+document.getElementById("cramExpandAll").addEventListener("click", () => document.querySelectorAll(".cram-item").forEach(x => x.classList.add("open")));
+document.getElementById("cramCollapseAll").addEventListener("click", () => document.querySelectorAll(".cram-item").forEach(x => x.classList.remove("open")));
+
+// ===================== EXPORT / IMPORT / RESET =====================
+document.getElementById("exportBtn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = "软件工程总复习进度_" + new Date().toISOString().slice(0,10) + ".json";
+  a.click(); URL.revokeObjectURL(a.href); showToast("已导出进度 JSON");
+});
+document.getElementById("importBtn").addEventListener("click", () => document.getElementById("importFile").click());
+document.getElementById("importFile").addEventListener("change", e => {
+  const file = e.target.files[0]; if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result);
+      if (d && d.progress) {
+        state.progress = Object.assign(createDefaultProgress(), d.progress);
+        state.customMnemonics = d.customMnemonics || {};
+        state.totalReviews = d.totalReviews || 0;
+        state.quizBest = d.quizBest || 0;
+        if (d.examTarget) state.examTarget = d.examTarget;
+        saveState(); renderDashboard(); showToast("进度导入成功！");
+      } else showToast("JSON 格式不正确");
+    } catch (err) { showToast("导入失败：文件无效"); }
+  };
+  r.readAsText(file); e.target.value = "";
+});
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (!confirm("确定重置软工全部学习进度、默写得分与自定义口诀吗？此操作不可撤销。")) return;
+  state.progress = createDefaultProgress(); state.customMnemonics = {}; state.totalReviews = 0; state.quizBest = 0;
+  saveState(); renderDashboard(); showToast("已重置全部进度");
+});
+
+// ===================== INIT =====================
+applyTheme();
+applyFontSize();
+populateSelects();
+loadWbPreset(getEssayQ("W04").simPreset);
+updateCountdown();
+setInterval(updateCountdown, 1000);
+renderDashboard();
+renderQuiz();
+</script>
+</body>
+</html>
