@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>计算机网络简答题（20题无重复）考前速记强化工具</title>
+<title>计算机网络全题型（选择102+填空20+简答20+综合7）考前冲刺工具</title>
 <style>
   :root {
     --bg: #f4f6fb;
@@ -501,6 +501,187 @@
   }
   .toast.show { opacity: 1; }
 
+
+  /* === Blue Diff Highlight (#3DA8F5) & 5-level Red Unfamiliarity Badges === */
+  .kw-blue {
+    color: #0b74c9; font-weight: 700;
+    background: rgba(61, 168, 245, 0.14);
+    padding: 0 2px; border-radius: 3px;
+  }
+  body.dark .kw-blue {
+    color: #6cc2ff;
+    background: rgba(61, 168, 245, 0.22);
+  }
+  .b-blue-diff {
+    background: rgba(61, 168, 245, 0.16); color: #0969b5;
+    border: 1px solid rgba(61, 168, 245, 0.45);
+  }
+  body.dark .b-blue-diff {
+    background: rgba(61, 168, 245, 0.22); color: #7acaff;
+    border-color: rgba(61, 168, 245, 0.45);
+  }
+  .u-lv-4 { background: #dc2d1e; color: #fff; }
+  .u-lv-3 { background: #fee2e2; color: #b91c1c; border: 1px solid #f87171; }
+  .u-lv-2 { background: #ffedd5; color: #c2410c; border: 1px solid #fdba74; }
+  .u-lv-1 { background: #fef3c7; color: #92400e; }
+  .u-lv-0 { background: var(--surface-alt); color: var(--text-muted); border: 1px solid var(--border); }
+  body.dark .u-lv-4 { background: #ef4444; color: #fff; }
+  body.dark .u-lv-3 { background: rgba(239,68,68,.24); color: #fca5a5; border-color: rgba(248,113,113,.45); }
+  body.dark .u-lv-2 { background: rgba(251,146,60,.22); color: #fdba74; border-color: rgba(251,146,60,.4); }
+  body.dark .u-lv-1 { background: rgba(251,191,36,.20); color: #fde68a; }
+
+  .legend-bar {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 13px; margin-bottom: 12px;
+    font-size: 12px; color: var(--text-muted);
+  }
+  .blue-diff-box {
+    margin-top: 12px; padding: 11px 14px; border-radius: 10px;
+    background: rgba(61, 168, 245, 0.12);
+    border: 1px solid rgba(61, 168, 245, 0.55);
+    color: var(--text); font-size: 13px; line-height: 1.6;
+  }
+  body.dark .blue-diff-box {
+    background: rgba(61, 168, 245, 0.16);
+    border-color: rgba(96, 184, 255, 0.5);
+  }
+  .blue-diff-box strong { color: #0969b5; }
+  body.dark .blue-diff-box strong { color: #7acaff; }
+
+  /* === MCQ Styles === */
+  .mc-toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+  }
+  .mc-opts { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .mc-opt {
+    display: flex; align-items: flex-start; gap: 10px;
+    width: 100%; text-align: left; padding: 12px 14px;
+    border-radius: 10px; border: 1.5px solid var(--border);
+    background: var(--surface-alt); color: var(--text);
+    cursor: pointer; font-family: inherit; font-size: 14px;
+    line-height: 1.5; transition: all .14s;
+  }
+  .mc-opt:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .mc-opt-key {
+    width: 24px; height: 24px; border-radius: 6px;
+    background: var(--surface); border: 1px solid var(--border);
+    display: grid; place-items: center; font-weight: 800; font-size: 12.5px;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .mc-opt.correct { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+  .mc-opt.correct .mc-opt-key { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .mc-opt.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--text); }
+  .mc-opt.wrong .mc-opt-key { background: var(--danger); border-color: var(--danger); color: #fff; }
+  .mc-opt.alt-hint { background: rgba(61,168,245,.12); border-color: #3da8f5; }
+  .mc-opt.alt-hint .mc-opt-key { background: #3da8f5; border-color: #3da8f5; color: #fff; }
+
+  .mc-explain-box {
+    margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);
+    font-size: 13.5px;
+  }
+  .mc-img-box {
+    margin: 12px 0; padding: 10px; background: #fff;
+    border: 1px solid var(--border); border-radius: 10px; text-align: center;
+  }
+  .mc-img-box img { max-width: 100%; height: auto; border-radius: 6px; }
+
+  /* Number Jump Grid */
+  .num-grid-wrap { margin-top: 14px; }
+  .num-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+    gap: 5px; margin-top: 10px;
+  }
+  .num-cell {
+    position: relative; border: 1px solid var(--border);
+    background: var(--surface-alt); color: var(--text-muted);
+    border-radius: 7px; padding: 6px 0; text-align: center;
+    font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .num-cell.current { outline: 2px solid var(--primary); outline-offset: 1px; color: var(--primary); }
+  .num-cell.ok { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .num-cell.err { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+  .num-cell.hot::after {
+    content: ""; position: absolute; top: 2px; right: 2px;
+    width: 6px; height: 6px; border-radius: 50%; background: #dc2d1e;
+  }
+  .num-cell.blue-dot::before {
+    content: ""; position: absolute; top: 2px; left: 2px;
+    width: 6px; height: 6px; border-radius: 50%; background: #3da8f5;
+  }
+
+  /* === Fill-in-the-blank Styles === */
+  .fb-sentence {
+    font-size: 17px; line-height: 2.05; margin: 12px 0 14px; font-weight: 600;
+  }
+  .fb-input {
+    display: inline-block; width: 132px; max-width: 46vw;
+    padding: 3px 9px; margin: 0 3px;
+    border: none; border-bottom: 2.5px solid var(--primary);
+    border-radius: 5px 5px 0 0;
+    background: var(--primary-soft); color: var(--text);
+    font-family: inherit; font-size: 15.5px; font-weight: 700;
+    text-align: center; outline: none; transition: all .15s;
+  }
+  .fb-input:focus { border-bottom-color: var(--violet); background: var(--surface); box-shadow: 0 0 0 2px var(--primary-soft); }
+  .fb-input.ok { background: var(--accent-soft); border-bottom-color: var(--accent); color: var(--accent); }
+  .fb-input.syn { background: rgba(61,168,245,.16); border-bottom-color: #0b74c9; color: #0969b5; }
+  body.dark .fb-input.syn { color: #7acaff; border-bottom-color: #6cc2ff; }
+  .fb-input.err { background: var(--danger-soft); border-bottom-color: var(--danger); color: var(--danger); }
+  .fb-ans-chip {
+    display: inline-block; padding: 1px 10px; margin: 0 3px;
+    border-radius: 6px; background: var(--accent-soft); color: var(--accent);
+    border-bottom: 2px solid var(--accent); font-weight: 800; font-size: 15.5px;
+  }
+  .fb-ans-chip.has-blue { background: rgba(61,168,245,.14); border-bottom-color: #0b74c9; color: var(--text); }
+  .fb-feedback-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+  .fb-fb-item { padding: 7px 11px; border-radius: 8px; border: 1px solid var(--border); }
+  .fb-fb-item.ok { background: var(--accent-soft); border-color: var(--accent); }
+  .fb-fb-item.syn { background: rgba(61,168,245,.14); border-color: #3da8f5; }
+  .fb-fb-item.err { background: var(--danger-soft); border-color: var(--danger); }
+  .fb-mnem-tip {
+    margin-top: 8px; padding: 7px 11px; border-radius: 8px;
+    background: var(--accent-soft); color: var(--accent);
+    font-size: 12.5px; font-weight: 700;
+  }
+
+  /* === Design Calculation Styles === */
+  #desCanvas { display: block; width: 100%; height: 280px; cursor: crosshair; }
+  .des-tip {
+    background: linear-gradient(135deg, var(--primary-soft), var(--accent-soft));
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 9px 13px; font-size: 12.5px; margin-bottom: 10px; line-height: 1.6;
+  }
+  .des-reqs {
+    background: var(--surface-alt); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; font-size: 14px; line-height: 1.7;
+  }
+  .des-formula-box {
+    margin-top: 8px; padding: 8px 11px; border-radius: 8px;
+    background: var(--primary-soft); border: 1px dashed var(--primary);
+    font-size: 13px; font-weight: 600; color: var(--text);
+  }
+  .des-check-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px; margin: 12px 0;
+  }
+  .des-check-field label {
+    display: block; font-size: 12.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;
+  }
+  .des-check-input {
+    width: 100%; padding: 9px 12px; border-radius: 9px;
+    border: 1.5px solid var(--border); background: var(--surface-alt);
+    color: var(--text); font-family: inherit; font-size: 14px; font-weight: 700; outline: none;
+  }
+  .des-check-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+  .des-check-input.ok { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .des-check-input.err { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+  .des-steps-list { margin: 6px 0 0; padding-left: 18px; line-height: 1.75; font-size: 13.5px; }
+  .des-steps-list li { margin-bottom: 5px; }
+  .des-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .des-badge-red { background: #dc2d1e; color: #fff; }
+
   @media (max-width: 640px) {
     .rate-bar { grid-template-columns: repeat(2, 1fr); }
     .fc-question { font-size: 18px; }
@@ -537,6 +718,14 @@
   body.big-font .quiz-q { font-size: 17.5px; }
   body.big-font .quiz-opt { font-size: 15.5px; }
   body.big-font .quiz-fb { font-size: 15px; }
+
+  body.big-font .mc-opt { font-size: 16.5px; line-height: 1.65; padding: 13px 16px; }
+  body.big-font .mc-explain-box, body.big-font .blue-diff-box { font-size: 16px; line-height: 1.75; }
+  body.big-font .fb-sentence { font-size: 20px; line-height: 2.15; }
+  body.big-font .fb-input, body.big-font .fb-ans-chip { font-size: 18px; }
+  body.big-font .fb-fb-item { font-size: 15.5px; }
+  body.big-font .des-reqs, body.big-font .des-tip, body.big-font .des-steps-list { font-size: 16px; line-height: 1.75; }
+
 
   /* Mobile auto large-font mode (<= 768px) */
   @media (max-width: 768px) {
@@ -624,6 +813,27 @@
     body.big-font .uml-pts-box .ans-list li { font-size: 19.5px; }
     body.big-font .cloze-blank { font-size: 20.5px; }
     body.big-font .cloze-line-mask { font-size: 18px; }
+
+    .legend-bar { font-size: 13px; padding: 9px 11px; gap: 7px; }
+    .mc-opt { font-size: 16px; line-height: 1.55; padding: 12px 13px; }
+    .mc-opt-key { width: 26px; height: 26px; font-size: 13.5px; }
+    .mc-explain-box { font-size: 15.5px; line-height: 1.75; }
+    .blue-diff-box { font-size: 15px; line-height: 1.7; padding: 11px 13px; }
+    .fb-sentence { font-size: 18px; line-height: 2.15; }
+    .fb-input { font-size: 16.5px; width: 122px; }
+    .fb-ans-chip { font-size: 16.5px; }
+    .fb-fb-item { font-size: 14.5px; line-height: 1.6; }
+    .des-tip { font-size: 14px; line-height: 1.65; }
+    .des-reqs { font-size: 15.5px; line-height: 1.7; }
+    .des-steps-list { font-size: 15.5px; line-height: 1.75; }
+    .des-check-input { font-size: 16px; }
+    .num-cell { font-size: 13px; padding: 7px 0; }
+    #desCanvas { height: 230px; }
+    body.big-font .mc-opt { font-size: 18px; }
+    body.big-font .mc-explain-box, body.big-font .blue-diff-box { font-size: 17.5px; }
+    body.big-font .fb-sentence { font-size: 20px; }
+    body.big-font .fb-input, body.big-font .fb-ans-chip { font-size: 18.5px; }
+    body.big-font .des-reqs, body.big-font .des-tip, body.big-font .des-steps-list { font-size: 17.5px; }
   }
 
   @media print {
@@ -642,8 +852,8 @@
     <div class="brand">
       <div class="brand-logo">NET</div>
       <div>
-        <div class="brand-title">计算机网络简答题 · 考前速记强化工具</div>
-        <div class="brand-sub">20 题全独立无重复 · MD粗体100%红字高亮 · 压缩间隔重复 + 艾宾浩斯遗忘引擎 · 纯离线单文件</div>
+        <div class="brand-title">计算机网络全题型 · 考前冲刺强化工具</div>
+        <div class="brand-sub">选择102 + 填空20 + 简答20(无重复) + 综合设计7 · 红字不熟练分级 &amp; 蓝字答案差异标注 · 纯离线单文件</div>
       </div>
     </div>
     <div class="header-right">
@@ -655,11 +865,14 @@
   </div>
   <nav class="tabs-bar" id="tabsBar">
     <button class="tab-btn active" data-tab="dash">1. 冲刺总览</button>
-    <button class="tab-btn" data-tab="card">2. 主动回忆闪卡</button>
-    <button class="tab-btn" data-tab="cloze">3. 渐进挖空</button>
-    <button class="tab-btn" data-tab="write">4. 费曼默写判分</button>
-    <button class="tab-btn" data-tab="lab">5. 架构图解 &amp; 闪电战</button>
-    <button class="tab-btn" data-tab="arena">6. 易混擂台 &amp; 小抄</button>
+    <button class="tab-btn" data-tab="mc">2. 选择题 (102)</button>
+    <button class="tab-btn" data-tab="fb">3. 填空题 (20)</button>
+    <button class="tab-btn" data-tab="card">4. 简答闪卡</button>
+    <button class="tab-btn" data-tab="cloze">5. 简答挖空</button>
+    <button class="tab-btn" data-tab="write">6. 简答默写</button>
+    <button class="tab-btn" data-tab="lab">7. 架构图解</button>
+    <button class="tab-btn" data-tab="design">8. 综合设计 (7)</button>
+    <button class="tab-btn" data-tab="arena">9. 易混 &amp; 小抄</button>
   </nav>
 </header>
 
@@ -671,20 +884,28 @@
 
     <div class="launch-grid">
       <button class="launch-btn primary" id="launchSmart">
-        <strong>⚡ 智能复习（推荐）</strong>
-        <span>按遗忘紧迫度 + 采分密度权重动态排序</span>
+        <strong>⚡ 简答智能复习</strong>
+        <span>20题无重复 · 艾宾浩斯 + 权重排序</span>
+      </button>
+      <button class="launch-btn" id="launchMcRed">
+        <strong>🔴 选择不熟攻坚（40题）</strong>
+        <span>按红字字数从多到少优先刷</span>
+      </button>
+      <button class="launch-btn" id="launchMcBlue">
+        <strong>🔵 老师答案差异必背</strong>
+        <span>选择1题(M92) + 填空3题蓝标核对</span>
+      </button>
+      <button class="launch-btn" id="launchFb">
+        <strong>✏️ 填空红蓝突击（20题）</strong>
+        <span>先刷较不熟6题与蓝标差异3题</span>
+      </button>
+      <button class="launch-btn" id="launchDesign">
+        <strong>🧮 综合设计7题（CRC/计算）</strong>
+        <span>模2除法 / 利用率 / 奈氏 / CSMA</span>
       </button>
       <button class="launch-btn" id="launchCore">
-        <strong>🔥 多点核心7题攻坚</strong>
+        <strong>🔥 简答多点核心7题</strong>
         <span>Q6 Q10 Q12 Q13 Q15 Q19 Q20</span>
-      </button>
-      <button class="launch-btn" id="launchMid">
-        <strong>🥊 易混对比8题专练</strong>
-        <span>拓扑3 + 交换2 + 互联设备3</span>
-      </button>
-      <button class="launch-btn" id="launchWeak">
-        <strong>🩹 薄弱攻坚（L0–L2）</strong>
-        <span>优先清零忘了、模糊与未背题目</span>
       </button>
     </div>
 
@@ -704,6 +925,130 @@
     </div>
 
     <div id="matrixContainer"></div>
+  </section>
+
+
+  <!-- TAB MC: 102 MULTIPLE CHOICE QUESTIONS -->
+  <section class="tab-panel" id="tab-mc">
+    <div class="legend-bar">
+      <span><strong>颜色含义（同步最终版 docx）：</strong></span>
+      <span><span class="badge u-lv-4">Lv.4 极不熟</span> ≥20红字 &nbsp;<span class="badge u-lv-3">Lv.3 较不熟</span> 8–19字 &nbsp;<span class="badge u-lv-2">Lv.2 中度</span> 3–7字 &nbsp;<span class="badge u-lv-1">Lv.1 轻度</span> 1–2字</span>
+      <span><span class="badge b-blue-diff">🔵 老师答案差异</span> M92 蓝标差异（老师 B vs 旧题库 C）</span>
+    </div>
+    <div class="mc-toolbar">
+      <div class="filter-pills" id="mcFilterPills">
+        <button class="pill active" data-mf="all">全部 (102)</button>
+        <button class="pill" data-mf="severe">🔴 极+较不熟 (6)</button>
+        <button class="pill" data-mf="red">🔴 全部标红 (40)</button>
+        <button class="pill" data-mf="blue">🔵 答案差异 (1)</button>
+        <button class="pill" data-mf="wrong">❌ 错题本</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--text-muted);">
+        <select id="mcSortSelect" style="padding:4px 8px;font-size:12px;">
+          <option value="unfamiliar">排序：不熟练度 高→低</option>
+          <option value="num">排序：原题号 1→102</option>
+          <option value="shuffle">排序：随机乱序</option>
+        </select>
+        <label style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;"><input type="checkbox" id="chkMcDedupe" /> 自动去重</label>
+        <label style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;"><input type="checkbox" id="chkMcStudy" /> 背题速览</label>
+      </div>
+    </div>
+    <div class="mode-top" style="margin-bottom:10px;">
+      <div id="mcStatSummary" style="font-size:12.5px;color:var(--text-muted);"></div>
+      <div class="queue-progress">
+        <span id="mcQueueLabel">1 / 102</span>
+        <div class="qprog-track"><div class="qprog-fill" id="mcQueueFill" style="width:1%"></div></div>
+      </div>
+    </div>
+    <div class="card" id="mcCardBox"></div>
+    <div class="kbd-hint">快捷键：<kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> 选择选项 &nbsp;|&nbsp; <kbd>←</kbd><kbd>→</kbd> 上一题/下一题 &nbsp;|&nbsp; <kbd>Enter</kbd> 下一题</div>
+    <div class="card num-grid-wrap">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <strong style="font-size:13.5px;">题号状态速跳网（红点=较/极不熟，蓝点=答案差异，绿底=已对，红底=已错）</strong>
+        <button class="btn btn-sm" id="mcGridToggleBtn">收起/展开题号网</button>
+      </div>
+      <div class="num-grid" id="mcNumGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB FB: 20 FILL-IN-THE-BLANK QUESTIONS -->
+  <section class="tab-panel" id="tab-fb">
+    <div class="legend-bar">
+      <span><strong>颜色含义（同步最终版 docx）：</strong></span>
+      <span><span class="badge u-lv-3">Lv.3 较不熟</span> 8–19字(6题) &nbsp;<span class="badge u-lv-2">Lv.2 中度</span> 3–7字(6题) &nbsp;<span class="badge u-lv-1">Lv.1 轻度</span> 1–2字(5题)</span>
+      <span><span class="badge b-blue-diff">🔵 老师答案差异</span> F12/F14/F20 蓝标口径差异（3题）</span>
+    </div>
+    <div class="mc-toolbar">
+      <div class="filter-pills" id="fbFilterPills">
+        <button class="pill active" data-ff="all">全部 (20)</button>
+        <button class="pill" data-ff="severe">🔴 较不熟 (6)</button>
+        <button class="pill" data-ff="red">🔴 全部标红 (17)</button>
+        <button class="pill" data-ff="blue">🔵 答案差异 (3)</button>
+        <button class="pill" data-ff="wrong">❌ 错题本</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--text-muted);">
+        <select id="fbSortSelect" style="padding:4px 8px;font-size:12px;">
+          <option value="unfamiliar">排序：不熟练度 高→低</option>
+          <option value="num">排序：原题号 1→20</option>
+          <option value="shuffle">排序：随机乱序</option>
+        </select>
+        <label style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;"><input type="checkbox" id="chkFbStudy" /> 背诵模式</label>
+      </div>
+    </div>
+    <div class="mode-top" style="margin-bottom:10px;">
+      <div id="fbStatSummary" style="font-size:12.5px;color:var(--text-muted);"></div>
+      <div class="queue-progress">
+        <span id="fbQueueLabel">1 / 20</span>
+        <div class="qprog-track"><div class="qprog-fill" id="fbQueueFill" style="width:5%"></div></div>
+      </div>
+    </div>
+    <div class="card" id="fbCardBox"></div>
+    <div class="card num-grid-wrap">
+      <strong style="font-size:13.5px;">填空题速跳网（红点=较不熟，蓝点=答案差异，绿底=全对，红底=有错）</strong>
+      <div class="num-grid" id="fbNumGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB DESIGN: 7 COMPREHENSIVE CALCULATION & CRC PROBLEMS -->
+  <section class="tab-panel" id="tab-design">
+    <div class="card">
+      <div class="mode-top" style="margin-bottom:10px;">
+        <div>
+          <strong style="font-size:16px;">🧮 综合设计题（7题 · CRC / 信道利用率 / 时延速率计算）</strong>
+          <div style="font-size:12px;color:var(--text-muted);">先输入关键计算结果核对对错，也可展开随手演草纸打竖式，再揭晓完整步骤、高清配图与自检清单</div>
+        </div>
+        <div class="filter-pills" id="desQTabs">
+          <button class="pill active" data-des="D1">D1 CRC检错</button>
+          <button class="pill" data-des="D2">D2 卫星利用率</button>
+          <button class="pill" data-des="D3">D3 CRC编码</button>
+          <button class="pill" data-des="D4">D4 照片字节</button>
+          <button class="pill" data-des="D5">D5 奈氏定理🔴</button>
+          <button class="pill" data-des="D6">D6 停等速率</button>
+          <button class="pill" data-des="D7">D7 CSMA/CD</button>
+        </div>
+      </div>
+
+      <div class="des-tip">
+        <strong>考场核心公式速记条：</strong><code>模2异或(同0异1，编码后补n个0)</code> ｜ <code>t_f=L/R</code> ｜ <code>t_p=d/v(光速3×10⁵, 局域网2×10⁵)</code> ｜ <code>停等 T=t_f+2t_p</code> ｜ <code><span class="kw-red">奈氏</span> B=2W, R=2W·log₂N</code> ｜ <code>CSMA/CD Lmin/R=2τ</code>
+      </div>
+
+      <div id="desBodyBox"></div>
+
+      <div style="margin-top:12px;">
+        <button class="btn btn-sm" id="toggleDesSketchBtn">✏ 展开随手演草纸（列模2竖式/打草稿）</button>
+        <div id="desSketchPanel" style="display:none;margin-top:10px;">
+          <div class="des-tools">
+            <button class="btn btn-sm" id="desToolClear">清空草稿</button>
+            <button class="btn btn-sm" id="desToolUndo">撤销</button>
+            <span style="font-size:12px;color:var(--text-muted);">画笔：</span>
+            <button class="des-swatch swatch active" data-color="#1e293b" style="background:#1e293b;"></button>
+            <button class="des-swatch swatch" data-color="#2f55d4" style="background:#2f55d4;"></button>
+            <button class="des-swatch swatch" data-color="#b91c1c" style="background:#b91c1c;"></button>
+          </div>
+          <div class="canvas-wrap"><canvas id="desCanvas"></canvas></div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- TAB 2: FLASHCARD -->
@@ -901,7 +1246,7 @@
 </main>
 
 <footer class="footer-bar no-print">
-  <div>数据来源：<code>计算机网络与通信作业-26-12-解答最终版261231.md</code>（20 题全独立无重复，红字高亮与源 MD 粗体 100% 同步）· 进度自动保存至本地浏览器</div>
+  <div>数据来源：<code>计算机网络与通信作业-26-12-解答最终版261231.md</code>（选择102 + 填空20 + 简答20 + 综合7；红字=不熟练度/重点，蓝字=老师答案差异）· 进度自动保存至本地浏览器</div>
   <div style="display:flex;gap:7px;flex-wrap:wrap;">
     <button class="btn btn-sm" id="exportBtn">⬇ 导出进度 JSON</button>
     <button class="btn btn-sm" id="importBtn">⬆ 导入进度</button>
@@ -1026,11 +1371,103 @@ function maskRedCloze(str) {
   });
 }
 
+
+// ===================== MC / FB / DESIGN DATA (SYNCED FROM FINAL .DOCX) =====================
+const MC_BANK = [{"id": "M1", "num": 1, "stem": "计算机网络中可以共享的资源包括", "opts": {"A": "硬件.软件.数据.通信信道", "B": "主机.外设.软件.通信信道", "C": "硬件.程序.数据.通信信道", "D": "主机.程序.数据.通信信道"}, "answer": "A", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P8-P9（1.2.2 节）及第 1 章课件：计算机网络的核心功能之一是资源共享，可共享的资源包括硬件、软件、数据以及通信信道（传输媒体）。"], "explain": ["A：硬件、软件、数据和通信信道均属于计算机网络可共享的四大类资源，表述最完整准确，正确。", "B：主机和外设均属于“硬件”范畴，遗漏了“数据”资源，不全面，错误。", "C：“程序”只是软件的一部分，教材及通用标准表述为“软件”，错误。", "D：遗漏了“软件”且用“主机”代替硬件、用“程序”代替软件，不准确，错误。"]}, {"id": "M2", "num": 2, "stem": "由于帧中继可以使用链路层来实现复用和转接,所以帧中继网中间节点中只有", "opts": {"A": "物理层和链路层", "B": "链路层和网络层", "C": "物理层和网络层", "D": "网络层和运输层"}, "answer": "A", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P57-P58（2.6.4 节）及 P123-P124（3.2 节）：帧中继（Frame Relay）是在 X.25 分组交换基础上简化而来的高速交换技术，取消了网络层功能，仅在物理层和数据链路层（核心子层）完成帧的复用与转接。"], "explain": ["A：帧中继中间节点协议栈仅包含物理层和链路层，显著降低了节点处理时延，正确。", "B：帧中继取消了第三层网络层，且没有物理层无法传输比特流，错误。", "C：帧中继恰恰简化掉了网络层而保留了链路层，错误。", "D：帧中继中间节点既无网络层也无运输层（传输层），错误。"]}, {"id": "M3", "num": 3, "stem": "提供传输层及其以上各层之间协议转换的网间连接器是", "opts": {"A": "转发器", "B": "网桥", "C": "路由器", "D": "网关"}, "answer": "D", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P180（4.3.8 节）及第 4 章课件：网关（Gateway）又称协议转换器，工作在 OSI 7 层参考模型的传输层或更高层（直至应用层），用于异构网络间高层协议的转换。"], "explain": ["A：转发器（中继器）工作在物理层，仅放大与整形比特信号，错误。", "B：网桥工作在数据链路层，依据 MAC 地址转发帧，错误。", "C：路由器工作在网络层，依据逻辑地址实现路径选择与网络层分组转发，错误。", "D：网关工作在传输层及以上高层，负责高层协议转换与数据格式翻译，正确。比如TCP协议转其他协议，传输层的任务是贴端口号和数据分段"]}, {"id": "M4", "num": 4, "stem": "Internet采用的拓扑结构是", "opts": {"A": "星型结构", "B": "环型结构", "C": "树型结构", "D": "网状结构"}, "answer": "D", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P12-P13（1.3.1 节）及 P218（6.1.1 节图 6.1）：广域网及 Internet 主干通信子网中节点间存在多条冗余路径，其整体通信网最常采用网状（不规则网状）拓扑结构以保证高可靠性。"], "explain": ["A：星型结构常用于局域网或局部集中接入，不适合超大规模异构互联主干网，错误。", "B：环型结构多用于局域网或早期城域环网，不用于整个 Internet，错误。", "C：注：教材 P11 虽曾从层次角度比喻 Internet 早期主干-自治系统-局域网呈分层特征，但按拓扑结构分类及 P218 图 6.1“各个子网以网状结构互联而成”，标准考点中 Internet 通信子网采用网状结构，错误。", "D：网状结构提供多条冗余路径和极高可靠性，符合 Internet 及广域网骨干拓扑，正确。"]}, {"id": "M5", "num": 5, "stem": "所谓“三网合一”中的“三网”是指", "opts": {"A": "局域网.城域网和广域网", "B": "电信网.广播电视网和计算机网", "C": "Internet.Intranet和Extranet", "D": "高速局域网.交换局域网和虚拟局域网"}, "answer": "B", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P20（1.4 节第 1 项第 6 点）及第 1 章课件：“三网融合（三网合一）”是指电信网、广播电视网（有线电视网）和计算机网（互联网）向宽带化、数字化和业务综合化方向演进并逐步融为一体。"], "explain": ["A：局域网、城域网、广域网是按网络作用范围划分的计算机网络类型，错误。", "B：电信网、广播电视网和计算机网正是“三网合一”所指的三大基础网络，正确。", "C：三者分别指因特网、企业内部网和企业外部网，属于按应用范围分类，错误。", "D：均属于局域网技术的不同演进形态，错误。"]}, {"id": "M6", "num": 6, "stem": "第二代计算机网络的主要特点是", "opts": {"A": "计算机-计算机网络", "B": "以单机为中心的联机系统", "C": "国际网络体系结构标准化", "D": "各计算机制造厂商网络结构标准化"}, "answer": "A", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P2-P3（1.1.2 节）及第 1 章课件：计算机网络发展的四个阶段依次为：①第一代：以单个计算机为中心的远程联机系统；②第二代：多台主机通过通信线路互联的计算机-计算机网络（分组交换网，如 ARPANET）；③第三代：网络体系结构标准化（如 ISO/OSI）；④第四代：高速网络与信息高速公路。"], "explain": ["A：第二代以 ARPANET 为代表，实现了多台独立计算机的直接互联通信，即计算机-计算机网络，正确。", "B：以单机为中心的联机系统属于第一代计算机网络，错误。", "C：国际网络体系结构标准化（ISO 7498）属于第三代网络的特点，错误。", "D：各厂商（如 IBM SNA、DEC DNA）在第二代末期推出的是各自“封闭”的专有体系结构，而非统一国际标准，题干问第二代最本质特征是“计算机-计算机网络”，错误。"]}, {"id": "M7", "num": 7, "stem": "计算机网络是计算机技术和通信技术相结合的产物，这种结合开始于", "opts": {"A": "20世纪50年代", "B": "20世纪60年代初期", "C": "20世纪60年代中期", "D": "20世纪70年代"}, "answer": "A", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P1（1.1 节首句）：“从 20 世纪 50 年代开始发展起来的计算机网络技术……”第一代以主机为中心的远程终端联机系统（如美国半自动地面防空系统 SAGE）诞生于 20 世纪 50 年代，标志着计算机技术与通信技术结合的开端。"], "explain": ["A：计算机技术与通信技术的结合始于 20 世纪 50 年代，与教材 P1 原文一致，正确。", "B：60 年代初属于联机系统普及与分组交换理论酝酿期，晚于最初结合时间，错误。", "C：60 年代中期已进入第二代分组交换网络研究期，错误。", "D：70 年代已处于向标准化和局域网发展的阶段，错误。"]}, {"id": "M8", "num": 8, "stem": "报文交换技术说法不正确的是", "opts": {"A": "报文交换采用的传送方式是“存储一转发”方式", "B": "报文交换方式中数据传输的数据块长度不限且可变", "C": "报文交换可以把一个报文发送到多个目的地", "D": "报文交换方式适用于语言连接或交互式终端到计算机的连接"}, "answer": "D", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P53（2.6.2 节）及 P56 总结：报文交换采用存储-转发方式，传输单位为长度不限的报文，支持多目的地广播；但由于中间节点存储转发和排队时延较长，不适合实时性或交互式业务（如语音通话、终端到计算机会话）。"], "explain": ["A：报文交换属于典型的存储-转发交换方式，表述正确，不符合题意，错误。", "B：报文就是站点一次要发送的数据块，其长度随机、不限，表述正确，错误。", "C：教材 P53 明确指出“一个报文可以同时向多个目的站发送”，表述正确，错误。", "D：报文交换时延大且变化剧烈，不适用于语音（题干印作“语言”）或交互式会话，教材 P53 原文指出“报文交换不适于传输实时的或交互式业务”，故此项说法不正确，正确。"]}, {"id": "M9", "num": 9, "stem": "计算机网络的交换方式不包括", "opts": {"A": "电路交换", "B": "无线交换", "C": "分组交换", "D": "报文交换"}, "answer": "B", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P51（2.6 节）：传统数据交换方式包括线路交换（电路交换）和存储转发交换，其中存储转发交换又分为报文交换和分组交换（包交换）。"], "explain": ["A：电路交换（线路交换）是传统三大基本交换方式之一，错误。", "B：“无线交换”属于无线传输/接入范畴，不是计算机网络的数据交换方式，正确。", "C：分组交换是现代数据网最主要的交换方式，错误。", "D：报文交换是存储-转发型基本交换方式之一，错误。"]}, {"id": "M10", "num": 10, "stem": "下列有关数据交换技术的说法中不正确的是", "opts": {"A": "电路交换方式具有数据传输迅速.数据较易丢失的特点", "B": "报文交换网络可以把一个报文发到多个目的地", "C": "报文交换网络可以进行速度和代码的转换", "D": "分组交换的方式分为虚电路交换和数据报交换"}, "answer": "A", "altAns": null, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P51-P56（2.6 节）：电路交换建立专用物理通路后，通信期间不会因缓冲区溢出丢失分组，教材 P52 原文明确指出“通路一旦建立，便不会发生冲突，数据传送可靠、迅速，且保持传输的顺序”，但缺点是线路利用率低、无差错控制能力。"], "explain": ["A：电路交换通信时独占专用物理通路，数据传送可靠、顺序到达，并不“较易丢失”，故该说法不正确，正确。", "B：报文交换支持一份报文附带多个目的地址向多点投递，说法正确，错误。", "C：报文交换中间节点先存储完整报文再按输出链路速率/编码转发，可实现速率和代码转换，说法正确，错误。", "D：分组交换分为虚电路（虚线路）方式与数据报方式，说法正确，错误。"]}, {"id": "M11", "num": 11, "stem": "[[下列属于广域网拓扑结构的是]]", "opts": {"A": "树形结构", "B": "集中式结构", "C": "总线形结构", "D": "环形结构"}, "answer": "B", "altAns": null, "redChars": 16, "redLevel": 3, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["本题源自老版自考/网考通用题库：在该题库体系中，局域网拓扑通常为星形、总线形、环形、树形，而广域网拓扑分为集中式、分散式、分布式（网状）等；另对照高阳电子版教材 P11 曾将 Internet 分层比作树形结构、P14 将“集中式”归入“按控制方式分类”，但按原题库标准判分以 B（集中式结构） 为准。"], "explain": ["A：树形结构在老题库口径中常归属于局域网拓扑，按原题库判分不选此项，错误。", "B：集中式结构属于老题库广域网拓扑分类之一，符合原题库标准答案，正确。", "C：总线形结构传输距离有限，属于典型局域网拓扑，错误。", "D：环形结构主要用于局域网，错误。"]}, {"id": "M12", "num": 12, "stem": "计算机网络是计算机技术和通信技术相结合的产物，这种结合开始于（与第 7 题重复）", "opts": {"A": "20世纪50年代", "B": "20世纪60年代初期", "C": "20世纪60年代中期", "D": "20世纪70年代"}, "answer": "A", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": "M7", "kp": ["电子版教材 P1（1.1 节）：从 20 世纪 50 年代开始，计算机技术与通信技术密切结合形成计算机网络雏形（以主机为中心的联机系统）。"], "explain": ["A：20 世纪 50 年代标志着计算机技术与通信技术开始结合，正确。", "B：晚于 50 年代的初始结合阶段，错误。", "C：为分组交换理论形成期，非最初结合年代，错误。", "D：为标准化及局域网兴起时期，错误。"]}, {"id": "M13", "num": 13, "stem": "在星型局域网结构中，连接文件服务器与工作站的设备是", "opts": {"A": "调制解调器", "B": "交换器", "C": "路由器", "D": "集线器"}, "answer": "D", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P10（1.3.1 节）及 P168（4.3.4 节）：在传统星形拓扑结构局域网中，中央连接设备采用集线器（Hub），工作站和服务器通过双绞线汇聚连接到集线器端口。"], "explain": ["A：调制解调器用于电话网等模拟信道上的数模/模数信号转换，错误。", "B：“交换器”并非标准网络设备术语（应为交换机），且传统星形局域网经典配置中央节点为集线器，错误。", "C：路由器用于网络层网间互联与路由选择，不作为局域网内基础星形汇集节点，错误。", "D：集线器（Hub）是星形局域网中最典型的中央汇集连接设备，正确。"]}, {"id": "M14", "num": 14, "stem": "通信系统必须具备的三个基本要素是", "opts": {"A": "终端.电缆.计算机", "B": "信号发生器.通信线路.信号接收设备", "C": "信源.通信媒体.信宿", "D": "终端.通信设施.接收设备"}, "answer": "C", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P30（2.1.2 节）及第 2 章课件：任何数据通信系统模型在抽象层面上都必须包含三个基本要素——信源（信息发送源）、通信媒体（信道/传输介质）和信宿（信息接收端）。"], "explain": ["A：终端、电缆、计算机只是具体物理设备示例，不是抽象基本要素，错误。", "B：信号发生器与接收设备属于物理层实现部件，未涵盖通信系统通用模型，错误。", "C：信源、通信媒体（信道）、信宿是通信系统必备的三大基本要素，正确。", "D：表述不规范，不符合教材 2.1.2 节通信系统模型定义，错误。"]}, {"id": "M15", "num": 15, "stem": "在OSI七层协议参考模型中，可以完成加密功能的是", "opts": {"A": "物理层", "B": "传输层", "C": "会话层", "D": "表示层"}, "answer": "D", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P101-P103（2.12.3 节）及第 1 章课件：OSI 参考模型第 6 层（表示层）负责解决用户信息的语法表示问题，核心功能包括数据格式转换、数据压缩与解压缩、以及数据加密与解密。"], "explain": ["A：物理层负责透明传输原始比特流，不处理加密，错误。", "B：传输层提供端到端可靠传输与流量控制，OSI 模型中不承担标准数据加密职能，错误。", "C：会话层负责建立、管理和终止会话及同步点恢复，错误。", "D：表示层专门负责数据语法转换、加密解密和压缩，正确。"]}, {"id": "M16", "num": 16, "stem": "数据链路层添加报头到数据包中，形成___，再传递到物理层，在物理层传输比特流", "opts": {"A": "帧", "B": "信元", "C": "数据包", "D": "段"}, "answer": "A", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P98-P99（2.12.3 节）及第 1 章课件：OSI 模型中各层数据单元（PDU）分别为：物理层传比特（Bit），数据链路层将数据报加上首部和尾部封装成帧（Frame），网络层传分组（数据包 Packet），传输层传报文段（Segment）。"], "explain": ["A：数据链路层的协议数据单元是“帧”，正确。", "B：信元（Cell）是 ATM 网络中固定 53 字节的分组单元，错误。", "C：数据包（分组）是网络层的数据传输单元，错误。", "D：段（报文段）是传输层（如 TCP）的数据传输单元，错误。"]}, {"id": "M17", "num": 17, "stem": "数据信道的每一端可以是发送端，也可以是发送端（注：原题笔误，意为“接收端”），信息可由这一段传输到另一端，也可以从那一段传输到这一端，但是在同一时刻，信息只能有一个传输的通信方式为", "opts": {"A": "单工通信", "B": "半双工", "C": "全双工", "D": "模拟"}, "answer": "B", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P33（2.1.5 节）及第 2 章课件：按传输方向分类，单工仅单向传输；半双工允许双向交替传输，但同一时刻只能沿一个方向传输；全双工允许同一时刻双向同时传输。"], "explain": ["A：单工通信只允许信息始终向一个固定方向传输，错误。", "B：半双工通信双向都可收发，但同一时刻只能有一个方向传输（如对讲机），正确。", "C：全双工允许收发双方同时进行双向传输，错误。", "D：“模拟”是按传输信号/方式分类，与传输方向无关，错误。"]}, {"id": "M18", "num": 18, "stem": "TCP和UDP协议的相似之处是", "opts": {"A": "面向连接的协议", "B": "面向非连接的协议", "C": "传输层协议", "D": "以上均不对"}, "answer": "C", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P106-P107（2.12.4 节）：TCP/IP 模型的传输层（第 3 层）提供两个核心端到端协议——传输控制协议（TCP）和用户数据报协议（UDP）。"], "explain": ["A：TCP 是面向连接的，但 UDP 是无连接的，不是相似之处，错误。", "B：UDP 是无连接（非连接）的，但 TCP 是面向连接的，不是相似之处，错误。", "C：TCP 与 UDP 同属于 TCP/IP 协议栈中的传输层协议，正确。", "D：C 选项正确，故 D 错，错误。"]}, {"id": "M19", "num": 19, "stem": "以下属于物理层的设备是", "opts": {"A": "中继器", "B": "以太网交换机", "C": "桥", "D": "网关"}, "answer": "A", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P168（4.3.3 节）及第 4 章课件：中继器（Repeater）工作在 OSI 物理层，用于对物理信号进行再生、整形与放大，延长网段传输距离。"], "explain": ["A：中继器（及集线器）工作在物理层，正确。", "B：以太网交换机工作在数据链路层（第 2 层），错误。", "C：桥（网桥）工作在数据链路层（MAC 子层），错误。", "D：网关工作在传输层及应用层等高层，错误。"]}, {"id": "M20", "num": 20, "stem": "路由选择协议位（注：原题意为“路由选择协议位于”）", "opts": {"A": "物理层", "B": "数据链路层", "C": "网络层", "D": "应用层"}, "answer": "C", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P99（2.12.3 节）及 P67-P72（2.9 节）：路由选择（路径选择）功能处于 OSI 参考模型的第 3 层——网络层（在 TCP/IP 中对应网络互联层）。"], "explain": ["A：物理层负责比特传输，不涉及路由，错误。", "B：数据链路层负责相邻节点成帧传输与 MAC 寻址，错误。", "C：路由选择是网络层的核心功能之一，路由选择协议工作在网络层，正确。", "D：应用层面向具体用户应用服务（注：虽某些动态路由协议如 RIP/BGP 借助传输层端口承载报文，但在体系结构功能划分及统考考点中，路由选择协议明确归位于网络层），错误。"]}, {"id": "M21", "num": 21, "stem": "在局域网中，MAC指的是", "opts": {"A": "逻辑链路控制子层", "B": "介质访问控制子层", "C": "物理层", "D": "数据链路层"}, "answer": "B", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P110-P111（3.1.1 节）及 IEEE 802 模型：局域网将数据链路层划分为两个子层——上层为逻辑链路控制子层（LLC），下层为介质访问控制子层（Media Access Control, MAC）。"], "explain": ["A：逻辑链路控制子层的英文缩写是 LLC，错误。", "B：MAC 是 Media Access Control 的缩写，即介质访问控制子层，正确。", "C：物理层英文缩写为 PHY，错误。", "D：数据链路层包含 LLC 和 MAC 两个子层，MAC 仅指其下层子层，错误。"]}, {"id": "M22", "num": 22, "stem": "世界上很多国家都相继组建了自己国家的公用数据网，现有的公用数据网大多采用", "opts": {"A": "分组交换方式", "B": "报文交换方式", "C": "电路交换方式", "D": "空分交换方式"}, "answer": "A", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P54、P56（2.6.3 节）：自 1975 年起，各国邮电部门普遍采用分组交换技术组建公用数据网（如英国 PSS、中国 CHINAPAC 等），分组交换是当今数据网络中应用最广泛的交换技术。"], "explain": ["A：公用数据网广泛采用分组交换（包交换）方式，延时小且线路利用率高，正确。", "B：报文交换时延过长，仅用于早期电报等非实时业务，现已淘汰，错误。", "C：电路交换主要用于传统公共电话网（PSTN），突发数据通信效率极低，错误。", "D：空分交换是传统电话交换机内部的硬件交叉接点交换机制，非公用数据网主要交换模式，错误。"]}, {"id": "M23", "num": 23, "stem": "通信系统必须具备的三个基本要素是（与第 14 题重复）", "opts": {"A": "终端、电缆、计算机", "B": "信号发生器、通信线路、信号接收设备", "C": "信源、通信媒体、信宿", "D": "终端、通信设施、接收设备"}, "answer": "C", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": "M14", "kp": ["电子版教材 P30（2.1.2 节）：数据通信系统的三个基本抽象要素为信源、通信媒体（信道）和信宿。"], "explain": ["A：为具体硬件设备而非通用系统要素，错误。", "B：仅描述了信号发射与线路物理器件，错误。", "C：信源、通信媒体、信宿准确概括了通信系统的三要素，正确。", "D：术语不规范，遗漏了信息源头概念，错误。"]}, {"id": "M24", "num": 24, "stem": "计算机网络通信系统是", "opts": {"A": "电信号传输系统", "B": "文字通信系统", "C": "信号通信系统", "D": "数据通信系统"}, "answer": "D", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P29-P30（2.1 节）及第 1/2 章课件：计算机网络实现计算机间二进制数据（可承载文字、图像、声音等多种信息）的传输与交换，其通信系统本质上是数据通信系统。"], "explain": ["A：光纤通信等传输的是光信号而非单纯电信号，表述狭隘，错误。", "B：网络不仅传输文字，还可传输多媒体音频、视频与二进制程序，错误。", "C：“信号通信系统”过于宽泛（包含模拟广播、旗语等），不准确，错误。", "D：计算机网络传输和处理的对象是数字化的数据，因此属于数据通信系统，正确。"]}, {"id": "M25", "num": 25, "stem": "在TCP/IP协议簇的层次中，解决计算机之间通信问题是在", "opts": {"A": "网络接口层", "B": "网际层", "C": "传输层", "D": "应用层"}, "answer": "B", "altAns": null, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P105-P106（2.12.4 节）及第 1 章 slide 95：网际层（网络互联层）负责将 IP 分组通过路由选择从源主机（源计算机）传送到目的主机（目的计算机）；而传输层负责两个端系统上“应用进程之间”的端到端通信。"], "explain": ["A：网络接口层负责主机与具体物理网络间的数据帧收发接口，错误。", "B：网际层（互连层）通过 IP 编址和路由选择解决网络上计算机到计算机的通信问题，正确。", "C：传输层解决的是应用进程到应用进程（端到端）之间的可靠通信问题，错误。", "D：应用层直接为特定用户应用程序提供网络服务接口，错误。"]}, {"id": "M26", "num": 26, "stem": "在中继系统中，中继器处于", "opts": {"A": "物理层", "B": "数据链路层", "C": "网络层", "D": "高层"}, "answer": "A", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P168（4.3.3 节）：中继器（Repeater）是最简单的网络互联设备，主要完成物理层的功能，对信号进行简单的物理再生与放大，互联两个相同类型的网段。"], "explain": ["A：中继器工作在物理层，正确。", "B：工作在数据链路层的是网桥和交换机，错误。", "C：工作在网络层的是路由器，错误。", "D：工作在高层（传输层及以上）的是网关，错误。"]}, {"id": "M27", "num": 27, "stem": "网络协议主要要素为", "opts": {"A": "数据格式、编码、信号电平", "B": "数据格式、控制信息、速度匹配", "C": "语法、语义、时序", "D": "编码、控制信息、同步"}, "answer": "C", "altAns": null, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P94-P95（2.12.2 节）｜总复习 PPT 新版参考 P20（及第 1 章 slide 69）：网络协议由三要素组成——语法（数据与控制信息的格式结构）、语义（控制信息的含义及动作响应）、时序（也称同步，规定事件实现顺序及速率匹配）。"], "explain": ["A：仅涉及物理层/语法的局部细节，错误。", "B：属于语法、语义、时序三要素下的部分具体内容，不是三要素统称，错误。", "C：语法、语义、时序（同步）是网络协议的三大核心要素，正确。", "D：遗漏了语义与语法的准确概括，错误。"]}, {"id": "M28", "num": 28, "stem": "采用专用线路通信时，可以省去的通信阶段是", "opts": {"A": "建立通信线路", "B": "建立数据传输链路", "C": "传送通信控制信号和数据", "D": "双方确认通信结束"}, "answer": "A", "altAns": null, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P51-P52（2.6.1 节）：线路交换包括线路建立、数据传输、线路拆除三个阶段；在 P52 末段明确指出：“对于需要经常性长期连接的用户之间，可以使用永久型连接线路或租用线路（即专用线路），进行固定连接，即不存在呼叫建立和拆除线路这两个阶段，避免了相应的时延。”"], "explain": ["A：专用线路物理通路已经事先固定连通，省去了呼叫建立通信线路（及拆除线路）阶段，正确。", "B：即使物理专线连通，通信前仍需建立逻辑数据传输链路（帧/连接握手），错误。", "C：传送控制信号与用户数据是任何通信的核心阶段，不可省去，错误。", "D：数据传输完成仍需在协议层确认结束并释放逻辑状态，错误。"]}, {"id": "M29", "num": 29, "stem": "通信系统必须具备的三个基本要素是（与第 14、23 题重复）", "opts": {"A": "终端、电缆、计算机", "B": "信号发生器、通信线路、信号接收设备", "C": "信源、通信媒体、信宿", "D": "终端、通信设施、接收设备"}, "answer": "C", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": "M14", "kp": ["电子版教材 P30（2.1.2 节）：信源、通信媒体、信宿构成最基本的数据通信系统模型。"], "explain": ["A：列举的是具体设备而非抽象要素，错误。", "B：仅描述信号发收装置与物理介质，错误。", "C：信源、通信媒体、信宿为教材标准三要素，正确。", "D：表述不准确，错误。"]}, {"id": "M30", "num": 30, "stem": "计算机网络通信系统是（与第 24 题重复）", "opts": {"A": "电信号传输系统", "B": "文字通信系统", "C": "信号通信系统", "D": "数据通信系统"}, "answer": "D", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": "M24", "kp": ["电子版教材 P29-P30（2.1 节）：计算机网络依托数字二进制数据进行信息交换，属于数据通信系统。"], "explain": ["A：排除了光通信和无线微波等非纯电信号形式，错误。", "B：不限于文字，包含多媒体与控制信息，错误。", "C：概念过大且不专业，错误。", "D：数据通信系统准确界定了计算机网络通信系统的性质，正确。"]}, {"id": "M31", "num": 31, "stem": "在TCP/IP协议簇的层次中，解决计算机之间通信问题是在（与第 25 题重复）", "opts": {"A": "网络接口层", "B": "网际层", "C": "传输层", "D": "应用层"}, "answer": "B", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": "M25", "kp": ["电子版教材 P105-P106（2.12.4 节）：网际层负责将 IP 分组通过路由选路发送至目的计算机主机。"], "explain": ["A：处理主机到物理网络的帧级接口，错误。", "B：网际层解决网络中源计算机到目的计算机的跨网通信与选路问题，正确。", "C：传输层解决端系统上应用进程之间的端到端通信，错误。", "D：应用层直接服务用户应用协议（如 HTTP、FTP），错误。"]}, {"id": "M32", "num": 32, "stem": "在中继系统中，中继器处于（与第 26 题重复）", "opts": {"A": "物理层", "B": "数据链路层", "C": "网络层", "D": "高层"}, "answer": "A", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": "M26", "kp": ["电子版教材 P168（4.3.3 节）：中继器工作在物理层，对电/光脉冲信号执行物理放大与整形再生。"], "explain": ["A：中继器处于 OSI 物理层，正确。", "B：网桥与二层交换机处于数据链路层，错误。", "C：路由器处于网络层，错误。", "D：网关处于传输层及以上高层，错误。"]}, {"id": "M33", "num": 33, "stem": "就交换技术而言，局域网中的以太网采用的是", "opts": {"A": "分组交换技术", "B": "电路交换技术", "C": "报文交换技术", "D": "分组交换与电路交换结合技术"}, "answer": "A", "altAns": null, "redChars": 3, "redLevel": 2, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P56（2.6.3 节末段原文）：“局域网也都采用分组交换。但在局域网中，从源点到目的地只有一条单一的通路，故不需要像公用数据网中那样具有路由选择和交换功能。”"], "explain": ["A：以太网以数据帧（本质上属于定界有限长度的分组）为单位发送，属于分组交换技术，正确。", "B：电路交换面向连接且独占物理通道，以太网（共享或交换式）均不采用电路交换，错误。", "C：教材 P56 明确指出“故局域网中不采用报文交换技术”，错误。", "D：以太网是纯分组交换（帧交换）网络，并非与电路交换结合，错误。"]}, {"id": "M34", "num": 34, "stem": "双绞线分两种", "opts": {"A": "基带和窄带", "B": "粗和细", "C": "屏蔽和非屏蔽", "D": "基带和宽带"}, "answer": "C", "altAns": null, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P147-P148（4.1.1 节）及第 4 章课件：双绞线根据外部是否包裹金属屏蔽层，分为屏蔽双绞线（STP）和非屏蔽双绞线（UTP）两种。"], "explain": ["A：基带和窄带并非双绞线的分类标准，错误。", "B：粗缆和细缆（粗和细）是基带同轴电缆的分类，错误。", "C：屏蔽双绞线（STP）和非屏蔽双绞线（UTP）是双绞线的标准分类，正确。", "D：基带和宽带是同轴电缆按特性阻抗与传输方式的分类，错误。"]}, {"id": "M35", "num": 35, "stem": "在internet的基本服务功能中，远程登录所使用的命令是", "opts": {"A": "ftp", "B": "telnet", "C": "mail", "D": "open"}, "answer": "B", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P3（1.1.2 节）、P107（2.12.4 节）及 P282（6.5.6 节）：Internet 中用于将本地计算机模拟成远程主机的终端进行远程登录的协议和命令是 Telnet。"], "explain": ["A：ftp 用于文件传输协议（上传/下载文件），错误。", "B：telnet 是 Internet 远程登录服务所使用的标准协议和命令，正确。", "C：mail 用于电子邮件收发，错误。", "D：open 一般作为 FTP/Telnet 交互环境内部的子命令，并非远程登录总命令，错误。"]}, {"id": "M36", "num": 36, "stem": "TCP/IP协议规定为", "opts": {"A": "4层", "B": "5层", "C": "6层", "D": "7层"}, "answer": "A", "altAns": null, "redChars": 3, "redLevel": 2, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P105（2.12.4 节）：“TCP/IP 模型是一个 4 层结构，从下到上依次是网络接口层、网络互联层、传输层和应用层。”"], "explain": ["A：TCP/IP 参考模型由下至上明确规定为 4 层，正确。", "B：5 层是教学综合折中模型（物理、链路、网络、传输、应用），并非标准 TCP/IP 模型层数，错误。", "C：无 6 层标准网络参考模型，错误。", "D：7 层是 ISO/OSI 参考模型的层数，错误。"]}, {"id": "M37", "num": 37, "stem": "Internet网络是一种结构的网络（与第 4 题重复）", "opts": {"A": "星型", "B": "环型", "C": "树型", "D": "网型"}, "answer": "D", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": "M4", "kp": ["电子版教材 P12-P13（1.3.1 节）及 P218（6.1.1 节）：Internet 通信子网由大量路由器互联各地子网，整体呈现网状（网型）拓扑结构。"], "explain": ["A：星型依赖单一中心节点，不适用于全球范围 Internet，错误。", "B：环型不具备跨洲际网状容错路由特性，错误。", "C：教材 P11 虽提及其管理层次类似树型，但底层物理与逻辑互联骨干为网型（P218 图 6.1），错误。", "D：网型（网状）结构是广域网和 Internet 的典型拓扑结构，正确。"]}, {"id": "M38", "num": 38, "stem": "下列属于广域网拓扑结构的是（与第 11 题重复）", "opts": {"A": "树形结构", "B": "集中式结构", "C": "总线形结构", "D": "环形结构"}, "answer": "B", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": "M11", "kp": ["本题源自老版自考/网考通用题库：在该题库体系中，局域网拓扑通常为星形、总线形、环形、树形，而广域网拓扑分为集中式、分散式、分布式（网状）等；另对照高阳电子版教材 P11 曾将 Internet 分层比作树形结构、P14 将“集中式”归入“按控制方式分类”，但按原题库标准判分以 B（集中式结构） 为准。"], "explain": ["A：树形结构在老题库口径中常归属于局域网拓扑，按原题库判分不选此项，错误。", "B：集中式结构属于老题库广域网拓扑分类之一，符合原题库标准答案，正确。", "C：总线形结构传输距离有限，属于典型局域网拓扑，错误。", "D：环形结构主要用于局域网，错误。"]}, {"id": "M39", "num": 39, "stem": "公用数据网较多采用", "opts": {"A": "电路交换技术", "B": "分组交换技术", "C": "模拟交换技术", "D": "报文交换技术"}, "answer": "B", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P54、P56（2.6.3 节）：国内外公用数据网（如 X.25、CHINAPAC）普遍采用分组交换技术以兼顾低时延与高信道共享率。"], "explain": ["A：电路交换主要用于公用电话网（语音），数据通信效率低，错误。", "B：分组交换是目前公用数据网普遍采用的交换技术，正确。", "C：模拟交换属于早期模拟电话交换，非数字公用数据网方案，错误。", "D：报文交换因存储转发时延大，被分组交换取代，错误。"]}, {"id": "M40", "num": 40, "stem": "在星型局域网结构中，连接文件服务器与工作站的设备是（与第 13 题重复）", "opts": {"A": "调制解调器", "B": "交换器", "C": "路由器", "D": "集线器"}, "answer": "D", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": "M13", "kp": ["电子版教材 P10（1.3.1 节）及 P168（4.3.4 节）：星型局域网中通过中央节点集线器（Hub）连接服务器和各工作站。"], "explain": ["A：调制解调器用于模拟/数字信号调制解调，错误。", "B：“交换器”非规范名称，且本题考传统星型局域网 Hub 节点，错误。", "C：路由器用于不同网络互联，非星型局域网中心汇集器，错误。", "D：集线器作为星型局域网中心节点，实现多站点与服务器的集中连接，正确。"]}, {"id": "M41", "num": 41, "stem": "世界上很多国家都有自己国家的公用数据网，现有的公用数据网大多采用（与第 22 题重复）", "opts": {"A": "分组交换方式", "B": "报文交换方式", "C": "电路交换方式", "D": "空分交换方式"}, "answer": "A", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": "M22", "kp": ["电子版教材 P54、P56（2.6.3 节）：现有公用数据网大多采用分组交换方式（如 X.25 及 IP 分组交换）。"], "explain": ["A：分组交换方式是公用数据网的主流技术，正确。", "B：报文交换时延过长，仅存在于早期电报时代，错误。", "C：电路交换信道利用率低，主要用于语音电话网，错误。", "D：空分交换是物理交换机内部空分接线机制，错误。"]}, {"id": "M42", "num": 42, "stem": "智能大厦及计算机网络的信息基础设施是", "opts": {"A": "集散系统", "B": "电子大学网络", "C": "结构化综合布线系统", "D": "计算机集成制造系统"}, "answer": "C", "altAns": null, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P387（8.3.4 节）：“综合布线系统将智能化建筑内的各种终端设备、机电装置以及各种通信设施在一定条件下相互连接，形成一个完整配套的有机整体……可以说是智能化建筑的神经中枢。”"], "explain": ["A：集散系统（DCS）属于工业过程自动化控制系统，错误。", "B：电子大学网络属于校园应用系统范畴，并非智能大厦信息基础设施，错误。", "C：结构化综合布线系统（SCS）是智能大厦及楼宇网络的核心信息基础设施，正确。", "D：计算机集成制造系统（CIMS）属于现代制造业生产系统，错误。"]}, {"id": "M43", "num": 43, "stem": "下列关于拓扑结构的正确描述是", "opts": {"A": "星型拓扑各节点分布处理能力较强", "B": "总线拓扑不能保证信息的及时传送且不具有实时功能", "C": "树型拓扑不能扩展", "D": "网状拓扑结构复杂成本较低"}, "answer": "B", "altAns": null, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P10-P14（1.3.1～1.3.2 节）：总线型网络由于多个节点争用同一公用总线，容易产生访问冲突，发送时间具有不确定性，因此实时性差；星形与树形均属集中式控制（P14）。"], "explain": ["A：星型拓扑依赖中央节点进行集中式控制，各从节点控制与处理能力较弱，错误。", "B：总线拓扑多站点竞争公用总线易冲突，无法保证确定延时与实时传送，描述准确，正确。", "C：教材 P11 明确指出树型拓扑“网络中节点扩充方便灵活”，并非不能扩展，错误。", "D：网状拓扑结构复杂，但需要大量通信链路，建网成本高而非较低，错误。"]}, {"id": "M44", "num": 44, "stem": "局域网具有的几种典型的拓扑结构中，一般不含", "opts": {"A": "星型", "B": "环型", "C": "总线型", "D": "全连接网型"}, "answer": "D", "altAns": null, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P10-P13（1.3.1 节）：局域网典型拓扑结构包括星型、总线型、环型和树型；而网状结构（尤其是全连接网型）链路数呈 N(N-1)/2 增长、开销极大，主要用于广域网骨干。"], "explain": ["A：星型是目前以太网局域网最广泛使用的拓扑结构，错误。", "B：环型（如令牌环、FDDI）是局域网常见拓扑之一，错误。", "C：总线型是早期以太网的典型局域网拓扑，错误。", "D：全连接网型布线成本过高，一般不用于局域网，主要用于节点数较少的核心骨干网或广域网，正确。"]}, {"id": "M45", "num": 45, "stem": "智能大厦系统的典型技术组成包括结构化布线系统和3A系统。3A系统是指楼宇自动化系统.通信自动化系统和", "opts": {"A": "办公自动化系统", "B": "消防自动化系统", "C": "信息管理自动化系统", "D": "安保自动化系统"}, "answer": "A", "altAns": null, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P387（8.3.4 节第 2 项原文）：“智能化建筑系统主要包括 3 部分，即大楼自动化（又称建筑自动化或楼宇自动化，BA）、通信自动化（CA）和办公自动化（OA）。这 3 个自动化通常称为 3A。”"], "explain": ["A：办公自动化系统（OA）与 BA、CA 共同构成智能大厦 3A 系统，正确。", "B：消防自动化系统（FA）通常包含在 BA 中或作为 5A 扩展项，不属于标准 3A，错误。", "C：信息管理自动化（MA）仅在某些“5A”地方提法中出现，教材明确指出国际惯例采用 3A（BA/CA/OA），错误。", "D：安保自动化（SA）属于大楼自动化（BA）下属子系统，不是独立 3A 之一，错误。"]}, {"id": "M46", "num": 46, "stem": "TCP采用的数据传输单位是", "opts": {"A": "字节", "B": "比特", "C": "分组", "D": "报文"}, "answer": "A", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P106-P107（2.12.4 节）及第 1 章 slide 96（原文：“TCP 协议是一个面向连接的，可靠的协议，允许从一台主机发出的字节流无差错地发往互联网上的其他主机”）：“TCP 是面向字节流的协议”，其在传输层封装的协议数据单元称为报文段，传输数据语义单位为字节流。"], "explain": ["A：TCP 提供面向连接的可靠字节流服务，所采用的数据传输基本单位是字节，正确。", "B：比特是物理层的传输单位，错误。", "C：分组是网络层（如 IP 层）的传输单位，错误。", "D：报文一般是应用层传输单位（TCP 的 PDU 称作“报文段”而非“报文”，选项中无“报文段”），错误。"]}, {"id": "M47", "num": 47, "stem": "在CRC编码中，与101101对应的多项式为", "opts": {"A": "x⁵+x⁴+x³+1", "B": "x⁶+x⁵+x⁴+1", "C": "x⁵+x³+x²+x", "D": "x⁵+x³+x²+1"}, "answer": "D", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P64（2.8.2 节第 3 项）：将 n 位比特串 b_n-1b_n-2… b_1b_0 解释为多项式 b_n-1x^(n-1)+b_n-2x^(n-2)+…+b_1x¹+b_0。6 位串 101101 自左向右对应的幂次为 x⁵, x⁴, x³, x², x¹, x⁰，取系数为 1 的项即 x⁵+x³+x²+1。"], "explain": ["A：x⁵+x⁴+x³+1 对应二进制序列为 111001，与题干不符，错误。", "B：最高幂次为 6 需要 7 位二进制串（1110001），与 6 位不符，错误。", "C：x⁵+x³+x²+x 对应二进制序列为 101110，与题干不符，错误。", "D：1·x⁵ + 0·x⁴ + 1·x³ + 1·x² + 0·x¹ + 1·x⁰ = x⁵+x³+x²+1，完全匹配，正确。"]}, {"id": "M48", "num": 48, "stem": "ATM信元头中的虚路径与虚通道标识字段用于", "opts": {"A": "标识信元号", "B": "流量控制", "C": "拆除虚电路", "D": "路由选择"}, "answer": "D", "altAns": null, "redChars": 2, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P128（3.3.2 节原文）：“(2) 虚通路/虚通道标识符（VPI/VCI）：路由字段，该字段与帧中继中的 DLCI 字段的作用类似。”ATM 交换机通过读取信元首部的 VPI/VCI 查找交换表实现信元路由转发。"], "explain": ["A：ATM 信元在固定顺序虚电路上传输，VPI/VCI 不用于给信元编流水号，错误。", "B：流量控制由首部中的 GFC（通用流量控制）字段及高层负责，错误。", "C：虚电路拆除由专门的控制信令（Release 消息）完成，错误。", "D：VPI/VCI 是 ATM 信元头中的路由字段，用于交换节点进行路由选择，正确。"]}, {"id": "M49", "num": 49, "stem": "帧中继体系结构只包括", "opts": {"A": "传输层以上各层", "B": "物理层和链路层", "C": "链路层和网络层", "D": "物理层.链路层和网络层"}, "answer": "B", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P123-P124（3.2.1 节）：帧中继简化了 X.25 的第三层（网络层），只保留了 OSI 参考模型的物理层和数据链路层的核心功能（以帧为单位复用和转接）。"], "explain": ["A：帧中继不涉及传输层及以上高层，错误。", "B：帧中继协议栈体系结构只包含物理层和链路层（核心子层），正确。", "C：缺少物理层且多出了已被省去的网络层，错误。", "D：包含物理层、链路层和网络层的是传统 X.25 分组交换网，而非帧中继，错误。"]}, {"id": "M50", "num": 50, "stem": "ATM采用的线路复用方式为", "opts": {"A": "频分多路复用", "B": "同步时分多路复用", "C": "异步时分多路复用", "D": "独占信道"}, "answer": "C", "altAns": null, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P127-P128（3.3.1 节）及第 2 章课件 slide 79：ATM（异步传输模式）采用统计（异步）时分多路复用方式，不固定分配时隙，只有当用户有信元数据发送时才占用时隙，从而大幅提升信道利用率。"], "explain": ["A：频分多路复用（FDM）按频率分割模拟信道，不用于 ATM 信元交换，错误。", "B：同步时分多路复用（STDM）固定分配时隙，无数据时时隙空闲浪费，不属于 ATM 特点，错误。", "C：异步时分多路复用（ATDM/统计 TDM）按需动态分配时隙，是 ATM“异步”特征的核心，正确。", "D：独占信道是电路交换的方式，错误。"]}, {"id": "M51", "num": 51, "stem": "在网络层提供协议转换,在不同网络之间存贮转发分组的网络设备是", "opts": {"A": "网桥", "B": "网关", "C": "集线器", "D": "路由器"}, "answer": "D", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P177-P178（4.3.7 节）：路由器工作在 OSI 网络层，负责依据网络逻辑地址（如 IP 地址）在不同网络之间存储转发分组，并对网络层及以下各层提供协议转换。"], "explain": ["A：网桥工作在数据链路层，转发帧而非网络层分组，错误。", "B：网关工作在传输层及以上高层，错误。", "C：集线器工作在物理层，对信号简单广播放大，错误。", "D：路由器工作在网络层，完成分组存储转发、路由选择与网络层协议转换，正确。"]}, {"id": "M52", "num": 52, "stem": "提供网络层的协议转换，并在不同网络之间存储和转发分组的网间连接器是（与第 51 题重复）", "opts": {"A": "转发器", "B": "网桥", "C": "路由器", "D": "网关"}, "answer": "C", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": "M51", "kp": ["电子版教材 P177-P178（4.3.7 节）：路由器在网络层实现协议转换及跨网段分组存储转发功能。"], "explain": ["A：转发器（中继器）工作在物理层，错误。", "B：网桥工作在数据链路层，错误。", "C：路由器是工作在网络层的标准网间连接器，正确。", "D：网关工作在传输层及其以上各层，错误。"]}, {"id": "M53", "num": 53, "stem": "下列路由算法中最简单的是", "opts": {"A": "泛射路由选择算法", "B": "链路状态路由算法", "C": "最短路由选择算法", "D": "基于流量路由算法"}, "answer": "A", "altAns": null, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P68（2.9.2 节第 1 项原文）：“扩散式又称泛滥式（也译作泛射式），这是一种多路发送的路由选择技术，也是最简单的路由选择技术。”节点收到报文后向除源链路外的所有其他链路复制发送。"], "explain": ["A：泛射（扩散式/泛滥式）路由选择算法无需维护复杂全局拓扑或路由表，是最简单的路由算法，正确。", "B：链路状态路由算法（如 OSPF）需泛洪 LSA 并运行 Dijkstra 算法，较复杂，错误。", "C：最短路由选择算法需计算节点间路径开销权重，复杂度高于泛射法，错误。", "D：基于流量的路由算法需动态采集全网负载流量信息并优化，复杂度高，错误。"]}, {"id": "M54", "num": 54, "stem": "提供传输层及其以上各层间协议转换的网间连接器是（与第 3 题重复）", "opts": {"A": "转发器", "B": "网桥", "C": "路由器", "D": "网关"}, "answer": "D", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": "M3", "kp": ["电子版教材 P180（4.3.8 节）：网关工作在传输层或更高层，为不同体系结构网络提供高层协议转换。"], "explain": ["A：转发器属于物理层，错误。", "B：网桥属于数据链路层，错误。", "C：路由器属于网络层，错误。", "D：网关提供传输层及以上各层协议转换，正确。"]}, {"id": "M55", "num": 55, "stem": "[[因特网互连层的功能不包含]]", "opts": {"A": "寻址", "B": "数据包的分割和组装", "C": "路由选择", "D": "数据交换"}, "answer": "D", "altAns": null, "redChars": 15, "redLevel": 3, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P105-P106（2.12.4 节第 2 项）：网络互联层（网际层）主要功能包括封装 IP 分组、逻辑寻址、路由选择与转发，以及根据不同物理网 MTU 对分组进行分段（分割）与组装。“数据交换”属于底层通信子网或通用网络交换机制范畴，非因特网互连层自身列举的特定功能。"], "explain": ["A：IP 编址与寻址是互连层核心功能，错误。", "B：教材 P106 原文指出“IP 协议需要对传输层所传来的报文进行适当分组（分段/组装）”，错误。", "C：为 IP 数据报选择到达目的主机的路径（路由选择）是互连层核心职能，错误。", "D：数据交换并非因特网互连层本身的特定协议功能划分，正确。"]}, {"id": "M56", "num": 56, "stem": "[[在]]采用CSMA／CD控制方式的网络中", "opts": {"A": "不存在集中控制结点", "B": "存在一个集中控制结点", "C": "存在多个集中控制结点", "D": "可存在或不存在集中控制结点"}, "answer": "A", "altAns": null, "redChars": 4, "redLevel": 2, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P111（3.1.2 节）及第 1 章 P14：CSMA/CD（载波侦听多路访问/冲突检测）是分布式随机争用介质访问控制算法，网段上所有站点平等地侦听总线并自主竞争发送权，不存在任何集中控制节点。"], "explain": ["A：CSMA/CD 采用分布式介质竞争访问机制，没有集中控制结点，正确。", "B：不存在唯一的主控或轮询集中控制结点，错误。", "C：同样不存在多个集中控制结点，错误。", "D：控制机制决定了它必须无集中控制节点，错误。"]}, {"id": "M57", "num": 57, "stem": "（原文档编号笔误为 157.） 下列协议中，属于TCP／IP参考模型应用层的是", "opts": {"A": "DNS", "B": "UDP", "C": "TCP", "D": "ARP"}, "answer": "A", "altAns": null, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P107（2.12.4 节图 2.60）：TCP/IP 应用层主要协议包括 FTP、SMTP、DNS、HTTP、Telnet 等；传输层为 TCP、UDP；网络互联层为 IP、ICMP、ARP、RARP。"], "explain": ["A：DNS（域名系统）属于 TCP/IP 应用层协议，正确。", "B：UDP 属于传输层协议，错误。", "C：TCP 属于传输层协议，错误。", "D：ARP（地址解析协议）属于网络互联层（网际层）协议，错误。"]}, {"id": "M58", "num": 58, "stem": "因特网的互连层协议中不包括", "opts": {"A": "ICMP", "B": "SNMP", "C": "IP", "D": "RARP"}, "answer": "B", "altAns": null, "redChars": 3, "redLevel": 2, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P106-P107（2.12.4 节）及 P177/P392：因特网网络互联层协议包括 IP、ICMP、ARP 和 RARP；而 SNMP（简单网络管理协议）是基于 UDP 运行的应用层网管协议。"], "explain": ["A：ICMP（网际控制报文协议）是互连层必要组成部分，错误。", "B：SNMP（简单网络管理协议）属于应用层协议，不属于互连层，正确。", "C：IP 是网络互联层的核心协议，错误。", "D：RARP（反向地址转换协议）属于网络互联层协议，错误。"]}, {"id": "M59", "num": 59, "stem": "网络协议主要要素为（与第 27 题重复）", "opts": {"A": "数据格式.编码.信号电平", "B": "数据格式.控制信息.速度匹配", "C": "语法.语义.同步", "D": "编码.控制信息.同步"}, "answer": "C", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": "M27", "kp": ["电子版教材 P94-P95（2.12.2 节）｜总复习 PPT 新版参考 P20（及第 1 章 slide 69）：网络协议的三要素是语法、语义和时序（又称同步/规则）。"], "explain": ["A：属于物理层接口特性描述，错误。", "B：仅为三要素中的部分具体内涵，错误。", "C：语法、语义、同步（时序）为标准三要素，正确。", "D：遗漏了语义等核心要素，错误。"]}, {"id": "M60", "num": 60, "stem": "划分虚拟局域网的方法中不包括", "opts": {"A": "按IP地址划分", "B": "按交换端口号划分", "C": "按MAC地址划分", "D": "按第3层协议划分"}, "answer": "A", "altAns": null, "redChars": 3, "redLevel": 2, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["本题源自老版自考/网考通用题库：该体系列出的 VLAN 经典三大划分方法为：①按交换端口号划分、②按 MAC 地址划分、③按第 3 层协议划分（如 IP/IPX/AppleTalk），未单列“按 IP 地址划分”；另对照高阳电子版教材 P117-P118（3.1.3 节）列举的 4 种方法中包含用网络层地址（举例 IP 地址）定义 VLAN，但按原题库标准答案以 A（按IP地址划分） 为准。"], "explain": ["A：老题库三大基础 VLAN 划分法未单列“按 IP 地址划分”，按原题库标答属“不包括”项，正确。", "B：按交换端口号划分是最常用的 VLAN 定义方法，错误。", "C：按 MAC 地址划分是标准 VLAN 划分方法之一，错误。", "D：按第 3 层协议划分属于老题库标准 VLAN 划分方法之一，错误。"]}, {"id": "M61", "num": 61, "stem": "完成路径选择功能是在OSI模型的", "opts": {"A": "物理层", "B": "数据链路层", "C": "网络层", "D": "运输层"}, "answer": "C", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P99（2.12.3 节第 3 项）：OSI 网络层的基本功能是路由选择（路径选择）、流量控制、拥塞控制与分组传输。"], "explain": ["A：物理层传输比特流，无路径选择，错误。", "B：数据链路层在相邻节点间成帧传输，错误。", "C：网络层负责通过路由算法完成跨网路径选择，正确。", "D：运输层（传输层）负责端到端进程间可靠传输，错误。"]}, {"id": "M62", "num": 62, "stem": "以保密性作为攻击目标的网络安全攻击是", "opts": {"A": "中断", "B": "截获", "C": "修改", "D": "伪造"}, "answer": "B", "altAns": null, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P302-P303 / P348-P350（7.7.2 节）及网络安全经典四大攻击分类：①中断（攻击可用性）；②截获（攻击保密性/机密性）；③修改（攻击完整性）；④伪造（攻击真实性/完整性）。"], "explain": ["A：中断破坏系统资源可用性（如拒绝服务），错误。", "B：截获是非授权方窃听或读取敏感信息，直接针对保密性，正确。", "C：修改是对传输或存储的数据进行篡改，主要破坏完整性，错误。", "D：伪造是冒充合法实体插入虚假消息，破坏真实性与完整性，错误。"]}, {"id": "M63", "num": 63, "stem": "虚拟专用网VPN采用的类似于点对点连接技术的基本安全技术是", "opts": {"A": "加密技术", "B": "身份认证技术", "C": "隧道技术", "D": "密钥管理技术"}, "answer": "C", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P352-P356（7.8 节）及第 7 章 slide 155：VPN（虚拟专用网）利用隧道技术将私网数据包封装在公网数据包中，在公用网络上建立起类似点对点专线的安全逻辑传输通道。"], "explain": ["A：加密技术用于保证隧道内载荷机密性，但非“类似点对点连接”的结构核心，错误。", "B：身份认证技术用于校验通信双方身份合法性，错误。", "C：隧道技术（Tunneling）通过在公网中封装报文建立点对点逻辑连接通道，是 VPN 的基本技术，正确。", "D：密钥管理技术辅助分发和更新加解密密钥，错误。"]}, {"id": "M64", "num": 64, "stem": "在OSI的七层参考模型中，工作在第三层以上的网间连接设备是", "opts": {"A": "集线器", "B": "网关", "C": "网桥", "D": "中继器"}, "answer": "B", "altAns": null, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P180（4.3.8 节）：网关工作在 OSI 7 层模型的传输层（第 4 层）或更高层（即第三层以上），负责高层协议转换。"], "explain": ["A：集线器工作在物理层（第 1 层），错误。", "B：网关工作在传输层及应用层等第 3 层以上，正确。", "C：网桥工作在数据链路层（第 2 层），错误。", "D：中继器工作在物理层（第 1 层），错误。"]}, {"id": "M65", "num": 65, "stem": "用于高层协议转换的网间连接器是（与第 3、54 题同类）", "opts": {"A": "路由器", "B": "集线器", "C": "网关", "D": "网桥"}, "answer": "C", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": "M3", "kp": ["电子版教材 P180（4.3.8 节）：网关作为不同体系结构或高层协议之间的“翻译器”，用于高层协议（传输层及以上）转换。"], "explain": ["A：路由器工作在网络层，进行网络层及以下协议转换，错误。", "B：集线器属于物理层信号集中设备，无协议转换功能，错误。", "C：网关用于高层协议转换，正确。", "D：网桥工作在数据链路层 MAC 子层，错误。"]}, {"id": "M66", "num": 66, "stem": "[[桥接器互连反映了数据链路层一级的转换]]，下列功能属于桥接器的是", "opts": {"A": "根据实际情况可以变更帧的格式", "B": "可以对不同格式的帧进行重组", "C": "根据实际情况可以变更帧的内容", "D": "只能对相同格式的帧进行重组"}, "answer": "B", "altAns": null, "redChars": 21, "redLevel": 4, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["本题源自老版通用/自考题库（将网桥译作“桥接器”），结合电子版教材 P172-P173（4.3.5 节）原文“网桥可互联以太网与令牌网等不同局域网，不同的局域网有不同的帧格式，因此需要对接收到的帧进行重新格式化并重算差错校验”，在原题库语境下即指“可以对不同格式的帧进行重组（重新封装组装，而非网络层 IP 分片重组）”。"], "explain": ["A：网桥是按目标网段既有链路协议做对应转换，并非“根据实际情况”任意变更帧格式，在原题库中与 C 构成成对干扰项，错误。", "B：依据原题库标准答案及教材 P172-P173 异构局域网互联原理，网桥（桥接器）可将源网段的帧拆解后按目标网段协议重新封装组装（即原题库表述的“对不同格式的帧进行重组”），正确。", "C：网桥工作在数据链路层，绝不能擅自修改帧内承载的用户数据内容，错误。", "D：教材 P172-P173 明确网桥可互联以太网与令牌环网等不同帧格式网络，并非只能处理相同格式帧，错误。"]}, {"id": "M67", "num": 67, "stem": "下面协议中,用于WWW传输控制的是", "opts": {"A": "URL", "B": "SMTP", "C": "HTTP", "D": "HTML"}, "answer": "C", "altAns": null, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P274-P275（6.5.1 节）：WWW（万维网）服务使用超文本传输协议（HTTP）作为浏览器与 Web 服务器之间传输网页及控制交互的通信协议。"], "explain": ["A：URL（统一资源定位符）用于标识网络资源地址，不是传输协议，错误。", "B：SMTP（简单邮件传输协议）用于发送电子邮件，错误。", "C：HTTP（超文本传输协议）专用于 WWW 服务的信息传输控制，正确。", "D：HTML（超文本标记语言）是网页内容的描述语言，不是传输协议，错误。"]}, {"id": "M68", "num": 68, "stem": "域名服务器上存放有internet主机的", "opts": {"A": "域名", "B": "IP地址", "C": "域名和IP地址", "D": "E-mail地址"}, "answer": "C", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P251（6.3.6 节第 1 项原文）：“运行主机域名和 IP 地址转换服务软件的计算机称做域名服务器（DNS）。它负责管理、存放当前域的主机名和 IP 地址的数据库文件……”"], "explain": ["A：仅有域名无法完成到网络层数字地址的翻译映射，错误。", "B：仅有 IP 地址缺少与字符型主机域名的对照关系，错误。", "C：域名服务器存放本域主机的域名与 IP 地址映射对照表，正确。", "D：E-mail 地址由邮件系统与 MX 记录相关，并非 DNS 存放的核心主体映射定义，错误。"]}, {"id": "M69", "num": 69, "stem": "在IP地址方案中，159.226.181.1是一个", "opts": {"A": "A类地址", "B": "B类地址", "C": "C类地址", "D": "D类地址"}, "answer": "B", "altAns": null, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P238-P239（6.3.1 节图 6.15 及表 6.6）：IPv4 分类地址首字节范围分别为：A 类 0～127（二进制最高位 0）；B 类 128～191（最高两位 10）；C 类 192～223（最高三位 110）；D 类 224～239（组播）。本题首字节为 159（128 ≤ 159 ≤ 191，二进制 10011111），故属 B 类地址。"], "explain": ["A：A 类地址首字节范围为 1～126（表 6.6 含特殊保留段 0～127），159 不在此范围，错误。", "B：首字节 159 处于 128～191 之间，前两位为 10，属于 B 类地址，正确。", "C：C 类地址首字节范围为 192～223，错误。", "D：D 类地址首字节范围为 224～239，用于多播，错误。"]}, {"id": "M70", "num": 70, "stem": "在浏览Internet时，浏览器和WWW服务器之间传输网页使用的协议是", "opts": {"A": "IP", "B": "HTTP", "C": "FTP", "D": "Telnet"}, "answer": "B", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P274-P275（6.5.1 节）：WWW 客户机（浏览器）与 Web 服务器之间采用请求/应答方式的 HTTP（超文本传输协议）传输网页文档。"], "explain": ["A：IP 是网络互联层无连接分组传输协议，不直接负责网页应用交互，错误。", "B：HTTP 是浏览器与 WWW 服务器间传输超文本网页的标准应用层协议，正确。", "C：FTP 是文件传输协议，用于文件上传和下载，错误。", "D：Telnet 是远程登录协议，错误。"]}, {"id": "M71", "num": 71, "stem": "在TCP/IP中，解决计算机到计算机之间通信问题的层次是（与第 25、31 题同类）", "opts": {"A": "网络接口层", "B": "网际层", "C": "传输层", "D": "应用层"}, "answer": "B", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": "M25", "kp": ["电子版教材 P105-P106（2.12.4 节）及第 1 章 slide 95：网际层（网络互联层）通过 IP 分组路由把数据从源计算机送达目的计算机。"], "explain": ["A：网络接口层负责本地物理网帧收发接口，错误。", "B：网际层负责互联网中源主机（计算机）到目的主机（计算机）之间的通信与选路，正确。", "C：传输层解决两端主机上应用进程之间的端到端通信，错误。", "D：应用层直接向用户提供各类网络应用服务，错误。"]}, {"id": "M72", "num": 72, "stem": "IPv6把IP地址长度增加到了（注：原作业文档缺失选项）", "opts": {"A": "32位（4字节）", "B": "64位（8字节）", "C": "128位（16字节）", "D": "256位（32字节）"}, "answer": "C", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": true, "dupOf": null, "kp": ["电子版教材 P243（6.3.3 节第 1 项原文）：“(1) 更大的地址空间。IPv6 地址为 128 位，代替了 IPv4 的 32 位，地址总量大于 3.4×10³⁸ 个。”"], "explain": ["原文档中第 72 题漏印了 A/B/C/D 选项，工具补全标准选项供自测；正确答案为 C（128位，即 16 字节，长度是 IPv4 的 4 倍）。"]}, {"id": "M73", "num": 73, "stem": "下列加密方法中，不能用于数字签名的是", "opts": {"A": "DES", "B": "RSA", "C": "DSS", "D": "Hash"}, "answer": "A", "altAns": null, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P307-P318（7.2.3、7.2.4、7.3.2 节）：数字签名需满足抗否认性（不可抵赖性）与身份验证，通常利用非对称公钥密码算法（如 RSA、DSS）用发送方私钥对报文或 Hash 摘要加密生成；而 DES 属于对称密钥密码体制，通信双方共享同一密钥，无法区分是谁生成的密文，因此不能用于数字签名。"], "explain": ["A：DES (Data Encryption Standard)是传统对称分组加密算法，收发双方共享相同密钥，不具备不可否认性，不能用于数字签名，正确。", "B：RSA （三位发明人姓氏首字母）是最经典的双钥公开密钥算法，既可用于加密也可用于数字签名，错误。", "C：DSS（Digital Signature Standard，数字签名标准，基于 DSA）就是专门用于数字签名的标准算法，错误。", "D：单向 Hash（散列）数字签名的“搭档”,算法与公钥加密结合构成基于报文摘要的数字签名（教材 P316 图 7.16 明确写明基于 Hash 实现数字签名），错误。"]}, {"id": "M74", "num": 74, "stem": "避免拒绝授权访问或拒绝服务的网络安全术语是", "opts": {"A": "保密性", "B": "可用性", "C": "完整性", "D": "访问控制"}, "answer": "B", "altAns": null, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P299（7.1.1 节第 1 项原文）：“(3) 可用性是网络信息可被授权实体访问并合法使用的特性。”拒绝服务（DoS）或非法阻断授权用户的正常访问即破坏系统的可用性。"], "explain": ["A：保密性是指信息不被泄露给非授权用户或实体，错误。", "B：可用性保证合法授权用户在需要时能够正常访问系统与服务而不被拒绝服务，正确。", "C：完整性是指信息在存储或传输中不被未授权篡改、删除或伪造，错误。", "D：访问控制是实现安全目标的技术手段/机制，而非避免拒绝服务对应的安全目标属性术语，错误。"]}, {"id": "M75", "num": 75, "stem": "ATM传输模式的异步特征是指", "opts": {"A": "信元不需周期性地出现在信道上", "B": "信元的格式与业务类型无关", "C": "网络采用了面向连接的信元交换", "D": "允许根据需求进行带宽预约"}, "answer": "A", "altAns": null, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P127-P128（3.3.1 节）及第 2 章 slide 79：ATM 采用异步时分多路复用（统计时分复用），不固定周期分配时隙；有数据要发送的信源才占用时隙输出信元，因此属于同一连接的信元在信道上不必周期性出现。"], "explain": ["A：由于采用异步/统计时分复用，信元按需插入空闲时隙，不需周期性地出现在信道上，这正是“异步”特征的含义，正确。", "B：信元格式统一为 53 字节是“固定长度信元”特征，不是“异步”含义，错误。", "C：面向连接是 ATM 虚电路工作方式特点，而非“异步”的定义，错误。", "D：动态带宽分配是资源管理特性，并非“异步”一词在复用机制中的直接定义，错误。"]}, {"id": "M76", "num": 76, "stem": "被称为计算机网络技术发展里程碑的计算机网络系统是", "opts": {"A": "ATM网", "B": "DEC网", "C": "ARPA网", "D": "SNA网"}, "answer": "C", "altAns": null, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P2-P3（1.1.2 节）及 P53（2.6.3 节）：美国国防部高级研究计划局于 1969 年建成的 ARPANET（阿帕网）首次大规模实践了分组交换、资源子网/通信子网划分与分层协议思想，奠定了现代计算机网络及 Internet 的基础，被称为网络发展史上的里程碑。"], "explain": ["A：ATM 网是 20 世纪 80 年代末～90 年代提出的高速交换技术，错误。", "B：DEC 网（DECNet/DNA）是 1975 年 DEC 公司推出的专有“封闭”网络体系，错误。", "C：ARPA 网（ARPANET）是第二代计算机网络与现代互联网的奠基性里程碑，正确。", "D：SNA 网是 1974 年 IBM 公司推出的专有“封闭”网络体系，错误。"]}, {"id": "M77", "num": 77, "stem": "用于实现网络物理层互连的设备是", "opts": {"A": "网桥", "B": "转发器", "C": "路由器", "D": "网关"}, "answer": "B", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P168（4.3.3 节原文）：“中继器（Repeater, RP）又称转发器……主要完成物理层的功能，互联两个相同类型的网段。”"], "explain": ["A：网桥实现数据链路层互连，错误。", "B：转发器（即中继器）是实现物理层互连、再生放大信号的设备，正确。", "C：路由器实现网络层互连，错误。", "D：网关实现传输层及以上高层互连，错误。"]}, {"id": "M78", "num": 78, "stem": "[[下列各组设备中属于网间连接器的是]]", "opts": {"A": "转发器.网桥.路由器.网关", "B": "转发器.网桥.路由器.交换机", "C": "网桥.路由器.网关.交换机", "D": "转发器.路由器.网关.交换机"}, "answer": "A", "altAns": null, "redChars": 19, "redLevel": 3, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P168-P181（4.3 节）及本题第 3、52、77 题常见网间连接器（Internetworking Device）分类：对应 OSI 第 1 层、第 2 层、第 3 层和高层（4～7 层）的四大经典网间连接器依次是转发器（中继器）、网桥、路由器、网关。"], "explain": ["A：转发器（物理层）、网桥（链路层）、路由器（网络层）、网关（高层）完整对应 OSI 各层的网间连接器分类，正确。", "B：交换机主要用于同一局域网内部多端口微网段交换，且遗漏了高层网关，错误。", "C：遗漏了物理层转发器，多出局域网交换机，错误。", "D：遗漏了数据链路层网桥，错误。"]}, {"id": "M79", "num": 79, "stem": "访问WWW服务所使用的客户端应用程序是", "opts": {"A": "浏览器", "B": "搜索引擎", "C": "URL", "D": "Outlook"}, "answer": "A", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P274-P275（6.5.1 节）：WWW 采用客户机/服务器（B/S）工作模式，客户端需要安装专门的 WWW 浏览器（如 IE、Chrome、Firefox 等）向 Web 服务器请求并解释显示超文本文档。"], "explain": ["A：浏览器是用户访问 WWW 服务的核心客户端应用程序，正确。", "B：搜索引擎是运行在 Web 服务器端的信息检索网站系统，不是客户端程序，错误。", "C：URL 是统一资源定位符（网址字符串格式），不是应用程序，错误。", "D：Outlook 是常用的电子邮件收发客户端软件，错误。"]}, {"id": "M80", "num": 80, "stem": "OSI参考模型中提供应用进程之间端—端连接服务的是", "opts": {"A": "物理层", "B": "网络层", "C": "传输层", "D": "应用层"}, "answer": "C", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P100-P101（2.12.3 节）及第 1 章 slide 83：传输层（运输层）位于通信子网和资源子网之间，其核心职责是为源主机和目的主机上的应用进程提供透明、可靠的端到端（End-to-End）数据传输连接服务。"], "explain": ["A：物理层提供相邻节点间的物理连接和比特流传输，错误。", "B：网络层提供主机到主机之间的通信子网路径与分组传递服务，错误。", "C：传输层专门负责提供应用进程之间的端到端连接与可靠传输服务，正确。", "D：应用层直接面向用户提供具体网络应用协议接口，错误。"]}, {"id": "M81", "num": 81, "stem": "TCP采用的数据传输单位是（与第 46 题重复）", "opts": {"A": "字节", "B": "比特", "C": "分组", "D": "报文"}, "answer": "A", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": "M46", "kp": ["电子版教材 P106-P107（2.12.4 节）及第 1 章 slide 96：TCP 是面向连接的可靠字节流传输协议，将应用层交下的报文视作无结构的字节流进行分段可靠传送。"], "explain": ["A：TCP 面向字节流，数据传输基本逻辑单位是字节，正确。", "B：比特是物理层的传输单位，错误。", "C：分组是网络层 IP 协议的数据单元，错误。", "D：报文属于应用层数据单元（TCP 封装单位称为报文段，选项中无此项），错误。"]}, {"id": "M82", "num": 82, "stem": "[[下列协议中]]，可用于接收电子邮件的协议是", "opts": {"A": "SNMP", "B": "ICMP", "C": "SMTP", "D": "IMAP"}, "answer": "D", "altAns": null, "redChars": 8, "redLevel": 3, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P276-P278（6.5.2 节）：电子邮件系统中，发信与服务器间投递使用简单邮件传输协议（SMTP）；用户从邮件服务器读取/接收邮件使用邮局协议（POP3）或互联网邮件访问协议（IMAP）。"], "explain": ["A：SNMP 是简单网络管理协议，用于网络设备监控管理，错误。", "B：ICMP 是网际控制报文协议，用于差错报告和网络连通测试，错误。", "C：SMTP（Simple Mail Transfer Protocol） 用于发送邮件，不用于客户端从邮箱服务器收取邮件，错误。", "记住 S = Send（发）", "D：IMAP（Internet Message Access Protocol)（与 POP3 同类）是用于客户端从邮件服务器接收与管理电子邮件的协议，正确。", "记住 I = In（收进来）/ A = Access（读取访问）！"]}, {"id": "M83", "num": 83, "stem": "IP数据报经分段后进行传输，在到达目的主机之前，分段后的IP数据报", "opts": {"A": "可能再次分段，但不进行重组", "B": "不可能再次分段和重组", "C": "不可能再次分段，但可能进行重组", "D": "可能再次分段和重组"}, "answer": "A", "altAns": null, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P106（2.12.4 节）及 IP 分片机制：IP 数据报在沿途经过不同物理网络时，若后续链路的最大传输单元（MTU）小于当前分片大小，路由器会将其再次分段；而由于各分片独立选路，同一数据报的分片未必经过同一路由器，因此所有分片只在最终目的主机上才进行重组，中间路由器不重组。"], "explain": ["A：中间网络 MTU 更小时可再次分段，且只在目的主机重组，中间过程不重组，正确。", "B：若后段链路 MTU 更小，分片完全可能被再次分段，错误。", "C：既弄反了“再分段”又错误认为中间会重组，错误。", "D：中间路由器不负责将已分片的数据报重组还原，错误。"]}, {"id": "M84", "num": 84, "stem": "在Internet中，路由器的路由表通常包含", "opts": {"A": "目的网络和到达该网络的完整路径", "B": "所有目的主机和到达该主机的完整路径", "C": "目的网络和到达该网络的下一个路由器的IP地址", "D": "互联网中所有路由器的地址"}, "answer": "C", "altAns": null, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P177-P178（4.3.7 节）及 P239-P240（6.3.2 节）：路由器采用逐跳（Next-Hop）路由转发机制，S仅记录“目的网络（或子网）地址及掩码”和“下一跳（下一个路由器）的 IP 地址/输出端口”，而非记录全球所有主机或完整全程路径。", "第二版 P273"], "explain": ["A：路由器只需知道下一跳位置，不必保存到达目的网络的完整全程路径，错误。", "B：全球主机数以亿计，路由表按网络号聚合而非逐主机存储，且不存完整路径，错误。", "C：路由表核心表项即为目的网络地址与到达该网络的下一跳路由器 IP 地址，正确。", "D：路由表只关心直连邻居下一跳与目的网段映射，无需保存全网所有路由器地址，错误。"]}, {"id": "M85", "num": 85, "stem": "DNS协议主要用于实现", "opts": {"A": "域名到IP地址的映射", "B": "IP地址到域名的映射", "C": "域名到物理地址的映射", "D": "物理地址到域名的映射"}, "answer": "A", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P251（6.3.6 节原文）：“将主机域名翻译为对应 IP 地址的过程称为域名解析（name resolution）……运行主机域名和 IP 地址转换服务软件的计算机称做域名服务器（DNS）。”"], "explain": ["A：DNS（域名系统）的核心作用是将便于记忆的字符型主机域名解析映射为 32/128 位 IP 地址，正确。", "B：IP 到域名属于反向域名解析（PTR），并非 DNS 最主要的正向核心用途，错误。", "C：IP 地址到物理地址（MAC）由 ARP 协议实现，域名不直接映射物理地址，错误。", "D：物理地址到 IP 地址由 RARP 协议实现，不直接映射域名，错误。"]}, {"id": "M86", "num": 86, "stem": "下列哪种技术不是实现防火墙的主流技术", "opts": {"A": "包过滤技术", "B": "应用级网关技术", "C": "代理服务器技术", "D": "NAT技术"}, "answer": "D", "altAns": null, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P326-P328（7.4.2 节）：防火墙的主要技术包括包过滤技术（静态/动态）、应用代理技术（代理服务器技术、应用层网关防火墙）以及自适应代理/状态检测技术；NAT（网络地址转换）主要用于解决公网 IPv4 地址短缺与内网隐藏，本身不是防火墙的专门核心安全技术。"], "explain": ["A：包过滤技术依据网络层/传输层包头规则过滤分组，是传统主流防火墙技术，错误。", "B：应用级网关技术工作在应用层对业务协议深度检查，是教材 P327 明确列出的防火墙技术，错误。", "C：代理服务器技术通过隔离内外网直接连接实现保护，是教材 P327 明确介绍的主流技术，错误。", "D：NAT 技术（网络地址转换）用于私有地址与公网地址转换，不属于防火墙主流安全过滤技术，正确。"]}, {"id": "M87", "num": 87, "stem": "在下列网络威胁中，哪个不属于信息泄露", "opts": {"A": "数据窃听", "B": "流量分析", "C": "拒绝服务攻击", "D": "偷窃用户账号"}, "answer": "C", "altAns": null, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P301-P302（7.1.2 节）及 P348-P351（7.7 节）：信息泄露（破坏保密性）包括数据窃听、通信流量分析及窃取口令账号等；而拒绝服务攻击（DoS）通过耗尽目标资源使系统无法响应合法请求，破坏的是网络的可用性。"], "explain": ["A：数据窃听直接获取传输中的机密内容，属于信息泄露，错误。", "B：流量分析通过统计报文长度、频度与通信双方推断敏感模式，属于信息泄露，错误。", "C：拒绝服务攻击（DoS）旨在阻断正常服务、破坏可用性，不属于信息泄露，正确。", "D：偷窃用户账号密码会直接导致凭证与关联私密信息外泄，属于信息泄露，错误。"]}, {"id": "M88", "num": 88, "stem": "计算机网络中可以共享的资源包括（与第 1 题重复）", "opts": {"A": "硬件.软件.数据.通信信道", "B": "主机.外设.软件.通信信道", "C": "硬件.程序.数据.通信信道", "D": "主机.程序.数据.通信信道"}, "answer": "A", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": "M1", "kp": ["电子版教材 P8-P9（1.2.2 节）及第 1 章课件：计算机网络可共享的四大类资源为硬件、软件、数据和通信信道。"], "explain": ["A：硬件、软件、数据、通信信道涵盖全面准确，正确。", "B：主机与外设均归入硬件，缺少数据资源，错误。", "C：程序只是软件的子集，表述不如“软件”规范，错误。", "D：主机与程序表述片面且漏掉数据以外的软件系统，错误。"]}, {"id": "M89", "num": 89, "stem": "由于帧中继可以使用链路层来实现复用和转接,所以帧中继网中间节点中只有（与第 2 题重复）", "opts": {"A": "物理层和链路层", "B": "链路层和网络层", "C": "物理层和网络层", "D": "网络层和运输层"}, "answer": "A", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": "M2", "kp": ["电子版教材 P57-P58（2.6.4 节）及 P123-P124（3.2 节）：帧中继去掉了第 3 层网络层协议，仅在物理层与数据链路层实现帧的复用和转接。"], "explain": ["A：帧中继中间节点只保留物理层和链路层，正确。", "B：帧中继不含网络层，且缺少物理层，错误。", "C：帧中继恰恰取消了网络层，错误。", "D：既无网络层也无运输层，错误。"]}, {"id": "M90", "num": 90, "stem": "提供传输层及其以上各层之间协议转换的网间连接器是（与第 3、54 题重复）", "opts": {"A": "转发器", "B": "网桥", "C": "路由器", "D": "网关"}, "answer": "D", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": "M3", "kp": ["电子版教材 P180（4.3.8 节）：网关工作在传输层及更高层，完成异构网络间高层协议的格式、地址与协议转换。"], "explain": ["A：转发器工作在物理层，错误。", "B：网桥工作在数据链路层，错误。", "C：路由器工作在网络层，错误。", "D：网关提供传输层及以上协议转换，正确。"]}, {"id": "M91", "num": 91, "stem": "Internet采用的拓扑结构是（与第 4 题重复）", "opts": {"A": "星型结构", "B": "环型结构", "C": "树型结构", "D": "网状结构"}, "answer": "D", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": "M4", "kp": ["电子版教材 P12-P13（1.3.1 节）及 P218（6.1.1 节图 6.1）：Internet 子网与核心路由器互联构成网状拓扑结构，可靠性高。"], "explain": ["A：星型不适用于全球广域主干互联，错误。", "B：环型不具备广域多路容错路由优势，错误。", "C：Internet 物理与逻辑互联骨干（P218 图 6.1）采用网状结构而非单纯树型，错误。", "D：网状结构提供多条冗余路径，符合 Internet 骨干特征，正确。"]}, {"id": "M92", "num": 92, "stem": "[[下列关于]]{{网络互连设备的正确描述是}}", "opts": {"A": "中继器和网桥都具备纠错功能", "B": "路由器和网关都具备协议转换功能", "C": "网桥不具备路由选择功能", "D": "网关是数据链路层的互连设备"}, "answer": "B", "altAns": "C", "redChars": 7, "redLevel": 2, "isBlueDiff": true, "blueNote": "实质性分歧（唯一错/分歧题）：我们按通用题库口径认为“网桥在链路层不具备网络层路由选择功能”选了 C；老师参考答案选 B，与高阳版教材 P178（路由器具备协议转换作用）和 P180（网关即协议转换器）的表述一致。期末复习若遇此题请以老师口径 B 为准。", "isMissingOpts": false, "dupOf": null, "kp": ["实质性分歧（全卷唯一错/分歧题）：按高阳电子版教材 P178（路由器具备协议转换作用）和 P180（网关即协议转换器），老师参考答案选 B；全国自考/通用题库原口径认为网桥不具备网络层路由选择功能选 C。"], "explain": ["A：中继器工作在物理层，不具备检错与纠错功能，错误。", "B：老师标准答案！高阳版教材 P178 写明路由器具备协议转换作用，P180 明确网关又称协议转换器，期末请以老师口径 B 为准。", "C：旧通用题库原答案（网桥在链路层依据 MAC 地址转发过滤，不具备网络层路由选择功能），存在口径差异。", "D：网关工作在传输层及以上高层，而非数据链路层，错误。"]}, {"id": "M93", "num": 93, "stem": "下列能够实现即插即用的设备是", "opts": {"A": "网桥", "B": "路由器", "C": "网关", "D": "无线AP"}, "answer": "A", "altAns": null, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P172（4.3.5 节）：透明网桥支持“源地址跟踪”和“透明性”，接入两个局域网段后能够自动学习各端口所连接站点的 MAC 地址并建立转发表，无需管理员预先人工配置路由或更改站点设置，即具有“即插即用”特性。"], "explain": ["A：透明网桥接入网段后可自学习 MAC 地址表并自动消除环路（生成树算法），能实现即插即用，正确。", "B：路由器需要配置各接口 IP 网段、子网掩码及静态/动态路由协议才能正常工作，错误。", "C：网关实现高层复杂协议翻译，需要针对具体应用和协议规则进行专门配置，错误。", "D：无线 AP 通常需要设置 SSID、加密方式与认证参数（且传统题库中对应透明网桥的即插即用特征），错误。"]}, {"id": "M94", "num": 94, "stem": "工作在网络层的互连设备是", "opts": {"A": "转发器", "B": "网桥", "C": "路由器", "D": "网关"}, "answer": "C", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P177（4.3.7 节首句）：“路由器工作在网络层，用于连接多个逻辑上分开的网络。”"], "explain": ["A：转发器工作在物理层，错误。", "B：网桥工作在数据链路层，错误。", "C：路由器是工作在网络层的核心互连设备，正确。", "D：网关工作在传输层及以上高层，错误。"]}, {"id": "M95", "num": 95, "stem": "下列关于光纤传输介质的叙述中错误的是", "opts": {"A": "光纤具有不受电磁干扰的特征", "B": "光纤普遍应用于点到点的链路", "C": "一条光纤线路只能传输一个载波", "D": "对光载波的调制属于移幅键控法"}, "answer": "C", "altAns": null, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P47-P49（2.5.3 节光波分多路复用）及 P152-P153（4.1.3 节）：光纤纤芯为绝缘体，不受电磁波干扰；最普遍连接方法是点到点方式；光载波采用振幅键控 ASK 调制（亮度调制）；借助波分多路复用（WDM/DWDM），一条光纤中可同时传输多个不同波长的光载波。"], "explain": ["A：教材 P152 原文：“传输的信号是光束信号而不是电气信号……不受外界电磁波的干扰”，叙述正确，错误。", "B：教材 P153 原文：“光纤最普遍的连接方法是点到点方式”，叙述正确，错误。", "C：通过光波分多路复用（WDM/DWDM）技术，单根光纤可同时复用传输几十甚至上百路不同波长的光载波，并非只能传一个载波，叙述错误，正确。", "D：教材 P153 原文：“光载波调制方法采用振幅键控 ASK 调制方法，即亮度调制”，叙述正确，错误。"]}, {"id": "M96", "num": 96, "stem": "以下属于物理层的设备是（与第 19 题重复）", "opts": {"A": "中继器", "B": "以太网交换机", "C": "桥", "D": "网关"}, "answer": "A", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": "M19", "kp": ["电子版教材 P168（4.3.3 节）：中继器（Repeater）工作在物理层，实现信号物理再生与放大。"], "explain": ["A：中继器属于物理层设备，正确。", "B：以太网交换机属于数据链路层设备，错误。", "C：桥（网桥）属于数据链路层设备，错误。", "D：网关属于高层（传输层及以上）设备，错误。"]}, {"id": "M97", "num": 97, "stem": "下列协议中属于TCP/IP参考模型应用层的是（与第 57 题同题）", "opts": {"A": "DNS", "B": "ICMP", "C": "ARP", "D": "RARP"}, "answer": "A", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": "M57", "kp": ["电子版教材 P106-P107（2.12.4 节图 2.60）：DNS 属于应用层；ICMP、ARP、RARP 均属于网络互联层协议。"], "explain": ["A：DNS（域名服务协议）位于 TCP/IP 应用层，正确。", "B：ICMP 位于网络互联层，错误。", "C：ARP 位于网络互联层，错误。", "D：RARP 位于网络互联层，错误。"]}, {"id": "M98", "num": 98, "stem": "[[IP协议向传输层提供的是]]", "opts": {"A": "无连接不可靠的服务", "B": "面向连接不可靠的服务", "C": "无连接的可靠的服务", "D": "面向连接的可靠的服务"}, "answer": "A", "altAns": null, "redChars": 15, "redLevel": 3, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P106（2.12.4 节第 2 项原文）：“(1) IP 协议……它的主要功能是实现无连接的 IP 分组和 IP 分组的路由选择。当 IP 分组传送到目的主机后，不予回送确认，也不保证分组的正确进行，不进行流量控制和差错控制功能，这些功能将由传输层的 TCP 协议来完成。”"], "explain": ["A：IP 协议本身尽力而为交付数据报，既不预先建立连接也不保证可靠到达，提供无连接、不可靠的服务，正确。", "B：IP 是无连接的，不是面向连接的，错误。", "C：IP 不保证可靠性（不重传、不保序），错误。", "D：面向连接且可靠的服务是由传输层的 TCP 协议向上层提供的，而不是 IP，错误。"]}, {"id": "M99", "num": 99, "stem": "Internet采用的拓扑结构是（与第 4、91 题重复）", "opts": {"A": "星型结构", "B": "环型结构", "C": "树型结构", "D": "网状结构"}, "answer": "D", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": "M4", "kp": ["电子版教材 P12-P13（1.3.1 节）及 P218（6.1.1 节图 6.1）：Internet 子网及核心骨干网采用网状结构互联以获得多路径冗余与高可靠性。"], "explain": ["A：星型结构中心负载过重，不适合广域网，错误。", "B：环型结构不适合全球动态路由网络，错误。", "C：教材 P218 图 6.1 明确 Internet 各个子网以网状结构互联，错误。", "D：网状结构是 Internet 采用的骨干互联拓扑，正确。"]}, {"id": "M100", "num": 100, "stem": "以信息的保密性作为攻击目标，非授权用户通过某种手段获得对系统资源访问的网络攻击形式称为（与第 62 题重复）", "opts": {"A": "中断", "B": "截获", "C": "修改", "D": "伪造"}, "answer": "B", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": "M62", "kp": ["电子版教材 P302 / P348-P350（7.7.2 节）：针对保密性的被动攻击（非授权获取/窃听系统信息资源）称为截获。"], "explain": ["A：中断攻击系统可用性，错误。", "B：截获直接破坏信息保密性，正确。", "C：修改攻击信息完整性，错误。", "D：伪造攻击信息真实性与完整性，错误。"]}, {"id": "M101", "num": 101, "stem": "（原文档题号印为 58.） VPN的基本技术是", "opts": {"A": "加解密技术", "B": "密钥管理技术", "C": "身份认证技术", "D": "隧道技术"}, "answer": "D", "altAns": null, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": "M63", "kp": ["电子版教材 P352-P356（7.8 节）：VPN（虚拟专用网）利用隧道技术将内部网络分组封装在公网分组中安全穿越公共网络，隧道技术是其核心基本技术（与第 63 题考点相同）。"], "explain": ["A：加解密技术保证隧道数据机密性，属配套技术，错误。", "B：密钥管理技术负责密钥协商与分发，错误。", "C：身份认证技术用于验证隧道两端实体身份，错误。", "D：隧道技术是构建虚拟点对点安全通道的 VPN 基本技术，正确。"]}, {"id": "M102", "num": 102, "stem": "（原文档题号印为 100.） TCP／IP参考模型的4个层次从低到高的顺序是", "opts": {"A": "应用层.传输层.互连层.主机—网络层", "B": "互连层.主机—网络层.传输层.应用层", "C": "应用层.主机—网络层.传输层.互连层", "D": "主机—网络层.互连层.传输层.应用层"}, "answer": "D", "altAns": null, "redChars": 4, "redLevel": 2, "isBlueDiff": false, "blueNote": "", "isMissingOpts": false, "dupOf": null, "kp": ["电子版教材 P105（2.12.4 节第 2 项原文）：“TCP/IP 模型是一个 4 层结构，从下到上依次是网络接口层（主机—网络层）、网络互联层（互连层）、传输层和应用层。”"], "explain": ["A：将从低到高的顺序完全颠倒成了从高到低，错误。", "B：互连层与主机—网络层顺序颠倒，错误。", "C：层次顺序混乱，应用层应位于最高层，错误。", "D：从低到高依次为主机—网络层（网络接口层）、互连层、传输层、应用层，完全正确，正确。"]}];
+const FB_BANK = [{"id": "F1", "num": 1, "parts": [{"type": "text", "val": "TCP/IP协议包含了100多个协议，其中 "}, {"type": "blank", "index": 0}, {"type": "text", "val": " 和 "}, {"type": "blank", "index": 1}, {"type": "text", "val": " 是其中两个最重要的协议，因此通常用TCP/IP来代表整个通信协议的集合。"}], "blanks": [{"answer": "传输控制协议", "displayMarkup": "传输控制协议", "alts": ["TCP"], "hasRed": false, "hasBlue": false}, {"answer": "互联协议", "displayMarkup": "互[[联]]协议", "alts": ["IP", "网际协议", "因特网协议", "互连协议"], "hasRed": true, "hasBlue": false}], "redChars": 2, "redLevel": 1, "isBlueDiff": false, "diffNote": "", "mnem": "", "refAns": "电子版教材 P105（2.12.4 节第 1 项）答案：传输控制协议（TCP）、互联协议（IP）", "explain": ["TCP/IP 是一组通信协议簇的统称（第 1 章课件 slide 92 与教材 P105 原文一致）。其中传输控制协议（TCP）位于传输层，负责面向连接的可靠端到端字节流传输；互联协议（IP）位于网络互联层，负责无连接的数据包编址与路由转发。", "TCP transmission control protocol", "IP Internet protocol"]}, {"id": "F2", "num": 2, "parts": [{"type": "text", "val": "[[帧中继]]网通常用于 "}, {"type": "blank", "index": 0}, {"type": "text", "val": " 、 "}, {"type": "blank", "index": 1}, {"type": "text", "val": " 和 虚拟专用网等方面。"}], "blanks": [{"answer": "局域网互联", "displayMarkup": "局域网[[互联]]", "alts": ["局域网互连"], "hasRed": true, "hasBlue": false}, {"answer": "图像传送", "displayMarkup": "图像传[[送]]", "alts": ["图像传输"], "hasRed": true, "hasBlue": false}], "redChars": 8, "redLevel": 3, "isBlueDiff": false, "diffNote": "", "mnem": "", "refAns": "电子版教材 P125-P126（3.2.3 节）及第 3 章课件 slide 22 答案：局域网互联、图像传送", "explain": ["教材 P125-P126 与第 3 章课件列举帧中继的三大典型应用：①局域网互联（占已建帧中继网用户 90% 以上）；②图像传送（如远程医疗诊断、可视会议等突发大流量高分辨率图像）；③虚拟专用网（VPN）。"]}, {"id": "F3", "num": 3, "parts": [{"type": "text", "val": "[[网]]关又称为 "}, {"type": "blank", "index": 0}, {"type": "text", "val": " ，它工作在 "}, {"type": "blank", "index": 1}, {"type": "text", "val": " 或更高层。"}], "blanks": [{"answer": "协议转换器", "displayMarkup": "协议转换器", "alts": [], "hasRed": false, "hasBlue": false}, {"answer": "传输层", "displayMarkup": "传输层", "alts": ["运输层"], "hasRed": false, "hasBlue": false}], "redChars": 3, "redLevel": 2, "isBlueDiff": false, "diffNote": "", "mnem": "", "refAns": "电子版教材 P180（4.3.8 节第 1 项原文）答案：协议转换器、传输层", "explain": ["教材 P180 原文：“网关又称协议转换器，工作在 ISO 7 层协议的传输层或更高层。”网关负责在完全不同体系结构或高层协议的系统之间进行信息格式变换、地址变换和协议变换。"]}, {"id": "F4", "num": 4, "parts": [{"type": "text", "val": "网络掩码为32位二进制数值，分别对应IP地址的32位二进制数值。对于IP地址中的网络号码部分在网络掩码中用 "}, {"type": "blank", "index": 0}, {"type": "text", "val": " 表示，对于IP地址中的主机号码部分在网络掩码中用 "}, {"type": "blank", "index": 1}, {"type": "text", "val": " 表示。"}], "blanks": [{"answer": "1", "displayMarkup": "1", "alts": [], "hasRed": false, "hasBlue": false}, {"answer": "0", "displayMarkup": "0", "alts": [], "hasRed": false, "hasBlue": false}], "redChars": 0, "redLevel": 0, "isBlueDiff": false, "diffNote": "", "mnem": "", "refAns": "电子版教材 P239-P240（6.3.2 节）及第 6 章课件 slide 66 答案：1、0", "explain": ["将 32 位网络掩码（或子网掩码）与目的 IP 地址按二进制位做逻辑“与（AND）”运算时，网络号（及子网号）对应位为 1 可原样保留网络地址，主机号对应位为 0 则被屏蔽清零，从而分离出目的网络地址供路由器查表选路。"]}, {"id": "F5", "num": 5, "parts": [{"type": "text", "val": "[[计]]算机病毒一般由 "}, {"type": "blank", "index": 0}, {"type": "text", "val": " 、 "}, {"type": "blank", "index": 1}, {"type": "text", "val": " 和破坏模块组成。"}], "blanks": [{"answer": "引导模块", "displayMarkup": "[[引导]]模块", "alts": ["启动模块"], "hasRed": true, "hasBlue": false}, {"answer": "传染模块", "displayMarkup": "传染模块", "alts": ["感染模块"], "hasRed": false, "hasBlue": false}], "redChars": 5, "redLevel": 2, "isBlueDiff": false, "diffNote": "", "mnem": "", "refAns": "电子版教材 P331（7.5.1 节第 2 项）及第 7 章课件 slide 88 答案：引导模块、传染模块", "explain": ["引导模块负责将病毒由外存引入内存驻留并激活运行；传染模块包含传染条件判断与传染主体程序，负责向外扩散感染其他文件或主机；破坏模块则是病毒的核心，体现病毒制造者的破坏意图。"]}, {"id": "F6", "num": 6, "parts": [{"type": "text", "val": "有两种数据通信方式， "}, {"type": "blank", "index": 0}, {"type": "text", "val": " 是指数据流一位一位地传送； "}, {"type": "blank", "index": 1}, {"type": "text", "val": " 一次同时传送一个字节（8位）。"}], "blanks": [{"answer": "串行通信", "displayMarkup": "串行通信", "alts": ["串行传输"], "hasRed": false, "hasBlue": false}, {"answer": "并行通信", "displayMarkup": "并行通信", "alts": ["并行传输"], "hasRed": false, "hasBlue": false}], "redChars": 1, "redLevel": 1, "isBlueDiff": false, "diffNote": "", "mnem": "", "refAns": "电子版教材 P32（2.1.4 节）及第 2 章课件 slide 12-13 答案：串行通信、并行通信", "explain": ["串行通信只需单条信道，节省硬件线路成本，适合远距离传输；并行通信一次同时传送 8 位（一个字符/字节），速率高但信道成本增加 7 倍，多用于近距离高速总线或打印机接口。"]}, {"id": "F7", "num": 7, "parts": [{"type": "text", "val": "[[以]]太网最初是采用 "}, {"type": "blank", "index": 0}, {"type": "text", "val": " 的拓扑结构，或是基于集线器的 "}, {"type": "blank", "index": 1}, {"type": "text", "val": " 拓扑结构。"}], "blanks": [{"answer": "总线型", "displayMarkup": "总线型", "alts": ["总线状", "总线形"], "hasRed": false, "hasBlue": false}, {"answer": "星形", "displayMarkup": "星形", "alts": ["星型", "星状"], "hasRed": false, "hasBlue": false}], "redChars": 3, "redLevel": 2, "isBlueDiff": false, "diffNote": "", "mnem": "", "refAns": "电子版教材 P111（3.1.1 节第 2 项原文）答案：总线型（总线状）、星形（星状）", "explain": ["教材 P111 原文：“以太网最初是采用总线状的拓扑结构，或是基于集线器的星状拓扑结构。”（常见试题亦写作“总线型”、“星型”）。这两种共享介质拓扑均存在信道争用问题，因此需采用 CSMA/CD 介质访问控制算法。以太网（Ethernet）的灵感来自夏威夷的无线电广播网，核心思想就是：所有电脑共享同一根“广播介质”（以太），用 CSMA/CD 抢麦发帧。"]}, {"id": "F8", "num": 8, "parts": [{"type": "text", "val": "[[光纤的种类繁多]]，就其分类方法而言，可以分为4种，即按传播模式分类、 "}, {"type": "blank", "index": 0}, {"type": "text", "val": " 、 "}, {"type": "blank", "index": 1}, {"type": "text", "val": " 和按套塑类型分类。"}], "blanks": [{"answer": "按光纤折射率分布分类", "displayMarkup": "按光纤折射率分布分类", "alts": ["按光纤剖面折射率分布分类", "按折射率分布分类"], "hasRed": false, "hasBlue": false}, {"answer": "按工作波长分类", "displayMarkup": "按工作波长分类", "alts": ["按波长分类"], "hasRed": false, "hasBlue": false}], "redChars": 9, "redLevel": 3, "isBlueDiff": false, "diffNote": "", "mnem": "谐音口诀：“模 — 折 — 波 — 塑”（读作：摸着波速）", "refAns": "电子版教材 P153（4.1.3 节第 3 项原文）答案：按光纤剖面折射率分布分类（简称按折射率分布分类）、按工作波长分类", "explain": ["教材 P153 原文：“目前光纤的种类繁多，但就其分类方法而言大致有 4 种，即按传播模式分类（多模/单模）、按光纤剖面折射率分布分类（阶跃型/渐变型）、按工作波长分类以及按套塑类型分类。”"]}, {"id": "F9", "num": 9, "parts": [{"type": "text", "val": "[[Internet]]由 "}, {"type": "blank", "index": 0}, {"type": "text", "val": " 、 "}, {"type": "blank", "index": 1}, {"type": "text", "val": " 、终端设备和信息资源组成。"}], "blanks": [{"answer": "通信线路", "displayMarkup": "[[通信]]线路", "alts": ["传输线路"], "hasRed": true, "hasBlue": false}, {"answer": "路由器", "displayMarkup": "路由器", "alts": [], "hasRed": false, "hasBlue": false}], "redChars": 12, "redLevel": 3, "isBlueDiff": false, "diffNote": "", "mnem": "", "refAns": "电子版教材 P218-P219（6.1.1 节第 2 项原文）答案：通信线路、路由器", "explain": ["教材 P218 原文：“Internet 由硬件和软件两大部分组成，硬件主要包括通信线路、路由器和终端设备，软件部分主要是指信息资源。”通信线路是基础，路由器负责异构网互联与选路，终端设备含服务器和客户机，信息资源则是其吸引力的源泉。"]}, {"id": "F10", "num": 10, "parts": [{"type": "text", "val": "[[对网络信息]]产生安全威胁的因素主要有： "}, {"type": "blank", "index": 0}, {"type": "text", "val": " 、 "}, {"type": "blank", "index": 1}, {"type": "text", "val": " 、信息泄密、服务干扰、病毒传播、固有缺陷和线路质量等。"}], "blanks": [{"answer": "自身失误", "displayMarkup": "自身失误", "alts": [], "hasRed": false, "hasBlue": false}, {"answer": "恶意访问", "displayMarkup": "[[恶意访问]]", "alts": [], "hasRed": true, "hasBlue": false}], "redChars": 12, "redLevel": 3, "isBlueDiff": false, "diffNote": "", "mnem": "内忧外患 / 一己一敌：自身失误（内），恶意访问（外）", "refAns": "电子版教材 P301（7.1.2 节第 2 项）及第 7 章课件 slide 9 答案：自身失误、恶意访问", "explain": ["自身失误指管理员或合法用户配置不当、口令泄露等内部失误；恶意访问指未经授权擅自越权访问或绕过访问控制机制使用网络资源。"]}, {"id": "F11", "num": 11, "parts": [{"type": "text", "val": "近年来，数据交换方式有了新的发展，有多种高速网络技术，如 "}, {"type": "blank", "index": 0}, {"type": "text", "val": " 、 "}, {"type": "blank", "index": 1}, {"type": "text", "val": " 、综合业务数字网络，以及光交换技术等。"}], "blanks": [{"answer": "帧中继", "displayMarkup": "帧中继", "alts": ["FR"], "hasRed": false, "hasBlue": false}, {"answer": "异步传输模式ATM", "displayMarkup": "异步传输模式ATM", "alts": ["ATM", "异步传输模式"], "hasRed": false, "hasBlue": false}], "redChars": 2, "redLevel": 1, "isBlueDiff": false, "diffNote": "", "mnem": "", "refAns": "电子版教材 P56-P57（2.6.4 节原文）答案：帧中继、异步传输模式（ATM）", "explain": ["教材 P56 末段原文：“近年来，有多种高速网络技术在同时发展，如帧中继、异步传输模式 ATM，综合业务数字网络……”它们通过简化中间节点差错控制或采用固定短信元硬件交换来满足多媒体高速宽带通信需求。"]}, {"id": "F12", "num": 12, "parts": [{"type": "text", "val": "ATM网的虚连接可以分为 "}, {"type": "blank", "index": 0}, {"type": "text", "val": " 和 "}, {"type": "blank", "index": 1}, {"type": "text", "val": " 两级。"}], "blanks": [{"answer": "虚通路连接", "displayMarkup": "虚通路连接", "alts": ["VPC"], "hasRed": false, "hasBlue": false}, {"answer": "虚通道连接", "displayMarkup": "虚{{通道}}连接", "alts": ["虚信道连接", "虚信道", "VCC"], "hasRed": false, "hasBlue": true}], "redChars": 1, "redLevel": 1, "isBlueDiff": true, "diffNote": "蓝标差异：老师答案写「虚通道连接」，教材（3.3.4 节）常作「虚通道连接 / 虚信道（VCC）」；工具同时接受虚信道作为近义词，期末请优先写「虚通道连接」。", "mnem": "", "refAns": "电子版教材 P130（3.3.4 节第 1 项）及第 3 章课件 slide 28 答案：虚通路连接（VPC）、虚通道连接 / 虚信道（VCC）", "explain": ["在 ATM 物理链路中，每条物理链路包含多条虚通路（VP），每条虚通路又可包含多条虚通道/虚信道（VC）。若将物理链路比作高速公路，虚通路是单向行车道方向，虚通道则是其中的每一条具体车道。"]}, {"id": "F13", "num": 13, "parts": [{"type": "text", "val": "[[路由器]]的作用是 "}, {"type": "blank", "index": 0}, {"type": "text", "val": " 、 "}, {"type": "blank", "index": 1}, {"type": "text", "val": " 、实现网络层的一些功能、流量控制、网络管理与安全和多协议路由选择等。"}], "blanks": [{"answer": "路由选择", "displayMarkup": "路由选择", "alts": [], "hasRed": false, "hasBlue": false}, {"answer": "协议转换", "displayMarkup": "[[协议转换]]", "alts": [], "hasRed": true, "hasBlue": false}], "redChars": 10, "redLevel": 3, "isBlueDiff": false, "diffNote": "", "mnem": "", "refAns": "电子版教材 P178（4.3.7 节第 2 项）及第 4 章课件 slide 66 答案：路由选择、协议转换", "explain": ["教材 P178 与第 4 章课件 slide 66 按顺序列出路由器的 6 项功能：(1) 路由选择；(2) 协议转换；(3) 实现网络层的一些功能；(4) 流量控制；(5) 网络管理与安全；(6) 多协议路由选择。"]}, {"id": "F14", "num": 14, "parts": [{"type": "text", "val": "[[在]]C类IP地址的四段号码中，前三段号码为 "}, {"type": "blank", "index": 0}, {"type": "text", "val": " 号码，剩下的一段为 "}, {"type": "blank", "index": 1}, {"type": "text", "val": " 的号码。"}], "blanks": [{"answer": "网络", "displayMarkup": "网络", "alts": ["网络号"], "hasRed": false, "hasBlue": false}, {"answer": "本地计算机", "displayMarkup": "{{本地计算机}}", "alts": ["主机", "本地主机", "计算机"], "hasRed": false, "hasBlue": true}], "redChars": 4, "redLevel": 2, "isBlueDiff": true, "diffNote": "蓝标差异：老师按高阳教材 P239 原文给「本地计算机」，通用表述常写「主机」；填「主机」判为近义可接受，期末请优先按教材写「本地计算机」。", "mnem": "", "refAns": "电子版教材 P239（6.3.1 节第 1 项第 (3) 条）及第 6 章课件 slide 63 答案：网络、本地计算机（亦可答“主机”）", "explain": ["教材 P239 及第 6 章课件 slide 63 原文：“C 类地址：在 IP 地址的四段号码中，前三段号码为网络号码，剩下的一段号码为本地计算机的号码。”其二进制前 3 位固定为 110，网络标识 21 位，主机标识 8 位，单网最多容纳 254 台有效主机。"]}, {"id": "F15", "num": 15, "parts": [{"type": "text", "val": "[[新一代的防火墙]]有 "}, {"type": "blank", "index": 0}, {"type": "text", "val": " 、 "}, {"type": "blank", "index": 1}, {"type": "text", "val": " 和智能防火墙几种类型。"}], "blanks": [{"answer": "分布式防火墙", "displayMarkup": "分布式防火墙", "alts": [], "hasRed": false, "hasBlue": false}, {"answer": "嵌入式防火墙", "displayMarkup": "嵌入式防火墙", "alts": [], "hasRed": false, "hasBlue": false}], "redChars": 10, "redLevel": 3, "isBlueDiff": false, "diffNote": "", "mnem": "", "refAns": "电子版教材 P330（7.4.4 节第 1 项）及第 7 章课件 slide 81-83 答案：分布式防火墙、嵌入式防火墙", "explain": ["教材 P330 原文列举的新一代（电子）防火墙包括：(1) 分布式防火墙（驻留主机自身，不受网络拓扑限制）；(2) 嵌入式防火墙（内嵌于路由器或交换机内部）；(3) 智能防火墙（基于统计、记忆、概率和决策实现行为智能识别与访问控制）。"]}, {"id": "F16", "num": 16, "parts": [{"type": "text", "val": "[[数据传输]]可以分为 "}, {"type": "blank", "index": 0}, {"type": "text", "val": " 和 "}, {"type": "blank", "index": 1}, {"type": "text", "val": " 两种传输方式。"}], "blanks": [{"answer": "模拟传输", "displayMarkup": "模拟传输", "alts": [], "hasRed": false, "hasBlue": false}, {"answer": "数字传输", "displayMarkup": "数字传输", "alts": [], "hasRed": false, "hasBlue": false}], "redChars": 7, "redLevel": 2, "isBlueDiff": false, "diffNote": "", "mnem": "", "refAns": "电子版教材 P31-P32（2.1.3 节）及第 2 章课件 答案：模拟传输、数字传输", "explain": ["教材 P31 原文：“数据有模拟传输和数字传输两种传输方式。”（2.1.3 节标题即“数据传输方式”）。模拟传输在信道中直接或经调制解调传送模拟信号；数字传输则在信道中直接或经编码解码传送数字信号，抗噪再生能力强。"]}, {"id": "F17", "num": 17, "parts": [{"type": "text", "val": "CSMA/CD算法是对共享介质访问进行控制的算法，其中包含了载波侦听、 "}, {"type": "blank", "index": 0}, {"type": "text", "val": " 和 "}, {"type": "blank", "index": 1}, {"type": "text", "val": " 三部分内容。"}], "blanks": [{"answer": "多路访问", "displayMarkup": "多路访问", "alts": [], "hasRed": false, "hasBlue": false}, {"answer": "冲突检测", "displayMarkup": "冲突检测", "alts": ["碰撞检测"], "hasRed": false, "hasBlue": false}], "redChars": 0, "redLevel": 0, "isBlueDiff": false, "diffNote": "", "mnem": "", "refAns": "电子版教材 P111（3.1.1 节第 2 项）及第 3 章课件 slide 6 答案：多路访问、冲突检测", "explain": ["CSMA/CD（Carrier Sense Multiple Access / Collision Detect）三要素：①载波侦听（CS）：先听后发；②多路访问（MA）：信道空闲时任意站皆可发；③冲突检测（CD）：边发边听，发生碰撞立即停止发送并等待随机退避时间后重传。"]}, {"id": "F18", "num": 18, "parts": [{"type": "text", "val": "中继器是最简单的网络互连设备，主要完成 "}, {"type": "blank", "index": 0}, {"type": "text", "val": " 层的功能，互联两个 "}, {"type": "blank", "index": 1}, {"type": "text", "val": " 类型的网段。"}], "blanks": [{"answer": "物理", "displayMarkup": "物理", "alts": [], "hasRed": false, "hasBlue": false}, {"answer": "相同", "displayMarkup": "相同", "alts": ["同类型"], "hasRed": false, "hasBlue": false}], "redChars": 0, "redLevel": 0, "isBlueDiff": false, "diffNote": "", "mnem": "", "refAns": "电子版教材 P168（4.3.3 节第 2 段原文）及第 4 章课件 slide 49 答案：物理、相同", "explain": ["教材 P168 原文：“中继器是最简单的网络互联设备，主要完成物理层的功能，互联两个相同类型的网段，例如两个以太网段。”中继器只对信号做简单的物理再生、整形与放大，不具备查错纠错及网间协议转换能力。"]}, {"id": "F19", "num": 19, "parts": [{"type": "text", "val": "Internet使用 "}, {"type": "blank", "index": 0}, {"type": "text", "val": " 和 "}, {"type": "blank", "index": 1}, {"type": "text", "val": " 将分布在世界各地的数以万计的、规模不一的计算机网络互联起来，形成一个超大型国际网。"}], "blanks": [{"answer": "路由器", "displayMarkup": "路由器", "alts": [], "hasRed": false, "hasBlue": false}, {"answer": "交换机", "displayMarkup": "交换机", "alts": [], "hasRed": false, "hasBlue": false}], "redChars": 2, "redLevel": 1, "isBlueDiff": false, "diffNote": "", "mnem": "", "refAns": "电子版教材 P218（6.1.1 节第 2 段原文）答案：路由器、交换机", "explain": ["教材 P218 原文：“从逻辑结构来说，Internet 使用路由器和交换机将分布在世界各地数以万计的、规模不一的计算机网络互联起来，成为一个超大型国际网。”"]}, {"id": "F20", "num": 20, "parts": [{"type": "text", "val": "[[防火墙]]是一套独立的软硬件配置。它位于在 "}, {"type": "blank", "index": 0}, {"type": "text", "val": " 和 "}, {"type": "blank", "index": 1}, {"type": "text", "val": " 之间，是两个网络之间的安全屏障。"}], "blanks": [{"answer": "Internet", "displayMarkup": "{{Internet}}", "alts": ["互联网", "因特网"], "hasRed": false, "hasBlue": true}, {"answer": "内部网络", "displayMarkup": "内部网络", "alts": ["内部网", "内网"], "hasRed": false, "hasBlue": false}], "redChars": 6, "redLevel": 2, "isBlueDiff": true, "diffNote": "蓝标差异：老师标准答案写英文「Internet」，第 7 章课件 slide 70 表述为「互联网」；填「互联网/因特网」判为近义可接受，期末建议写「Internet」。", "mnem": "", "refAns": "电子版教材 P324（7.4.1 节第 1 项原文）及第 7 章课件 slide 70 答案：互联网（Internet）、内部网络（内部网）", "explain": ["教材 P324 原文：“防火墙是一套独立的软硬件配置。它位于在 Internet 与内部网络之间，是两个网络之间的安全屏障，作为内部与外部沟通的桥梁，也是企业网络对外接触的第一道屏障。”（第 7 章课件 slide 70 表述为“互联网与内部网之间”）。"]}];
+const DESIGN_BANK = [{"id": "D1", "code": "D1", "name": "CRC 检错", "title": "1. 若接收方收到的二进制数字序列为 1010111001100111，CRC 生成多项式为 x⁴+x²+x+1，试说明数据传输过程中是否出错（要求写出计算过程）。", "isRedFocus": false, "formula": "模 2 长除法（按位异或：同 0 异 1；首位 0 时商 0 异或全 0）｜余数为全 0 → 无差错", "checks": [{"label": "最终余数（4位）", "placeholder": "如 0000", "accept": ["0000", "0", "全0"]}, {"label": "是否出错（无/有）", "placeholder": "如 没有出错 / 否", "accept": ["没有出错", "无错", "未出错", "无", "否", "没出错", "正确"]}], "conciseSteps": ["① 确定除数与被除数：被除数 1010111001100111（16位）；G(x)=x⁴+x²+x+1 对应 5 位二进制除数 10111。", "② 做模 2 除法（首位为 1 商 1 异或 10111，首位为 0 商 0 异或 00000），关键步骤如下：", "   • 10101^10111=00010 → 移1得 00101(商1) → 商00得 10110 → 10110^10111=00001 → 移0得 00010(商1)", "   • 商000得 10110 → 10110^10111=00001 → 移0得 00010(商1) → 商000得 10111 → 10111^10111=00000(商1)", "③ 结论：商为 100100010001，余数为 0000（全 0），因此数据传输过程中没有出错。"], "imgs": [{"url": "https://api2.mubu.com/v3/document_image/32105149_73d3888f-debc-4467-a514-c58224b415bc.png", "local": "./images/crc_q1_check.png", "caption": "模 2 长除法竖式（手绘/标准版）"}, {"url": "https://api2.imubu.com/v3/document_image/32105149_981b5d7c-6d03-4d2b-8c0f-64678e8a0461.png", "local": "./images/crc_q1_check.png", "caption": "模 2 长除法竖式核验图"}], "checkList": ["G(x)=x⁴+x²+x+1 没有漏掉 0·x³，除数是 5 位 10111", "接收端检错【不补 0】，直接拿 16 位接收序列除以 10111", "异或运算不借位不进位（相同为 0、不同为 1）", "得出商 100100010001、最终 4 位余数 0000，明确写“没有出错”"]}, {"id": "D2", "code": "D2", "name": "卫星利用率", "title": "2. 设卫星信道上数据传输速率为 1Mbps，数据帧长为 5625bit，卫星信道的传播时延为 270ms，采用顺序接收管道协议，其发送窗口尺寸为 4，帧的控制信息、确认帧长及帧处理时间均忽略不计。试求出此信道的利用率。（信道的利用率指信号传输时间与信号传输时间和信道时延之和的比值）", "isRedFocus": false, "formula": "t_f = L/R ｜ T_发送 = W·t_f ｜ 往返时延 2t_p ｜ 最终版口径: U = W·t_f/(t_f+2t_p) ≈ 4.12%；题干字面公式口径: W·t_f/(W·t_f+2t_p) = 4%", "checks": [{"label": "单帧传输时间 t_f (ms)", "placeholder": "如 5.625", "accept": ["5.625", "5.625ms"]}, {"label": "信道利用率 (%)", "placeholder": "如 4.12% 或 4%", "accept": ["4.12%", "4.12", "4%", "4", "4.0%", "0.04", "0.0412"]}], "conciseSteps": ["① 单帧发送时延：t_f = L / R = 5625 bit / 10⁶ bit/s = 5.625 ms。", "② 发送窗口总传输时间：T_发送 = W × t_f = 4 × 5.625 ms = 22.5 ms；往返传播时延：2t_p = 2 × 270 ms = 540 ms。", "③ 最终版解答口径（理想流水线周期 t_f + 2t_p）：U = 22.5 / (5.625 + 540) = 22.5 / 545.625 ≈ 4.12%。", "④ 补充说明（题干括号字面公式口径）：若按 T_发送 / (T_发送 + 2t_p) 代入，U = 22.5 / (22.5 + 540) = 22.5 / 562.5 = 0.04 = 4%（恰好整除）。考试若时间充裕可写清公式过程并注明两口径！"], "imgs": [{"url": "https://api2.imubu.com/v3/document_image/32105149_f0bbd346-af27-4592-f962-a3556489549a.png", "local": "./images/pipeline_q2_utilization.png", "caption": "卫星信道滑动窗口流水线时序图"}], "checkList": ["单位统一：1 Mbps = 10⁶ bit/s，t_f 换算为 5.625 ms", "往返传播时延乘以 2：2t_p = 540 ms", "窗口尺寸 W=4，连续发送总时间 T_发送 = 22.5 ms", "清晰写出分母选用的公式（4.12% 与 4% 两种口径差异心中有数）"]}, {"id": "D3", "code": "D3", "name": "CRC 编码", "title": "3. 设发送多项式为 x¹¹+x⁸+x⁷+x⁶+x⁴+x³+x²+1，CRC 生成多项式为 x⁴+x²+x+1，试求出该发送多项式的 CRC 编码（要求写出计算过程）。", "isRedFocus": false, "formula": "编码步骤：① 信息串末尾补 n 个 0（n=G(x)最高幂次=4） → ② 模 2 除 G(x) 得 n 位余数 → ③ 余数拼接到原信息串末尾", "checks": [{"label": "4位 CRC 余数（校验码）", "placeholder": "如 1100", "accept": ["1100"]}, {"label": "完整 16位 CRC 编码", "placeholder": "16位二进制", "accept": ["1001110111011100"]}], "conciseSteps": ["① 构造信息位与加长被除数：M(x) 对应 12 位信息串 100111011101；G(x) 最高幂次 n=4，除数 10111；末尾补 4 个 0 得 1001110111010000（16位）。", "② 模 2 长除法关键步骤：", "   • 10011^10111=00100(商1) → 01001(商0) → 10010^10111=00101(商1) → 01011(商0)", "   • 10111^10111=00000(商1) → 商0000依次移入 0,1,0,0 得 10100 → 10100^10111=00011(商1) → 移入00得余数 1100。", "③ 结论：余数 1100 替换末尾 4 个 0，完整 CRC 编码为 1001110111011100（反向验算可整除）。"], "imgs": [{"url": "https://api2.mubu.com/v3/document_image/32105149_e10d5c21-d73e-45ae-bb73-c8ac56d1155e.png", "local": "./images/crc_q3_encode.png", "caption": "CRC 编码模 2 除法竖式"}, {"url": "https://api2.imubu.com/v3/document_image/32105149_148b58d7-77a8-445f-9c24-b81aa49314de.png", "local": "./images/crc_q3_encode.png", "caption": "CRC 编码核验竖式图"}], "checkList": ["信息串按 x¹¹~x⁰ 系数一一写出，没漏 x¹⁰/x⁹/x⁵/x¹ 的 0（共 12 位：100111011101）", "发送端编码必须先【后补 n=4 个 0】变成 16 位被除数", "得出 4 位余数 1100（注意末尾补齐 4 位）", "把余数拼接回【原 12 位信息串】末尾得到 1001110111011100"]}, {"id": "D4", "code": "D4", "name": "照片字节数", "title": "4. A地到B地的距离大约为 3.8×10⁵ km，在它们之间架设一条 200kbps 的点到点链路，信号传播速度为光速，将一幅照片从A地传回B地所需的时间为 501.3s。试求出这幅照片占用的字节数。", "isRedFocus": false, "formula": "t_p = d / c ｜ t_f = T_总 - t_p ｜ L(bit) = R × t_f ｜ 字节数 = L / 8", "checks": [{"label": "发送时延 t_f (s)", "placeholder": "如 500", "accept": ["500", "500s"]}, {"label": "占用字节数 (Byte)", "placeholder": "如 1.25×10^7 或 12500000", "accept": ["1.25×10^7", "1.25*10^7", "1.25e7", "1.25×10⁷", "12500000", "12500000b", "12500000字节", "12.5mb", "1.25×10^7字节", "1.25×10^7b"]}], "conciseSteps": ["① 传播时延：t_p = d / c = (3.8×10⁵ km) / (3×10⁵ km/s) ≈ 1.267 s ≈ 1.3 s。", "② 发送时延：t_f = T_总 - t_p = 501.3 s - 1.3 s = 500 s。", "③ 数据量（bit → Byte）：L = R × t_f = 200×10³ bit/s × 500 s = 10⁸ bit；字节数 = 10⁸ / 8 = 1.25×10⁷ Byte（即 12,500,000 B / 12.5 MB）。"], "imgs": [], "checkList": ["单向传输只减 1 倍传播时延 t_p（不是 2t_p，题目未提确认帧）", "光速取 3×10⁵ km/s，算得 t_p ≈ 1.3 s，故 t_f = 500 s", "200 kbps 按 10³ 进制化为 200×10³ bit/s", "最后务必除以 8 把 bit 换算为 Byte（1.25×10⁷ 字节）"]}, {"id": "D5", "code": "D5", "name": "奈氏定理", "title": "5. 设传输带宽为 4000Hz 无噪声信道的调制电平数为 16，试求出最大信号传输速率和最大数据传输速率。", "isRedFocus": true, "formula": "[[奈氏定理]]（无噪声理想低通信道）：B_max = 2W (Baud) ｜ R_max = B_max × log₂N = 2W·log₂N (bps)", "checks": [{"label": "最大信号传输速率 (Baud)", "placeholder": "如 8000", "accept": ["8000", "8000baud", "8000波特"]}, {"label": "最大数据传输速率 (bps)", "placeholder": "如 32000 或 32kbps", "accept": ["32000", "32000bps", "32kbps", "32k", "32000bit/s"]}], "conciseSteps": ["① 求最大信号传输速率（波特率）：根据[[奈氏定理]]，B_max = 2W = 2 × 4000 Hz = 8000 Baud（波特）。", "② 求最大数据传输速率（比特率）：调制电平数 N = 16，每个码元携 log₂16 = 4 bit，故 R_max = B_max × log₂N = 8000 × 4 = 32000 bps（32 kbps）。"], "imgs": [], "checkList": ["红字重点：无噪声信道用【奈氏定理】，不是香农定理！", "区分单位：信号传输速率用 Baud（波特），数据传输速率用 bps（bit/s）", "log₂16 = 4，不要误乘 16 或算成 8"]}, {"id": "D6", "code": "D6", "name": "停等速率", "title": "6. 若发送 40 字节的数据帧，从开始发送到收到确认帧的时间为 120ms。设信道传播时延为 20ms，采用停等协议，帧的控制信息、确认帧长及帧处理时间均忽略不计。试求出数据传输速率。", "isRedFocus": false, "formula": "停等协议：T_总 = t_f + 2t_p ｜ t_f = T_总 - 2t_p ｜ R = L(bit) / t_f(s)", "checks": [{"label": "数据帧发送时延 t_f (ms)", "placeholder": "如 80", "accept": ["80", "80ms", "0.08", "0.08s"]}, {"label": "数据传输速率 (bps)", "placeholder": "如 4000 或 4kbps", "accept": ["4000", "4000bps", "4kbps", "4k", "4000bit/s"]}], "conciseSteps": ["① 停等协议总时间包含往返传播时延：T_总 = t_f + 2t_p，故 t_f = 120 ms - 2 × 20 ms = 80 ms = 0.08 s。", "② 帧长换算为比特：L = 40 Byte × 8 = 320 bit。", "③ 数据传输速率：R = L / t_f = 320 bit / 0.08 s = 4000 bps（4 kbps）。"], "imgs": [{"url": "https://api2.imubu.com/v3/document_image/32105149_512fc194-ea07-45b3-9b5d-274afcd4627b.png", "local": "./images/stop_wait_q6_timing.png", "caption": "停等协议收发确认时序图"}], "checkList": ["停等协议要减【2 倍】传播时延（去程数据 + 回程确认 = 40 ms）", "帧长 40 字节一定要乘以 8 转为 320 bit", "80 ms 换算为 0.08 s，320 / 0.08 = 4000 bps"]}, {"id": "D7", "code": "D7", "name": "CSMA/CD速率", "title": "7. 设长度为 2km 的 CSMA/CD 局域网的最小帧长度为 2500 字节，信号传播速度为 200000km/s。试求出该局域网的数据传输速率。", "isRedFocus": false, "formula": "单向传播时延 τ = d / v ｜ 争用期 = 2τ ｜ 最小帧长约束 L_min / R = 2τ → R = L_min / (2τ)", "checks": [{"label": "争用期 2τ (μs)", "placeholder": "如 20 或 2×10^-5s", "accept": ["20", "20μs", "20us", "0.02ms", "2×10^-5", "2e-5", "2×10^-5s"]}, {"label": "数据传输速率", "placeholder": "如 1Gbps 或 1000Mbps", "accept": ["1gbps", "1g", "1000mbps", "10^9", "10^9bps", "1000000000", "10⁹bps", "10⁹"]}], "conciseSteps": ["① 单向传播时延：τ = d / v = 2 km / 200000 km/s = 10⁻⁵ s = 10 μs；争用期 2τ = 20 μs = 2×10⁻⁵ s。", "② 最小帧长比特数：L_min = 2500 Byte × 8 = 20000 bit。", "③ 由 L_min / R = 2τ 得：R = 20000 bit / (2×10⁻⁵ s) = 10⁹ bps = 1000 Mbps = 1 Gbps。"], "imgs": [{"url": "https://api2.imubu.com/v3/document_image/32105149_18565cef-cca4-45de-fb5a-cff5b4f1aa5b.png", "local": "./images/csmacd_q7_collision.png", "caption": "CSMA/CD 最远端碰撞检测（2τ 争用期）示意图"}], "checkList": ["最坏碰撞检测窗口（争用期）是往返时延 2τ（不要漏乘 2）", "信号速度是 200000 km/s（铜缆/光纤，不是光速 300000 km/s）", "2500 字节 × 8 = 20000 bit，得出 10⁹ bps = 1 Gbps"]}];
+
+function getUnfamiliarMeta(redChars) {
+  const n = redChars || 0;
+  if (n >= 20) return { level: 4, label: "极不熟", cls: "u-lv-4" };
+  if (n >= 8) return { level: 3, label: "较不熟", cls: "u-lv-3" };
+  if (n >= 3) return { level: 2, label: "中度不熟", cls: "u-lv-2" };
+  if (n >= 1) return { level: 1, label: "轻度不熟", cls: "u-lv-1" };
+  return { level: 0, label: "常规熟练", cls: "u-lv-0" };
+}
+
+function renderColoredText(str) {
+  return esc(str || "")
+    .replace(/\[\[([\s\S]*?)\]\]/g, '<span class="kw-red">$1</span>')
+    .replace(/\{\{([\s\S]*?)\}\}/g, '<span class="kw-blue">$1</span>');
+}
+
+function dedupeQuestions(list) {
+  const map = new Map();
+  list.forEach(q => {
+    map.set(q.id, Object.assign({}, q, { dupGroup: [q.num] }));
+  });
+  const out = [];
+  list.forEach(q => {
+    if (q.dupOf && map.has(q.dupOf)) {
+      const head = map.get(q.dupOf);
+      head.dupGroup.push(q.num);
+      if ((q.redChars || 0) > (head.redChars || 0)) {
+        head.redChars = q.redChars;
+        head.redLevel = q.redLevel;
+      }
+      if (q.isBlueDiff) head.isBlueDiff = true;
+    } else {
+      out.push(map.get(q.id));
+    }
+  });
+  return out;
+}
+
+function gradeMcq(q, pick) {
+  const isTeacherRight = pick === q.answer;
+  const isAltPick = Boolean(q.altAns && pick === q.altAns);
+  return {
+    pick,
+    teacherAns: q.answer,
+    altAns: q.altAns || null,
+    isCorrect: isTeacherRight,
+    isAltPick,
+    isBlueDiff: Boolean(q.isBlueDiff)
+  };
+}
+
+function normFbToken(s) {
+  return String(s || "").toLowerCase().replace(/[\s\u3000，。、；：！？（）()\[\]《》<>]/g, "");
+}
+
+function gradeFb(q, userInputs) {
+  const details = q.blanks.map((b, i) => {
+    const raw = (userInputs && userInputs[i] !== undefined) ? String(userInputs[i]).trim() : "";
+    const nUser = normFbToken(raw);
+    const nStd = normFbToken(b.answer);
+    const isExact = nUser.length > 0 && nUser === nStd;
+    const isAlt = !isExact && nUser.length > 0 && Array.isArray(b.alts) && b.alts.some(a => normFbToken(a) === nUser);
+    return {
+      index: i,
+      userVal: raw,
+      standard: b.answer,
+      displayMarkup: b.displayMarkup || b.answer,
+      alts: b.alts || [],
+      status: isExact ? "ok" : isAlt ? "syn" : "err"
+    };
+  });
+  const allOk = details.every(d => d.status === "ok" || d.status === "syn");
+  const exactAll = details.every(d => d.status === "ok");
+  return { details, allOk, exactAll };
+}
+
+function gradeDesignChecks(d, userInputs) {
+  const details = d.checks.map((c, i) => {
+    const raw = (userInputs && userInputs[i] !== undefined) ? String(userInputs[i]).trim() : "";
+    const nUser = normFbToken(raw).replace(/×/g, "x").replace(/\*/g, "x");
+    const ok = nUser.length > 0 && c.accept.some(a => normFbToken(a).replace(/×/g, "x").replace(/\*/g, "x") === nUser);
+    return { index: i, label: c.label, userVal: raw, placeholder: c.placeholder, ok };
+  });
+  return { details, allOk: details.every(x => x.ok) };
+}
+
 window.NetStudyEngine = {
   MODULES, QUESTIONS, QUIZ_BANK, LAB_TOPICS, SRS_INTERVALS_MIN, SRS_STABILITY_HR,
   createDefaultProgress, calcRetention, applyRating, previewNextInterval,
   calcPriorityScore, normalizeText, gradeAnswer,
-  esc, stripRedMarkup, renderRichPoint, maskRedCloze
+  esc, stripRedMarkup, renderRichPoint, maskRedCloze,
+  MC_BANK, FB_BANK, DESIGN_BANK, getUnfamiliarMeta, renderColoredText, dedupeQuestions, gradeMcq, gradeFb, gradeDesignChecks
 };
 
 // ===================== APP STATE & STORAGE =====================
@@ -1052,7 +1489,10 @@ function loadState() {
         showMnemGrid: parsed.showMnemGrid !== false,
         focusRed: !!parsed.focusRed,
         bigFont: !!parsed.bigFont,
-        quizBest: parsed.quizBest || 0
+        quizBest: parsed.quizBest || 0,
+        mcStats: parsed.mcStats || {},
+        fbStats: parsed.fbStats || {},
+        designStats: parsed.designStats || {}
       };
     }
   } catch (e) {}
@@ -1066,7 +1506,10 @@ function loadState() {
     showMnemGrid: true,
     focusRed: false,
     bigFont: false,
-    quizBest: 0
+    quizBest: 0,
+    mcStats: {},
+    fbStats: {},
+    designStats: {}
   };
 }
 
@@ -1107,7 +1550,10 @@ function switchTab(tab) {
   if (tab === "card") renderFlashcard();
   if (tab === "cloze") renderCloze();
   if (tab === "write") renderWrite();
+  if (tab === "mc") renderMcView();
+  if (tab === "fb") renderFbView();
   if (tab === "lab") { renderLab(); if (document.getElementById("sketchPanel").style.display !== "none") resizeCanvasIfNeeded(); }
+  if (tab === "design") { renderDesignView(); if (document.getElementById("desSketchPanel").style.display !== "none") resizeDesCanvasIfNeeded(); }
   if (tab === "arena") renderCramSheet();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -1197,11 +1643,18 @@ function renderDashboard() {
   const coreAvg = Math.round(coreQs.reduce((s, q) => s + calcRetention(state.progress[q.id], now), 0) / coreQs.length * 100);
   const avgRet = Math.round(QUESTIONS.reduce((s, q) => s + calcRetention(state.progress[q.id], now), 0) / QUESTIONS.length * 100);
 
+  const mcDone = MC_BANK.filter(q => state.mcStats[q.id] && state.mcStats[q.id].attempts > 0).length;
+  const mcOk = MC_BANK.filter(q => state.mcStats[q.id] && state.mcStats[q.id].lastCorrect).length;
+  const mcWrong = mcDone - mcOk;
+  const fbDone = FB_BANK.filter(q => state.fbStats[q.id] && state.fbStats[q.id].attempts > 0).length;
+  const fbOk = FB_BANK.filter(q => state.fbStats[q.id] && state.fbStats[q.id].lastOk).length;
+  const desOk = DESIGN_BANK.filter(q => state.designStats[q.id] && state.designStats[q.id].mastered).length;
+
   document.getElementById("statsGrid").innerHTML = `
-    <div class="stat-card"><div class="stat-label">已牢固掌握（L4–L5）</div><div class="stat-val" style="color:var(--accent)">${mastered}<span style="font-size:14px;color:var(--text-muted)"> / 20</span></div><div class="stat-hint">全卷 20 题均无重复，目标：20/20</div></div>
-    <div class="stat-card"><div class="stat-label">当前待复习 / 未背</div><div class="stat-val" style="color:var(--danger)">${dueCount}</div><div class="stat-hint">按艾宾浩斯压缩间隔到期计算</div></div>
-    <div class="stat-card"><div class="stat-label">多点核心7题保持率</div><div class="stat-val" style="color:var(--primary)">${coreAvg}%</div><div class="stat-hint">全卷平均保持率：${avgRet}%</div></div>
-    <div class="stat-card"><div class="stat-label">累计复习次数 / 闪电战最佳</div><div class="stat-val">${state.totalReviews}<span style="font-size:14px;color:var(--text-muted)"> / ${state.quizBest}</span></div><div class="stat-hint">闪电战满分：16 题</div></div>
+    <div class="stat-card" style="cursor:pointer" onclick="switchTab('mc')"><div class="stat-label">选择题进度（红40 / 蓝1）</div><div class="stat-val" style="color:var(--primary)">${mcDone}<span style="font-size:14px;color:var(--text-muted)"> / 102</span></div><div class="stat-hint">最近答对 ${mcOk} · 错题 ${mcWrong}</div></div>
+    <div class="stat-card" style="cursor:pointer" onclick="switchTab('fb')"><div class="stat-label">填空题进度（红17 / 蓝3）</div><div class="stat-val" style="color:var(--violet)">${fbDone}<span style="font-size:14px;color:var(--text-muted)"> / 20</span></div><div class="stat-hint">全对掌握 ${fbOk} · 蓝标差异 F12/F14/F20</div></div>
+    <div class="stat-card" style="cursor:pointer" onclick="switchTab('card')"><div class="stat-label">简答题掌握（L4–L5）</div><div class="stat-val" style="color:var(--accent)">${mastered}<span style="font-size:14px;color:var(--text-muted)"> / 20</span></div><div class="stat-hint">待复习 ${dueCount} · 核心保持 ${coreAvg}%</div></div>
+    <div class="stat-card" style="cursor:pointer" onclick="switchTab('design')"><div class="stat-label">综合设计（CRC/计算）</div><div class="stat-val" style="color:var(--warn)">${desOk}<span style="font-size:14px;color:var(--text-muted)"> / 7</span></div><div class="stat-hint">简答复习 ${state.totalReviews} · 闪电战 ${state.quizBest}/16</div></div>
   `;
 
   const hrsLeft = Math.max(0, (new Date(state.examTarget).getTime() - now) / 3600000);
@@ -1270,13 +1723,25 @@ function renderDashboard() {
   });
 }
 
-document.getElementById("launchSmart").addEventListener("click", () => startQueue(buildSmartQueue(), "智能复习队列已生成"));
-document.getElementById("launchCore").addEventListener("click", () => startQueue(QUESTIONS.filter(q => q.tier === "core").map(q => q.id), "多点核心7题攻坚"));
-document.getElementById("launchMid").addEventListener("click", () => startQueue(QUESTIONS.filter(q => q.tier === "mid").map(q => q.id), "易混对比8题专练"));
-document.getElementById("launchWeak").addEventListener("click", () => {
-  const weak = QUESTIONS.filter(q => (state.progress[q.id].level || 0) <= 2).map(q => q.id);
-  startQueue(weak.length ? weak : buildSmartQueue(), weak.length ? "薄弱攻坚队列" : "全部已达 L3+，切换智能复习");
+document.getElementById("launchSmart").addEventListener("click", () => startQueue(buildSmartQueue(), "简答智能复习队列已生成"));
+document.getElementById("launchCore").addEventListener("click", () => startQueue(QUESTIONS.filter(q => q.tier === "core").map(q => q.id), "简答多点核心7题"));
+document.getElementById("launchMcRed").addEventListener("click", () => {
+  mcFilter = "red"; mcSort = "unfamiliar"; mcIdx = 0; rebuildMcQueue();
+  document.querySelectorAll("#mcFilterPills .pill").forEach(x => x.classList.toggle("active", x.dataset.mf === "red"));
+  document.getElementById("mcSortSelect").value = "unfamiliar";
+  switchTab("mc"); showToast("已进入选择题红字不熟攻坚");
 });
+document.getElementById("launchMcBlue").addEventListener("click", () => {
+  mcFilter = "blue"; mcSort = "num"; mcIdx = 0; rebuildMcQueue();
+  document.querySelectorAll("#mcFilterPills .pill").forEach(x => x.classList.toggle("active", x.dataset.mf === "blue"));
+  document.getElementById("mcSortSelect").value = "num";
+  switchTab("mc"); showToast("已进入老师答案差异必背（选1+填3）");
+});
+document.getElementById("launchFb").addEventListener("click", () => {
+  fbFilter = "all"; fbSort = "unfamiliar"; fbIdx = 0; rebuildFbQueue();
+  switchTab("fb"); showToast("已进入填空题红蓝突击");
+});
+document.getElementById("launchDesign").addEventListener("click", () => { switchTab("design"); showToast("已进入 7 道综合设计计算题"); });
 
 document.getElementById("moduleFilterPills").addEventListener("click", e => {
   const p = e.target.closest(".pill");
@@ -1907,6 +2372,498 @@ document.getElementById("cramFocusRedBtn").addEventListener("click", () => {
 document.getElementById("cramExpandAll").addEventListener("click", () => document.querySelectorAll(".cram-item").forEach(x => x.classList.add("open")));
 document.getElementById("cramCollapseAll").addEventListener("click", () => document.querySelectorAll(".cram-item").forEach(x => x.classList.remove("open")));
 
+
+// ===================== TAB MC: MULTIPLE CHOICE ENGINE =====================
+let mcFilter = "all";
+let mcSort = "unfamiliar";
+let mcDedupe = false;
+let mcStudyMode = false;
+let mcQueue = [];
+let mcIdx = 0;
+let mcGridOpen = true;
+let mcSessionPick = {};
+
+function rebuildMcQueue() {
+  let base = mcDedupe ? dedupeQuestions(MC_BANK) : MC_BANK.map(q => Object.assign({}, q, { dupGroup: [q.num] }));
+  if (mcFilter === "severe") base = base.filter(q => q.redLevel >= 3);
+  else if (mcFilter === "red") base = base.filter(q => q.redChars > 0);
+  else if (mcFilter === "blue") base = base.filter(q => q.isBlueDiff);
+  else if (mcFilter === "wrong") base = base.filter(q => {
+    const st = state.mcStats[q.id];
+    return st && st.attempts > 0 && !st.lastCorrect;
+  });
+
+  if (mcSort === "unfamiliar") {
+    base.sort((a, b) => (b.redChars - a.redChars) || (Number(b.isBlueDiff) - Number(a.isBlueDiff)) || (a.num - b.num));
+  } else if (mcSort === "num") {
+    base.sort((a, b) => a.num - b.num);
+  } else {
+    base = shuffleArr(base);
+  }
+  mcQueue = base;
+  if (mcIdx >= mcQueue.length) mcIdx = 0;
+}
+
+function renderMcView() {
+  if (!mcQueue.length) rebuildMcQueue();
+  const doneCnt = MC_BANK.filter(q => state.mcStats[q.id] && state.mcStats[q.id].attempts > 0).length;
+  const okCnt = MC_BANK.filter(q => state.mcStats[q.id] && state.mcStats[q.id].lastCorrect).length;
+  const errCnt = doneCnt - okCnt;
+  document.getElementById("mcStatSummary").innerHTML = `当前筛选 <strong>${mcQueue.length}</strong> 题 · 全卷已练 ${doneCnt}/102（对 <span style="color:var(--accent);font-weight:700">${okCnt}</span> / 错 <span style="color:var(--danger);font-weight:700">${errCnt}</span>）`;
+
+  const box = document.getElementById("mcCardBox");
+  if (!mcQueue.length) {
+    document.getElementById("mcQueueLabel").textContent = "0 / 0";
+    document.getElementById("mcQueueFill").style.width = "0%";
+    box.innerHTML = `<div style="padding:28px;text-align:center;color:var(--text-muted);">当前筛选下没有题目（如「错题本」为空，说明暂未答错！）。</div>`;
+    document.getElementById("mcNumGrid").innerHTML = "";
+    return;
+  }
+
+  mcIdx = Math.max(0, Math.min(mcQueue.length - 1, mcIdx));
+  const q = mcQueue[mcIdx];
+  const meta = getUnfamiliarMeta(q.redChars);
+  const res = mcSessionPick[q.id] || null;
+  const showAns = mcStudyMode || Boolean(res);
+  const st = state.mcStats[q.id];
+
+  document.getElementById("mcQueueLabel").textContent = `${mcIdx + 1} / ${mcQueue.length}`;
+  document.getElementById("mcQueueFill").style.width = Math.round(((mcIdx + 1) / mcQueue.length) * 100) + "%";
+
+  const optHtml = ["A", "B", "C", "D"].map(ch => {
+    let cls = "mc-opt";
+    if (showAns) {
+      if (ch === q.answer) cls += " correct";
+      else if (res && ch === res.pick && res.isAltPick) cls += " alt-hint";
+      else if (res && ch === res.pick && !res.isCorrect) cls += " wrong";
+      else if (mcStudyMode && q.altAns && ch === q.altAns) cls += " alt-hint";
+    }
+    return `<button class="${cls}" data-mc-pick="${ch}" ${res && !mcStudyMode ? "disabled" : ""}>
+      <span class="mc-opt-key">${ch}</span>
+      <span>${esc(q.opts[ch] || "")}</span>
+    </button>`;
+  }).join("");
+
+  let feedbackHtml = "";
+  if (showAns) {
+    let verdictBanner = "";
+    if (res) {
+      if (res.isCorrect) {
+        verdictBanner = `<div style="font-weight:800;color:var(--accent);margin-bottom:6px;">✅ 回答正确！（标准答案：${q.answer}）</div>`;
+      } else if (res.isAltPick) {
+        verdictBanner = `<div style="font-weight:800;color:#0969b5;margin-bottom:6px;">🔵 你选了旧题库口径 ${q.altAns}，但老师给的标准答案是 ${q.answer}！期末请以老师口径 ${q.answer} 为准。</div>`;
+      } else {
+        verdictBanner = `<div style="font-weight:800;color:var(--danger);margin-bottom:6px;">❌ 答错了：你选了 ${res.pick}，标准答案为 ${q.answer}${q.altAns ? "（旧题库参考 " + q.altAns + "）" : ""}</div>`;
+      }
+    } else {
+      verdictBanner = `<div style="font-weight:800;color:var(--primary);margin-bottom:6px;">📖 背题模式 · 标准答案：${q.answer}${q.altAns ? "（蓝标差异：旧题库参考 " + q.altAns + "）" : ""}</div>`;
+    }
+
+    const blueBox = q.isBlueDiff ? `<div class="blue-diff-box"><strong>🔵 老师答案差异说明：</strong>${esc(q.blueNote)}</div>` : "";
+    const kpBox = q.kp && q.kp.length ? `<div style="margin-top:10px;"><strong>核心知识点：</strong><ul class="ans-list" style="margin-top:4px;">${q.kp.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
+    const expBox = q.explain && q.explain.length ? `<div style="margin-top:10px;"><strong>选项解析：</strong><ul class="ans-list" style="margin-top:4px;">${q.explain.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
+
+    feedbackHtml = `<div class="mc-explain-box">${verdictBanner}${blueBox}${kpBox}${expBox}</div>`;
+  }
+
+  box.innerHTML = `
+    <div class="fc-meta">
+      <span class="badge b-a">第 ${q.num} 题${q.dupGroup && q.dupGroup.length > 1 ? "（合并第 " + q.dupGroup.join("/") + " 题）" : ""}</span>
+      <span class="badge ${meta.cls}">${q.redChars > 0 ? "🔴 " : ""}${meta.label}${q.redChars > 0 ? " · " + q.redChars + "红字" : ""}</span>
+      ${q.isBlueDiff ? `<span class="badge b-blue-diff">🔵 老师答案有差异（老师给${q.answer}）</span>` : ""}
+      ${q.isMissingOpts ? '<span class="badge b-s">⚠ 原卷漏印选项（工具补全）</span>' : ""}
+      ${st ? `<span class="badge ${st.lastCorrect ? "b-lv-4" : "b-lv-0"}">${st.lastCorrect ? "上次答对" : "上次答错"} (${st.correct}/${st.attempts})</span>` : ""}
+    </div>
+    <div class="fc-question sub-q" style="margin-bottom:8px;">${renderColoredText(q.stem)}</div>
+    <div class="mc-opts">${optHtml}</div>
+    ${feedbackHtml}
+    <div class="fc-controls">
+      <button class="btn btn-sm" id="mcPrevBtn">← 上一题</button>
+      ${res ? `<button class="btn btn-sm" id="mcRedoBtn">↺ 重做本题</button>` : ""}
+      <button class="btn btn-sm btn-primary" id="mcNextBtn" style="margin-left:auto;">下一题 →</button>
+    </div>
+  `;
+
+  box.querySelectorAll("[data-mc-pick]").forEach(btn => {
+    btn.addEventListener("click", () => pickMcOption(q, btn.dataset.mcPick));
+  });
+  box.querySelector("#mcPrevBtn").addEventListener("click", () => { mcIdx = (mcIdx - 1 + mcQueue.length) % mcQueue.length; renderMcView(); });
+  box.querySelector("#mcNextBtn").addEventListener("click", () => { mcIdx = (mcIdx + 1) % mcQueue.length; renderMcView(); });
+  const redo = box.querySelector("#mcRedoBtn");
+  if (redo) redo.addEventListener("click", () => { delete mcSessionPick[q.id]; renderMcView(); });
+
+  const grid = document.getElementById("mcNumGrid");
+  grid.style.display = mcGridOpen ? "grid" : "none";
+  grid.innerHTML = mcQueue.map((item, i) => {
+    const s = state.mcStats[item.id];
+    let cls = "num-cell";
+    if (i === mcIdx) cls += " current";
+    if (s && s.attempts > 0) cls += s.lastCorrect ? " ok" : " err";
+    if (item.redLevel >= 3) cls += " hot";
+    if (item.isBlueDiff) cls += " blue-dot";
+    return `<button class="${cls}" data-mc-jump="${i}" title="第${item.num}题｜红字${item.redChars}${item.isBlueDiff ? '｜蓝标差异' : ''}">${item.num}</button>`;
+  }).join("");
+  grid.querySelectorAll("[data-mc-jump]").forEach(b => {
+    b.addEventListener("click", () => { mcIdx = Number(b.dataset.mcJump); renderMcView(); });
+  });
+}
+
+function pickMcOption(q, ch) {
+  const res = gradeMcq(q, ch);
+  mcSessionPick[q.id] = res;
+  const prev = state.mcStats[q.id] || { attempts: 0, correct: 0, lastCorrect: false };
+  prev.attempts += 1;
+  if (res.isCorrect) prev.correct += 1;
+  prev.lastCorrect = res.isCorrect;
+  state.mcStats[q.id] = prev;
+  saveState();
+  renderMcView();
+}
+
+document.getElementById("mcFilterPills").addEventListener("click", e => {
+  const p = e.target.closest(".pill");
+  if (!p) return;
+  mcFilter = p.dataset.mf; mcIdx = 0; rebuildMcQueue();
+  document.querySelectorAll("#mcFilterPills .pill").forEach(x => x.classList.toggle("active", x === p));
+  renderMcView();
+});
+document.getElementById("mcSortSelect").addEventListener("change", e => { mcSort = e.target.value; mcIdx = 0; rebuildMcQueue(); renderMcView(); });
+document.getElementById("chkMcDedupe").addEventListener("change", e => { mcDedupe = e.target.checked; mcIdx = 0; rebuildMcQueue(); renderMcView(); });
+document.getElementById("chkMcStudy").addEventListener("change", e => { mcStudyMode = e.target.checked; renderMcView(); });
+document.getElementById("mcGridToggleBtn").addEventListener("click", () => { mcGridOpen = !mcGridOpen; renderMcView(); });
+
+// ===================== TAB FB: FILL-IN-THE-BLANK ENGINE =====================
+let fbFilter = "all";
+let fbSort = "unfamiliar";
+let fbStudyMode = false;
+let fbQueue = [];
+let fbIdx = 0;
+let fbSessionGrade = {};
+
+function rebuildFbQueue() {
+  let base = FB_BANK.slice();
+  if (fbFilter === "severe") base = base.filter(q => q.redLevel >= 3);
+  else if (fbFilter === "red") base = base.filter(q => q.redChars > 0);
+  else if (fbFilter === "blue") base = base.filter(q => q.isBlueDiff);
+  else if (fbFilter === "wrong") base = base.filter(q => {
+    const st = state.fbStats[q.id];
+    return st && st.attempts > 0 && !st.lastOk;
+  });
+
+  if (fbSort === "unfamiliar") {
+    base.sort((a, b) => (b.redChars - a.redChars) || (Number(b.isBlueDiff) - Number(a.isBlueDiff)) || (a.num - b.num));
+  } else if (fbSort === "num") {
+    base.sort((a, b) => a.num - b.num);
+  } else {
+    base = shuffleArr(base);
+  }
+  fbQueue = base;
+  if (fbIdx >= fbQueue.length) fbIdx = 0;
+}
+
+function renderFbView() {
+  if (!fbQueue.length) rebuildFbQueue();
+  const doneCnt = FB_BANK.filter(q => state.fbStats[q.id] && state.fbStats[q.id].attempts > 0).length;
+  const okCnt = FB_BANK.filter(q => state.fbStats[q.id] && state.fbStats[q.id].lastOk).length;
+  document.getElementById("fbStatSummary").innerHTML = `当前筛选 <strong>${fbQueue.length}</strong> 题 · 全卷已练 ${doneCnt}/20（全对 <span style="color:var(--accent);font-weight:700">${okCnt}</span>）`;
+
+  const box = document.getElementById("fbCardBox");
+  if (!fbQueue.length) {
+    document.getElementById("fbQueueLabel").textContent = "0 / 0";
+    document.getElementById("fbQueueFill").style.width = "0%";
+    box.innerHTML = `<div style="padding:28px;text-align:center;color:var(--text-muted);">当前筛选下没有题目。</div>`;
+    document.getElementById("fbNumGrid").innerHTML = "";
+    return;
+  }
+
+  fbIdx = Math.max(0, Math.min(fbQueue.length - 1, fbIdx));
+  const q = fbQueue[fbIdx];
+  const meta = getUnfamiliarMeta(q.redChars);
+  const gRes = fbSessionGrade[q.id] || null;
+  const st = state.fbStats[q.id];
+
+  document.getElementById("fbQueueLabel").textContent = `${fbIdx + 1} / ${fbQueue.length}`;
+  document.getElementById("fbQueueFill").style.width = Math.round(((fbIdx + 1) / fbQueue.length) * 100) + "%";
+
+  let bCounter = 0;
+  const sentenceHtml = q.parts.map(pt => {
+    if (pt.type === "text") return renderColoredText(pt.val);
+    const bi = bCounter++;
+    const b = q.blanks[bi];
+    if (fbStudyMode) {
+      return `<span class="fb-ans-chip ${b.hasBlue ? "has-blue" : ""}">${renderColoredText(b.displayMarkup)}</span>`;
+    }
+    const d = gRes ? gRes.details[bi] : null;
+    const cls = d ? `fb-input ${d.status}` : "fb-input";
+    const val = d ? d.userVal : "";
+    return `<input type="text" class="${cls}" data-fb-i="${bi}" value="${esc(val)}" placeholder="第${bi + 1}空" autocomplete="off" />`;
+  }).join("");
+
+  let feedbackHtml = "";
+  if (gRes || fbStudyMode) {
+    const blueBox = q.isBlueDiff ? `<div class="blue-diff-box"><strong>🔵 老师答案差异说明：</strong>${esc(q.diffNote)}</div>` : "";
+    const detailItems = gRes ? `<div class="fb-feedback-list">${gRes.details.map(d => {
+      const disp = renderColoredText(d.displayMarkup || d.standard);
+      if (d.status === "ok") return `<div class="fb-fb-item ok">第 ${d.index + 1} 空：✅ 完全命中老师标准答案「<strong>${disp}</strong>」</div>`;
+      if (d.status === "syn") return `<div class="fb-fb-item syn">第 ${d.index + 1} 空：🔵 同义/简称「${esc(d.userVal)}」可接受！老师口径建议写「<strong>${disp}</strong>」</div>`;
+      return `<div class="fb-fb-item err">第 ${d.index + 1} 空：❌ 标准答案为「<strong>${disp}</strong>」${d.alts.length ? "（同义：" + esc(d.alts.join(" / ")) + "）" : ""}</div>`;
+    }).join("")}</div>` : "";
+    const mnemTip = q.mnem ? `<div class="fb-mnem-tip">💡 ${esc(q.mnem)}</div>` : "";
+    const expBox = q.explain && q.explain.length ? `<div style="margin-top:10px;font-size:13.5px;"><strong>简要说明：</strong>${q.explain.map(x => `<div>• ${esc(x)}</div>`).join("")}</div>` : "";
+    const refBox = q.refAns && !q.isBlueDiff ? `<div style="margin-top:6px;font-size:12.5px;color:var(--text-muted);">${esc(q.refAns)}</div>` : "";
+    feedbackHtml = `<div class="mc-explain-box">${detailItems}${blueBox}${mnemTip}${refBox}${expBox}</div>`;
+  }
+
+  box.innerHTML = `
+    <div class="fc-meta">
+      <span class="badge b-a">第 ${q.num} 题</span>
+      <span class="badge ${meta.cls}">${q.redChars > 0 ? "🔴 " : ""}${meta.label}${q.redChars > 0 ? " · " + q.redChars + "红字" : ""}</span>
+      ${q.isBlueDiff ? '<span class="badge b-blue-diff">🔵 老师答案有差异</span>' : ""}
+      ${st ? `<span class="badge ${st.lastOk ? "b-lv-4" : "b-lv-0"}">${st.lastOk ? "已掌握" : "有错"}</span>` : ""}
+    </div>
+    <div class="fb-sentence">${sentenceHtml}</div>
+    ${feedbackHtml}
+    <div class="fc-controls">
+      <button class="btn btn-sm" id="fbPrevBtn">← 上一题</button>
+      ${!fbStudyMode ? `<button class="btn btn-primary" id="fbCheckBtn">✅ 核对答案</button>` : ""}
+      ${!fbStudyMode ? `<button class="btn btn-sm" id="fbShowAnsBtn">👀 直接看答案</button>` : ""}
+      <button class="btn btn-sm" id="fbNextBtn" style="margin-left:auto;">下一题 →</button>
+    </div>
+  `;
+
+  box.querySelector("#fbPrevBtn").addEventListener("click", () => { fbIdx = (fbIdx - 1 + fbQueue.length) % fbQueue.length; renderFbView(); });
+  box.querySelector("#fbNextBtn").addEventListener("click", () => { fbIdx = (fbIdx + 1) % fbQueue.length; renderFbView(); });
+
+  const doCheck = () => {
+    const inputs = Array.from(box.querySelectorAll("[data-fb-i]")).map(el => el.value);
+    const res = gradeFb(q, inputs);
+    fbSessionGrade[q.id] = res;
+    const prev = state.fbStats[q.id] || { attempts: 0, ok: 0, lastOk: false };
+    prev.attempts += 1;
+    if (res.allOk) prev.ok += 1;
+    prev.lastOk = res.allOk;
+    state.fbStats[q.id] = prev;
+    saveState();
+    renderFbView();
+  };
+  const checkBtn = box.querySelector("#fbCheckBtn");
+  if (checkBtn) checkBtn.addEventListener("click", doCheck);
+  box.querySelectorAll("[data-fb-i]").forEach(inp => {
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); doCheck(); } });
+  });
+  const showBtn = box.querySelector("#fbShowAnsBtn");
+  if (showBtn) showBtn.addEventListener("click", () => {
+    fbSessionGrade[q.id] = gradeFb(q, q.blanks.map(b => b.answer));
+    renderFbView();
+  });
+
+  const grid = document.getElementById("fbNumGrid");
+  grid.innerHTML = fbQueue.map((item, i) => {
+    const s = state.fbStats[item.id];
+    let cls = "num-cell";
+    if (i === fbIdx) cls += " current";
+    if (s && s.attempts > 0) cls += s.lastOk ? " ok" : " err";
+    if (item.redLevel >= 3) cls += " hot";
+    if (item.isBlueDiff) cls += " blue-dot";
+    return `<button class="${cls}" data-fb-jump="${i}" title="第${item.num}题">${item.num}</button>`;
+  }).join("");
+  grid.querySelectorAll("[data-fb-jump]").forEach(b => {
+    b.addEventListener("click", () => { fbIdx = Number(b.dataset.fbJump); renderFbView(); });
+  });
+}
+
+document.getElementById("fbFilterPills").addEventListener("click", e => {
+  const p = e.target.closest(".pill");
+  if (!p) return;
+  fbFilter = p.dataset.ff; fbIdx = 0; rebuildFbQueue();
+  document.querySelectorAll("#fbFilterPills .pill").forEach(x => x.classList.toggle("active", x === p));
+  renderFbView();
+});
+document.getElementById("fbSortSelect").addEventListener("change", e => { fbSort = e.target.value; fbIdx = 0; rebuildFbQueue(); renderFbView(); });
+document.getElementById("chkFbStudy").addEventListener("change", e => { fbStudyMode = e.target.checked; renderFbView(); });
+
+// ===================== GLOBAL KEYBOARD SHORTCUT FOR MC =====================
+document.addEventListener("keydown", e => {
+  if (activeTab !== "mc") return;
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+  if (!mcQueue.length) return;
+  const q = mcQueue[mcIdx];
+  const k = e.key.toUpperCase();
+  if (["A", "B", "C", "D"].includes(k) && !mcSessionPick[q.id] && !mcStudyMode) {
+    pickMcOption(q, k);
+  } else if (e.key === "ArrowLeft") {
+    mcIdx = (mcIdx - 1 + mcQueue.length) % mcQueue.length; renderMcView();
+  } else if (e.key === "ArrowRight" || e.key === "Enter") {
+    mcIdx = (mcIdx + 1) % mcQueue.length; renderMcView();
+  }
+});
+
+// ===================== TAB DESIGN: 7 COMPREHENSIVE PROBLEMS =====================
+let desQid = "D1";
+let desShowSol = {};
+let desCheckRes = {};
+
+function renderDesignView() {
+  const d = DESIGN_BANK.find(x => x.id === desQid) || DESIGN_BANK[0];
+  document.querySelectorAll("#desQTabs .pill").forEach(p => p.classList.toggle("active", p.dataset.des === d.id));
+  const mastered = Boolean(state.designStats[d.id] && state.designStats[d.id].mastered);
+  const res = desCheckRes[d.id] || null;
+  const openSol = Boolean(desShowSol[d.id]);
+
+  const checkFields = d.checks.map((c, i) => {
+    const det = res ? res.details[i] : null;
+    const cls = det ? `des-check-input ${det.ok ? "ok" : "err"}` : "des-check-input";
+    const val = det ? det.userVal : "";
+    return `<div class="des-check-field">
+      <label>${esc(c.label)} ${det ? (det.ok ? "✅ 正确" : "❌ 未匹配") : ""}</label>
+      <input type="text" class="${cls}" data-des-inp="${i}" value="${esc(val)}" placeholder="${esc(c.placeholder)}" autocomplete="off" />
+    </div>`;
+  }).join("");
+
+  const imgsHtml = (d.imgs || []).map(im => `
+    <div class="mc-img-box">
+      <div style="font-size:12px;color:#526074;margin-bottom:6px;">${esc(im.caption)}</div>
+      <img src="${im.url}" data-fallback="${im.local}" alt="${esc(im.caption)}" onerror="if(!this.dataset.fbDone){this.dataset.fbDone='1';this.src=this.dataset.fallback;}else{this.style.display='none';}" />
+    </div>
+  `).join("");
+
+  const solHtml = openSol ? `
+    <div class="answer-box" style="margin-top:14px;">
+      <strong class="ans-head">标准解题步骤与验证：</strong>
+      <ul class="des-steps-list">${d.conciseSteps.map(s => `<li>${renderColoredText(s)}</li>`).join("")}</ul>
+      ${imgsHtml}
+      <div style="margin-top:10px;font-weight:700;font-size:13px;">考场防丢分自检清单：</div>
+      <div class="checklist">${d.checkList.map(c => `<label class="check-item"><input type="checkbox" /> <span>${esc(c)}</span></label>`).join("")}</div>
+    </div>
+  ` : "";
+
+  const box = document.getElementById("desBodyBox");
+  box.innerHTML = `
+    <div class="des-reqs">
+      <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:6px;">
+        <span class="badge b-a">${esc(d.code)} · ${esc(d.name)}</span>
+        ${d.isRedFocus ? '<span class="badge des-badge-red">🔴 红字重点（奈氏定理）</span>' : ""}
+        <span class="badge ${mastered ? "b-lv-4" : "b-lv-0"}">${mastered ? "✅ 已掌握" : "待练习"}</span>
+      </div>
+      <div style="font-weight:700;">${esc(d.title)}</div>
+      <div class="des-formula-box">📌 核心公式：${renderColoredText(d.formula)}</div>
+    </div>
+    <div class="des-check-grid">${checkFields}</div>
+    <div class="fc-controls" style="margin-top:10px;">
+      <button class="btn btn-primary btn-sm" id="desVerifyBtn">✅ 核对计算结果</button>
+      <button class="btn btn-sm btn-accent" id="desRevealBtn">${openSol ? "隐藏步骤与配图" : "揭晓完整步骤、配图与自检"}</button>
+      <button class="btn btn-sm ${mastered ? "" : "btn-warn"}" id="desMasterBtn" style="margin-left:auto;">${mastered ? "↺ 标为待练" : "⭐ 标为已掌握"}</button>
+    </div>
+    ${solHtml}
+  `;
+
+  box.querySelector("#desVerifyBtn").addEventListener("click", () => {
+    const vals = Array.from(box.querySelectorAll("[data-des-inp]")).map(el => el.value);
+    const r = gradeDesignChecks(d, vals);
+    desCheckRes[d.id] = r;
+    if (r.allOk) {
+      state.designStats[d.id] = { mastered: true, updatedAt: Date.now() };
+      saveState();
+      showToast(d.code + " 全部结果正确！已自动标为掌握");
+    } else {
+      desShowSol[d.id] = true;
+      showToast(d.code + " 有未匹配项，已展开完整步骤对照");
+    }
+    renderDesignView();
+  });
+  box.querySelectorAll("[data-des-inp]").forEach(inp => {
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); box.querySelector("#desVerifyBtn").click(); } });
+  });
+  box.querySelector("#desRevealBtn").addEventListener("click", () => {
+    desShowSol[d.id] = !openSol;
+    renderDesignView();
+  });
+  box.querySelector("#desMasterBtn").addEventListener("click", () => {
+    state.designStats[d.id] = { mastered: !mastered, updatedAt: Date.now() };
+    saveState(); renderDesignView();
+    showToast(d.code + (mastered ? " 已标为待练" : " 已标为已掌握！"));
+  });
+}
+
+document.getElementById("desQTabs").addEventListener("click", e => {
+  const p = e.target.closest(".pill");
+  if (!p) return;
+  desQid = p.dataset.des;
+  renderDesignView();
+});
+
+// Design scratchpad canvas
+const desCanvas = document.getElementById("desCanvas");
+const desCtx = desCanvas.getContext("2d");
+let desDrawing = false, desPenColor = "#1e293b", desUndo = [], desReady = false;
+
+function resizeDesCanvasIfNeeded() {
+  const rect = desCanvas.getBoundingClientRect();
+  if (rect.width === 0) return;
+  const dpr = window.devicePixelRatio || 1;
+  const tw = Math.round(rect.width * dpr), th = Math.round(rect.height * dpr);
+  if (!desReady || desCanvas.width !== tw || desCanvas.height !== th) {
+    let bak = null;
+    if (desReady && desCanvas.width > 0 && desCanvas.height > 0) bak = desCanvas.toDataURL();
+    desCanvas.width = tw; desCanvas.height = th;
+    desCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    desCtx.fillStyle = "#ffffff";
+    desCtx.fillRect(0, 0, rect.width, rect.height);
+    if (bak) {
+      const img = new Image();
+      img.onload = () => desCtx.drawImage(img, 0, 0, rect.width, rect.height);
+      img.src = bak;
+    }
+    desReady = true;
+  }
+}
+
+document.getElementById("toggleDesSketchBtn").addEventListener("click", () => {
+  const panel = document.getElementById("desSketchPanel");
+  const open = panel.style.display === "none";
+  panel.style.display = open ? "block" : "none";
+  document.getElementById("toggleDesSketchBtn").textContent = open ? "✏ 收起演草纸" : "✏ 展开随手演草纸（列模2竖式/打草稿）";
+  if (open) setTimeout(resizeDesCanvasIfNeeded, 20);
+});
+desCanvas.addEventListener("pointerdown", e => {
+  resizeDesCanvasIfNeeded();
+  desCanvas.setPointerCapture(e.pointerId);
+  desUndo.push(desCanvas.toDataURL());
+  if (desUndo.length > 20) desUndo.shift();
+  desDrawing = true;
+  const r = desCanvas.getBoundingClientRect();
+  desCtx.beginPath();
+  desCtx.moveTo(e.clientX - r.left, e.clientY - r.top);
+  desCtx.strokeStyle = desPenColor;
+  desCtx.lineWidth = 2.4; desCtx.lineCap = "round"; desCtx.lineJoin = "round";
+});
+desCanvas.addEventListener("pointermove", e => {
+  if (!desDrawing) return;
+  const r = desCanvas.getBoundingClientRect();
+  desCtx.lineTo(e.clientX - r.left, e.clientY - r.top);
+  desCtx.stroke();
+});
+desCanvas.addEventListener("pointerup", () => { desDrawing = false; });
+desCanvas.addEventListener("pointercancel", () => { desDrawing = false; });
+document.getElementById("desToolClear").addEventListener("click", () => {
+  const r = desCanvas.getBoundingClientRect();
+  desUndo.push(desCanvas.toDataURL());
+  desCtx.fillStyle = "#ffffff"; desCtx.fillRect(0, 0, r.width, r.height);
+});
+document.getElementById("desToolUndo").addEventListener("click", () => {
+  if (!desUndo.length) return;
+  const r = desCanvas.getBoundingClientRect();
+  const img = new Image();
+  img.onload = () => { desCtx.fillStyle = "#ffffff"; desCtx.fillRect(0, 0, r.width, r.height); desCtx.drawImage(img, 0, 0, r.width, r.height); };
+  img.src = desUndo.pop();
+});
+document.querySelectorAll(".des-swatch").forEach(sw => {
+  sw.addEventListener("click", () => {
+    desPenColor = sw.dataset.color;
+    document.querySelectorAll(".des-swatch").forEach(s => s.classList.toggle("active", s === sw));
+  });
+});
+
 // ===================== EXPORT / IMPORT / RESET =====================
 document.getElementById("exportBtn").addEventListener("click", () => {
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
@@ -1931,6 +2888,9 @@ document.getElementById("importFile").addEventListener("change", e => {
         state.totalReviews = data.totalReviews || 0;
         state.quizBest = data.quizBest || 0;
         if (data.examTarget) state.examTarget = data.examTarget;
+        if (data.mcStats) state.mcStats = data.mcStats;
+        if (data.fbStats) state.fbStats = data.fbStats;
+        if (data.designStats) state.designStats = data.designStats;
         saveState(); renderDashboard(); showToast("进度导入成功！");
       } else showToast("JSON 格式不正确");
     } catch (err) { showToast("导入失败：文件无效"); }
@@ -1944,6 +2904,8 @@ document.getElementById("resetBtn").addEventListener("click", () => {
   state.customMnemonics = {};
   state.totalReviews = 0;
   state.quizBest = 0;
+  state.mcStats = {}; state.fbStats = {}; state.designStats = {};
+  mcSessionPick = {}; fbSessionGrade = {}; desCheckRes = {};
   saveState(); renderDashboard(); showToast("已重置全部进度");
 });
 
@@ -1953,6 +2915,8 @@ applyFontSize();
 populateSelects();
 updateCountdown();
 setInterval(updateCountdown, 1000);
+rebuildMcQueue();
+rebuildFbQueue();
 renderDashboard();
 renderQuiz();
 window.addEventListener("resize", () => { applyFontSize();  if (activeTab === "lab" && document.getElementById("sketchPanel").style.display !== "none") resizeCanvasIfNeeded(); });

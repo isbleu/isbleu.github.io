@@ -363,11 +363,11 @@
           <span class="badge b-due" id="cdNET">计算倒计时...</span>
         </div>
         <h2 class="course-title" style="margin-top:12px;">计算机网络与通信（网络）</h2>
-        <p class="course-sub">基础与拓扑 · 交换与路由 · 设备与VLAN · Internet · 安全与病毒</p>
+        <p class="course-sub">全题型冲刺：选择(102) · 填空(20) · 简答(20) · 综合计算(7)</p>
         <div class="tag-row">
-          <span class="mini-tag">20 题无重复</span>
-          <span class="mini-tag">4 组原理图解</span>
-          <span class="mini-tag">16 题闪电战</span>
+          <span class="mini-tag">选择102+填空20</span>
+          <span class="mini-tag">简答20+计算7</span>
+          <span class="mini-tag">红不熟·蓝差异</span>
         </div>
       </div>
       <div>
@@ -528,7 +528,7 @@ function renderProgress() {
 
   document.getElementById("netMasteredText").textContent = `${net.mastered} / 20`;
   document.getElementById("netProgFill").style.width = `${Math.round((net.mastered / 20) * 100)}%`;
-  document.getElementById("netReviewsText").textContent = `累计复习 ${net.reviews} 次`;
+  document.getElementById("netReviewsText").textContent = `选择 ${net.mcDone}/102 · 填空 ${net.fbDone}/20 · 简答复习 ${net.reviews} 次`;
 
   document.getElementById("seMasteredText").textContent = `${se.mastered} / 71`;
   document.getElementById("seProgFill").style.width = `${Math.round((se.mastered / 71) * 100)}%`;
