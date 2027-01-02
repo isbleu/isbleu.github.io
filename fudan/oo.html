@@ -2075,7 +2075,12 @@ function loadState() {
         quizBest: parsed.quizBest || 0,
         mcStats: parsed.mcStats || {},
         fbStats: parsed.fbStats || {},
-        designStats: parsed.designStats || {}
+        designStats: parsed.designStats || {},
+        shortDrafts: parsed.shortDrafts && typeof parsed.shortDrafts === "object" ? parsed.shortDrafts : {},
+        shortGrades: parsed.shortGrades && typeof parsed.shortGrades === "object" ? parsed.shortGrades : {},
+        fillInputs: parsed.fillInputs && typeof parsed.fillInputs === "object" ? parsed.fillInputs : {},
+        fillGraded: parsed.fillGraded && typeof parsed.fillGraded === "object" ? parsed.fillGraded : {},
+        mcPicks: parsed.mcPicks && typeof parsed.mcPicks === "object" ? parsed.mcPicks : {}
       };
     }
   } catch (e) {}
@@ -2092,7 +2097,12 @@ function loadState() {
     quizBest: 0,
     mcStats: {},
     fbStats: {},
-    designStats: {}
+    designStats: {},
+    shortDrafts: {},
+    shortGrades: {},
+    fillInputs: {},
+    fillGraded: {},
+    mcPicks: {}
   };
 }
 
@@ -2642,6 +2652,9 @@ document.getElementById("clozeLevelPills").addEventListener("click", e => {
 function renderWrite() {
   const q = getQ(writeQid);
   const p = state.progress[q.id];
+  const savedDraft = state.shortDrafts[q.id] || "";
+  const hasSavedGrade = !!state.shortGrades[q.id];
+  lastGrade = state.shortGrades[q.id] || null;
   document.getElementById("writeSelect").value = q.id;
   document.getElementById("writeBestLabel").textContent = "历史最佳：" + (p.bestScore === null ? "未作答" : p.bestScore + "%");
   const [fCls, fTxt] = getFreqBadgeClass(q.freq);
@@ -2652,20 +2665,21 @@ function renderWrite() {
       <span class="badge b-a">${q.id}</span>
       <span class="badge ${fCls}">${fTxt}</span>
       <span class="badge b-lv-${p.level}">L${p.level}</span>
+      ${savedDraft.trim() ? '<span class="badge b-lv-3">已存草稿</span>' : ""}
     </div>
     <div class="fc-question sub-q">${esc(q.title)}</div>
     <div style="margin-bottom:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
       <button class="btn btn-sm" id="writeHintBtn">💡 偷看口诀</button>
       <span id="writeMnemHint" style="display:none;font-size:13px;font-weight:700;color:var(--accent);">${esc(getMnem(q))}</span>
     </div>
-    <textarea class="write-area" id="writeInput" placeholder="不看答案，用自己的话把要点默写在这里（按关键词和同义词组自动比对判分）..."></textarea>
+    <textarea class="write-area" id="writeInput" placeholder="不看答案，用自己的话把要点默写在这里（输入自动保存草稿，切题/刷新不丢失）...">${esc(savedDraft)}</textarea>
     <div class="fc-controls">
       <button class="btn btn-primary btn-lg" id="gradeBtn">✅ 提交并自动判分</button>
       <button class="btn" id="writeClearBtn">清空</button>
       <button class="btn" id="writeShowRefBtn">查看标准答案</button>
     </div>
     <div id="gradeOutput"></div>
-    <div id="writeRefBox" style="display:none;" class="answer-box">
+    <div id="writeRefBox" style="display:${hasSavedGrade ? "block" : "none"};" class="answer-box">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
         <strong class="ans-head">标准参考答案（红字 = 文档高亮关键字）：</strong>
         <button class="btn btn-sm ${state.focusRed ? "btn-primary" : ""}" id="writeFocusRedBtn">${state.focusRed ? "🎯 红字聚焦中" : "🎯 红字聚焦"}</button>
@@ -2675,13 +2689,23 @@ function renderWrite() {
     </div>
   `;
 
+  const wInput = box.querySelector("#writeInput");
+  wInput.addEventListener("input", () => {
+    if (wInput.value) state.shortDrafts[q.id] = wInput.value;
+    else delete state.shortDrafts[q.id];
+    saveState();
+  });
   box.querySelector("#writeHintBtn").addEventListener("click", () => {
     const h = box.querySelector("#writeMnemHint");
     h.style.display = h.style.display === "none" ? "inline" : "none";
   });
   box.querySelector("#writeClearBtn").addEventListener("click", () => {
-    box.querySelector("#writeInput").value = "";
+    wInput.value = "";
+    delete state.shortDrafts[q.id];
+    delete state.shortGrades[q.id];
+    saveState();
     box.querySelector("#gradeOutput").innerHTML = "";
+    box.querySelector("#writeRefBox").style.display = "none";
     lastGrade = null;
   });
   box.querySelector("#writeShowRefBtn").addEventListener("click", () => {
@@ -2697,16 +2721,21 @@ function renderWrite() {
     ul.classList.toggle("focus-red", state.focusRed);
   });
   box.querySelector("#gradeBtn").addEventListener("click", () => {
-    const txt = box.querySelector("#writeInput").value;
+    const txt = wInput.value;
+    state.shortDrafts[q.id] = txt;
     lastGrade = gradeAnswer(q, txt);
+    state.shortGrades[q.id] = lastGrade;
+    saveState();
     renderGradeOutput(q);
     box.querySelector("#writeRefBox").style.display = "block";
   });
+  if (hasSavedGrade) renderGradeOutput(q);
 }
 
 function renderGradeOutput(q) {
-  if (!lastGrade) return;
-  const g = lastGrade;
+  const g = state.shortGrades[q.id] || lastGrade;
+  if (!g) return;
+  lastGrade = g;
   const p = state.progress[q.id];
   if (p.bestScore === null || g.score > p.bestScore) {
     p.bestScore = g.score;
@@ -2739,11 +2768,15 @@ function renderGradeOutput(q) {
   out.querySelectorAll("[data-ri]").forEach(el => {
     el.addEventListener("click", () => {
       const idx = Number(el.dataset.ri);
-      const item = lastGrade.results[idx];
+      const cur = state.shortGrades[q.id] || lastGrade;
+      const item = cur.results[idx];
       item.hit = !item.hit;
-      const earned = lastGrade.results.reduce((s, r) => s + (r.hit ? r.weight : 0), 0);
-      lastGrade.earnedWeight = earned;
-      lastGrade.score = Math.round((earned / lastGrade.totalWeight) * 100);
+      const earned = cur.results.reduce((s, r) => s + (r.hit ? r.weight : 0), 0);
+      cur.earnedWeight = earned;
+      cur.score = Math.round((earned / cur.totalWeight) * 100);
+      state.shortGrades[q.id] = cur;
+      lastGrade = cur;
+      saveState();
       renderGradeOutput(q);
     });
   });
@@ -3081,7 +3114,7 @@ function renderMcView() {
   mcIdx = Math.max(0, Math.min(mcQueue.length - 1, mcIdx));
   const q = mcQueue[mcIdx];
   const meta = getUnfamiliarMeta(q.redChars);
-  const res = mcSessionPick[q.id] || null;
+  const res = state.mcPicks[q.id] || mcSessionPick[q.id] || null;
   const showAns = mcStudyMode || Boolean(res);
   const st = state.mcStats[q.id];
 
@@ -3150,7 +3183,7 @@ function renderMcView() {
   box.querySelector("#mcPrevBtn").addEventListener("click", () => { mcIdx = (mcIdx - 1 + mcQueue.length) % mcQueue.length; renderMcView(); });
   box.querySelector("#mcNextBtn").addEventListener("click", () => { mcIdx = (mcIdx + 1) % mcQueue.length; renderMcView(); });
   const redo = box.querySelector("#mcRedoBtn");
-  if (redo) redo.addEventListener("click", () => { delete mcSessionPick[q.id]; renderMcView(); });
+  if (redo) redo.addEventListener("click", () => { delete mcSessionPick[q.id]; delete state.mcPicks[q.id]; saveState(); renderMcView(); });
 
   // Render number jump grid
   const grid = document.getElementById("mcNumGrid");
@@ -3172,6 +3205,7 @@ function renderMcView() {
 function pickMcOption(q, ch) {
   const res = gradeMcq(q, ch);
   mcSessionPick[q.id] = res;
+  state.mcPicks[q.id] = res;
   const prev = state.mcStats[q.id] || { attempts: 0, correct: 0, lastCorrect: false };
   prev.attempts += 1;
   if (res.isCorrect) prev.correct += 1;
@@ -3241,7 +3275,8 @@ function renderFbView() {
   fbIdx = Math.max(0, Math.min(fbQueue.length - 1, fbIdx));
   const q = fbQueue[fbIdx];
   const meta = getUnfamiliarMeta(q.redChars);
-  const gRes = fbSessionGrade[q.id] || null;
+  const gRes = state.fillGraded[q.id] || fbSessionGrade[q.id] || null;
+  const savedInputs = Array.isArray(state.fillInputs[q.id]) ? state.fillInputs[q.id] : [];
   const st = state.fbStats[q.id];
 
   document.getElementById("fbQueueLabel").textContent = `${fbIdx + 1} / ${fbQueue.length}`;
@@ -3256,7 +3291,7 @@ function renderFbView() {
     }
     const d = gRes ? gRes.details[bi] : null;
     const cls = d ? `fb-input ${d.status}` : "fb-input";
-    const val = d ? d.userVal : "";
+    const val = d ? d.userVal : (savedInputs[bi] || "");
     return `<input type="text" class="${cls}" data-fb-i="${bi}" value="${esc(val)}" placeholder="第${bi + 1}空" autocomplete="off" />`;
   }).join("");
 
@@ -3289,6 +3324,7 @@ function renderFbView() {
       <button class="btn btn-sm" id="fbPrevBtn">← 上一题</button>
       ${!fbStudyMode ? `<button class="btn btn-primary" id="fbCheckBtn">✅ 核对答案</button>` : ""}
       ${!fbStudyMode ? `<button class="btn btn-sm" id="fbShowAnsBtn">👀 直接看答案</button>` : ""}
+      ${!fbStudyMode && (gRes || savedInputs.some(Boolean)) ? `<button class="btn btn-sm" id="fbRedoBtn">↺ 重做本题</button>` : ""}
       <button class="btn btn-sm" id="fbNextBtn" style="margin-left:auto;">下一题 →</button>
     </div>
   `;
@@ -3299,6 +3335,8 @@ function renderFbView() {
   const doCheck = () => {
     const inputs = Array.from(box.querySelectorAll("[data-fb-i]")).map(el => el.value);
     const res = gradeFb(q, inputs);
+    state.fillInputs[q.id] = inputs;
+    state.fillGraded[q.id] = res;
     fbSessionGrade[q.id] = res;
     const prev = state.fbStats[q.id] || { attempts: 0, ok: 0, lastOk: false };
     prev.attempts += 1;
@@ -3311,11 +3349,29 @@ function renderFbView() {
   const checkBtn = box.querySelector("#fbCheckBtn");
   if (checkBtn) checkBtn.addEventListener("click", doCheck);
   box.querySelectorAll("[data-fb-i]").forEach(inp => {
+    inp.addEventListener("input", () => {
+      const inputs = Array.from(box.querySelectorAll("[data-fb-i]")).map(el => el.value);
+      state.fillInputs[q.id] = inputs;
+      saveState();
+    });
     inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); doCheck(); } });
   });
   const showBtn = box.querySelector("#fbShowAnsBtn");
   if (showBtn) showBtn.addEventListener("click", () => {
-    fbSessionGrade[q.id] = gradeFb(q, q.blanks.map(b => b.answer));
+    const ansArr = q.blanks.map(b => b.answer);
+    const res = gradeFb(q, ansArr);
+    state.fillInputs[q.id] = ansArr;
+    state.fillGraded[q.id] = res;
+    fbSessionGrade[q.id] = res;
+    saveState();
+    renderFbView();
+  });
+  const redoFb = box.querySelector("#fbRedoBtn");
+  if (redoFb) redoFb.addEventListener("click", () => {
+    delete state.fillInputs[q.id];
+    delete state.fillGraded[q.id];
+    delete fbSessionGrade[q.id];
+    saveState();
     renderFbView();
   });
 
@@ -3352,7 +3408,7 @@ document.addEventListener("keydown", e => {
   if (!mcQueue.length) return;
   const q = mcQueue[mcIdx];
   const k = e.key.toUpperCase();
-  if (["A", "B", "C", "D"].includes(k) && !mcSessionPick[q.id] && !mcStudyMode) {
+  if (["A", "B", "C", "D"].includes(k) && !(state.mcPicks[q.id] || mcSessionPick[q.id]) && !mcStudyMode) {
     pickMcOption(q, k);
   } else if (e.key === "ArrowLeft") {
     mcIdx = (mcIdx - 1 + mcQueue.length) % mcQueue.length; renderMcView();
@@ -3523,6 +3579,11 @@ document.getElementById("importFile").addEventListener("change", e => {
         if (data.mcStats) state.mcStats = data.mcStats;
         if (data.fbStats) state.fbStats = data.fbStats;
         if (data.designStats) state.designStats = data.designStats;
+        if (data.shortDrafts && typeof data.shortDrafts === "object") state.shortDrafts = data.shortDrafts;
+        if (data.shortGrades && typeof data.shortGrades === "object") state.shortGrades = data.shortGrades;
+        if (data.fillInputs && typeof data.fillInputs === "object") state.fillInputs = data.fillInputs;
+        if (data.fillGraded && typeof data.fillGraded === "object") state.fillGraded = data.fillGraded;
+        if (data.mcPicks && typeof data.mcPicks === "object") state.mcPicks = data.mcPicks;
         saveState(); renderDashboard(); showToast("进度导入成功！");
       } else showToast("JSON 格式不正确");
     } catch (err) { showToast("导入失败：文件无效"); }
@@ -3537,7 +3598,8 @@ document.getElementById("resetBtn").addEventListener("click", () => {
   state.totalReviews = 0;
   state.quizBest = 0;
   state.mcStats = {}; state.fbStats = {}; state.designStats = {};
-  mcSessionPick = {}; fbSessionGrade = {};
+  state.shortDrafts = {}; state.shortGrades = {}; state.fillInputs = {}; state.fillGraded = {}; state.mcPicks = {};
+  mcSessionPick = {}; fbSessionGrade = {}; lastGrade = null;
   saveState(); renderDashboard(); showToast("已重置全部进度");
 });
 
