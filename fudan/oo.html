@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>面向对象简答题（去重16题）考前速记强化工具</title>
+<meta name="referrer" content="no-referrer" />
+<title>面向对象全题型（选择97+填空20+简答16+综合4）考前冲刺工具</title>
 <style>
   :root {
     --bg: #f4f6fb;
@@ -514,6 +515,159 @@
   }
   .toast.show { opacity: 1; }
 
+
+  /* === Blue Diff Highlight (#3DA8F5) & 5-level Red Unfamiliarity Badges === */
+  .kw-blue {
+    color: #0b74c9; font-weight: 700;
+    background: rgba(61, 168, 245, 0.14);
+    padding: 0 2px; border-radius: 3px;
+  }
+  body.dark .kw-blue {
+    color: #6cc2ff;
+    background: rgba(61, 168, 245, 0.22);
+  }
+  .b-blue-diff {
+    background: rgba(61, 168, 245, 0.16); color: #0969b5;
+    border: 1px solid rgba(61, 168, 245, 0.45);
+  }
+  body.dark .b-blue-diff {
+    background: rgba(61, 168, 245, 0.22); color: #7acaff;
+    border-color: rgba(61, 168, 245, 0.45);
+  }
+  .u-lv-4 { background: #dc2d1e; color: #fff; }
+  .u-lv-3 { background: #fee2e2; color: #b91c1c; border: 1px solid #f87171; }
+  .u-lv-2 { background: #ffedd5; color: #c2410c; border: 1px solid #fdba74; }
+  .u-lv-1 { background: #fef3c7; color: #92400e; }
+  .u-lv-0 { background: var(--surface-alt); color: var(--text-muted); border: 1px solid var(--border); }
+  body.dark .u-lv-4 { background: #ef4444; color: #fff; }
+  body.dark .u-lv-3 { background: rgba(239,68,68,.24); color: #fca5a5; border-color: rgba(248,113,113,.45); }
+  body.dark .u-lv-2 { background: rgba(251,146,60,.22); color: #fdba74; border-color: rgba(251,146,60,.4); }
+  body.dark .u-lv-1 { background: rgba(251,191,36,.20); color: #fde68a; }
+
+  .legend-bar {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 13px; margin-bottom: 12px;
+    font-size: 12px; color: var(--text-muted);
+  }
+  .blue-diff-box {
+    margin-top: 12px; padding: 11px 14px; border-radius: 10px;
+    background: rgba(61, 168, 245, 0.12);
+    border: 1px solid rgba(61, 168, 245, 0.55);
+    color: var(--text); font-size: 13px; line-height: 1.6;
+  }
+  body.dark .blue-diff-box {
+    background: rgba(61, 168, 245, 0.16);
+    border-color: rgba(96, 184, 255, 0.5);
+  }
+  .blue-diff-box strong { color: #0969b5; }
+  body.dark .blue-diff-box strong { color: #7acaff; }
+
+  /* === MCQ Styles === */
+  .mc-toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+  }
+  .mc-opts { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .mc-opt {
+    display: flex; align-items: flex-start; gap: 10px;
+    width: 100%; text-align: left; padding: 12px 14px;
+    border-radius: 10px; border: 1.5px solid var(--border);
+    background: var(--surface-alt); color: var(--text);
+    cursor: pointer; font-family: inherit; font-size: 14px;
+    line-height: 1.5; transition: all .14s;
+  }
+  .mc-opt:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .mc-opt-key {
+    width: 24px; height: 24px; border-radius: 6px;
+    background: var(--surface); border: 1px solid var(--border);
+    display: grid; place-items: center; font-weight: 800; font-size: 12.5px;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .mc-opt.correct { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+  .mc-opt.correct .mc-opt-key { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .mc-opt.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--text); }
+  .mc-opt.wrong .mc-opt-key { background: var(--danger); border-color: var(--danger); color: #fff; }
+  .mc-opt.alt-hint { background: rgba(61,168,245,.12); border-color: #3da8f5; }
+  .mc-opt.alt-hint .mc-opt-key { background: #3da8f5; border-color: #3da8f5; color: #fff; }
+
+  .mc-explain-box {
+    margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);
+    font-size: 13.5px;
+  }
+  .mc-img-box {
+    margin: 12px 0; padding: 10px; background: #fff;
+    border: 1px solid var(--border); border-radius: 10px; text-align: center;
+  }
+  .mc-img-box img { max-width: 100%; height: auto; border-radius: 6px; }
+
+  /* Number Jump Grid */
+  .num-grid-wrap { margin-top: 14px; }
+  .num-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+    gap: 5px; margin-top: 10px;
+  }
+  .num-cell {
+    position: relative; border: 1px solid var(--border);
+    background: var(--surface-alt); color: var(--text-muted);
+    border-radius: 7px; padding: 6px 0; text-align: center;
+    font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .num-cell.current { outline: 2px solid var(--primary); outline-offset: 1px; color: var(--primary); }
+  .num-cell.ok { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .num-cell.err { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+  .num-cell.hot::after {
+    content: ""; position: absolute; top: 2px; right: 2px;
+    width: 6px; height: 6px; border-radius: 50%; background: #dc2d1e;
+  }
+  .num-cell.blue-dot::before {
+    content: ""; position: absolute; top: 2px; left: 2px;
+    width: 6px; height: 6px; border-radius: 50%; background: #3da8f5;
+  }
+
+  /* === Fill-in-the-blank Styles === */
+  .fb-sentence {
+    font-size: 17px; line-height: 2.05; margin: 12px 0 14px; font-weight: 600;
+  }
+  .fb-input {
+    display: inline-block; width: 118px; max-width: 44vw;
+    padding: 3px 9px; margin: 0 3px;
+    border: none; border-bottom: 2.5px solid var(--primary);
+    border-radius: 5px 5px 0 0;
+    background: var(--primary-soft); color: var(--text);
+    font-family: inherit; font-size: 15.5px; font-weight: 700;
+    text-align: center; outline: none; transition: all .15s;
+  }
+  .fb-input:focus { border-bottom-color: var(--violet); background: var(--surface); box-shadow: 0 0 0 2px var(--primary-soft); }
+  .fb-input.ok { background: var(--accent-soft); border-bottom-color: var(--accent); color: var(--accent); }
+  .fb-input.syn { background: rgba(61,168,245,.16); border-bottom-color: #0b74c9; color: #0969b5; }
+  body.dark .fb-input.syn { color: #7acaff; border-bottom-color: #6cc2ff; }
+  .fb-input.err { background: var(--danger-soft); border-bottom-color: var(--danger); color: var(--danger); }
+  .fb-ans-chip {
+    display: inline-block; padding: 1px 10px; margin: 0 3px;
+    border-radius: 6px; background: var(--accent-soft); color: var(--accent);
+    border-bottom: 2px solid var(--accent); font-weight: 800; font-size: 15.5px;
+  }
+  .fb-feedback-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+  .fb-fb-item { padding: 7px 11px; border-radius: 8px; border: 1px solid var(--border); }
+  .fb-fb-item.ok { background: var(--accent-soft); border-color: var(--accent); }
+  .fb-fb-item.syn { background: rgba(61,168,245,.14); border-color: #3da8f5; }
+  .fb-fb-item.err { background: var(--danger-soft); border-color: var(--danger); }
+
+  /* === Design Canvas === */
+  #desCanvas { display: block; width: 100%; height: 390px; cursor: crosshair; }
+  .des-tip {
+    background: linear-gradient(135deg, var(--primary-soft), var(--accent-soft));
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 9px 13px; font-size: 12.5px; margin-bottom: 10px;
+  }
+  .des-reqs {
+    background: var(--surface-alt); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; font-size: 13.5px;
+  }
+  .des-reqs ul { margin: 4px 0 0; padding-left: 18px; }
+  @media (max-width: 640px) { #desCanvas { height: 290px; } .fb-sentence { font-size: 15px; } }
+
   @media (max-width: 640px) {
     .rate-bar { grid-template-columns: repeat(2, 1fr); }
     .fc-question { font-size: 18px; }
@@ -550,6 +704,12 @@
   body.big-font .quiz-q { font-size: 17.5px; }
   body.big-font .quiz-opt { font-size: 15.5px; }
   body.big-font .quiz-fb { font-size: 15px; }
+  body.big-font .mc-opt { font-size: 16.5px; line-height: 1.65; padding: 13px 16px; }
+  body.big-font .mc-explain-box, body.big-font .blue-diff-box { font-size: 16px; line-height: 1.75; }
+  body.big-font .fb-sentence { font-size: 20px; line-height: 2.15; }
+  body.big-font .fb-input, body.big-font .fb-ans-chip { font-size: 18px; }
+  body.big-font .fb-fb-item { font-size: 15.5px; }
+  body.big-font .des-reqs, body.big-font .des-tip { font-size: 16px; line-height: 1.7; }
 
   /* Mobile auto large-font mode (<= 768px) */
   @media (max-width: 768px) {
@@ -637,6 +797,23 @@
     body.big-font .uml-pts-box .ans-list li { font-size: 19.5px; }
     body.big-font .cloze-blank { font-size: 20.5px; }
     body.big-font .cloze-line-mask { font-size: 18px; }
+    .legend-bar { font-size: 13px; padding: 9px 11px; gap: 7px; }
+    .mc-opt { font-size: 16px; line-height: 1.55; padding: 12px 13px; }
+    .mc-opt-key { width: 26px; height: 26px; font-size: 13.5px; }
+    .mc-explain-box { font-size: 15.5px; line-height: 1.75; }
+    .blue-diff-box { font-size: 15px; line-height: 1.7; padding: 11px 13px; }
+    .fb-sentence { font-size: 18px; line-height: 2.15; }
+    .fb-input { font-size: 16.5px; width: 110px; }
+    .fb-ans-chip { font-size: 16.5px; }
+    .fb-fb-item { font-size: 14.5px; line-height: 1.6; }
+    .des-tip { font-size: 14px; line-height: 1.65; }
+    .des-reqs { font-size: 15px; line-height: 1.65; }
+    .num-cell { font-size: 13px; padding: 7px 0; }
+    body.big-font .mc-opt { font-size: 18px; }
+    body.big-font .mc-explain-box, body.big-font .blue-diff-box { font-size: 17.5px; }
+    body.big-font .fb-sentence { font-size: 20px; }
+    body.big-font .fb-input, body.big-font .fb-ans-chip { font-size: 18.5px; }
+    body.big-font .des-reqs, body.big-font .des-tip { font-size: 16.5px; }
   }
 
   @media print {
@@ -655,8 +832,8 @@
     <div class="brand">
       <div class="brand-logo">OO</div>
       <div>
-        <div class="brand-title">面向对象简答题 · 考前速记强化工具</div>
-        <div class="brand-sub">去重 16 题（覆盖原卷 25 题）· 压缩间隔重复 + 艾宾浩斯遗忘引擎 · 纯离线单文件</div>
+        <div class="brand-title">面向对象全题型 · 考前冲刺强化工具</div>
+        <div class="brand-sub">选择97 + 填空20 + 简答16(去重) + 综合设计4 · 红字不熟练分级 &amp; 蓝字答案差异标注 · 纯离线单文件</div>
       </div>
     </div>
     <div class="header-right">
@@ -668,11 +845,14 @@
   </div>
   <nav class="tabs-bar" id="tabsBar">
     <button class="tab-btn active" data-tab="dash">1. 冲刺总览</button>
-    <button class="tab-btn" data-tab="card">2. 主动回忆闪卡</button>
-    <button class="tab-btn" data-tab="cloze">3. 渐进挖空</button>
-    <button class="tab-btn" data-tab="write">4. 费曼默写判分</button>
-    <button class="tab-btn" data-tab="uml">5. 类图手绘 &amp; 闪电战</button>
-    <button class="tab-btn" data-tab="arena">6. 易混擂台 &amp; 小抄</button>
+    <button class="tab-btn" data-tab="mc">2. 选择题 (97)</button>
+    <button class="tab-btn" data-tab="fb">3. 填空题 (20)</button>
+    <button class="tab-btn" data-tab="card">4. 简答闪卡</button>
+    <button class="tab-btn" data-tab="cloze">5. 简答挖空</button>
+    <button class="tab-btn" data-tab="write">6. 简答默写</button>
+    <button class="tab-btn" data-tab="uml">7. 类图手绘</button>
+    <button class="tab-btn" data-tab="design">8. 综合设计 (4)</button>
+    <button class="tab-btn" data-tab="arena">9. 易混 &amp; 小抄</button>
   </nav>
 </header>
 
@@ -684,20 +864,28 @@
 
     <div class="launch-grid">
       <button class="launch-btn primary" id="launchSmart">
-        <strong>⚡ 智能复习（推荐）</strong>
-        <span>按遗忘紧迫度 + 原卷考频动态排序</span>
+        <strong>⚡ 简答智能复习</strong>
+        <span>16题去重 · 艾宾浩斯 + 考频排序</span>
+      </button>
+      <button class="launch-btn" id="launchMcRed">
+        <strong>🔴 选择不熟攻坚（43题）</strong>
+        <span>按红字字数从多到少优先刷</span>
+      </button>
+      <button class="launch-btn" id="launchMcBlue">
+        <strong>🔵 老师答案差异必背</strong>
+        <span>选择10题 + 填空7题蓝标核对</span>
+      </button>
+      <button class="launch-btn" id="launchFb">
+        <strong>✏️ 填空红蓝突击（20题）</strong>
+        <span>先刷极不熟 F18/F19 与蓝标差异题</span>
+      </button>
+      <button class="launch-btn" id="launchDesign">
+        <strong>🏗️ 综合设计4图（活动图）</strong>
+        <span>miniLib / miniHM / miniHRS / miniSM</span>
       </button>
       <button class="launch-btn" id="launchHighFreq">
-        <strong>🔥 高频6题保命（60%频次）</strong>
+        <strong>🔥 简答高频6题（60%频次）</strong>
         <span>Q6(4) Q9(3) Q8(2) Q10(2) Q3(2) Q7(2)</span>
-      </button>
-      <button class="launch-btn" id="launchDraw">
-        <strong>🎨 4大类图画图专项</strong>
-        <span>Canvas手绘默画 Q5/Q10/Q15/Q22</span>
-      </button>
-      <button class="launch-btn" id="launchWeak">
-        <strong>🩹 薄弱攻坚（L0–L2）</strong>
-        <span>优先清零忘了、模糊与未背题目</span>
       </button>
     </div>
 
@@ -716,6 +904,133 @@
     </div>
 
     <div id="matrixContainer"></div>
+  </section>
+
+
+  <!-- TAB MC: 97 MULTIPLE CHOICE QUESTIONS -->
+  <section class="tab-panel" id="tab-mc">
+    <div class="legend-bar">
+      <span><strong>颜色含义（同步最终版 docx）：</strong></span>
+      <span><span class="badge u-lv-4">Lv.4 极不熟</span> ≥20红字 &nbsp;<span class="badge u-lv-3">Lv.3 较不熟</span> 8–19字 &nbsp;<span class="badge u-lv-2">Lv.2 中度</span> 3–7字 &nbsp;<span class="badge u-lv-1">Lv.1 轻度</span> 1–2字</span>
+      <span><span class="badge b-blue-diff">🔵 老师答案差异</span> 蓝字标出老师标准答案与旧稿/教材存在差异的题</span>
+    </div>
+    <div class="mc-toolbar">
+      <div class="filter-pills" id="mcFilterPills">
+        <button class="pill active" data-mf="all">全部 (97)</button>
+        <button class="pill" data-mf="severe">🔴 极+较不熟 (8)</button>
+        <button class="pill" data-mf="red">🔴 全部标红 (43)</button>
+        <button class="pill" data-mf="blue">🔵 答案差异 (10)</button>
+        <button class="pill" data-mf="img">🖼 含图题 (9)</button>
+        <button class="pill" data-mf="wrong">❌ 错题本</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--text-muted);">
+        <select id="mcSortSelect" style="padding:4px 8px;font-size:12px;">
+          <option value="unfamiliar">排序：不熟练度 高→低</option>
+          <option value="num">排序：原题号 1→97</option>
+          <option value="shuffle">排序：随机乱序</option>
+        </select>
+        <label style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;"><input type="checkbox" id="chkMcDedupe" /> 自动去重</label>
+        <label style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;"><input type="checkbox" id="chkMcStudy" /> 背题速览</label>
+      </div>
+    </div>
+    <div class="mode-top" style="margin-bottom:10px;">
+      <div id="mcStatSummary" style="font-size:12.5px;color:var(--text-muted);"></div>
+      <div class="queue-progress">
+        <span id="mcQueueLabel">1 / 97</span>
+        <div class="qprog-track"><div class="qprog-fill" id="mcQueueFill" style="width:1%"></div></div>
+      </div>
+    </div>
+    <div class="card" id="mcCardBox"></div>
+    <div class="kbd-hint">快捷键：<kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> 选择选项 &nbsp;|&nbsp; <kbd>←</kbd><kbd>→</kbd> 上一题/下一题 &nbsp;|&nbsp; <kbd>Enter</kbd> 下一题</div>
+    <div class="card num-grid-wrap">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <strong style="font-size:13.5px;">题号状态速跳网（红点=较/极不熟，蓝点=答案差异，绿底=已对，红底=已错）</strong>
+        <button class="btn btn-sm" id="mcGridToggleBtn">收起/展开题号网</button>
+      </div>
+      <div class="num-grid" id="mcNumGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB FB: 20 FILL-IN-THE-BLANK QUESTIONS -->
+  <section class="tab-panel" id="tab-fb">
+    <div class="legend-bar">
+      <span><strong>颜色含义（同步最终版 docx）：</strong></span>
+      <span><span class="badge u-lv-4">Lv.4 极不熟</span> F18/F19 &nbsp;<span class="badge u-lv-2">Lv.2 中度</span> 3–7字 &nbsp;<span class="badge u-lv-1">Lv.1 轻度</span> 1–2字</span>
+      <span><span class="badge b-blue-diff">🔵 老师答案差异</span> 蓝字标出老师口径/简称/定时图差异（共7题）</span>
+    </div>
+    <div class="mc-toolbar">
+      <div class="filter-pills" id="fbFilterPills">
+        <button class="pill active" data-ff="all">全部 (20)</button>
+        <button class="pill" data-ff="severe">🔴 极不熟 (2)</button>
+        <button class="pill" data-ff="red">🔴 全部标红 (13)</button>
+        <button class="pill" data-ff="blue">🔵 答案差异 (7)</button>
+        <button class="pill" data-ff="wrong">❌ 错题本</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--text-muted);">
+        <select id="fbSortSelect" style="padding:4px 8px;font-size:12px;">
+          <option value="unfamiliar">排序：不熟练度 高→低</option>
+          <option value="num">排序：原题号 1→20</option>
+          <option value="shuffle">排序：随机乱序</option>
+        </select>
+        <label style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;"><input type="checkbox" id="chkFbDedupe" /> 自动去重</label>
+        <label style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;"><input type="checkbox" id="chkFbStudy" /> 背诵模式</label>
+      </div>
+    </div>
+    <div class="mode-top" style="margin-bottom:10px;">
+      <div id="fbStatSummary" style="font-size:12.5px;color:var(--text-muted);"></div>
+      <div class="queue-progress">
+        <span id="fbQueueLabel">1 / 20</span>
+        <div class="qprog-track"><div class="qprog-fill" id="fbQueueFill" style="width:5%"></div></div>
+      </div>
+    </div>
+    <div class="card" id="fbCardBox"></div>
+    <div class="card num-grid-wrap">
+      <strong style="font-size:13.5px;">填空题速跳网（红点=极不熟，蓝点=答案差异，绿底=全对，红底=有错）</strong>
+      <div class="num-grid" id="fbNumGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB DESIGN: 4 COMPREHENSIVE ACTIVITY DIAGRAM PROBLEMS -->
+  <section class="tab-panel" id="tab-design">
+    <div class="card">
+      <div class="mode-top" style="margin-bottom:10px;">
+        <div>
+          <strong style="font-size:16px;">🏗️ 综合设计题（4题 · 带泳道活动图默画与核对）</strong>
+          <div style="font-size:12px;color:var(--text-muted);">对照电子书 P224 图 6.17（新版 P239 上图）规范：单图整合所有模块、起止节点、泳道与分叉汇合</div>
+        </div>
+        <div class="filter-pills" id="desQTabs">
+          <button class="pill active" data-des="D1">D1 miniLib 图书</button>
+          <button class="pill" data-des="D2">D2 miniHM 酒店</button>
+          <button class="pill" data-des="D3">D3 miniHRS 人事</button>
+          <button class="pill" data-des="D4">D4 miniSM 超市</button>
+        </div>
+      </div>
+
+      <div class="des-tip">
+        <strong>考场万能模板口诀：</strong><code>起圆登录进主界面 → 粗横杠分叉(Fork) → 并行各业务泳道（单步直画 / 多子功能用菱形决策[条件]+合并菱形） → 粗横杠汇合(Join) → 同步保存数据 → [继续]回主界面 / [退出]终态牛眼圆</code>
+      </div>
+
+      <div class="des-reqs" id="desPromptBox"></div>
+
+      <div class="uml-tools">
+        <button class="btn btn-sm btn-primary" id="desToolSolid">━ 普通线</button>
+        <button class="btn btn-sm" id="desToolFork">▬ 分叉粗横杠</button>
+        <button class="btn btn-sm" id="desToolClear">清空</button>
+        <button class="btn btn-sm" id="desToolUndo">撤销</button>
+        <span style="font-size:12px;color:var(--text-muted);margin-left:4px;">画笔：</span>
+        <button class="des-swatch swatch active" data-color="#1e293b" style="background:#1e293b;"></button>
+        <button class="des-swatch swatch" data-color="#2f55d4" style="background:#2f55d4;"></button>
+        <button class="des-swatch swatch" data-color="#0e7c66" style="background:#0e7c66;"></button>
+        <button class="des-swatch swatch" data-color="#b91c1c" style="background:#b91c1c;"></button>
+        <button class="btn btn-sm btn-accent" id="desRevealBtn" style="margin-left:auto;">揭晓标准活动图与自检</button>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="desCanvas"></canvas>
+      </div>
+
+      <div id="desRefWrap" style="display:none;margin-top:14px;"></div>
+    </div>
   </section>
 
   <!-- TAB 2: FLASHCARD -->
@@ -941,7 +1256,7 @@
 </main>
 
 <footer class="footer-bar no-print">
-  <div>数据来源：<code>面向对象系统分析与设计作业题-26-12最终版261231.docx</code>（25题去重为16题，红字高亮与原文 100% 同步）· 进度自动保存至本地浏览器</div>
+  <div>数据来源：<code>面向对象系统分析与设计作业题-26-12最终版261231.docx</code>（选择97 + 填空20 + 简答16 + 综合4；红字=不熟练度/关键字，蓝字=老师答案差异）· 进度自动保存至本地浏览器</div>
   <div style="display:flex;gap:7px;flex-wrap:wrap;">
     <button class="btn btn-sm" id="exportBtn">⬇ 导出进度 JSON</button>
     <button class="btn btn-sm" id="importBtn">⬆ 导入进度</button>
@@ -1560,12 +1875,93 @@ function maskRedCloze(str) {
   });
 }
 
+
+// ===================== MC / FB / DESIGN DATA (SYNCED FROM FINAL .DOCX) =====================
+const MC_BANK = [{"id": "M1", "num": 1, "stem": "面向对象描述事物的数据与（  ）封装在一起，作为一个相互依存，不可分割的整体来处理", "stemPlain": "面向对象描述事物的数据与（  ）封装在一起，作为一个相互依存，不可分割的整体来处理", "opts": {"A": "信息", "B": "数据隐藏", "C": "数据操作", "D": "数据抽象"}, "answer": "C", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P4-P5（1.2 节、1.3 节）及第 1 章课件：面向对象方法将描述事物静态特征的数据（属性）与描述事物动态特征的数据操作（行为/服务）结合在一起，构成不可分割的独立整体（对象），并对外隐藏内部细节。"], "explain": ["A：“信息”过于宽泛，对象内部直接与数据绑定封装的是可执行的操作方法，错误。", "B：数据隐藏是封装带来的效果，不是被与数据一起绑定封装的成分，错误。", "C：数据与数据操作（服务/方法）封装在一起作为一个不可分割的整体处理，与教材定义完全一致，正确。", "D：数据抽象是提取本质特征的方法原则，并非与数据共同封装的动态行为成分，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M2", "num": 2, "stem": "（原文档缺题号）（  ）是从用户使用的角度描述系统的图形表示方法（与第 70 题、第 88 题重复）", "stemPlain": "（原文档缺题号）（  ）是从用户使用的角度描述系统的图形表示方法（与第 70 题、第 88 题重复）", "opts": {"A": "类图", "B": "对象图", "C": "序列图", "D": "用例图"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P39、P63（第 3 章用例图）：用例图站在系统外部用户（参与者）的视角，描述系统应当提供哪些外部可见功能以及谁使用这些功能。"], "explain": ["A：类图描述系统内部静态类的结构与关系，不面向外部用户视角，错误。", "B：对象图展示某一时刻对象实例及链的静态快照，错误。", "C：序列图（顺序图）描述对象间按时间顺序的消息交互，错误。", "D：用例图专门从用户使用的角度描述系统功能，正确。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M3", "num": 3, "stem": "（  ）是用于把元素组织成组的通用机制（与第 91 题重复）", "stemPlain": "（  ）是用于把元素组织成组的通用机制（与第 91 题重复）", "opts": {"A": "包", "B": "类", "C": "接口", "D": "组件"}, "answer": "A", "altAns": null, "isTeacherExplicit": false, "redChars": 2, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P35（图 2.1）、P269 起｜总复习 PPT 新版参考 P288：包（Package）是 UML 中的分组事物，类似于文件夹，用于把概念上或语义上关系密切的模型元素组织成组。"], "explain": ["A：包是 UML 中把模型元素组织成组的通用分组机制，正确。", "B：类是一组具有相同属性和操作的对象的抽象集合，属结构事物，错误。", "C：接口是类或组件对外提供的一组操作规范，属结构事物，错误。", "D：组件（构件）是系统中物理可替换的实现模块，属结构事物，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M4", "num": 4, "stem": "对某企业的工作流程进行建模，（  ）是最有效的（与第 71 题重复）", "stemPlain": "对某企业的工作流程进行建模，（  ）是最有效的（与第 71 题重复）", "opts": {"A": "交互图", "B": "活动图", "C": "状态图", "D": "类图"}, "answer": "B", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P223、P225-P226（6.5～6.6 节）｜总复习 PPT 新版参考 P237、P240：活动图专门用于描述系统工作流程（业务过程）、并发分支及具体操作步骤。"], "explain": ["A：交互图（顺序图/协作图）侧重对象之间按时间或链路传递消息，不擅长跨部门工作流与并发分支建模，错误。", "B：活动图通过活动节点、分支、分叉汇合和泳道直观刻画企业工作流程，最为有效，正确。", "C：状态图刻画单个对象生命周期内的状态变迁，错误。", "D：类图描述系统静态结构，无法表达业务流程顺序，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M5", "num": 5, "stem": "用例图关于角色的说法错误的是（与第 93 题重复）", "stemPlain": "用例图关于角色的说法错误的是（与第 93 题重复）", "opts": {"A": "参与者是与目标系统交互的人或物", "B": "参与者可以是实际的人，也可以是外部设备、外部系统等", "C": "参与者之间可以存在一定的关系", "D": "参与者是用例图的重要组成部分，因此它是目标系统的组成部分"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P63-P64（3.1 节）及第三次线下课纪要：参与者（Actor）位于系统边界之外，尽管它出现在用例图中，但实际上并不是目标系统本身的组成部分。"], "explain": ["A：参与者正是系统外部与目标系统交互的人或物，表述正确，错误。", "B：参与者的三大类型即为实际的人、外部设备和外部系统，表述正确，错误。", "C：参与者之间可以存在泛化（继承）关系，表述正确，错误。", "D：参与者处于系统边界之外，不属于目标系统的内部组成部分，故此项说法错误，正确。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M6", "num": 6, "stem": "下面哪个UML视图是描述一个对象的生命周期的（与第 72 题重复）", "stemPlain": "下面哪个UML视图是描述一个对象的生命周期的（与第 72 题重复）", "opts": {"A": "状态图", "B": "类图", "C": "协作图", "D": "顺序图"}, "answer": "A", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P208（6.2 节）｜总复习 PPT 新版参考 P222：状态图主要用于描述一个对象在其生存期间（生命周期）的动态行为、所经历的状态序列及状态转移。"], "explain": ["A：状态图专门描述单个对象生命周期内的状态变化与事件响应，正确。", "B：类图描述类的静态属性、操作与类间关系，错误。", "C：协作图描述一组交互对象在某一场景下的协作链接与消息，错误。", "D：顺序图描述一组对象在特定用例场景中的消息时间序列，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M7", "num": 7, "stem": "{{（  ）是对象与其他外部世界相互关联的唯一途径（与第 54 题重复）}}", "stemPlain": "（  ）是对象与其他外部世界相互关联的唯一途径（与第 54 题重复）", "opts": {"A": "消息传递", "B": "状态转移", "C": "接口", "D": "函数调用"}, "answer": "C", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": true, "blueNote": "本课程教材 P5（1.3 节 3. 封装）原文：“对外形成一个边界或屏障，只保留有限的对外接口使之与外部发生联系”；国内 OO 题库亦固定选 C。 （原初版草稿曾选 A，已划掉作废）", "dupOf": null, "kp": [], "explain": [], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M8", "num": 8, "stem": "（原文档缺题号）在状态图中不能表示下面哪些概念（与第 38 题、第 78 题重复）", "stemPlain": "（原文档缺题号）在状态图中不能表示下面哪些概念（与第 38 题、第 78 题重复）", "opts": {"A": "动作（action）", "B": "事件（event）", "C": "转移（transition）", "D": "类（class）"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P208-P209（6.2 节）：状态图的建模元素包括状态（含进入/退出动作 action）、转移（transition）、事件（event）、监护条件和信号等。"], "explain": ["A：动作（action）可在状态内部（entry/exit/do）或转移斜杠后表示，错误。", "B：事件（event）标注在状态转移线上作为触发条件，错误。", "C：转移（transition）用带箭头的实线在状态间表示，错误。", "D：类（class）是类图中的静态结构元素，不能在状态图中直接表示，正确。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M9", "num": 9, "stem": "（原文档第 1 个 9.）下列不属于面向对象技术的基本特征的是", "stemPlain": "（原文档第 1 个 9.）下列不属于面向对象技术的基本特征的是", "opts": {"A": "封装性", "B": "模块性", "C": "多态性", "D": "继承性"}, "answer": "B", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P5-P6、P25｜总复习 PPT 新版参考 P7：面向对象技术公认的三大基本特征是封装性、继承性与多态性（计入抽象则为四大特征）。"], "explain": ["A：封装性是面向对象技术最核心的基本特征之一，错误。", "B：模块性属于一般软件工程的通用原则（结构化方法亦讲究模块化），不属于面向对象特有的基本特征，正确。", "C：多态性是面向对象的基本特征之一，错误。", "D：继承性是面向对象的基本特征之一，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M10", "num": 10, "stem": "（原文档第 2 个 9.）继承机制的作用", "stemPlain": "（原文档第 2 个 9.）继承机制的作用", "opts": {"A": "信息隐藏", "B": "数据封装", "C": "派生新类", "D": "数据抽象"}, "answer": "C", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P6（1.3 节第 4 项）：继承机制允许特殊类自动拥有一般类的全部属性和行为，从而可以方便地从已有基类上派生新类并提高软件重用率。"], "explain": ["A：信息隐藏是封装机制的主要作用，错误。", "B：数据封装是将数据与操作绑定并隐藏细节的机制，错误。", "C：继承机制的核心作用即基于父类派生出新类（子类）以实现属性与行为复用，正确。", "D：数据抽象关注提取共性特征，而非继承特有的派生机制，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M11", "num": 11, "stem": "（原 10.）类和接口的关系类似于下面哪种类型的关系（与第 39 题重复）", "stemPlain": "（原 10.）类和接口的关系类似于下面哪种类型的关系（与第 39 题重复）", "opts": {"A": "关联（association）和聚集（aggregation）", "B": "关联（association）和组合（composition）", "C": "脚本（scenario）和用例（use case）", "D": "包（Package ）和子系统（subsystem ）"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 3, "redLevel": 2, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P35、P144：接口定义对外可见的操作契约而自身不实现行为，需由具体类实现；类似地，包提供分组容器框架，而子系统兼有包和类特征并提供规约实现。"], "explain": ["A：关联与聚集是一般结构关系与整体-部分特例，非抽象规范与实现关系，错误。", "B：关联与组合同理为一般关联与强整体-部分关系，错误。", "C：脚本是用例的一个具体执行实例场景，属于实例与抽象关系，不同于类与接口，错误。", "D：包和子系统的层级关系与类与接口的类比符合标准 UML 题库结论，正确。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M12", "num": 12, "stem": "[[（原 11.）]]下面（  ）不是UML的基本构成元素", "stemPlain": "（原 11.）下面（  ）不是UML的基本构成元素", "opts": {"A": "控制语言", "B": "基本构造块", "C": "规则", "D": "公共机制"}, "answer": "A", "altAns": null, "isTeacherExplicit": false, "redChars": 9, "redLevel": 3, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P35（图 2.1）｜总复习 PPT 新版参考 P38：UML 的概念模型由基本构造块、语义规则和公共机制三部分组成。"], "explain": ["A：“控制语言”不属于 UML 概念模型的三大基本构成元素，正确。", "B：基本构造块（事物、关系、图）是 UML 构成的第一大要素，错误。", "C：语义规则（名字、作用域、可见性、完整性、执行）是第二大要素，错误。", "D：公共机制（规范说明、修饰、公共划分、扩展机制）是第三大要素，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M13", "num": 13, "stem": "（原 12.）面向对象的特点主要包括", "stemPlain": "（原 12.）面向对象的特点主要包括", "opts": {"A": "可分解性、可组合性、可分类性", "B": "继承性、封装性、多态性", "C": "抽象性、继承性、封装性、多态性", "D": "封装性、易维护性、可扩展性、可重用性"}, "answer": "C", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P5-P6（1.3 节）：面向对象的四大核心特性为抽象性、封装性、继承性与多态性。"], "explain": ["A：可分解性、可组合性是 Meyer 提出的模块化评判标准，并非面向对象特点，错误。", "B：缺少“抽象性”，不如 C 项完整准确，错误。", "C：抽象性、继承性、封装性、多态性完整概括了面向对象的四大特点，正确。", "D：易维护性、可扩展性、可重用性属于面向对象方法带来的工程优点，而非核心特征本身，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M14", "num": 14, "stem": "（原 13.）构成对象的两个主要因素是", "stemPlain": "（原 13.）构成对象的两个主要因素是", "opts": {"A": "属性和服务", "B": "标识和内容", "C": "继承和多态", "D": "消息和封装"}, "answer": "A", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P5、P26（第 4 题）、P111：对象由一组属性（描述静态特征的数据项）和一组服务/行为/操作（描述动态特征）构成。"], "explain": ["A：属性（静态数据特征）和服务（动态操作行为）是构成对象的两个主要因素，正确。", "B：标识是对象区别于其他对象的特性，“内容”非标准术语，错误。", "C：继承和多态属于类层次间的面向对象机制，而非单个对象的内部构成要素，错误。", "D：消息是对象间通信手段，封装是设计原则，均非对象的两个直接组成成分，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M15", "num": 15, "stem": "（原 14.）下列哪个符号表示UML中的实现关系", "stemPlain": "（原 14.）下列哪个符号表示UML中的实现关系", "opts": {"A": "见上图 A", "B": "见上图 B", "C": "见上图 C", "D": "见上图 D"}, "answer": "C", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P35、P137-P138、P146｜总复习 PPT 新版参考 P38：UML 中实现关系（Realization）用带空心闭合三角箭头的虚线表示。"], "explain": ["A：实线带多重性 0..1 与 n，表示关联（Association）关系，错误。", "B：虚线带开放尖箭头，表示依赖（Dependency）关系，错误。", "C：虚线带空心闭合三角箭头，表示实现（Realization）关系，正确。", "D：实线带空心闭合三角箭头，表示泛化/继承（Generalization）关系，错误。"], "stemImg": {"url": "https://api2.mubu.com/v3/document_image/32105149_4e03229a-945a-454f-f460-fd658cdc6397.png", "local": ""}, "explainImgs": [{"url": "https://api2.mubu.com/v3/document_image/32105149_9fd560d8-83ba-4604-f3bd-c1e368c57311.png", "local": "./images/mc_q14_q36_q68_relations.png"}], "hasImg": true}, {"id": "M16", "num": 16, "stem": "[[（原 15.）]]关于用例与类的对比中，错误的是", "stemPlain": "（原 15.）关于用例与类的对比中，错误的是", "opts": {"A": "都属于模型结构元素", "B": "都存在继承关系", "C": "类描述系统的部分静态视图，用例描述系统动态的行为视图", "D": "类描述的是系统的内部构成，用例也可以描述系统的内部构成"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 9, "redLevel": 3, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P35、P65-P67、P72：类与用例均属于 UML 结构事物（类目），各自内部均存在泛化（继承）关系；用例是与实现无关的外部功能描述，不描述系统内部构成。"], "explain": ["A：在 UML 概念模型中类和用例同属结构事物（模型结构元素），表述正确，错误。", "B：类之间有泛化继承，用例之间也有泛化关系，表述正确，错误。", "C：类图刻画静态视图，用例刻画系统外部动态行为与需求，表述正确，错误。", "D：用例仅从外部用户视角描述系统功能，绝不描述系统的内部实现构成，故此项错误，正确。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M17", "num": 17, "stem": "（原 16.）一个设计得好的面向对象系统具有（  ）特征（与第 35 题、第 58 题重复）", "stemPlain": "（原 16.）一个设计得好的面向对象系统具有（  ）特征（与第 35 题、第 58 题重复）", "opts": {"A": "低内聚、低耦合", "B": "高内聚、低耦合", "C": "高内聚、高耦合", "D": "低内聚、高耦合"}, "answer": "B", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P291（8.2 节）及第三次线下课纪要：良好的软件模块与面向对象设计应追求内部紧密内聚、外部依赖尽量松散，即高内聚、低耦合。"], "explain": ["A：低内聚会导致职责分散、代码混乱，错误。", "B：高内聚、低耦合是优秀软件设计的核心目标与评判标准，正确。", "C：高耦合会导致牵一发而动全身、难以维护，错误。", "D：低内聚且高耦合属于最劣设计，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M18", "num": 18, "stem": "（原 17.）不是面向对象的基本思想的是", "stemPlain": "（原 17.）不是面向对象的基本思想的是", "opts": {"A": "客观世界中的事物都是对象，对象间存在一定的关系", "B": "用对象的属性描述事物的静态特征", "C": "用对象的操作描述事物的动态特征", "D": "通过随机方式对事物进行分类"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P5（1.3 节）及总复习 PPT 第 6 页“面向对象的基本思想”：第 4 条明确为“通过抽象对事物进行分类”。"], "explain": ["A：对应总复习 PPT 第 6 页第 1 条基本思想，表述正确，错误。", "B：对应第 2 条基本思想前半句，表述正确，错误。", "C：对应第 2 条基本思想后半句，表述正确，错误。", "D：面向对象是通过“抽象原则”而非“随机方式”对事物分类，故此项不是面向对象基本思想，正确。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M19", "num": 19, "stem": "（原 18.）关于类和对象的描述中，（  ）是错误的", "stemPlain": "（原 18.）关于类和对象的描述中，（  ）是错误的", "opts": {"A": "对象是具有明确语义边界并封装了状态和行为的实体", "B": "类和对象之间的关系，如同一个铸件和它的模具之间的关系", "C": "对象是类的实例", "D": "类是对具有相同属性和操作的一组对象的抽象描述"}, "answer": "B", "altAns": null, "isTeacherExplicit": false, "redChars": 3, "redLevel": 2, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P5、P111（4.1.1 节原文）：“类与对象的关系如同一个模具与用这个模具铸造出来的铸件之间的关系。”"], "explain": ["A：对象是封装状态（属性）与行为（操作）的独立实体，表述正确，错误。", "B：类是“模具”、对象是“铸件”，B 项将类和对象的顺序完全颠倒成了“铸件和它的模具”，表述错误，正确。", "C：对象是类的具体实例（Instance），表述正确，错误。", "D：类是对同类对象相同属性和操作的抽象描述，表述正确，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M20", "num": 20, "stem": "（原 19.）下面对包图描述错误的是", "stemPlain": "（原 19.）下面对包图描述错误的是", "opts": {"A": "包图是描绘如何对模型元素分组以及分组之间依赖的图", "B": "一个模型元素只能被一个包所拥有", "C": "包可以用于各种不同的图", "D": "包是一种模型元素，但一个包不能包含其他包"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P269-P271（第 8 章包图）｜总复习 PPT 新版参考 P288：包具有层次性，一个包内部可以嵌套包含其他子包以组织多级模型结构。"], "explain": ["A：包图正是用于描绘模型元素分组及包间依赖关系的图，表述正确，错误。", "B：每个模型元素有唯一归属的拥有包，不能同时属于两个并列同级拥有包（只能引用），表述正确，错误。", "C：包可用于组织类图、用例图、组件图等各类 UML 模型图，表述正确，错误。", "D：包可以嵌套包含其他子包（包的层次性），称“不能包含其他包”是错误的，正确。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M21", "num": 21, "stem": "（原 20.）面向对象技术的发展经历了以下三个阶段", "stemPlain": "（原 20.）面向对象技术的发展经历了以下三个阶段", "opts": {"A": "困难阶段、发展阶段和鼎盛阶段", "B": "起步阶段、徘徊阶段和鼎盛阶段", "C": "第一代阶段、第二代阶段和第三代阶段", "D": "雏形阶段、完善阶段和繁荣阶段"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）第 1 章 1.2 节及 chapter01.ppt：面向对象技术发展脉络通常划分为雏形阶段（60 年代 Simula）、完善阶段（70–80 年代 Smalltalk/C++ 与多种 OO 方法兴起）和繁荣阶段（90 年代起 UML 统一与普及）。"], "explain": ["A：“困难阶段”并非标准历史阶段划分术语，错误。", "B：“徘徊阶段”并非面向对象发展史的标准划分，错误。", "C：表述过于笼统，未反映发展阶段特征，错误。", "D：雏形阶段、完善阶段和繁荣阶段为标准三阶段划分，正确。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M22", "num": 22, "stem": "（原 21.）下列不属于用例图的要素的是", "stemPlain": "（原 21.）下列不属于用例图的要素的是", "opts": {"A": "参与者", "B": "包含", "C": "用例", "D": "关系"}, "answer": "B", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P63-P72（第 3 章用例图）：用例图的三大核心组成要素为参与者、用例和关系（填空第 13 题亦考此三要素）。"], "explain": ["A：参与者是用例图的三大基本要素之一，错误。", "B：“包含（<<include>>）”只是“关系”中的一种具体子类型，与参与者、用例、关系不在同一抽象层级，正确。", "C：用例是用例图的三大基本要素之一，错误。", "D：关系是用例图的三大基本要素之一，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M23", "num": 23, "stem": "（原 22.）UML的全称是", "stemPlain": "（原 22.）UML的全称是", "opts": {"A": "Unify Modeling Language", "B": "Unified Modeling Language", "C": "Unified Modem Language", "D": "Unified Making Language"}, "answer": "B", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P31（2.1.2 节）｜总复习 PPT 新版参考 P31：UML 是 Unified Modeling Language（统一建模语言）的简称。"], "explain": ["A：Unify 词性错误，应为过去分词形式 Unified，错误。", "B：Unified Modeling Language 为 UML 唯一正确的英文全称，正确。", "C：Modem（调制解调器）拼写错误，错误。", "D：Making 单词错误，应为 Modeling，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M24", "num": 24, "stem": "（原 23.）类和对象之间的关系是紧密相关的，类是对象的抽象，每一个对象又是某一个类的实例。下列哪个不属于这种关系（与第 47 题重复）", "stemPlain": "（原 23.）类和对象之间的关系是紧密相关的，类是对象的抽象，每一个对象又是某一个类的实例。下列哪个不属于这种关系（与第 47 题重复）", "opts": {"A": "面向对象语言与C++", "B": "计算机与键盘", "C": "交通工具与自行车", "D": "水果与香蕉"}, "answer": "B", "altAns": null, "isTeacherExplicit": false, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P5、P135（4.3.2 节）及第三次线下课纪要：区分“分类/实例化（is-a / instance-of）”与“整体-部分（聚合/组合 has-a）”关系。"], "explain": ["A：C++ 属于面向对象语言，体现抽象类别与具体成员的关系，错误。", "B：计算机与键盘是整体与部分的聚合关系（键盘不是计算机的实例），不属于类与对象的抽象/实例关系，正确。", "C：自行车属于交通工具，体现一般类与特例的关系，错误。", "D：香蕉属于水果，体现一般类与特例的关系，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M25", "num": 25, "stem": "（原 24.）面向对象的设计模型包含以协同图表示的软件体系结构图，以（  ）表示的用例实现图，完整精确的类图，针对复杂对象的状态图和用以描述流程化处理的活动图等 ({{出题有问题}})", "stemPlain": "（原 24.）面向对象的设计模型包含以协同图表示的软件体系结构图，以（  ）表示的用例实现图，完整精确的类图，针对复杂对象的状态图和用以描述流程化处理的活动图等 (出题有问题)", "opts": {"A": "部署图", "B": "包图", "C": "协同图", "D": "顺序图"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 3, "redLevel": 2, "isBlueDiff": true, "blueNote": "原题干标注「出题有问题」：前句“以协同图表示的软件体系结构图”系原题库笔误（应为“包图”），标准答案选 D（顺序图）。", "dupOf": null, "kp": ["电子书（第1版）P72、P166-P174（第 5 章顺序图与协作图）：用例实现在动态行为方面主要通过顺序图或协作图表达（注：题干“以协同图表示的软件体系结构图”系原题库流传感叹笔误，原句应为“以包图表示的软件体系结构图”）。包图→架构，交互图（顺序/协作）→用例实现，类图→静态结构，状态图→复杂对象，活动图→流程化处理。"], "explain": ["A：部署图描述硬件节点与软件组件的物理部署拓扑，不表示用例实现，错误。", "B：包图用于软件体系结构分组，不负责用例动态实现交互过程，错误。", "C：协同图已在题干前句出现，但实际上属于实现具体用例的图，错误。", "D：顺序图按时间顺序展示对象间协作以实现具体用例，为本题标准答案，正确。"], "stemImg": null, "explainImgs": [{"url": "https://api2.mubu.com/v3/document_image/32105149_8c87ff1e-d7de-4224-f7aa-11eeb695da84.png", "local": ""}], "hasImg": true}, {"id": "M26", "num": 26, "stem": "（原 25.）下列叙述中正确的是", "stemPlain": "（原 25.）下列叙述中正确的是", "opts": {"A": "系统边界是一个系统所包含的所有系统成分与系统以外各种事物的分界线。", "B": "参与者一定是系统中的一部分。", "C": "参与者是在系统之外但可不与系统进行交互的任何事物。", "D": "参与者只能是人或者设备。"}, "answer": "A", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P63-P64、P76（3.4.2 节“确定系统的边界”）：系统边界划定系统内部功能成分与外部参与者之间的分界线。"], "explain": ["A：准确定义了系统边界将系统成分与系统外事物分隔开的含义，正确。", "B：参与者处于系统边界之外，不是系统内部组成部分，错误。", "C：参与者必须与系统发生直接交互，不与系统交互的事物不能作为参与者，错误。", "D：参与者除了人或设备外，还可以是外部软件系统或时间事件等，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M27", "num": 27, "stem": "（原 26.）下面不属于用例之间关系的是", "stemPlain": "（原 26.）下面不属于用例之间关系的是", "opts": {"A": "关联", "B": "继承", "C": "包含", "D": "扩展"}, "answer": "A", "altAns": null, "isTeacherExplicit": false, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P67-P70（3.2.3 节）｜总复习 PPT 新版参考 P71：用例之间的三种关系为泛化（继承）、包含（<<include>>）和扩展（<<extend>>）。"], "explain": ["A：关联（通信关联）是参与者与用例之间的关系，不属于用例与用例之间的关系，正确。", "B：继承（泛化）是用例之间的三种标准关系之一，错误。", "C：包含是用例之间的三种标准关系之一，错误。", "D：扩展是用例之间的三种标准关系之一，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M28", "num": 28, "stem": "（原 27.）下面不是对象图作用的是", "stemPlain": "（原 27.）下面不是对象图作用的是", "opts": {"A": "功能逻辑建模", "B": "初期分析工具", "C": "描述业务场景", "D": "模拟运行场景"}, "answer": "A", "altAns": null, "isTeacherExplicit": false, "redChars": 3, "redLevel": 2, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P151-P153（4.9 节对象图）及 chapter04.ppt：对象图是类图在某一瞬间的实例快照，用于描述具体业务场景、初期实例分析和模拟运行时刻状态。"], "explain": ["A：功能逻辑建模属于用例图、活动图或交互图的职能，对象图是静态快照图而非功能逻辑建模工具，正确。", "B：通过具体对象实例帮助初期理解复杂类图结构是对象图的作用，错误。", "C：对象图常用于展示某个具体业务场景中的对象与链，错误。", "D：对象图可模拟系统运行在特定时刻的实例关系状态，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M29", "num": 29, "stem": "（原 28.）（  ）的缺点是缺乏灵活性，特别是无法解决软件需求不明确或不准确的问题", "stemPlain": "（原 28.）（  ）的缺点是缺乏灵活性，特别是无法解决软件需求不明确或不准确的问题", "opts": {"A": "瀑布模型", "B": "原型模型", "C": "增量模型", "D": "螺旋模型"}, "answer": "A", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["第 11 章软件过程课件及软件工程基础：瀑布模型要求各阶段严格线性顺序推进且需求在初期完全冻结，缺乏应对需求变更和模糊需求的灵活性。"], "explain": ["A：瀑布模型线性刚性强、难以回溯修改，无法适应需求不明确或不准确的场景，正确。", "B：原型模型专门通过快速构造原型来澄清不明确或不准确的用户需求，错误。", "C：增量模型分批交付可用构件，具有较好的阶段调整灵活性，错误。", "D：螺旋模型引入风险分析与迭代循环，适用于需求尚不确定的大型复杂项目，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M30", "num": 30, "stem": "（原 29.）在UML模型中，类用（  ）表示", "stemPlain": "（原 29.）在UML模型中，类用（  ）表示", "opts": {"A": "直角矩形", "B": "圆角矩形", "C": "椭圆", "D": "圆形"}, "answer": "A", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P112、P158（4.1 节）：在 UML 图形规范中，类用包含类名、属性、操作三格的直角矩形表示。"], "explain": ["A：直角矩形是 UML 中类的标准图形符号，正确。", "B：圆角矩形用于表示状态图中的状态或活动图中的活动，错误。", "C：椭圆用于表示用例图中的用例（虚线椭圆表示协作），错误。", "D：圆形用于表示接口棒棒糖符号或实体类版型图标，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M31", "num": 31, "stem": "（原 30.）生命线是UML视图中哪个图形的组成部分", "stemPlain": "（原 30.）生命线是UML视图中哪个图形的组成部分", "opts": {"A": "类图", "B": "状态图", "C": "活动图", "D": "顺序图"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P167-P168（5.2.2 节）｜总复习 PPT 新版参考 P180：生命线（Lifeline）是从对象矩形向下延伸的垂直虚线，代表对象在交互期间的存在时间，是顺序图的核心组成部分。"], "explain": ["A：类图展示类及其静态关系，无生命线概念，错误。", "B：状态图展示单个对象的状态与转移，无生命线，错误。", "C：活动图展示工作流步骤与并发流，无生命线，错误。", "D：生命线是顺序图（及定时图）的关键组成元素，正确。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M32", "num": 32, "stem": "（原 31.）下面哪一个不属于对象结点", "stemPlain": "（原 31.）下面哪一个不属于对象结点", "opts": {"A": "活动参数结点", "B": "引脚", "C": "队列", "D": "中心缓冲结点"}, "answer": "C", "altAns": null, "isTeacherExplicit": false, "redChars": 3, "redLevel": 2, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P45、P225（UML 2.0 活动图规范）：活动图中的对象结点（Object Node）包括活动参数结点、引脚（Pin）、中心缓冲结点和数据存储结点。"], "explain": ["A：活动参数结点属于对象结点，用于提供活动的输入/输出参数，错误。", "B：引脚（Input/Output Pin）是依附在动作边框上的对象结点，错误。", "C：“队列”是数据结构概念，不属于 UML 2.0 活动图规范中的对象结点类型，正确。", "D：中心缓冲结点属于对象结点，用于汇集与分发多个流的对象令牌，错误。"], "stemImg": null, "explainImgs": [{"url": "https://api2.mubu.com/v3/document_image/32105149_91edbd5f-1f5f-4ae1-85c4-d03d15b7f6e0.png", "local": ""}, {"url": "https://api2.mubu.com/v3/document_image/32105149_34efef99-4924-430e-8561-bb9f7e21b3df.png", "local": ""}], "hasImg": true}, {"id": "M33", "num": 33, "stem": "（原 32.）（  ）不属于状态转换的要素", "stemPlain": "（原 32.）（  ）不属于状态转换的要素", "opts": {"A": "事件", "B": "活动", "C": "条件", "D": "动作"}, "answer": "B", "altAns": null, "isTeacherExplicit": false, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P212（6.2.3 节）：UML 状态转移语法格式为 event-signature [guard-condition] / action，即由事件、条件（监护条件）和动作三要素组成。"], "explain": ["A：触发事件（Event）是状态转换三要素之一，错误。", "B：活动（Activity）属于状态内部或活动图概念，不属于状态转换三要素，正确。", "C：警戒/监护条件（Condition）是状态转换三要素之一，错误。", "D：转移动作（Action）是状态转换三要素之一，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M34", "num": 34, "stem": "（原 33.）对生命线来说，下面说法正确的是", "stemPlain": "（原 33.）对生命线来说，下面说法正确的是", "opts": {"A": "表示一个对象", "B": "表示一个对象的生命", "C": "表示一个对象的生命活动", "D": "表示参与交互的一个对象实体或实体集合"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 3, "redLevel": 2, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P167-P168（5.2.2 节）及 UML 2.0 交互元模型：在顺序图中，生命线代表参与交互的某个个体参与者（对象实体、角色或一组代表性的可连接实体集合）及其生存时间线。"], "explain": ["A：仅局限于单个对象，未涵盖实体集合或角色情况，不够完整，错误。", "B：仅片面描述生存时间跨度而忽略参与交互的主体，错误。", "C：对象的生命活动主要由控制焦点（激活条）和消息体现，错误。", "D：准确表述了生命线在 UML 2.0 中代表参与交互的单个对象实体或实体集合的语义，正确。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M35", "num": 35, "stem": "（原 34.）一个设计得好的OO系统具有（与第 17 题、第 58 题重复）", "stemPlain": "（原 34.）一个设计得好的OO系统具有（与第 17 题、第 58 题重复）", "opts": {"A": "低内聚、低耦合的特征", "B": "高内聚、低耦合的特征", "C": "高内聚、高耦合的特征", "D": "低内聚、高耦合的特征"}, "answer": "B", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": "M17", "kp": ["电子书（第1版）P291（8.2 节）：面向对象系统设计与包设计应遵循高内聚、低耦合原则。"], "explain": ["A：低内聚不利于模块职责清晰，错误。", "B：高内聚、低耦合是设计良好的面向对象系统的核心特征，正确。", "C：高耦合会降低系统的可复用性与可维护性，错误。", "D：低内聚高耦合违背软件工程基本原则，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M36", "num": 36, "stem": "（原 35.）在UML顺序图中，如果一条消息从对象a传向对象b，那么其（  ）是一条从b指向a的虚线有向边，它表示原消息的处理已经完成，处理结果（如果有的话）沿返回消息传回。", "stemPlain": "（原 35.）在UML顺序图中，如果一条消息从对象a传向对象b，那么其（  ）是一条从b指向a的虚线有向边，它表示原消息的处理已经完成，处理结果（如果有的话）沿返回消息传回。", "opts": {"A": "自消息", "B": "创建（create）消息", "C": "返回消息", "D": "销毁（destroy）消息"}, "answer": "C", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P170（5.3.3 节）｜总复习 PPT 新版参考 P183：返回消息用从接收方指向调用方的虚线开放箭头表示。"], "explain": ["A：自消息是对象自身向自己发送的消息（反身调用环），错误。", "B：创建消息指向新创建的生命线头部，通常标注 <<create>>，错误。", "C：返回消息用虚线有向边从 b 指向 a，表示处理完成并传回结果，正确。", "D：销毁消息指向生命线末端的 X 标记，通常标注 <<destroy>>，错误。"], "stemImg": null, "explainImgs": [{"url": "https://api2.mubu.com/v3/document_image/32105149_dd871501-f294-402a-977f-17e07b822073.png", "local": ""}], "hasImg": true}, {"id": "M37", "num": 37, "stem": "（原 36.）下面那个图符表示UML中的继承关系？（与第 69 题重复；原卷“那个”系“哪个”笔误已保留）", "stemPlain": "（原 36.）下面那个图符表示UML中的继承关系？（与第 69 题重复；原卷“那个”系“哪个”笔误已保留）", "opts": {"A": "见上图 A", "B": "见上图 B", "C": "见上图 C", "D": "见上图 D"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P137（图 4.24）｜总复习 PPT 新版参考 P134：继承即泛化关系，用实线加空心闭合三角箭头表示，箭头指向父类。"], "explain": ["A：实线带多重性 0..1 与 n，表示关联关系，错误。", "B：虚线带开放尖箭头，表示依赖关系，错误。", "C：虚线带空心闭合三角箭头，表示实现关系，错误。", "D：实线带空心闭合三角箭头，表示继承（泛化）关系，正确。"], "stemImg": {"url": "https://api2.mubu.com/v3/document_image/32105149_51d8f4e8-2e4a-41f2-a368-da93346ce232.png", "local": ""}, "explainImgs": [{"url": "https://api2.mubu.com/v3/document_image/32105149_3319ed3a-ffb5-4cf8-f990-af53428da528.png", "local": "./images/mc_q14_q36_q68_relations.png"}], "hasImg": true}, {"id": "M38", "num": 38, "stem": "（原 37.）在状态图中不能表示下面那些概念？（与第 8 题、第 78 题重复；原卷“那些”已保留）", "stemPlain": "（原 37.）在状态图中不能表示下面那些概念？（与第 8 题、第 78 题重复；原卷“那些”已保留）", "opts": {"A": "动作（action）", "B": "事件（event）", "C": "转移（transition）", "D": "类（class）"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": "M8", "kp": ["电子书（第1版）P208-P209（6.2 节）｜总复习 PPT 新版参考 P222：状态图表示对象状态、动作、事件和状态转移等动态概念。"], "explain": ["A：动作可在状态内或转移线上表示，错误。", "B：事件是触发状态转移的外部或内部激励，错误。", "C：转移连接源状态与目标状态，错误。", "D：类是静态类图中的核心概念，不能作为图元表示在状态图中，正确。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M39", "num": 39, "stem": "（原 38.）类和接口的关系类似于下面哪种类型的关系（与第 11 题重复）", "stemPlain": "（原 38.）类和接口的关系类似于下面哪种类型的关系（与第 11 题重复）", "opts": {"A": "关联和聚集", "B": "关联和组合", "C": "脚本和用例", "D": "包和子系统"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": "M11", "kp": ["电子书（第1版）P35、P144-P146：接口仅声明外部操作契约而无状态实现，由类实现；类似地，包提供分组容器，而子系统在包基础上兼有类与行为实现特性。"], "explain": ["A：关联与聚集是结构联系与整体-部分特例，非规约与实现关系，错误。", "B：关联与组合同理为结构联系与强整体-部分关系，错误。", "C：脚本是用例的具体场景实例，属实例与抽象关系，错误。", "D：包和子系统的对比关系符合标准 UML 题库结论，正确。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M40", "num": 40, "stem": "（原 39.）如下图所示，下面那些叙述是不正确的？（原卷“那些”已保留）", "stemPlain": "（原 39.）如下图所示，下面那些叙述是不正确的？（原卷“那些”已保留）", "opts": {"A": "对于每门课程（course），只能有一个老师（instructor）教；对于每个老师可以教多门课或不教课。", "B": "对于每个学生（student），可以学习多门课程，对于每门课程可以有多个学生选读。", "C": "一个教师可以是一个系（department）的系主任（chairperson），或不担任系主任。", "D": "学院和学生之间的关系是聚集（aggregation）关系。"}, "answer": "A", "altAns": null, "isTeacherExplicit": false, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P127-P135（4.3.1～4.3.2 节）及 chapter04.ppt：读懂类图两端的重数（多重性）及空心/实心菱形位置。"], "explain": ["A：图中 Course 端重数为 n，Instructor 端重数为 1..n（关联名 teaches），表明一门课程可由 1..n（1 名或多名）教师讲授，而非“只能有一个老师教”，且教师端为 n 而非 0..n，故此叙述不正确，正确。", "B：Student 与 Course 两端重数均为 n，属于多对多选课关系，叙述正确，错误。", "C：Department 端重数为 0..1，Instructor 端角色为 +chairperson 且重数为 1，表明一名教师可担任 0 个或 1 个系的系主任，叙述正确，错误。", "D：School 端为空心菱形、Student 端为实线（关联名 member），表示聚集（聚合）关系，叙述正确，错误。"], "stemImg": {"url": "https://api2.mubu.com/v3/document_image/32105149_fc361090-3655-4b03-e0c3-b09d854faced.png", "local": "./images/mc_q39_school_class_diagram.png"}, "explainImgs": [{"url": "https://api2.mubu.com/v3/document_image/32105149_299cfa2f-125f-4908-a74e-1df4f8df6c35.png", "local": ""}], "hasImg": true}, {"id": "M41", "num": 41, "stem": "（原 40.）下面哪个视图属于UML2语言的交互图", "stemPlain": "（原 40.）下面哪个视图属于UML2语言的交互图", "opts": {"A": "行为图", "B": "状态机图", "C": "实现图", "D": "顺序图"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P42-P50（2.3 节）及 chapter02.ppt：UML 2.0 中的交互图包括顺序图、通信图（原协作图）、交互概览图和定时图。"], "explain": ["A：行为图是大类(包括状态图和活动图)分类统称，不是交互图下的具体视图名称，错误。", "B：状态机图属于行为图中的状态建模图，不属于交互图，错误。", "C：实现图包含组件图和部署图，属于物理架构视图，错误。", "D：顺序图是 UML 2.0 中最核心的交互图，正确。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M42", "num": 42, "stem": "（原 41.）面向对象的设计模型包含以（  ）表示的软件体系结构的。", "stemPlain": "（原 41.）面向对象的设计模型包含以（  ）表示的软件体系结构的。", "opts": {"A": "用例图", "B": "包图", "C": "协同图", "D": "顺序图"}, "answer": "B", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P269-P275（第 8 章包图）｜总复习 PPT 新版参考 P288：包图通过分组与包间依赖关系清晰表达系统的层次架构与软件体系结构。"], "explain": ["A：用例图属于需求分析模型，从用户视角刻画功能需求，错误。", "B：包图用于表达系统的高层模块划分与软件体系结构，正确。", "C：协同图（协作图）用于刻画用例实现的对象动态交互，错误。", "D：顺序图用于按时间顺序展示用例实现的消息交互，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M43", "num": 43, "stem": "（原 42.）下列对操作描述错误的是", "stemPlain": "（原 42.）下列对操作描述错误的是", "opts": {"A": "接口可以定义操作", "B": "类可以定义操作", "C": "对象可以定义操作", "D": "操作可以作为顺序图中的消息"}, "answer": "C", "altAns": null, "isTeacherExplicit": false, "redChars": 3, "redLevel": 2, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P5、P114、P144：操作（Operation）是在类或接口的抽象定义中声明的行为签名；对象只是类的实例化个体。"], "explain": ["A：接口专门由一组对外公开的抽象操作声明组成，表述正确，错误。", "B：类在第三栏中定义自身所拥有的操作，表述正确，错误。", "C：对象是类的具体实例，只能执行所属类已定义的操作，不能脱离类单独定义新操作，故此项错误，正确。", "D：顺序图中发送调用消息通常直接对应接收对象所属类的某个操作名，表述正确，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M44", "num": 44, "stem": "{{（原 43.）下面哪一个对顺序图的应用描述是错误的}}", "stemPlain": "（原 43.）下面哪一个对顺序图的应用描述是错误的", "opts": {"A": "软件体系结构建模", "B": "用例分析建模", "C": "类操作建模", "D": "用例时序建模"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": true, "blueNote": "该题出自经典 UML 题库，原题口径将顺序图应用列为“软件体系结构建模、用例分析建模、类操作建模”，D 项“用例时序建模”属杜撰干扰项。 （原初版草稿曾选 A，已划掉作废）", "dupOf": null, "kp": [], "explain": [], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M45", "num": 45, "stem": "（原 44.）下面不属于用例图作用的是", "stemPlain": "（原 44.）下面不属于用例图作用的是", "opts": {"A": "展现软件的功能", "B": "展现软件使用者和软件功能的关系", "C": "展现软件的特性", "D": "展现软件功能相互之间的关系"}, "answer": "C", "altAns": null, "isTeacherExplicit": false, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P63、P67（第 3 章用例图）：用例图展示系统功能（用例）、外部参与者与用例的关联，以及用例之间的泛化/包含/扩展关系；非功能需求与软件特性需通过补充文档描述。"], "explain": ["A：展现系统提供的外部可见功能是用例图的首要作用，错误。", "B：通过参与者与用例之间的通信关联展现使用者与功能的关系，错误。", "C：性能、安全、可靠性等非功能“软件的特性”难以在用例图中展现，不属于用例图作用，正确。", "D：通过包含、扩展与泛化展现功能之间的依赖和继承关系，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M46", "num": 46, "stem": "（原 45.）下面不属于用例特点的是", "stemPlain": "（原 45.）下面不属于用例特点的是", "opts": {"A": "用例描述用户可见的软件功能", "B": "用例反映功能的不同抽象层次", "C": "用例反映参与者与系统一次完整的交互过程", "D": "用例是软件设计和测试的依据"}, "answer": "B", "altAns": null, "isTeacherExplicit": false, "redChars": 3, "redLevel": 2, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P66-P67（3.2.2 节“用例的特征”）｜总复习 PPT 新版参考 P71：用例描述用户可见的功能需求、由参与者启动并构成完整描述、可作为功能测试与后续设计的起点。"], "explain": ["A：教材 P67 第 (2) 条指出用例描述用户提出的可见功能需求，属于用例特点，错误。", "B：用例站在统一的用户外部交互视角描述具体功能，并不反映功能的不同抽象层次，正确。在 UML 里最接近的是 活动图（大活动 → 子活动 → 原子动作，可以逐层展开流程）。而 用例 始终站在“用户业务目标”这同一层（比如《借书》《还书》），是平铺给用户看的功能清单，不搞多层逐级功能抽象，所以 B 不是用例的特点。", "C：教材 P67 第 (4) 条指出用例必须是一个完整交互过程的描述，属于用例特点，错误。", "D：教材 P67 第 (2)(5) 条指出用例是 OO 系统设计起点且可用于独立功能检测，属于用例特点，错误。OOA（需求分析阶段）：先画出 用例图（定死软件要干哪些活）；", "OOD（软件设计阶段）：设计师依据用例图，去画顺序图、类图，想办法把每个用例落成代码结构；", "测试阶段：测试人员依据用例图，逐个验收每个功能跑得对不对。", "这就是教材里常说的 “用例驱动开发”：用例图诞生于 OOA（分析阶段），但作为“指挥棒/依据”一路指导后面的 OOD（设计）和测试！"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M47", "num": 47, "stem": "（原 46.）类和对象之间的关系是紧密相关的，类是对象的抽象，每一个对象又是某一个类的实例。下列哪个不属于这种关系（与第 24 题重复）", "stemPlain": "（原 46.）类和对象之间的关系是紧密相关的，类是对象的抽象，每一个对象又是某一个类的实例。下列哪个不属于这种关系（与第 24 题重复）", "opts": {"A": "面向对象语言与C++", "B": "计算机与键盘", "C": "交通工具与自行车", "D": "水果与香蕉"}, "answer": "B", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": "M24", "kp": ["电子书（第1版）P5、P135：区分一般-特殊/实例化关系与整体-部分（聚合）关系。"], "explain": ["A：C++ 属于面向对象语言这一抽象类别，错误。", "B：计算机与键盘是整体与部分之间的聚合关系，不属于类与实例的关系，正确。", "C：自行车属于交通工具这一抽象类别，错误。", "D：香蕉属于水果这一抽象类别，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M48", "num": 48, "stem": "（原 47.）以下关于面向对象方法中继承的叙述中，错误的是", "stemPlain": "（原 47.）以下关于面向对象方法中继承的叙述中，错误的是", "opts": {"A": "继承是父类和子类之间共享数据和方法的机制", "B": "继承定义了一种类与类之间的关系", "C": "继承关系中的子类将拥有父类的全部属性和方法", "D": "继承仅仅允许单重继承，即不允许一个子类有多个父类"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P137（图 4.26）及第三次线下课纪要：面向对象建模与 UML 允许一个子类同时继承两个或多个父类，即支持多重继承（如助教同时继承学生与教师）。"], "explain": ["A：继承使父类与子类共享通用属性与操作方法，表述正确，错误。", "B：继承（泛化）是类与类之间重要的分类层次关系，表述正确，错误。", "C：子类继承父类的全部属性和行为并可扩展自身特有成员，表述正确，错误。", "D：UML 与面向对象方法允许单继承也允许多重继承，称“仅仅允许单重继承”是错误的，正确。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M49", "num": 49, "stem": "（原 48.）指出下面不合适的类名", "stemPlain": "（原 48.）指出下面不合适的类名", "opts": {"A": "材料", "B": "事物", "C": "订单", "D": "会员"}, "answer": "B", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P117-P120（4.2.1 节“识别类与对象”）：应淘汰语义过于宽泛、没有明确边界的“模糊类/无关类”，保留问题域中具体的业务实体名词。"], "explain": ["A：“材料”在库存或工程系统中代表具体物料实体，类名合适，错误。", "B：“事物”外延极度宽泛、缺乏明确语义职责边界，是最典型的不合适模糊类名，正确。", "C：“订单”是商业交易系统的核心实体类，类名合适，错误。", "D：“会员”是系统用户与客户角色的核心实体类，类名合适，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M50", "num": 50, "stem": "[[（原 49.）对控制结点，下面说法正确的是]]", "stemPlain": "（原 49.）对控制结点，下面说法正确的是", "opts": {"A": "一个活动只有一个起始结点", "B": "一个活动可以有多个起始结点", "C": "一个活动只有一个活动终止结点", "D": "一个活动有活动终止结点就不能有流终止结点"}, "answer": "B", "altAns": null, "isTeacherExplicit": false, "redChars": 23, "redLevel": 4, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P45、P227（UML 2.0 活动图规范）：活动图支持多个起始结点（并发入口）、多个活动终止结点，以及同时并存流终止结点。"], "explain": ["A：UML 2.0 允许一个活动图拥有多个起始结点以启动不同并发令牌，故此说法错误，错误。", "B：一个活动可以包含一个或多个起始结点，符合 UML 2.0 规范，正确。", "C：一个活动图可以有零个、一个或多个活动终止结点，错误。", "D：活动终止结点与流终止结点（仅结束单条分支流）可以在同一活动图中共存，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M51", "num": 51, "stem": "[[下面]]哪个不属于状态的类型", "stemPlain": "下面哪个不属于状态的类型", "opts": {"A": "子机状态", "B": "复合状态", "C": "简单状态", "D": "激活状态"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 5, "redLevel": 2, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P209-P211（6.2.1～6.2.2 节）及 chapter06.pptx：UML 状态机图中的标准状态类型分为简单状态、复合（组合）状态和子机状态。"], "explain": ["A：子机状态（Submachine State）引用另一个状态机，属于标准状态类型，错误。", "B：复合状态（Composite State）内部包含嵌套子状态，属于标准状态类型，错误。", "C：简单状态（Simple State）不含子状态，属于标准状态类型，错误。", "D：“激活状态”不是 UML 状态机图定义的状态类型术语，正确。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M52", "num": 52, "stem": "（原 51.）（  ）描述了一组交互对象间的动态协助关系，表示完成某项行为的对象和这些对象间传统消息的时间顺序（原卷“传统消息”系“传递消息”笔误已保留）", "stemPlain": "（原 51.）（  ）描述了一组交互对象间的动态协助关系，表示完成某项行为的对象和这些对象间传统消息的时间顺序（原卷“传统消息”系“传递消息”笔误已保留）", "opts": {"A": "对象图", "B": "协作图", "C": "序列图", "D": "状态图"}, "answer": "C", "altAns": null, "isTeacherExplicit": false, "redChars": 3, "redLevel": 2, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P167、P179（5.2 节、5.6.2 节）｜总复习 PPT 新版参考 P180：序列图（顺序图）专门按纵轴时间先后展示对象间传递消息的时间顺序。"], "explain": ["A：对象图是静态实例快照，不描述消息时间顺序，错误。", "B：协作图侧重对象间的结构链接关系，不以时间轴直观展示顺序，错误。", "C：序列图（顺序图）正是描述交互对象及消息传递时间顺序的图形，正确。", "D：状态图描述单个对象的状态变迁而非一组对象间的消息顺序，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M53", "num": 53, "stem": "{{（原 52.）以下哪一项表示的两个类之间的语义关系是当更改一个类的属性和操作时会影响另一个类的属性和操作（与第 73 题重复）}}", "stemPlain": "（原 52.）以下哪一项表示的两个类之间的语义关系是当更改一个类的属性和操作时会影响另一个类的属性和操作（与第 73 题重复）", "opts": {"A": "组合", "B": "依赖", "C": "聚合", "D": "泛化"}, "answer": "A", "altAns": "B", "isTeacherExplicit": true, "redChars": 3, "redLevel": 2, "isBlueDiff": true, "blueNote": "答案口径差异：老师给的标准答案为 A，教材/学理分析应为 B。考场请重点核对老师口径！", "dupOf": null, "kp": ["电子书（第1版）P137-P138（4.3.4 节原文）：“依赖定义了两个模型元素之间的语义连接。其中一个是独立的模型元素，另一个是依赖的模型元素。独立模型元素的变化会影响依赖模型元素。”"], "explain": ["A：组合表示强整体-部分拥有关系，错误。", "B：依赖关系专门刻画独立类变更会影响依赖类的语义关系，正确。", "C：聚合表示弱整体-部分关系，错误。", "D：泛化表示一般类与特殊类的继承关系，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M54", "num": 54, "stem": "{{（原 53.）（  ）是对象与其他外部世界相互关联的唯一途径（与第 7 题重复；原卷 B 项“状态转”漏字已保留）}}", "stemPlain": "（原 53.）（  ）是对象与其他外部世界相互关联的唯一途径（与第 7 题重复；原卷 B 项“状态转”漏字已保留）", "opts": {"A": "消息传递", "B": "状态转", "C": "接口", "D": "函数调用"}, "answer": "C", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": true, "blueNote": "本课程教材 P5（1.3 节 3. 封装）原文：“对外形成一个边界或屏障，只保留有限的对外接口使之与外部发生联系”；国内 OO 题库亦固定选 C。 （原初版草稿曾选 A，已划掉作废）", "dupOf": "M7", "kp": [], "explain": [], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M55", "num": 55, "stem": "（原 54.）计算机（Computer）由中央处理器、内存、软盘、硬盘、显示器、键盘、鼠标等组成。那么Computer类和其它类（CPU、RAM、FloppyDrive、HardDisk、Monitor、Keyboard、Mouse）之间的关系是", "stemPlain": "（原 54.）计算机（Computer）由中央处理器、内存、软盘、硬盘、显示器、键盘、鼠标等组成。那么Computer类和其它类（CPU、RAM、FloppyDrive、HardDisk、Monitor、Keyboard、Mouse）之间的关系是", "opts": {"A": "泛化关系（Generalization）", "B": "实现关系（Realization）", "C": "包含关系（Inclusion）", "D": "聚合关系（Aggregation）"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P135（4.3.2 节）及第二次、第三次线下课纪要：计算机由主机、CPU、键盘、显示器等构成，拆开后各部件仍可独立存在并复用，是聚合关系的经典例证。"], "explain": ["A：CPU/键盘并不是 Computer 的一种子类，不是泛化关系，错误。", "B：实现关系用于类与接口或协作与用例之间，错误。", "C：包含关系是用例之间的复用关系，不是类之间的关系，错误。", "D：整体与可独立存在的各硬件部分之间属于聚合关系（Aggregation），正确。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M56", "num": 56, "stem": "（原 55.）顺序图主要可以为设计人员提供（  ）信息", "stemPlain": "（原 55.）顺序图主要可以为设计人员提供（  ）信息", "opts": {"A": "消息发送的顺序", "B": "某个方法的执行流程", "C": "类之间关联关系的多重性", "D": "某个对象在不同状态之间的转移"}, "answer": "A", "altAns": null, "isTeacherExplicit": false, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P167、P175（5.2 节、5.4.3 节）｜总复习 PPT 新版参考 P180：顺序图着重体现交互过程中各对象之间消息发送的时间顺序。"], "explain": ["A：顺序图最核心的作用即为设计人员提供对象间消息发送的先后时间顺序信息，正确。", "B：单个方法内部算法分支和循环执行流程主要由活动图（或流程图）提供，错误。", "C：类之间关联关系的多重性由类图提供，错误。", "D：对象在不同状态之间的转移由状态图提供，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M57", "num": 57, "stem": "（原 56.）由于系统开发出来后经过多次修改，最初的系统开发文档已经过时。某公司ERP开发人员要对原有的管理系统升级前，召集公司的高层管理人员开一次讨论会，以便能更好地了解目前所使用的软件系统。那么在这次讨论会中，下面几个图中哪个图是最有用的？", "stemPlain": "（原 56.）由于系统开发出来后经过多次修改，最初的系统开发文档已经过时。某公司ERP开发人员要对原有的管理系统升级前，召集公司的高层管理人员开一次讨论会，以便能更好地了解目前所使用的软件系统。那么在这次讨论会中，下面几个图中哪个图是最有用的？", "opts": {"A": "活动图", "B": "部署图", "C": "状态图", "D": "顺序图"}, "answer": "A", "altAns": null, "isTeacherExplicit": false, "redChars": 3, "redLevel": 2, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P225-P226（6.6.1 节“对业务过程建模”）｜总复习 PPT 新版参考 P240：带泳道的活动图非常直观，适合跨部门业务工作流程沟通。"], "explain": ["A：面向高层管理人员的讨论会旨在梳理企业实际业务流程与各部门职责流转，活动图直观反映业务过程而无需代码细节，最有用，正确。", "B：部署图展示服务器硬件和网络节点配置，高层业务沟通不关心硬件拓扑，错误。", "C：状态图聚焦单个具体软件对象的细粒度状态转换，过于底层，错误。", "D：顺序图展示底层软件对象间的调用消息时序，技术细节过重，不适合高层业务讨论，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M58", "num": 58, "stem": "（原 57.）一个设计得好的OO系统具有（与第 17 题、第 35 题重复）", "stemPlain": "（原 57.）一个设计得好的OO系统具有（与第 17 题、第 35 题重复）", "opts": {"A": "低内聚、低耦合的特征", "B": "高内聚、低耦合的特征", "C": "高内聚、高耦合的特征", "D": "低内聚、高耦合的特征"}, "answer": "B", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": "M17", "kp": ["电子书（第1版）P291（8.2 节）及第三次线下课纪要：软件设计的普遍质量原则为高内聚、低耦合。"], "explain": ["A：低内聚说明类或包内部职责杂乱，错误。", "B：高内聚、低耦合使系统更易于理解、复用与维护，正确。", "C：高耦合会导致修改扩散、测试困难，错误。", "D：低内聚高耦合是应当极力避免的坏味道，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M59", "num": 59, "stem": "（原 58.）下面那个图符表示UML中的聚集关系？（原卷“那个”系“哪个”笔误已保留）", "stemPlain": "（原 58.）下面那个图符表示UML中的聚集关系？（原卷“那个”系“哪个”笔误已保留）", "opts": {"A": "见上图 A", "B": "见上图 B", "C": "见上图 C", "D": "见上图 D"}, "answer": "C", "altAns": null, "isTeacherExplicit": false, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P135-P136（4.3.2 节图 4.21、图 4.22）：聚集（聚合）在整体端使用空心菱形，组合使用实心菱形。"], "explain": ["A：无箭头实线，表示双向关联关系，错误。", "B：带开放尖箭头的实线，表示单向导航关联关系，错误。", "C：带空心菱形的实线，表示聚集/聚合（Aggregation）关系，正确。", "D：带实心菱形的实线，表示组合（Composition）关系，错误。"], "stemImg": {"url": "https://api2.mubu.com/v3/document_image/32105149_d36dd939-b416-4be2-d530-3eed0a42bf29.png", "local": ""}, "explainImgs": [{"url": "https://api2.mubu.com/v3/document_image/32105149_9770916f-ef00-42f4-c6cd-20d45c51ff57.png", "local": "./images/mc_q58_aggregation_symbols.png"}], "hasImg": true}, {"id": "M60", "num": 60, "stem": "（原文档缺题号）一个研究生在软件学院做助教（teaching assistant），同时还在校园餐厅打工做收银员（cashier）。也就是说，这个研究生有3种角色：学生、助教、收银员，但在同一时刻只能有一种角色。”根据上面的陈述，下面哪个设计是最合理的？（原卷缺题号，此处原应为 59.，题干末多余右引号已保留）", "stemPlain": "（原文档缺题号）一个研究生在软件学院做助教（teaching assistant），同时还在校园餐厅打工做收银员（cashier）。也就是说，这个研究生有3种角色：学生、助教、收银员，但在同一时刻只能有一种角色。”根据上面的陈述，下面哪个设计是最合理的？（原卷缺题号，此处原应为 59.，题干末多余右引号已保留）", "opts": {"A": "见上图 A", "B": "见上图 B", "C": "见上图 C", "D": "见上图 D"}, "answer": "B", "altAns": null, "isTeacherExplicit": false, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P135、P144-P146（聚合、接口实现与面向对象角色模式）：当对象需要在运行期动态切换角色且同一时刻最多只能扮演一种角色时，应使用“聚合接口 + 0..1 多重性”而非静态继承。"], "explain": ["A：用继承将三种角色固化为 Person 的静态子类，一旦实例化便无法在学生、助教和收银员之间动态切换，错误。", "B：定义 <<接口>> PersonRole，由三个具体角色类实现它，并让 Person 通过 0..1 多重性的聚合关系持有当前角色，既能动态切换又严格保证了“同一时刻最多只有一种角色”，正确。", "C：让 Person 同时实现三个角色接口，表示在静态结构上同时具有三种角色，违背“同一时刻只能有一种角色”约束，错误。", "D：Person 直接聚合三个独立具体类，既未抽象公共角色接口，也未对角色指针施加 0..1 互斥约束，错误。"], "stemImg": {"url": "https://api2.mubu.com/v3/document_image/32105149_adbb6e68-61c7-4eb7-b02d-f98b652e9427.png", "local": ""}, "explainImgs": [{"url": "https://api2.mubu.com/v3/document_image/32105149_42c34ab7-f2ce-42af-e0d5-aa9fab572729.png", "local": "./images/mc_q59_person_role_design.png"}], "hasImg": true}, {"id": "M61", "num": 61, "stem": "（原 60.）下列不属于参与者类型的是", "stemPlain": "（原 60.）下列不属于参与者类型的是", "opts": {"A": "人", "B": "设备", "C": "外部系统", "D": "交互对象"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P63（3.1.1 节）｜总复习 PPT 新版参考 P69：参与者的三大类型为人、设备和外部系统（与填空第 3 题互证）。"], "explain": ["A：人是使用系统最常见的一类外部参与者，错误。", "B：外部硬件设备（如打印机、传感器、读卡器）属于参与者，错误。", "C：需要与目标系统交互的外部软件系统（如邮件系统、银行系统）属于参与者，错误。", "D：“交互对象”是系统内部协同工作的设计实例，不属于外部参与者类型，正确。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M62", "num": 62, "stem": "[[（原 61.）面向对象]]的基本原则主要有（原卷“抽像”系“抽象”笔误已保留）", "stemPlain": "（原 61.）面向对象的基本原则主要有（原卷“抽像”系“抽象”笔误已保留）", "opts": {"A": "抽像、分类、封装、消息通信、多态性、行为分析和复杂性控制等。", "B": "抽像、分类、继承、聚合、关联和封装等概念和原则来构造软件系统。", "C": "抽像、分类、封装、概括、关联、消息和多态性等。", "D": "抽像、分类、封装、消息通信 和多态性等。"}, "answer": "A", "altAns": null, "isTeacherExplicit": false, "redChars": 13, "redLevel": 3, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P5-P8（1.3 节、1.5 节）：面向对象基本原则的完整题库表述涵盖抽象、分类、封装、消息通信、多态性、行为分析和复杂性控制。"], "explain": ["A：包含核心机制与方法论层面的行为分析、复杂性控制，是本题标准完整表述，正确。", "B：所述“概念和原则来构造软件系统”是“面向对象方法的基本思想”的句式（参见第 83 题），错误。", "C：包含“概括”这一非面向对象标准原则术语（参见第 63 题），错误。", "D：遗漏了行为分析和复杂性控制，概括不如 A 项完整，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M63", "num": 63, "stem": "（原 62.）下列哪个不是面向对象技术必须遵循的原则", "stemPlain": "（原 62.）下列哪个不是面向对象技术必须遵循的原则", "opts": {"A": "抽象", "B": "封装", "C": "概括", "D": "多态"}, "answer": "C", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P5-P6（1.3 节）：面向对象技术必须遵循的核心原则包括抽象、分类、封装、继承、多态与消息通信。"], "explain": ["A：抽象是面向对象认识世界与分类的根本原则，错误。", "B：封装是保证对象独立性与信息隐藏的基本原则，错误。", "C：“概括”并非面向对象技术标准规范术语中的必循原则，正确。", "D：多态是实现接口统一与不同行为响应的基本原则，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M64", "num": 64, "stem": "[[（原 63.）OOA模型是通过面向对象的分析所建立起来的包含下列（  ） 三个层次的静态系统分析模型]]", "stemPlain": "（原 63.）OOA模型是通过面向对象的分析所建立起来的包含下列（  ） 三个层次的静态系统分析模型", "opts": {"A": "对象层、类层和活动层", "B": "对象层、顺序层和活动层", "C": "对象层、特征层和关系层", "D": "对象层、问题域层和系统责任层"}, "answer": "C", "altAns": null, "isTeacherExplicit": false, "redChars": 49, "redLevel": 4, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P125（4.3 节）及填空第 4 题：OOA 基本静态分析模型由对象层、特征层和关系层三个层次构成。"], "explain": ["A：“活动层”属于动态行为模型而非静态分析模型层次，错误。", "B：顺序层与活动层均属于动态行为模型术语，错误。", "C：对象层（识别对象与类）、特征层（定义属性与操作）、关系层（确立类间关联/泛化/聚合）构成完整的 OOA 静态模型三层次，正确。", "D：问题域与系统责任是 OOA 的分析对象，不是静态模型的结构分层名称，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M65", "num": 65, "stem": "{{（原 64.）UML中关联的多重度是指（原卷 B 项“实类”系“实例”笔误已保留）}}", "stemPlain": "（原 64.）UML中关联的多重度是指（原卷 B 项“实类”系“实例”笔误已保留）", "opts": {"A": "一个类有多个方法被另一个类调用", "B": "一个类的实类能够与另一个类的多个实类相关联", "C": "一个类的某个方法被另一个类调用的次数", "D": "两个类所具有的相同的方法和属性"}, "answer": "A", "altAns": "B", "isTeacherExplicit": true, "redChars": 1, "redLevel": 1, "isBlueDiff": true, "blueNote": "答案口径差异：老师给的标准答案为 A，教材/学理分析应为 B。考场请重点核对老师口径！", "dupOf": null, "kp": ["电子书（第1版）P127-P129（4.3.1 节）：关联的多重度（重数）规定了一个类的单个对象实例最多/最少能与多少个另一个类的对象实例建立链连接。"], "explain": ["A：方法被调用次数与静态关联多重度无关，错误。", "B：准确描述了一个类的实例（原卷误印作“实类”）能够关联另一个类多个实例的数量约束，正确。", "C：属于动态调用频次概念，不属于类图关联多重度，错误。", "D：两个类相同的属性和方法通常通过提取公共父类（泛化）解决，与多重度无关，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M66", "num": 66, "stem": "（原 65.）用例（Use case）用来描述系统对事件做出响应时所采取的行动。用例之间是具有相关性的。在一个“订单输入子系统”中，创建新订单和更新订单都需要核查用户账号是否正确。用例“创建新订单”、“更新订单”与用例“核查客户账号”之间是（  ）关系", "stemPlain": "（原 65.）用例（Use case）用来描述系统对事件做出响应时所采取的行动。用例之间是具有相关性的。在一个“订单输入子系统”中，创建新订单和更新订单都需要核查用户账号是否正确。用例“创建新订单”、“更新订单”与用例“核查客户账号”之间是（  ）关系", "opts": {"A": "包含", "B": "扩展", "C": "分类", "D": "聚集"}, "answer": "A", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P61（2.6.2 节第 3 题原题）、P68（3.2.3 节第 2 项）：当多个基本用例在执行过程中均必须无条件执行某同一公共步骤时，提取出公共用例建立 <<include>> 包含关系。"], "explain": ["A：创建新订单和更新订单“都需要”核查客户账号，属于强制必然执行步骤，因此是包含关系，正确。", "B：扩展关系用于有条件、可选的分支补充，不符合“都需要”的条件，错误。", "C：用例之间一般称泛化（继承）而非“分类”关系，且此处不是一般与特殊关系，错误。", "D：聚集是类与类之间的整体-部分关系，不用于用例之间，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M67", "num": 67, "stem": "（原 66.）采用面向对象方法开发软件的过程中，抽取和整理用户需求并建立问题域精确模型的过程叫", "stemPlain": "（原 66.）采用面向对象方法开发软件的过程中，抽取和整理用户需求并建立问题域精确模型的过程叫", "opts": {"A": "面向对象测试", "B": "面向对象实现", "C": "面向对象设计", "D": "面向对象分析"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 2, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P7（1.4 节第 1 项）｜总复习 PPT 新版参考 P9：面向对象分析（OOA）侧重研究问题域和用户需求，抽象出系统“做什么”的精确模型。"], "explain": ["A：面向对象测试（OOT）以类为基本测试单位查找程序错误，错误。", "B：面向对象实现（OOP）将设计模型编写为具体面向对象语言代码，错误。", "C：面向对象设计（OOD）在分析模型基础上补充界面、存储、任务管理等“怎么做”的实现策略，错误。", "D：抽取整理用户需求并建立问题域精确模型正是面向对象分析（OOA）的核心任务，正确。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M68", "num": 68, "stem": "[[（原 67.）]]下面哪一个不属于活动图建模的作用", "stemPlain": "（原 67.）下面哪一个不属于活动图建模的作用", "opts": {"A": "消息流程建模", "B": "工作流程建模", "C": "业务流程建模", "D": "操作流程建模"}, "answer": "A", "altAns": null, "isTeacherExplicit": false, "redChars": 9, "redLevel": 3, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P225-P226（6.6 节“活动图的用途”）｜总复习 PPT 新版参考 P240：活动图主要用于对业务过程（工作流程）与具体操作流程建模。"], "explain": ["A：对象间的“消息流程”由交互图（顺序图、协作图）负责建模，不属于活动图的作用，正确。", "B：工作流程建模是活动图最核心的用途之一，错误。", "C：业务流程建模属于电子书 6.6.1 节明列用途，错误。", "D：对类方法或算法的具体操作流程建模属于电子书 6.6.2 节明列用途，错误。", "1. B（工作流程）和 C（业务流程）是不是一回事？", "基本就是一个意思，范围稍有宽窄：", "业务流程：侧重企业里的具体业务环节（如请假审批、网购发货、借书还书，常带泳道分部门）；", "工作流程：词义更广一点，日常做题和教材里基本跟业务流程画等号（就是你前面简答题第 7 题背过的第 ① 点）。", "2. 怎么彻底分清“消息（A）”和“操作（D）”不混用？", "你感觉它俩常互换，是因为在顺序图里，“发一条消息”往往就是“调用对方的一个操作”。但画图分工非常死板，记住“门外喊话 vs 屋里干活”就不会混：", "A. 消息流程（交互图：顺序图 / 协作图）＝ 门外互相喊话", "重点画“对象 A → 对象 B → 对象 C”之间来回发消息（谁喊谁、按什么时间顺序喊）。", "B. 操作流程（活动图）＝ 关起门来一步步算", "重点画某一个操作（函数）肚子里的具体算法步骤（先算什么、if/else 怎么分支、怎么循环），代替传统的程序流程图（正好对应你简答题第 7 题的第 ② 点）。", "一句话记死第 68 题：活动图管宏观工作/业务流程（B、C）＋单个操作内部的算法流程（D）；唯独跨对象喊话的消息流程（A）归交互图（顺序图/协作图），闭眼选 A！"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M69", "num": 69, "stem": "（原 68.）下面那个图符表示UML中的继承关系？（与第 37 题重复；原卷“那个”系“哪个”笔误已保留）", "stemPlain": "（原 68.）下面那个图符表示UML中的继承关系？（与第 37 题重复；原卷“那个”系“哪个”笔误已保留）", "opts": {"A": "见上图 A", "B": "见上图 B", "C": "见上图 C", "D": "见上图 D"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": "M37", "kp": ["电子书（第1版）P137（图 4.24）：泛化/继承关系用实线加空心闭合三角箭头表示。"], "explain": ["A：实线带多重性，表示关联关系，错误。", "B：虚线加开放尖箭头，表示依赖关系，错误。", "C：虚线加空心闭合三角箭头，表示实现关系，错误。", "D：实线加空心闭合三角箭头，表示继承（泛化）关系，正确。"], "stemImg": {"url": "https://api2.mubu.com/v3/document_image/32105149_0b84606c-3d1e-423b-c27f-8ff88b71c700.png", "local": ""}, "explainImgs": [{"url": "https://api2.mubu.com/v3/document_image/32105149_cf8107bf-51e6-40c4-d769-b81d631d7740.png", "local": "./images/mc_q14_q36_q68_relations.png"}], "hasImg": true}, {"id": "M70", "num": 70, "stem": "（原 69.）（  ）是从用户使用的角度描述系统功能的图形表示方法（与第 2 题、第 88 题重复）", "stemPlain": "（原 69.）（  ）是从用户使用的角度描述系统功能的图形表示方法（与第 2 题、第 88 题重复）", "opts": {"A": "类图", "B": "对象图", "C": "序列图", "D": "用例图"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": "M2", "kp": ["电子书（第1版）P63（第 3 章用例图）：用例图从外部用户角度描述系统功能需求。"], "explain": ["A：类图描述系统内部静态类及关系，错误。", "B：对象图展示特定时刻对象实例快照，错误。", "C：序列图展示对象间按时间次序的消息传递，错误。", "D：用例图从用户视角描述系统可见功能，正确。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M71", "num": 71, "stem": "（原 70.）对某企业的工作流程进行建模，（  ）是最有效的（与第 4 题重复）", "stemPlain": "（原 70.）对某企业的工作流程进行建模，（  ）是最有效的（与第 4 题重复）", "opts": {"A": "交互图", "B": "活动图", "C": "状态图", "D": "类图"}, "answer": "B", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": "M4", "kp": ["电子书（第1版）P225-P226（6.6 节）｜总复习 PPT 新版参考 P240：活动图适用于对企业工作流与业务过程进行建模。"], "explain": ["A：交互图侧重对象间消息时序或链结构，不适合宏观业务工作流，错误。", "B：活动图通过泳道、分支与分叉汇合最有效地建模工作流程，正确。", "C：状态图刻画单个对象生命周期状态变迁，错误。", "D：类图描述系统静态结构关系，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M72", "num": 72, "stem": "（原 71.）下面哪个UML视图是描述一个对象的生命周期的（与第 6 题重复）", "stemPlain": "（原 71.）下面哪个UML视图是描述一个对象的生命周期的（与第 6 题重复）", "opts": {"A": "状态图", "B": "类图", "C": "协作图", "D": "顺序图"}, "answer": "A", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": "M6", "kp": ["电子书（第1版）P208（6.2 节）｜总复习 PPT 新版参考 P222：状态图用于刻画单个对象在其生存期内的状态序列与事件响应。"], "explain": ["A：状态图描述一个对象的生命周期行为，正确。", "B：类图描述类静态结构，错误。", "C：协作图展示一组交互对象之间的协作链接，错误。", "D：顺序图展示一组交互对象间消息的时间顺序，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M73", "num": 73, "stem": "{{（原 72.）以下哪一项表示的两个类之间的语义关系是当更改一个类的属性和操作时会影响另一个类的属性和操作（与第 53 题重复）}}", "stemPlain": "（原 72.）以下哪一项表示的两个类之间的语义关系是当更改一个类的属性和操作时会影响另一个类的属性和操作（与第 53 题重复）", "opts": {"A": "组合", "B": "依赖", "C": "聚合", "D": "泛化"}, "answer": "A", "altAns": "B", "isTeacherExplicit": true, "redChars": 0, "redLevel": 0, "isBlueDiff": true, "blueNote": "答案口径差异：老师给的标准答案为 A，教材/学理分析应为 B。考场请重点核对老师口径！", "dupOf": "M53", "kp": ["电子书（第1版）P137-P138（4.3.4 节）：依赖关系刻画“提供者变化会影响客户”的语义连接。"], "explain": ["A：组合是强整体-部分拥有关系，错误。", "B：依赖关系正是指更改被依赖类的定义会影响依赖类，正确。", "C：聚合是可独立存在的整体-部分关系，错误。", "D：泛化是一般类与特殊类之间的继承关系，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M74", "num": 74, "stem": "（原 73.）汽车（Car）由轮子、发动机、油箱、座椅、方向盘等组成。那么car类和其他类（Wheel、Engin、Tank、Chair、SteeringWheel）之间的关系是（原卷 Engin 拼写笔误已保留）", "stemPlain": "（原 73.）汽车（Car）由轮子、发动机、油箱、座椅、方向盘等组成。那么car类和其他类（Wheel、Engin、Tank、Chair、SteeringWheel）之间的关系是（原卷 Engin 拼写笔误已保留）", "opts": {"A": "泛化关系（Generalization）", "B": "实现关系（Realization）", "C": "包含关系（Inclusion）", "D": "组合关系（Composition）"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P135-P136（4.3.2 节）及第三次线下课纪要：整体-部分关系包括聚合与组合；汽车与其核心部件在本题选项中对应组合关系（Composition）。"], "explain": ["A：轮子、发动机等不是汽车的子类，非泛化关系，错误。", "B：实现关系适用于类与接口或协作与用例，错误。", "C：包含关系是用例间的复用关系，非类间关系，错误。", "D：四个选项中仅 D 为整体-部分关系，表示汽车由各专用部件组合而成，正确。汽车和零部件既可以是组成也可以是聚合，两个都属于“整体-部分（has-a）”关系，到底用哪个，完全看当前的问题域和业务场景怎么管它们的生命周期"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M75", "num": 75, "stem": "[[（原 74.）]]关于接口与抽象类的说法不正确的是", "stemPlain": "（原 74.）关于接口与抽象类的说法不正确的是", "opts": {"A": "接口能实现多继承抽象类不支持", "B": "抽象类不提供任何方法的定义", "C": "接口不包含任何属性", "D": "接口可以在多个包内实现"}, "answer": "B", "altAns": null, "isTeacherExplicit": false, "redChars": 9, "redLevel": 3, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P144-P146（4.6 节“抽象类和接口”）：抽象类通常带有抽象操作，但也可以提供具体实现的方法和属性；接口则只声明对外可见的操作契约。"], "explain": ["A：一个类可以实现多个接口（支持多继承规范），而一般单继承体系下抽象类不支持多继承，表述正确，错误。A 在 Java 语境下算“对”的。", "B：抽象类完全可以包含已提供具体实现代码的方法定义，并非“不提供任何方法的定义”，故此项不正确，正确。抽象类都是可以既有抽象方法（没函数体），又有普通方法（写好函数体给子类直接用）的。所以 B 才是绝对、彻底的错！", "C：UML 接口（及传统规范如 Java 接口语义）不包含实例属性，仅规定操作契约，表述正确，错误。", "D：接口可被跨包的不同类实现，表述正确，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M76", "num": 76, "stem": "（原 75.）对交互时序来说，下面说法不正确的是 ）（原卷末尾多余右括号已保留）", "stemPlain": "（原 75.）对交互时序来说，下面说法不正确的是 ）（原卷末尾多余右括号已保留）", "opts": {"A": "两个不同生命线上的两个消息的时序不定", "B": "同一生命线上的前一事件先于后一事件", "C": "同一消息的发送事件先于接收事件", "D": "定序的先发事件先于后发事件"}, "answer": "A", "altAns": null, "isTeacherExplicit": false, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P167、P185（5.2 节、5.7.6 节）：顺序图中消息发送遵循严格的因果、同一生命线自上而下以及显式时间定序规则。"], "explain": ["A：不同生命线上的消息若存在同步调用因果链或定序约束，其时序是确定的，并非一律“时序不定”，故此项说法不正确，正确。", "B：同一条生命线纵轴表示时间自上而下推移，前一事件必先于后一事件，表述正确，错误。", "C：物理与逻辑上同一消息必定是发送事件先发生于接收事件，表述正确，错误。", "D：带有明确顺序编号或因果依赖的定序消息，先发事件必先于后发事件，表述正确，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M77", "num": 77, "stem": "（原 76.）下列关于面向对象方法中描述中错误的是", "stemPlain": "（原 76.）下列关于面向对象方法中描述中错误的是", "opts": {"A": "使用设计模式有助于在软件开发中应用面向对象技术", "B": "选择面向对象程序设计语言时需要考虑开发人员对其的熟悉程度", "C": "UML作为一种可视化建模语言需要与RUP开发过程同时使用", "D": "目前在软件生命周期的分析、设计、实现和测试中均可以应用面向对象方法"}, "answer": "C", "altAns": null, "isTeacherExplicit": false, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P31、P35（2.1.4 节第 4 项“独立于过程”）｜总复习 PPT 新版参考 P31：UML 不依赖于特定的软件开发过程。"], "explain": ["A：经典设计模式（第 10 章）有效固化面向对象设计经验，表述正确，错误。", "B：工程选型语言需考虑团队熟悉度与学习曲线，表述正确，错误。", "C：UML 是独立于过程的建模语言，既可配合 RUP，也可用于迭代、原型或敏捷等任意过程，无需绑定 RUP 同时使用，故此项错误，正确。", "D：OOA、OOD、OOP、OOT 覆盖分析、设计、实现与测试全周期，表述正确，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M78", "num": 78, "stem": "（原 77.）在状态机图中不能表示下面那些概念？（与第 8 题、第 38 题重复；原卷“那些”已保留）", "stemPlain": "（原 77.）在状态机图中不能表示下面那些概念？（与第 8 题、第 38 题重复；原卷“那些”已保留）", "opts": {"A": "动作", "B": "事件", "C": "转移", "D": "类"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": "M8", "kp": ["电子书（第1版）P208-P209（6.2 节）：状态机图包含状态、动作、事件和转移等动态要素。"], "explain": ["A：动作属于状态或转移的内部操作要素，错误。", "B：事件是状态转移的触发条件，错误。", "C：转移表示状态间的迁移路径，错误。", "D：类是类图元素，不能表示在状态机图中，正确。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M79", "num": 79, "stem": "{{（原 78.）关于度量类关系图的复杂度的因素，以下哪种说法不正确}}", "stemPlain": "（原 78.）关于度量类关系图的复杂度的因素，以下哪种说法不正确", "opts": {"A": "类的大小", "B": "类间的关系数", "C": "类属性和操作的可见性", "D": "以上说法都不正确"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": true, "blueNote": "类的大小（A）、类间关系数（B）、属性和操作的可见性/封装度（C）均属类图复杂度度量因素，三项全对，故“不正确”应选 D。 （原初版草稿曾选 C，已划掉作废）", "dupOf": null, "kp": [], "explain": [], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M80", "num": 80, "stem": "（原 79.）下列关于UML的说法正确的是", "stemPlain": "（原 79.）下列关于UML的说法正确的是", "opts": {"A": "UML是一种建模方法，而不是建模语言", "B": "UML是一种建模语言，而不是编程语言", "C": "UML适合于特定的开发过程，而不适合于大部分开发过程", "D": "UML是面向开发过程的，而不是面向数据流的"}, "answer": "B", "altAns": null, "isTeacherExplicit": false, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P31-P32（2.1.2 节）及第三次线下课纪要：李老师多次强调“UML 是建模语言而不是编程语言，也不限定具体建模过程”。", "1. “面向开发过程” ≠ “面向过程的开发”", "面向过程的开发（你熟悉的 C 语言那种）：按函数、步骤一步步写代码；", "面向开发过程（D 选项想说的）：指“绑定/针对某一套软件开发流程（比如必须配 RUP 或瀑布模型）”。", "它错在哪儿：刚在第 77 题说过，UML 是“过程独立”的——不管你用 RUP、瀑布还是敏捷开发都能用，它既不绑定特定开发过程，也不是面向过程的开发。", "UML 是“面向对象的、过程独立的”建模语言（既不是面向数据流DFD，也不是绑死某个开发过程）。"], "explain": ["A：把建模语言与建模方法说反了，UML 是建模语言，错误。", "B：UML 是标准可视化建模语言而非编程语言，与教材和课堂强调完全一致，正确。", "C：UML 独立于过程，适用于各类开发过程，错误。", "D：UML 是面向对象的建模语言，而非面向开发过程，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M81", "num": 81, "stem": "{{（原 80.）UML语言包含几大类图形}}", "stemPlain": "（原 80.）UML语言包含几大类图形", "opts": {"A": "2", "B": "3", "C": "4", "D": "5"}, "answer": "A", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": true, "blueNote": "本课程教材 P51（2.3.10 小结，图 2.18）原文：“UML 2.0 的图分为结构图（structure diagram）和行为图（behavior diagram）两大类”（教材 P39 亦无“5 大类图形”提法）。 （原初版草稿曾选 D，已划掉作废）", "dupOf": null, "kp": [], "explain": [], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M82", "num": 82, "stem": "（原 81.）下面对参与者说法不正确的是", "stemPlain": "（原 81.）下面对参与者说法不正确的是", "opts": {"A": "是系统的一个实体", "B": "也叫活动者", "C": "在系统外部", "D": "与系统发生交互"}, "answer": "A", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P63-P64（3.1.1 节）：参与者（Actor）亦译为活动者、执行者、行动者，位于系统之外，不是系统内部的实体。"], "explain": ["A：参与者不是目标系统的内部实体，而是系统边界之外的外部实体，故此项不正确，正确。", "B：教材 P63 明文列出 Actor 亦译作“活动者”，表述正确，错误。", "C：参与者位于系统外部，表述正确，错误。", "D：参与者与系统直接发生信息交互，表述正确，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M83", "num": 83, "stem": "（原 82.）面向对象方法的基本思想是（原卷 A/B 项“图型”、A 项“抽像”错别字已保留）", "stemPlain": "（原 82.）面向对象方法的基本思想是（原卷 A/B 项“图型”、A 项“抽像”错别字已保留）", "opts": {"A": "运用图型、表、抽像、概括、关联、消息和封装等概念和原则来构造软件系统。", "B": "运用图型、表、继承、聚合、关联、消息和封装等概念和原则来构造软件系统。", "C": "运用对象、类、抽象、概括、关联、消息和封装等概念和原则来构造软件系统。", "D": "运用对象、类、继承、聚合、关联、消息和封装等概念和原则来构造软件系统。"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["总复习 PPT 第 6 页（第 1 章面向对象的基本思想原文）：“面向对象方法是一种运用对象、类、继承、聚合、关联、消息和封装等概念和原则来构造软件系统的开发方法。”"], "explain": ["A：“图型、表”及“概括”均不符合面向对象核心概念体系，错误。", "B：“图型、表”属于传统结构化或一般描述工具而非 OO 核心要素，错误。", "C：“概括”并非面向对象标准术语，且缺少“继承、聚合”，错误。", "D：与总复习 PPT 第 6 页定义字字吻合，正确。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M84", "num": 84, "stem": "（原 83.）下面哪一个对对象的说法不正确", "stemPlain": "（原 83.）下面哪一个对对象的说法不正确", "opts": {"A": "客观实体", "B": "事物的对立面", "C": "现实世界中有待于抽象的事物", "D": "软件的一个基本单位"}, "answer": "B", "altAns": null, "isTeacherExplicit": false, "redChars": 3, "redLevel": 2, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P5（1.3 节第 1 项）：对象是系统中用来描述客观事物的一个实体，是构成系统的基本单位。"], "explain": ["A：对象映射客观现实世界中的实体，表述正确，错误。", "B：对象是对现实事物的直接反映与抽象映射，绝非“事物的对立面”，表述不正确，正确。", "C：现实世界中有待抽象建模的具体/抽象事物均可视作对象，表述正确，错误。", "D：教材 P5 明文指出对象是构成软件系统的基本单位，表述正确，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M85", "num": 85, "stem": "（原 84.）以下关于软件构件及其接口的叙述，错误的是", "stemPlain": "（原 84.）以下关于软件构件及其接口的叙述，错误的是", "opts": {"A": "构件是软件系统中相对独立且具有一定意义的构成成分", "B": "构件在容器中进行管理并获取其属性或者服务", "C": "构件不允许外部对所支持的接口进行动态发现或调用", "D": "构件可以基于对象实现，也可以不基于对象实现"}, "answer": "C", "altAns": null, "isTeacherExplicit": false, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P243-P246（7.1 节）｜总复习 PPT 新版参考 P259：构件通过提供接口对外暴露服务，支持接口查询、动态发现与可替换组装。"], "explain": ["A：构件是系统中相对独立、可部署或可替换的物理模块，表述正确，错误。", "B：构件在运行容器（如 JavaBean/COM 容器）中管理与获取服务，表述正确，错误。", "C：现代构件架构普遍支持通过接口查询或反射机制在运行期动态发现与调用构件接口，称“不允许动态发现或调用”是错误的，正确。", "D：构件既可用面向对象类封装实现，也可用过程式代码或二进制库实现，表述正确，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M86", "num": 86, "stem": "（原 85.）不是人机交互设计准则的是", "stemPlain": "（原 85.）不是人机交互设计准则的是", "opts": {"A": "易学、易用、操作方便。", "B": "尽量保持个性化。", "C": "及时提供有意义的反馈。", "D": "尽量减少用户的记忆。"}, "answer": "B", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P7（1.4 节第 2 项界面设计）及人机交互通用原则：界面设计追求一致性、易学易用、及时反馈、减轻用户记忆负荷与容错能力。"], "explain": ["A：易学、易用、操作方便是人机交互的基本准则，错误。", "B：人机界面设计强调“保持界面与操作逻辑的一致性”，而非“尽量保持个性化”导致风格迥异、增加学习成本，正确。", "C：及时提供有意义的反馈是标准交互准则，错误。", "D：尽量减少用户记忆负担是标准交互准则，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M87", "num": 87, "stem": "（原 86.）面向对象将描述事物的数据与（  ）封装在一起，作为一个相互依存，不可分割的整体来处理（与第 1 题重复）", "stemPlain": "（原 86.）面向对象将描述事物的数据与（  ）封装在一起，作为一个相互依存，不可分割的整体来处理（与第 1 题重复）", "opts": {"A": "信息", "B": "数据隐藏", "C": "数据操作", "D": "数据抽象"}, "answer": "C", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": "M1", "kp": ["电子书（第1版）P4-P5（1.2～1.3 节）：对象将静态数据与动态数据操作绑定封装为一个独立整体。"], "explain": ["A：“信息”过于宽泛，错误。", "B：数据隐藏是封装的结果，错误。", "C：数据与数据操作封装在一起作为一个不可分割整体，正确。", "D：数据抽象是提取共性原则，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M88", "num": 88, "stem": "（原 87.）（  ）是从用户使用的角度描述系统功能的图形表示方法。（与第 2 题、第 70 题重复）", "stemPlain": "（原 87.）（  ）是从用户使用的角度描述系统功能的图形表示方法。（与第 2 题、第 70 题重复）", "opts": {"A": "类图", "B": "对象图", "C": "序列图", "D": "用例图"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": "M2", "kp": ["电子书（第1版）P63（第 3 章用例图）：用例图站在外部用户角度描述系统功能。"], "explain": ["A：类图描述静态类结构，错误。", "B：对象图描述静态实例快照，错误。", "C：序列图描述消息时间交互，错误。", "D：用例图从用户使用角度描述系统功能，正确。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M89", "num": 89, "stem": "{{（原 88.）下面说法不正确的是}}", "stemPlain": "（原 88.）下面说法不正确的是", "opts": {"A": "一个过程包括多个活动", "B": "一个活动包括一组动作", "C": "一个动作包括多个操作", "D": "一个操作包括多个引脚"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": true, "blueNote": "UML 2.0 活动图元模型中，引脚（Pin）隶属于动作（Action）而非操作（Operation）（操作对应的是参数 Parameter），故 D 项确实错误。 （原初版草稿曾选 C，已划掉作废）", "dupOf": null, "kp": [], "explain": [], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M90", "num": 90, "stem": "（原 89.）下面说法不正确的是", "stemPlain": "（原 89.）下面说法不正确的是", "opts": {"A": "一条活动边权重规定同时通过该边令牌的最大数目", "B": "控制流不能连接对象结点", "C": "对象流最少要连接一个对象结点", "D": "对象流传递对象令牌"}, "answer": "A", "altAns": null, "isTeacherExplicit": false, "redChars": 1, "redLevel": 1, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P45、P225（UML 2.0 活动图规范）：活动边的权重（weight）规定沿该边触发一次传输时必须累积的最小令牌数（默认 1）。"], "explain": ["A：活动边权重规定的是同时穿过该边的令牌最小数目（达到该数目才一次性放行），而不是“最大数目”，故此项不正确，正确。", "B：控制流只能连接控制节点和可执行动作节点，不能直接连接对象结点，表述正确，错误。", "C：对象流一端或两端必须连接对象结点（用于输入或输出对象），表述正确，错误。", "D：对象流传递的是代表数据/对象的对象令牌，表述正确，错误。", "用你的电路比喻画成一张 3 行对照表，考场上看一眼就再也不会糊：", "对照回四个选项，逻辑严丝合缝：", "A 错：权重 ＝ 阈值 ＝ 最小数目（凑够门槛才放行），不是“最大数目”；", "B 对：控制流绝对不能碰对象结点（哪怕只有一头碰了对象，它就不叫控制流了，必须改叫对象流！）；", "C 对：对象流至少有一头要连对象结点（要么一头对象一头动作/控制，要么两头都是对象——就像数据线总得至少接一头 ROM/缓存）；", "D 对：对象流传递对象令牌（数据线里跑的当然是数据）。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M91", "num": 91, "stem": "（原 90.）（  ）是用于把元素组织成组的通用机制（与第 3 题重复）", "stemPlain": "（原 90.）（  ）是用于把元素组织成组的通用机制（与第 3 题重复）", "opts": {"A": "包", "B": "类", "C": "接口", "D": "组件"}, "answer": "A", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": "M3", "kp": ["电子书（第1版）P35、P269：包（Package）是 UML 的通用分组机制。"], "explain": ["A：包用于把模型元素组织成组，正确。", "B：类是对象集合抽象，错误。", "C：接口是操作规范集合，错误。", "D：组件是物理可替换实现模块，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M92", "num": 92, "stem": "（原 91.）下面哪一个不属于交互建模的图形", "stemPlain": "（原 91.）下面哪一个不属于交互建模的图形", "opts": {"A": "有序图", "B": "协作图", "C": "时序图", "D": "交互概览图"}, "answer": "A", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P49、P166（第 5 章交互图）：UML 2.0 的交互图包括时序图（顺序图）、协作图（通信图）、交互概览图与定时图。"], "explain": ["A：UML 规范中根本不存在“有序图”这一图形名称，正确。", "B：协作图（通信图）属于交互图，错误。", "C：时序图（顺序图）属于交互图，错误。", "D：交互概览图属于 UML 2.0 新增的交互图，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M93", "num": 93, "stem": "（原 92.）用例图关于角色的说法中错误的是（与第 5 题重复）", "stemPlain": "（原 92.）用例图关于角色的说法中错误的是（与第 5 题重复）", "opts": {"A": "参与者是与目标系统交互的人或物", "B": "参与者可以是实际的人，也可以是外部设备、外部系统等", "C": "参与者之间可以存在一定的关系", "D": "参与者是用例图的重要组成部分，因此它是目标系统的组成部分"}, "answer": "D", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": "M5", "kp": ["电子书（第1版）P63-P64（3.1 节）：参与者位于目标系统外部，不属于系统本身组成部分。"], "explain": ["A：参与者是与目标系统交互的外部人或物，表述正确，错误。", "B：参与者可以是人、外部设备或外部系统，表述正确，错误。", "C：参与者之间可存在泛化关系，表述正确，错误。", "D：参与者处于系统边界之外，不是目标系统的组成部分，故此项错误，正确。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M94", "num": 94, "stem": "（原 93.）接口的构造型是", "stemPlain": "（原 93.）接口的构造型是", "opts": {"A": "《sign》", "B": "《interface》", "C": "《component》", "D": "《mode》"}, "answer": "B", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P144-P145（4.6.2 节）及 chapter04.ppt：接口在类矩形表示法中使用构造型 <<interface>> 标明。"], "explain": ["A：<<sign>> 并非接口标准构造型，错误。", "B：<<interface>> 是 UML 规范中接口的标准构造型，正确。", "C：<<component>> 用于标识组件（构件），错误。", "D：<<mode>> 并非接口构造型，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M95", "num": 95, "stem": "（原 94.）（  ）可以用于帮助设计人员在UML模型为模型定义约束信息，创建更为精确的设计模型", "stemPlain": "（原 94.）（  ）可以用于帮助设计人员在UML模型为模型定义约束信息，创建更为精确的设计模型", "opts": {"A": "约束", "B": "历史", "C": "标记", "D": "构造型"}, "answer": "A", "altAns": null, "isTeacherExplicit": false, "redChars": 0, "redLevel": 0, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P35、P39（2.2.1 节扩展机制）：UML 三种扩展机制为构造型、标记值和约束（Constraint），其中约束用 {...} 定义附加语义规则与限制条件。"], "explain": ["A：约束用于为模型元素定义附加限制与精确语义规则，正确。", "B：历史（H/H*）是状态图中的伪状态符号，不是通用扩展约束机制，错误。", "C：标记值用于给模型元素附加名-值扩展属性，而非直接定义逻辑约束规则，错误。", "D：构造型用于基于现有模型元素扩展新词汇类型，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M96", "num": 96, "stem": "[[（原 95.）以下哪一项不是UML事物的基本成分]]", "stemPlain": "（原 95.）以下哪一项不是UML事物的基本成分", "opts": {"A": "静态", "B": "动态", "C": "关系", "D": "注释"}, "answer": "C", "altAns": null, "isTeacherExplicit": false, "redChars": 26, "redLevel": 4, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P35（图 2.1）、P61（2.6.2 节第 1 题）：按 UML 事物（Things）的组成成分分类，结构（静态）、行为（动态）、分组与注释属于事物类别，而“关系”与“事物”并列。"], "explain": ["A：静态（结构事物）对应事物基本类别之一，错误。", "B：动态（行为事物）对应事物基本类别之一，错误。", "C：在 UML 事物成分划分题中，“关系”是与事物并列的概念而不属于事物成分（且原卷题干已明示标准答案为 C），正确。", "D：注释（注释事物）对应事物基本类别之一，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}, {"id": "M97", "num": 97, "stem": "（原 96.）状态机图可以表现（  ）在生存期的行为、所经历的状态序列、引起状态转换的事件以及因状态转换引起的动作", "stemPlain": "（原 96.）状态机图可以表现（  ）在生存期的行为、所经历的状态序列、引起状态转换的事件以及因状态转换引起的动作", "opts": {"A": "一组对象", "B": "一个对象", "C": "多个执行者", "D": "几个子系统"}, "answer": "B", "altAns": null, "isTeacherExplicit": false, "redChars": 3, "redLevel": 2, "isBlueDiff": false, "blueNote": "", "dupOf": null, "kp": ["电子书（第1版）P208（6.2 节原文）｜总复习 PPT 新版参考 P222：“UML 中的状态图主要用于描述一个对象在其生存期间的动态行为……”"], "explain": ["A：状态机图刻画单个对象实例的生命周期，而非同时描绘一组对象的交互，错误。", "B：状态机图用于表现“一个对象”在其生存期间的行为、状态序列、触发事件及伴随动作，正确。", "C：多个执行者（参与者）交互属用例图或协作图范畴，错误。", "D：多个子系统间关系与部署属包图、组件图或部署图范畴，错误。"], "stemImg": null, "explainImgs": [], "hasImg": false}];
+const FB_BANK = [{"id": "F1", "num": 1, "stemMarkup": "[[1]]. {{认识}}的对象可以是客观中一个具体的 事物 ，也可以是主观中的一个抽象 {{观念}} 。", "parts": [{"type": "text", "val": "{{认识}}的对象可以是客观中一个具体的 "}, {"type": "blank", "answer": "事物", "alts": ["实体"]}, {"type": "text", "val": " ，也可以是主观中的一个抽象 "}, {"type": "blank", "answer": "观念", "alts": ["概念"]}, {"type": "text", "val": " 。"}], "blanks": [{"type": "blank", "answer": "事物", "alts": ["实体"]}, {"type": "blank", "answer": "观念", "alts": ["概念"]}], "redChars": 1, "redLevel": 1, "isBlueDiff": true, "diffNote": "本题在最终版 .docx 中标蓝（老师答案口径/字词差异）。电子书（第1版）P5、P111 答案：事物（或实体）、概念", "refAns": "电子书（第1版）P5、P111 答案：事物（或实体）、概念", "explain": ["电子书 P5 与 P111 指出，对象既可以是客观现实世界中有形的具体事物（如一本书、一辆汽车、一个钟表），也可以是主观抽象概念或无形事物（如一项计划、一个班级）。"], "dupOf": null}, {"id": "F2", "num": 2, "stemMarkup": "[[2. OOA]]强调运用面向对象方法，对 问题域 和 系统责任 进行分析和理解，找出所需的对象，定义对象的属性、操作以及对象之间的关系。（与第 11 题重复）", "parts": [{"type": "text", "val": "[[OOA]]强调运用面向对象方法，对 "}, {"type": "blank", "answer": "问题域", "alts": []}, {"type": "text", "val": " 和 "}, {"type": "blank", "answer": "系统责任", "alts": []}, {"type": "text", "val": " 进行分析和理解，找出所需的对象，定义对象的属性、操作以及对象之间的关系。（与第 11 题重复）"}], "blanks": [{"type": "blank", "answer": "问题域", "alts": []}, {"type": "blank", "answer": "系统责任", "alts": []}], "redChars": 5, "redLevel": 2, "isBlueDiff": false, "diffNote": "", "refAns": "电子书（第1版）P7、P14-P15（1.4、1.7 节）答案：问题域、系统责任", "explain": ["OOA 阶段从问题域和系统必须承担的系统责任出发建立分析模型，识别所需对象并定义对象的属性、操作及对象之间的静态与动态关系。"], "dupOf": null}, {"id": "F3", "num": 3, "stemMarkup": "3. 参与者的类型可以是 人 、设备和 外部系统 。", "parts": [{"type": "text", "val": "参与者的类型可以是 "}, {"type": "blank", "answer": "人", "alts": []}, {"type": "text", "val": " 、设备和 "}, {"type": "blank", "answer": "外部系统", "alts": []}, {"type": "text", "val": " 。"}], "blanks": [{"type": "blank", "answer": "人", "alts": []}, {"type": "blank", "answer": "外部系统", "alts": []}], "redChars": 0, "redLevel": 0, "isBlueDiff": false, "diffNote": "", "refAns": "电子书（第1版）P63（3.1.1 节）｜总复习 PPT 新版参考 P69 答案：人、外部系统", "explain": ["电子书 P63 原文：“参与者（Actor）是指系统以外的、需要使用系统或与系统交互的外部实体，包括人、设备、外部系统等。”"], "dupOf": null}, {"id": "F4", "num": 4, "stemMarkup": "[[4. OOA]]基本模型由对象层、 特征层 和 关系层 构成。", "parts": [{"type": "text", "val": "[[OOA]]基本模型由对象层、 "}, {"type": "blank", "answer": "特征层", "alts": []}, {"type": "text", "val": " 和 "}, {"type": "blank", "answer": "关系层", "alts": []}, {"type": "text", "val": " 构成。"}], "blanks": [{"type": "blank", "answer": "特征层", "alts": []}, {"type": "blank", "answer": "关系层", "alts": []}], "redChars": 5, "redLevel": 2, "isBlueDiff": false, "diffNote": "", "refAns": "电子书（第1版）P125（4.3 节）及单选第 64 题互证答案：特征层、关系层", "explain": ["与单选题第 64 题一致，OOA 基本静态模型从对象层（识别类与对象）、特征层（定义属性与操作）和关系层（建立类间关系）三个层次构建。"], "dupOf": null}, {"id": "F5", "num": 5, "stemMarkup": "{{5.}} [[一个]]状态转换包括 触发事件 ，监护条件和 转{{换}}动作 三要素。（与第 9 题重复）", "parts": [{"type": "text", "val": "[[一个]]状态转换包括 "}, {"type": "blank", "answer": "触发事件", "alts": ["事件"]}, {"type": "text", "val": " ，监护条件和 "}, {"type": "blank", "answer": "转换动作", "alts": ["动作", "转移动作"]}, {"type": "text", "val": " 三要素。（与第 9 题重复）"}], "blanks": [{"type": "blank", "answer": "触发事件", "alts": ["事件"]}, {"type": "blank", "answer": "转换动作", "alts": ["动作", "转移动作"]}], "redChars": 2, "redLevel": 1, "isBlueDiff": true, "diffNote": "本题在最终版 .docx 中标蓝（老师答案口径/字词差异）。电子书（第1版）P212（6.2.3 节）答案：事件（触发事件）、动作（转移动作）", "refAns": "电子书（第1版）P212（6.2.3 节）答案：事件（触发事件）、动作（转移动作）", "explain": ["状态转移的标准语法格式为 event-signature [guard-condition] / action，三要素分别为触发事件、监护（警戒）条件与转移动作。"], "dupOf": null}, {"id": "F6", "num": 6, "stemMarkup": "{{6.}} 互图主要由 顺序图 和 {{通信图}} 两种形式。（原卷“互图”系“交互图”漏字笔误已保留）", "parts": [{"type": "text", "val": "互图主要由 "}, {"type": "blank", "answer": "顺序图", "alts": ["序列图"]}, {"type": "text", "val": " 和 "}, {"type": "blank", "answer": "通信图", "alts": ["协作图"]}, {"type": "text", "val": " 两种形式。（原卷“互图”系“交互图”漏字笔误已保留）"}], "blanks": [{"type": "blank", "answer": "顺序图", "alts": ["序列图"]}, {"type": "blank", "answer": "通信图", "alts": ["协作图"]}], "redChars": 0, "redLevel": 0, "isBlueDiff": true, "diffNote": "本题在最终版 .docx 中标蓝（老师答案口径/字词差异）。电子书（第1版）P166（5.1 节）｜总复习 PPT 新版参考 P179 答案：顺序图（或序列图）、协作图（或通信图）", "refAns": "电子书（第1版）P166（5.1 节）｜总复习 PPT 新版参考 P179 答案：顺序图（或序列图）、协作图（或通信图）", "explain": ["UML 交互模型主要由顺序图（Sequence Diagram）和协作图（Collaboration Diagram，UML 2.0 亦称通信图）两种互相等价但侧重点不同的图形构成。"], "dupOf": null}, {"id": "F7", "num": 7, "stemMarkup": "7. 顺序图强调在交互过程中，各交互的 {{各}}对象 之间消息传输的 时序 关系。", "parts": [{"type": "text", "val": "顺序图强调在交互过程中，各交互的 "}, {"type": "blank", "answer": "各对象", "alts": ["对象"]}, {"type": "text", "val": " 之间消息传输的 "}, {"type": "blank", "answer": "时序", "alts": ["时间顺序"]}, {"type": "text", "val": " 关系。"}], "blanks": [{"type": "blank", "answer": "各对象", "alts": ["对象"]}, {"type": "blank", "answer": "时序", "alts": ["时间顺序"]}], "redChars": 0, "redLevel": 0, "isBlueDiff": true, "diffNote": "本题在最终版 .docx 中标蓝（老师答案口径/字词差异）。电子书（第1版）P167、P179（5.2、5.6.2 节）｜总复习 PPT 新版参考 P180 答案：对象、时间顺序（或时序）", "refAns": "电子书（第1版）P167、P179（5.2、5.6.2 节）｜总复习 PPT 新版参考 P180 答案：对象、时间顺序（或时序）", "explain": ["电子书第 5.6.2 节对比指出：顺序图沿纵轴时间方向强调各交互对象之间消息发送的时间顺序，协作图则侧重对象之间的结构连接（链）。"], "dupOf": null}, {"id": "F8", "num": 8, "stemMarkup": "8. 用例的英名名称是 Use Case ，也被称为 用况 。（原卷“英名名称”系“英文名称”笔误已保留）", "parts": [{"type": "text", "val": "用例的英名名称是 "}, {"type": "blank", "answer": "Use Case", "alts": ["usecase"]}, {"type": "text", "val": " ，也被称为 "}, {"type": "blank", "answer": "用况", "alts": ["用案"]}, {"type": "text", "val": " 。（原卷“英名名称”系“英文名称”笔误已保留）"}], "blanks": [{"type": "blank", "answer": "Use Case", "alts": ["usecase"]}, {"type": "blank", "answer": "用况", "alts": ["用案"]}], "redChars": 0, "redLevel": 0, "isBlueDiff": false, "diffNote": "", "refAns": "电子书（第1版）P65（3.2.1 节）答案：Use Case、用况（或用案）", "explain": ["电子书 P65 原文：“用例（Use Case）这个概念是 Ivar Jacobson ……发明的……在国内，Use Case 有很多不同的译名，包括用况、用案、用例。”"], "dupOf": null}, {"id": "F9", "num": 9, "stemMarkup": "{{9.}} [[一个]]状态转换包括 [[触发]]事件 ，监护条件和 转{{换}}动作 三要素。（与第 5 题重复）", "parts": [{"type": "text", "val": "[[一个]]状态转换包括 "}, {"type": "blank", "answer": "触发事件", "alts": ["事件"]}, {"type": "text", "val": " ，监护条件和 "}, {"type": "blank", "answer": "转换动作", "alts": ["动作", "转移动作"]}, {"type": "text", "val": " 三要素。（与第 5 题重复）"}], "blanks": [{"type": "blank", "answer": "触发事件", "alts": ["事件"]}, {"type": "blank", "answer": "转换动作", "alts": ["动作", "转移动作"]}], "redChars": 4, "redLevel": 2, "isBlueDiff": true, "diffNote": "本题在最终版 .docx 中标蓝（老师答案口径/字词差异）。电子书（第1版）P212（6.2.3 节）答案：事件（触发事件）、动作（转移动作）", "refAns": "电子书（第1版）P212（6.2.3 节）答案：事件（触发事件）、动作（转移动作）", "explain": ["同第 5 题，状态转换三要素为触发事件、监护条件与转移动作。"], "dupOf": "F5"}, {"id": "F10", "num": 10, "stemMarkup": "[[1]]0. 两个具有相同接口的构件可以相互 替换 。构件内部的要素、行为和状态被 封装 。", "parts": [{"type": "text", "val": "两个具有相同接口的构件可以相互 "}, {"type": "blank", "answer": "替换", "alts": ["替代"]}, {"type": "text", "val": " 。构件内部的要素、行为和状态被 "}, {"type": "blank", "answer": "封装", "alts": ["隐藏"]}, {"type": "text", "val": " 。"}], "blanks": [{"type": "blank", "answer": "替换", "alts": ["替代"]}, {"type": "blank", "answer": "封装", "alts": ["隐藏"]}], "redChars": 1, "redLevel": 1, "isBlueDiff": false, "diffNote": "", "refAns": "电子书（第1版）P243-P246（7.1.5 节）｜总复习 PPT 新版参考 P259 答案：替换（或替代）、封装（或隐藏）", "explain": ["电子书 P246 原文：“只要其他的组件也能遵循且实现一个组件所能实现的接口，就可以用这样的组件替代（替换）该组件。”同时构件内部实现要素、行为和状态对外封装隐藏。"], "dupOf": null}, {"id": "F11", "num": 11, "stemMarkup": "11. OOA强调运用面向对象方法，对 问题域 和 系统责任 进行分析和理解，找出所需的对象，定义对象的属性、操作以及对象之间的关系。（与第 2 题重复）", "parts": [{"type": "text", "val": "OOA强调运用面向对象方法，对 "}, {"type": "blank", "answer": "问题域", "alts": []}, {"type": "text", "val": " 和 "}, {"type": "blank", "answer": "系统责任", "alts": []}, {"type": "text", "val": " 进行分析和理解，找出所需的对象，定义对象的属性、操作以及对象之间的关系。（与第 2 题重复）"}], "blanks": [{"type": "blank", "answer": "问题域", "alts": []}, {"type": "blank", "answer": "系统责任", "alts": []}], "redChars": 0, "redLevel": 0, "isBlueDiff": false, "diffNote": "", "refAns": "电子书（第1版）P7、P14-P15 答案：问题域、系统责任", "explain": ["同第 2 题，分析理解问题域和系统责任。"], "dupOf": "F2"}, {"id": "F12", "num": 12, "stemMarkup": "12. 用例之间的关系有 泛化 、包含和 扩展 。", "parts": [{"type": "text", "val": "用例之间的关系有 "}, {"type": "blank", "answer": "泛化", "alts": ["继承"]}, {"type": "text", "val": " 、包含和 "}, {"type": "blank", "answer": "扩展", "alts": []}, {"type": "text", "val": " 。"}], "blanks": [{"type": "blank", "answer": "泛化", "alts": ["继承"]}, {"type": "blank", "answer": "扩展", "alts": []}], "redChars": 0, "redLevel": 0, "isBlueDiff": false, "diffNote": "", "refAns": "电子书（第1版）P67-P70（3.2.3 节）｜总复习 PPT 新版参考 P71 答案：泛化（或继承）、扩展", "explain": ["电子书 P67 原文：“用例之间存在泛化（Generalization）关系、包含（Include）关系、扩展（Extend）关系。”"], "dupOf": null}, {"id": "F13", "num": 13, "stemMarkup": "[[1]]3. 用例图的要素包括 参与者 、用例和 关系 。", "parts": [{"type": "text", "val": "用例图的要素包括 "}, {"type": "blank", "answer": "参与者", "alts": []}, {"type": "text", "val": " 、用例和 "}, {"type": "blank", "answer": "关系", "alts": []}, {"type": "text", "val": " 。"}], "blanks": [{"type": "blank", "answer": "参与者", "alts": []}, {"type": "blank", "answer": "关系", "alts": []}], "redChars": 1, "redLevel": 1, "isBlueDiff": false, "diffNote": "", "refAns": "电子书（第1版）P63-P72 及单选第 22 题互证答案：参与者、关系", "explain": ["用例图由参与者（Actor）、用例（Use Case）以及它们之间的关系（关联、泛化、包含、扩展）三要素构成。"], "dupOf": null}, {"id": "F14", "num": 14, "stemMarkup": "[[1]]4. 类描述具有相同性质的一组对象的 集合 ，类用 矩形 来表示。", "parts": [{"type": "text", "val": "类描述具有相同性质的一组对象的 "}, {"type": "blank", "answer": "集合", "alts": ["抽象描述"]}, {"type": "text", "val": " ，类用 "}, {"type": "blank", "answer": "矩形", "alts": ["直角矩形", "三格矩形"]}, {"type": "text", "val": " 来表示。"}], "blanks": [{"type": "blank", "answer": "集合", "alts": ["抽象描述"]}, {"type": "blank", "answer": "矩形", "alts": ["直角矩形", "三格矩形"]}], "redChars": 1, "redLevel": 1, "isBlueDiff": false, "diffNote": "", "refAns": "电子书（第1版）P5、P111-P112（4.1 节）答案：集合（或抽象描述）、矩形（或直角矩形/三格矩形）", "explain": ["电子书 P5 原文：“面向对象方法中的‘类’，是具有相同属性和行为的一组对象的集合”；图形上用分为类名、属性、操作三格的直角矩形表示。"], "dupOf": null}, {"id": "F15", "num": 15, "stemMarkup": "[[1]]{{5. 时序图}}的要素包括：生命线、 {{状态}} 、事件、 {{时间刻度}} 和时序约束。", "parts": [{"type": "text", "val": "{{时序图}}的要素包括：生命线、 "}, {"type": "blank", "answer": "状态", "alts": ["激活期", "控制焦点"]}, {"type": "text", "val": " 、事件、 "}, {"type": "blank", "answer": "时间刻度", "alts": ["消息", "持续时间约束"]}, {"type": "text", "val": " 和时序约束。"}], "blanks": [{"type": "blank", "answer": "状态", "alts": ["激活期", "控制焦点"]}, {"type": "blank", "answer": "时间刻度", "alts": ["消息", "持续时间约束"]}], "redChars": 1, "redLevel": 1, "isBlueDiff": true, "diffNote": "最核心实质差异：老师题中“时序图”指 UML 2.0 定时图（Timing Diagram），要素为生命线、状态、事件、时间刻度、时序约束；我们按顺序图作答（MD 第 1 空命中“状态”，第 2 空未命中“时间刻度”）。", "refAns": "电子书（第1版）P49、P167、P185（第 5 章）答案：状态（或激活期/控制焦点）、消息（或持续时间约束）", "explain": [], "dupOf": null}, {"id": "F16", "num": 16, "stemMarkup": "[[16.]] {{构件通过}} {{接口}} 向其他构件提供服务，获取其他构件服务的接口被称为 {{需口}} 。", "parts": [{"type": "text", "val": "{{构件通过}} "}, {"type": "blank", "answer": "接口", "alts": ["提供接口", "导出接口"]}, {"type": "text", "val": " 向其他构件提供服务，获取其他构件服务的接口被称为 "}, {"type": "blank", "answer": "需口", "alts": ["需求接口", "导入接口"]}, {"type": "text", "val": " 。"}], "blanks": [{"type": "blank", "answer": "接口", "alts": ["提供接口", "导出接口"]}, {"type": "blank", "answer": "需口", "alts": ["需求接口", "导入接口"]}], "redChars": 3, "redLevel": 2, "isBlueDiff": true, "diffNote": "特定简称差异：语义等价，但老师第 1 空简写为“接口”、第 2 空用缩略词“需口”。", "refAns": "电子书（第1版）P246（7.1.5 节）及 chapter07.pptx 答案：提供接口（或导出接口）、需求接口（或导入接口）", "explain": [], "dupOf": null}, {"id": "F17", "num": 17, "stemMarkup": "17. 参与者的英名名称是 Actor ，参与者也被称为 活动者 。（原卷“英名名称”系“英文名称”笔误已保留）", "parts": [{"type": "text", "val": "参与者的英名名称是 "}, {"type": "blank", "answer": "Actor", "alts": []}, {"type": "text", "val": " ，参与者也被称为 "}, {"type": "blank", "answer": "活动者", "alts": ["执行者", "行动者", "角色"]}, {"type": "text", "val": " 。（原卷“英名名称”系“英文名称”笔误已保留）"}], "blanks": [{"type": "blank", "answer": "Actor", "alts": []}, {"type": "blank", "answer": "活动者", "alts": ["执行者", "行动者", "角色"]}], "redChars": 0, "redLevel": 0, "isBlueDiff": false, "diffNote": "", "refAns": "电子书（第1版）P63（3.1.1 节）及单选第 82 题互证答案：Actor、活动者（或执行者、行动者、角色）", "explain": ["电子书 P63 原文：“参与者（Actor）……在国内，Actor 有很多不同的译名，包括参与者、活动者、执行者、行动者。”"], "dupOf": null}, {"id": "F18", "num": 18, "stemMarkup": "[[18. 执行用例之前系统所处的状态被称为 前置条件 ， 事件流被称为用例执行的流程。]]", "parts": [{"type": "text", "val": "[[执行用例之前系统所处的状态被称为]] "}, {"type": "blank", "answer": "前置条件", "alts": []}, {"type": "text", "val": " [[，]] "}, {"type": "blank", "answer": "事件流", "alts": ["基本操作流程", "操作流程"]}, {"type": "text", "val": "[[被称为用例执行的流程。]]"}], "blanks": [{"type": "blank", "answer": "前置条件", "alts": []}, {"type": "blank", "answer": "事件流", "alts": ["基本操作流程", "操作流程"]}], "redChars": 38, "redLevel": 4, "isBlueDiff": false, "diffNote": "", "refAns": "电子书（第1版）P73（表 3.1“用例描述的内容”）答案：前置条件、事件流（或基本操作流程/操作流程）", "explain": ["依据电子书 P73 表 3.1：前置条件指访问用例前必须满足的系统条件列表；用例交互时的动作序列（含主事件流与子事件流）称为事件流（基本/可选操作流程）。"], "dupOf": null}, {"id": "F19", "num": 19, "stemMarkup": "[[19. 按作用，可以把类分为 实体类 、边界类和 控制类 几种类型。]]", "parts": [{"type": "text", "val": "[[按作用，可以把类分为]] "}, {"type": "blank", "answer": "实体类", "alts": []}, {"type": "text", "val": " [[、边界类和]] "}, {"type": "blank", "answer": "控制类", "alts": []}, {"type": "text", "val": " [[几种类型。]]"}], "blanks": [{"type": "blank", "answer": "实体类", "alts": []}, {"type": "blank", "answer": "控制类", "alts": []}], "redChars": 29, "redLevel": 4, "isBlueDiff": false, "diffNote": "", "refAns": "电子书（第1版）P147-P148（4.7 节“类版型”）｜总复习 PPT 新版参考 P156 答案：实体类、控制类", "explain": ["电子书 4.7 节明确指出：“UML 中有 3 种主要的类版型，即边界类（boundary class）、控制类（control class）和实体类（entity class）。”"], "dupOf": null}, {"id": "F20", "num": 20, "stemMarkup": "[[20.]] 类图的主要构成成分是类、属性、操作、泛化、 关联 和 依赖 。", "parts": [{"type": "text", "val": "类图的主要构成成分是类、属性、操作、泛化、 "}, {"type": "blank", "answer": "关联", "alts": []}, {"type": "text", "val": " 和 "}, {"type": "blank", "answer": "依赖", "alts": []}, {"type": "text", "val": " 。"}], "blanks": [{"type": "blank", "answer": "关联", "alts": []}, {"type": "blank", "answer": "依赖", "alts": []}], "redChars": 3, "redLevel": 2, "isBlueDiff": false, "diffNote": "", "refAns": "电子书（第1版）P125-P138（4.3 节）｜总复习 PPT 新版参考 P134 答案：关联、依赖", "explain": ["类图内部节点包括类及属性、操作；类间四大基本关系为泛化、关联（含聚合与组合特例）、依赖与实现，此处已给出泛化，故空缺填关联与依赖。"], "dupOf": null}];
+const DESIGN_BANK = [{"id": "D1", "num": 1, "code": "miniLib", "name": "图书借阅管理系统", "title": "1. 设计一个图书借阅管理系统miniLib，基本功能要求如下：", "note": "", "reqs": ["① 图书管理：新书登记，图书查询，图书注销。", "② 借阅管理：借书，还书，查询今日到期未还书的读者。", "③ 读者管理：增加读者，删除读者，查询读者，读者类别管理。"], "designNotes": ["① 泳道划分与建模设计：依据第三次线下课关于“参照教材 P239 上图单图整合、包含起止节点、泳道及分叉汇合”的要求，划分为 4 个泳道：管理员 / 读者、图书管理、借阅管理、读者管理。通过粗黑横杠分叉（Fork）支持三大业务模块并发或独立触发，每个泳道内部使用菱形分支（Decision）覆盖全部 10 个子功能，最后经粗黑横杠汇合（Join）保存记录并循环或退出。"], "flowLines": ["启动与登录：操作者从起始节点进入，完成登录系统与身份验证后进入 miniLib 主界面。", "并发分叉与分模块执行：经分叉横杠进入三大业务泳道——图书管理泳道按 [新书] / [查询] / [注销] 分别执行新书登记、图书查询、图书注销；借阅管理泳道按 [借书] / [到期催还] / [还书] 分别执行办理借书、查询今日到期未还书的读者、办理还书；读者管理泳道按 [增] / [删] / [查] / [类别] 分别执行增加读者、删除读者、查询读者、读者类别管理。", "汇合与结束：各分支经汇合横杠同步回流至主控泳道保存并更新数据库记录；选择 [继续操作] 则回到主界面，选择 [退出] 则到达活动终止节点。"], "mubuUrl": "https://api2.mubu.com/v3/document_image/32105149_c40da2a3-862f-43ff-ba76-e1669202cfdd.png", "localImg": "./images/design_q01_minilib_activity.png", "checkList": ["划分 4 条泳道：管理员/读者、图书管理、借阅管理、读者管理", "包含起始实心黑圆与终止牛眼圆，登录后进入主界面", "使用粗黑横杠分叉（Fork）挂接三大业务泳道，最后汇合（Join）回主泳道保存", "图书管理分支覆盖 3 项：新书登记、图书查询、图书注销", "借阅管理分支覆盖 3 项：借书、还书、查询今日到期未还书的读者", "读者管理分支覆盖 4 项：增加读者、删除读者、查询读者、读者类别管理", "包含 [继续操作] 循环回主界面与 [退出] 终止分支"]}, {"id": "D2", "num": 2, "code": "miniHM", "name": "小型酒店订餐管理系统", "title": "2. 设计一个小型酒店订餐管理系统miniHM，基本功能要求如下：", "note": "原题功能要求（注：第 ③ 条原文档笔误“可以菜单会员信息进行编辑”已保留原文）", "reqs": ["① 餐桌管理：进入餐桌管理，可以点击餐桌对订单进行编辑，可以显示餐桌的订单状态。", "② 会员管理： 进入会员管理，可以对会员信息进行编辑，可以添加会员，修改会员信息和删除会员信息。", "③ 进入菜单管理，可以菜单会员信息进行编辑，可以添加菜单，修改菜单信息和删除菜单信息。", "④ 订单管理： 进入订单管理，里面显示的是所有的订单信息。"], "designNotes": ["① 泳道划分与建模设计：划分为 5 个泳道：服务员 / 管理员、餐桌管理、会员管理、菜单管理、订单管理。餐桌管理呈现顺序动作链（进入餐桌管理界面 -> 点击餐桌并编辑订单 -> 显示餐桌订单状态）；会员管理与菜单管理分别用“进入编辑 -> 菱形决策（添加 / 修改 / 删除）”覆盖全部增删改操作；订单管理进入后汇总显示所有订单信息，最后经汇合统一持久化。"], "flowLines": ["系统入口：服务员或管理员从起始节点登录系统并进入 miniHM 主界面。", "四大业务泳道流转：通过分叉横杠进入各功能泳道——餐桌管理依次执行进入餐桌管理界面、点击餐桌并编辑订单、显示餐桌订单状态；会员管理进入会员信息编辑后按 [添加] / [修改] / [删除] 执行对应会员维护；菜单管理进入菜单信息编辑后按 [添加] / [修改] / [删除] 执行对应菜品维护；订单管理进入订单管理模块并汇总并显示全部订单信息。", "汇合归档与循环：各模块操作完成后经汇合横杠回到主泳道同步并保存系统数据，按 [继续] 返回主界面或按 [退出] 进入终止节点。"], "mubuUrl": "https://api2.mubu.com/v3/document_image/32105149_a396bec2-c175-42a0-8b12-eeb99931e3aa.png", "localImg": "./images/design_q02_minihm_activity.png", "checkList": ["划分 5 条泳道：服务员/管理员、餐桌管理、会员管理、菜单管理、订单管理", "包含起止节点、登录进入主界面、分叉（Fork）与汇合（Join）横杠", "餐桌管理顺序链：进入餐桌管理 → 点击餐桌编辑订单 → 显示餐桌订单状态", "会员管理分支覆盖 3 项：添加会员、修改会员信息、删除会员信息", "菜单管理分支覆盖 3 项：添加菜单、修改菜单信息、删除菜单信息", "订单管理：进入订单管理并汇总显示所有订单信息", "汇合保存后支持 [继续] 循环与 [退出] 终止"]}, {"id": "D3", "num": 3, "code": "miniHRS", "name": "小型人力资源管理系统", "title": "3. 设计一个小型人力资源管理系统miniHRS，基本功能要求如下：", "note": "原题功能要求（注：第 ① 条原文档“一个的基本信息包括”疑似漏印“员工”已保留原文）", "reqs": ["① 员工信息管理：对企业员工的变动信息进行管理，如人员调入、调出、部门之间调动、离退休处理等。可以查询企业员工的基本信息，一个的基本信息包括：姓名、工号、出生日期、性别、部门、岗位等。", "② 考勤管理：对每位员工的出勤情况进行管理，管理员可以查询某一时期公司员工的上班、请假、加班、出差等情况，并统计员工的实际工作时间。", "③ 工资管理：可以生成人事报表、员工考勤表、员工工资表等。"], "designNotes": ["① 泳道划分与建模设计：划分为 4 个泳道：人事管理员、员工信息管理、考勤管理、工资与报表管理。登录进入主界面后，通过分叉横杠（Fork）并行挂接三大业务泳道——员工信息管理与工资管理内部使用决策分支（Decision）与合并菱形（Merge）表达子功能选择，考勤管理按顺序完成记录查询与工时统计；三者经汇合横杠（Join）统一回流主泳道保存数据。"], "flowLines": ["（1）启动与登录：人事管理员从起始节点进入，完成管理员登录系统后进入 miniHRS 主界面。", "（2）并发分叉与分模块执行：经分叉横杠并行进入三大业务泳道：", "员工信息管理：经决策分支 [变动管理] 执行员工变动管理（调入/调出/部门调动/离退休），或 [信息查询] 执行查询员工基本信息（姓名/工号/出生日期/性别/部门/岗位），两分支经合并菱形（Merge）汇拢。", "考勤管理：先管理并查询考勤情况（上班 / 请假 / 加班 / 出差），再统计员工实际工作时间。", "工资管理：经决策分支按 [人事报表] / [考勤表] / [工资表] 分别执行生成人事报表、生成员工考勤表或生成员工工资表，经合并菱形（Merge）汇拢。", "（3）汇合与结束：各分支经汇合横杠同步回流至人事管理员泳道同步并保存系统数据；选择 [继续] 则回到主界面，选择 [退出] 则到达活动终止节点。"], "mubuUrl": "https://api2.mubu.com/v3/document_image/32105149_2e5319a7-acd3-477f-b3aa-fd015160ae3d.png", "localImg": "./images/design_q03_minihrs_activity.png", "checkList": ["划分 4 条泳道：人事管理员、员工信息管理、考勤管理、工资与报表管理", "包含起止节点、登录主界面、分叉（Fork）与汇合（Join）横杠", "员工信息管理 2 分支：变动管理（调入/调出/部门调动/离退休） + 信息查询（姓名/工号/出生日期/性别/部门/岗位），经合并菱形汇拢", "考勤管理顺序流：查询考勤（上班/请假/加班/出差） → 统计员工实际工作时间", "工资管理 3 分支：生成人事报表、生成员工考勤表、生成员工工资表，经合并菱形汇拢", "汇合保存后支持 [继续] 返回主界面与 [退出] 终止"]}, {"id": "D4", "num": 4, "code": "miniSM", "name": "小型超市管理系统", "title": "4. 设计一个小型超市管理系统miniSM，基本功能要求如下：", "note": "", "reqs": ["① 进货管理：根据进货单进货。", "② 销售管理：每次销售都产生销售数据。", "③ 报表管理：进货报表，销售报表。"], "designNotes": ["① 泳道划分与建模设计：划分为 4 个泳道：管理员 / 收银员、进货管理、销售管理、报表管理。登录进入主界面后，经分叉横杠（Fork）并行挂接进货管理、销售管理、报表管理三大业务泳道（报表管理内部通过决策分支 + 合并菱形按 [进货报表] / [销售报表] 选择生成），完成后经汇合横杠（Join）统一回流主泳道保存数据。"], "flowLines": ["（1）启动与登录：管理员 / 收银员从起始节点进入，完成登录系统后进入 miniSM 主界面。", "（2）并发分叉与分模块执行：经分叉横杠并行进入三大业务泳道：", "进货管理：执行根据进货单进货。", "销售管理：执行每次销售产生销售数据。", "报表管理：经决策分支按 [进货报表] / [销售报表] 分别执行生成进货报表或生成销售报表，经合并菱形（Merge）汇拢。", "（3）汇合与结束：各分支经汇合横杠同步回流至管理员 / 收银员泳道同步并保存系统数据；选择 [继续] 则回到主界面，选择 [退出] 则到达活动终止节点。"], "mubuUrl": "https://api2.mubu.com/v3/document_image/32105149_91049ec5-5b4b-4cfd-8e94-bb41e6d82568.png", "localImg": "./images/design_q04_minism_activity.png", "checkList": ["划分 4 条泳道：管理员/收银员、进货管理、销售管理、报表管理", "包含起止节点、登录主界面、分叉（Fork）与汇合（Join）横杠", "进货管理：根据进货单进货", "销售管理：每次销售产生销售数据", "报表管理 2 分支：进货报表、销售报表，经合并菱形汇拢", "汇合保存后支持 [继续] 返回主界面与 [退出] 终止"]}];
+
+function getUnfamiliarMeta(redChars) {
+  const n = redChars || 0;
+  if (n >= 20) return { level: 4, label: "极不熟", cls: "u-lv-4" };
+  if (n >= 8) return { level: 3, label: "较不熟", cls: "u-lv-3" };
+  if (n >= 3) return { level: 2, label: "中度不熟", cls: "u-lv-2" };
+  if (n >= 1) return { level: 1, label: "轻度不熟", cls: "u-lv-1" };
+  return { level: 0, label: "常规熟练", cls: "u-lv-0" };
+}
+
+function renderColoredText(str) {
+  return esc(str || "")
+    .replace(/\[\[([\s\S]*?)\]\]/g, '<span class="kw-red">$1</span>')
+    .replace(/\{\{([\s\S]*?)\}\}/g, '<span class="kw-blue">$1</span>');
+}
+
+function dedupeQuestions(list) {
+  const map = new Map();
+  list.forEach(q => {
+    map.set(q.id, Object.assign({}, q, { dupGroup: [q.num] }));
+  });
+  const out = [];
+  list.forEach(q => {
+    if (q.dupOf && map.has(q.dupOf)) {
+      const head = map.get(q.dupOf);
+      head.dupGroup.push(q.num);
+      if ((q.redChars || 0) > (head.redChars || 0)) {
+        head.redChars = q.redChars;
+        head.redLevel = q.redLevel;
+      }
+      if (q.isBlueDiff) head.isBlueDiff = true;
+    } else {
+      out.push(map.get(q.id));
+    }
+  });
+  return out;
+}
+
+function gradeMcq(q, pick) {
+  const isTeacherRight = pick === q.answer;
+  const isAltPick = Boolean(q.altAns && pick === q.altAns);
+  return {
+    pick,
+    teacherAns: q.answer,
+    altAns: q.altAns || null,
+    isCorrect: isTeacherRight,
+    isAltPick,
+    isBlueDiff: Boolean(q.isBlueDiff)
+  };
+}
+
+function normFbToken(s) {
+  return String(s || "").toLowerCase().replace(/[\s\u3000，。、；：！？（）()\[\]《》<>]/g, "");
+}
+
+function gradeFb(q, userInputs) {
+  const details = q.blanks.map((b, i) => {
+    const raw = (userInputs && userInputs[i] !== undefined) ? String(userInputs[i]).trim() : "";
+    const nUser = normFbToken(raw);
+    const nStd = normFbToken(b.answer);
+    const isExact = nUser.length > 0 && nUser === nStd;
+    const isAlt = !isExact && nUser.length > 0 && Array.isArray(b.alts) && b.alts.some(a => normFbToken(a) === nUser);
+    return {
+      index: i,
+      userVal: raw,
+      standard: b.answer,
+      alts: b.alts || [],
+      status: isExact ? "ok" : isAlt ? "syn" : "err"
+    };
+  });
+  const allOk = details.every(d => d.status === "ok" || d.status === "syn");
+  const exactAll = details.every(d => d.status === "ok");
+  return { details, allOk, exactAll };
+}
+
 // Expose for Node.js automated testing
 window.OOStudyEngine = {
   QUESTIONS, QUIZ_BANK, SRS_INTERVALS_MIN, SRS_STABILITY_HR,
   createDefaultProgress, calcRetention, applyRating, previewNextInterval,
   calcPriorityScore, normalizeText, gradeAnswer,
-  esc, stripRedMarkup, renderRichPoint, maskRedCloze
+  esc, stripRedMarkup, renderRichPoint, maskRedCloze,
+  MC_BANK, FB_BANK, DESIGN_BANK, getUnfamiliarMeta, renderColoredText, dedupeQuestions, gradeMcq, gradeFb
 };
 
 // ===================== APP STATE & STORAGE =====================
@@ -1587,7 +1983,10 @@ function loadState() {
         showMnemGrid: parsed.showMnemGrid !== false,
         focusRed: !!parsed.focusRed,
         bigFont: !!parsed.bigFont,
-        quizBest: parsed.quizBest || 0
+        quizBest: parsed.quizBest || 0,
+        mcStats: parsed.mcStats || {},
+        fbStats: parsed.fbStats || {},
+        designStats: parsed.designStats || {}
       };
     }
   } catch (e) {}
@@ -1601,7 +2000,10 @@ function loadState() {
     showMnemGrid: true,
     focusRed: false,
     bigFont: false,
-    quizBest: 0
+    quizBest: 0,
+    mcStats: {},
+    fbStats: {},
+    designStats: {}
   };
 }
 
@@ -1643,7 +2045,10 @@ function switchTab(tab) {
   if (tab === "card") renderFlashcard();
   if (tab === "cloze") renderCloze();
   if (tab === "write") renderWrite();
+  if (tab === "mc") renderMcView();
+  if (tab === "fb") renderFbView();
   if (tab === "uml") { resizeCanvasIfNeeded(); renderUmlPrompt(); }
+  if (tab === "design") { resizeDesCanvasIfNeeded(); renderDesignView(); }
   if (tab === "arena") renderCramSheet();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -1733,11 +2138,18 @@ function renderDashboard() {
   const hfAvg = Math.round(hfIds.reduce((s, q) => s + calcRetention(state.progress[q.id], now), 0) / hfIds.length * 100);
   const avgRet = Math.round(QUESTIONS.reduce((s, q) => s + calcRetention(state.progress[q.id], now), 0) / QUESTIONS.length * 100);
 
+  const mcDone = MC_BANK.filter(q => state.mcStats[q.id] && state.mcStats[q.id].attempts > 0).length;
+  const mcOk = MC_BANK.filter(q => state.mcStats[q.id] && state.mcStats[q.id].lastCorrect).length;
+  const mcWrong = MC_BANK.filter(q => state.mcStats[q.id] && state.mcStats[q.id].attempts > 0 && !state.mcStats[q.id].lastCorrect).length;
+  const fbDone = FB_BANK.filter(q => state.fbStats[q.id] && state.fbStats[q.id].attempts > 0).length;
+  const fbOk = FB_BANK.filter(q => state.fbStats[q.id] && state.fbStats[q.id].lastOk).length;
+  const desOk = DESIGN_BANK.filter(q => state.designStats[q.id] && state.designStats[q.id].mastered).length;
+
   document.getElementById("statsGrid").innerHTML = `
-    <div class="stat-card"><div class="stat-label">已牢固掌握（L4–L5）</div><div class="stat-val" style="color:var(--accent)">${mastered}<span style="font-size:14px;color:var(--text-muted)"> / 16</span></div><div class="stat-hint">覆盖原卷高频考题目标：16/16</div></div>
-    <div class="stat-card"><div class="stat-label">当前待复习 / 未背</div><div class="stat-val" style="color:var(--danger)">${dueCount}</div><div class="stat-hint">按艾宾浩斯压缩间隔到期计算</div></div>
-    <div class="stat-card"><div class="stat-label">高频6题保持率（60%频次）</div><div class="stat-val" style="color:var(--primary)">${hfAvg}%</div><div class="stat-hint">全卷平均保持率：${avgRet}%</div></div>
-    <div class="stat-card"><div class="stat-label">累计复习次数 / 闪电战最佳</div><div class="stat-val">${state.totalReviews}<span style="font-size:14px;color:var(--text-muted)"> / ${state.quizBest}</span></div><div class="stat-hint">闪电战满分：12 题</div></div>
+    <div class="stat-card" style="cursor:pointer" onclick="switchTab('mc')"><div class="stat-label">选择题进度（红43 / 蓝10）</div><div class="stat-val" style="color:var(--primary)">${mcDone}<span style="font-size:14px;color:var(--text-muted)"> / 97</span></div><div class="stat-hint">最近答对 ${mcOk} · 错题 ${mcWrong}</div></div>
+    <div class="stat-card" style="cursor:pointer" onclick="switchTab('fb')"><div class="stat-label">填空题进度（红13 / 蓝7）</div><div class="stat-val" style="color:var(--violet)">${fbDone}<span style="font-size:14px;color:var(--text-muted)"> / 20</span></div><div class="stat-hint">全对掌握 ${fbOk} · 极不熟 F18/F19</div></div>
+    <div class="stat-card" style="cursor:pointer" onclick="switchTab('card')"><div class="stat-label">简答题掌握（L4–L5）</div><div class="stat-val" style="color:var(--accent)">${mastered}<span style="font-size:14px;color:var(--text-muted)"> / 16</span></div><div class="stat-hint">待复习 ${dueCount} · 高频保持 ${hfAvg}%</div></div>
+    <div class="stat-card" style="cursor:pointer" onclick="switchTab('design')"><div class="stat-label">综合设计（活动图）</div><div class="stat-val" style="color:var(--warn)">${desOk}<span style="font-size:14px;color:var(--text-muted)"> / 4</span></div><div class="stat-hint">简答累计复习 ${state.totalReviews} · 闪电战 ${state.quizBest}/12</div></div>
   `;
 
   const hrsLeft = Math.max(0, (new Date(state.examTarget).getTime() - now) / 3600000);
@@ -1807,13 +2219,25 @@ function renderDashboard() {
   });
 }
 
-document.getElementById("launchSmart").addEventListener("click", () => startQueue(buildSmartQueue(), "智能复习队列已生成"));
+document.getElementById("launchSmart").addEventListener("click", () => startQueue(buildSmartQueue(), "简答智能复习队列已生成"));
 document.getElementById("launchHighFreq").addEventListener("click", () => startQueue(QUESTIONS.filter(q => q.freq >= 2).sort((a,b) => b.freq - a.freq).map(q => q.id), "高频6题保命专项"));
-document.getElementById("launchDraw").addEventListener("click", () => { umlQid = "Q10"; switchTab("uml"); showToast("已进入 4 大类图手绘默画专项"); });
-document.getElementById("launchWeak").addEventListener("click", () => {
-  const weak = QUESTIONS.filter(q => (state.progress[q.id].level || 0) <= 2).map(q => q.id);
-  startQueue(weak.length ? weak : buildSmartQueue(), weak.length ? "薄弱攻坚队列" : "全部已达 L3+，切换智能复习");
+document.getElementById("launchMcRed").addEventListener("click", () => {
+  mcFilter = "red"; mcSort = "unfamiliar"; mcIdx = 0; rebuildMcQueue();
+  document.querySelectorAll("#mcFilterPills .pill").forEach(x => x.classList.toggle("active", x.dataset.mf === "red"));
+  document.getElementById("mcSortSelect").value = "unfamiliar";
+  switchTab("mc"); showToast("已进入选择题红字不熟攻坚");
 });
+document.getElementById("launchMcBlue").addEventListener("click", () => {
+  mcFilter = "blue"; mcSort = "num"; mcIdx = 0; rebuildMcQueue();
+  document.querySelectorAll("#mcFilterPills .pill").forEach(x => x.classList.toggle("active", x.dataset.mf === "blue"));
+  document.getElementById("mcSortSelect").value = "num";
+  switchTab("mc"); showToast("已进入蓝色答案差异必背");
+});
+document.getElementById("launchFb").addEventListener("click", () => {
+  fbFilter = "all"; fbSort = "unfamiliar"; fbIdx = 0; rebuildFbQueue();
+  switchTab("fb"); showToast("已进入填空题红蓝突击");
+});
+document.getElementById("launchDesign").addEventListener("click", () => { switchTab("design"); showToast("已进入 4 大综合设计活动图"); });
 
 document.getElementById("moduleFilterPills").addEventListener("click", e => {
   const p = e.target.closest(".pill");
@@ -2510,6 +2934,476 @@ document.getElementById("cramFocusRedBtn").addEventListener("click", () => {
 document.getElementById("cramExpandAll").addEventListener("click", () => document.querySelectorAll(".cram-item").forEach(x => x.classList.add("open")));
 document.getElementById("cramCollapseAll").addEventListener("click", () => document.querySelectorAll(".cram-item").forEach(x => x.classList.remove("open")));
 
+
+// ===================== TAB MC: MULTIPLE CHOICE ENGINE =====================
+let mcFilter = "all";
+let mcSort = "unfamiliar";
+let mcDedupe = false;
+let mcStudyMode = false;
+let mcQueue = [];
+let mcIdx = 0;
+let mcGridOpen = true;
+let mcSessionPick = {}; // qid -> grade result for current session
+
+function rebuildMcQueue() {
+  let base = mcDedupe ? dedupeQuestions(MC_BANK) : MC_BANK.map(q => Object.assign({}, q, { dupGroup: [q.num] }));
+  if (mcFilter === "severe") base = base.filter(q => q.redLevel >= 3);
+  else if (mcFilter === "red") base = base.filter(q => q.redChars > 0);
+  else if (mcFilter === "blue") base = base.filter(q => q.isBlueDiff);
+  else if (mcFilter === "img") base = base.filter(q => q.hasImg);
+  else if (mcFilter === "wrong") base = base.filter(q => {
+    const st = state.mcStats[q.id];
+    return st && st.attempts > 0 && !st.lastCorrect;
+  });
+
+  if (mcSort === "unfamiliar") {
+    base.sort((a, b) => (b.redChars - a.redChars) || (Number(b.isBlueDiff) - Number(a.isBlueDiff)) || (a.num - b.num));
+  } else if (mcSort === "num") {
+    base.sort((a, b) => a.num - b.num);
+  } else {
+    base = shuffleArr(base);
+  }
+  mcQueue = base;
+  if (mcIdx >= mcQueue.length) mcIdx = 0;
+}
+
+function buildRemoteImgHtml(imgObj, altText) {
+  if (!imgObj) return "";
+  const fbAttr = imgObj.local ? `data-fallback="${imgObj.local}" onerror="if(!this.dataset.fbDone){this.dataset.fbDone='1';this.src=this.dataset.fallback;}else{this.style.display='none';}"` : `onerror="this.style.display='none';"`;
+  return `<div class="mc-img-box"><img src="${imgObj.url}" ${fbAttr} alt="${esc(altText)}" /></div>`;
+}
+
+function renderMcView() {
+  if (!mcQueue.length) rebuildMcQueue();
+  const doneCnt = MC_BANK.filter(q => state.mcStats[q.id] && state.mcStats[q.id].attempts > 0).length;
+  const okCnt = MC_BANK.filter(q => state.mcStats[q.id] && state.mcStats[q.id].lastCorrect).length;
+  const errCnt = doneCnt - okCnt;
+  document.getElementById("mcStatSummary").innerHTML = `当前筛选 <strong>${mcQueue.length}</strong> 题 · 全卷已练 ${doneCnt}/97（对 <span style="color:var(--accent);font-weight:700">${okCnt}</span> / 错 <span style="color:var(--danger);font-weight:700">${errCnt}</span>）`;
+
+  const box = document.getElementById("mcCardBox");
+  if (!mcQueue.length) {
+    document.getElementById("mcQueueLabel").textContent = "0 / 0";
+    document.getElementById("mcQueueFill").style.width = "0%";
+    box.innerHTML = `<div style="padding:28px;text-align:center;color:var(--text-muted);">当前筛选下没有题目（如「错题本」为空，说明暂未答错！）。</div>`;
+    document.getElementById("mcNumGrid").innerHTML = "";
+    return;
+  }
+
+  mcIdx = Math.max(0, Math.min(mcQueue.length - 1, mcIdx));
+  const q = mcQueue[mcIdx];
+  const meta = getUnfamiliarMeta(q.redChars);
+  const res = mcSessionPick[q.id] || null;
+  const showAns = mcStudyMode || Boolean(res);
+  const st = state.mcStats[q.id];
+
+  document.getElementById("mcQueueLabel").textContent = `${mcIdx + 1} / ${mcQueue.length}`;
+  document.getElementById("mcQueueFill").style.width = Math.round(((mcIdx + 1) / mcQueue.length) * 100) + "%";
+
+  const optHtml = ["A", "B", "C", "D"].map(ch => {
+    let cls = "mc-opt";
+    if (showAns) {
+      if (ch === q.answer) cls += " correct";
+      else if (res && ch === res.pick && res.isAltPick) cls += " alt-hint";
+      else if (res && ch === res.pick && !res.isCorrect) cls += " wrong";
+      else if (mcStudyMode && q.altAns && ch === q.altAns) cls += " alt-hint";
+    }
+    return `<button class="${cls}" data-mc-pick="${ch}" ${res && !mcStudyMode ? "disabled" : ""}>
+      <span class="mc-opt-key">${ch}</span>
+      <span>${esc(q.opts[ch] || "")}</span>
+    </button>`;
+  }).join("");
+
+  let feedbackHtml = "";
+  if (showAns) {
+    let verdictBanner = "";
+    if (res) {
+      if (res.isCorrect) {
+        verdictBanner = `<div style="font-weight:800;color:var(--accent);margin-bottom:6px;">✅ 回答正确！（标准答案：${q.answer}）</div>`;
+      } else if (res.isAltPick) {
+        verdictBanner = `<div style="font-weight:800;color:#0969b5;margin-bottom:6px;">🔵 你选了教材学理答案 ${q.altAns}，但老师给的标准答案是 ${q.answer}！考场请务必留意口径差异。</div>`;
+      } else {
+        verdictBanner = `<div style="font-weight:800;color:var(--danger);margin-bottom:6px;">❌ 答错了：你选了 ${res.pick}，标准答案为 ${q.answer}${q.altAns ? "（教材学理参考 " + q.altAns + "）" : ""}</div>`;
+      }
+    } else {
+      verdictBanner = `<div style="font-weight:800;color:var(--primary);margin-bottom:6px;">📖 背题模式 · 标准答案：${q.answer}${q.altAns ? "（蓝标差异：教材学理参考 " + q.altAns + "）" : ""}</div>`;
+    }
+
+    const blueBox = q.isBlueDiff ? `<div class="blue-diff-box"><strong>🔵 老师答案差异说明：</strong>${esc(q.blueNote)}</div>` : "";
+    const kpBox = q.kp && q.kp.length ? `<div style="margin-top:10px;"><strong>核心知识点：</strong><ul class="ans-list" style="margin-top:4px;">${q.kp.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
+    const expBox = q.explain && q.explain.length ? `<div style="margin-top:10px;"><strong>选项解析：</strong><ul class="ans-list" style="margin-top:4px;">${q.explain.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
+    const expImgs = (q.explainImgs || []).map(im => buildRemoteImgHtml(im, `第${q.num}题解析图`)).join("");
+
+    feedbackHtml = `<div class="mc-explain-box">${verdictBanner}${blueBox}${expImgs}${kpBox}${expBox}</div>`;
+  }
+
+  box.innerHTML = `
+    <div class="fc-meta">
+      <span class="badge b-a">第 ${q.num} 题${q.dupGroup && q.dupGroup.length > 1 ? "（合并第 " + q.dupGroup.join("/") + " 题）" : ""}</span>
+      <span class="badge ${meta.cls}">${q.redChars > 0 ? "🔴 " : ""}${meta.label}${q.redChars > 0 ? " · " + q.redChars + "红字" : ""}</span>
+      ${q.isBlueDiff ? `<span class="badge b-blue-diff">🔵 老师答案有差异${q.isTeacherExplicit ? "（老师给" + q.answer + "）" : ""}</span>` : ""}
+      ${q.hasImg ? '<span class="badge b-draw">🖼 含图</span>' : ""}
+      ${st ? `<span class="badge ${st.lastCorrect ? "b-lv-4" : "b-lv-0"}">${st.lastCorrect ? "上次答对" : "上次答错"} (${st.correct}/${st.attempts})</span>` : ""}
+    </div>
+    <div class="fc-question sub-q" style="margin-bottom:8px;">${renderColoredText(q.stem)}</div>
+    ${q.stemImg ? buildRemoteImgHtml(q.stemImg, `第${q.num}题图`) : ""}
+    <div class="mc-opts">${optHtml}</div>
+    ${feedbackHtml}
+    <div class="fc-controls">
+      <button class="btn btn-sm" id="mcPrevBtn">← 上一题</button>
+      ${res ? `<button class="btn btn-sm" id="mcRedoBtn">↺ 重做本题</button>` : ""}
+      <button class="btn btn-sm btn-primary" id="mcNextBtn" style="margin-left:auto;">下一题 →</button>
+    </div>
+  `;
+
+  box.querySelectorAll("[data-mc-pick]").forEach(btn => {
+    btn.addEventListener("click", () => pickMcOption(q, btn.dataset.mcPick));
+  });
+  box.querySelector("#mcPrevBtn").addEventListener("click", () => { mcIdx = (mcIdx - 1 + mcQueue.length) % mcQueue.length; renderMcView(); });
+  box.querySelector("#mcNextBtn").addEventListener("click", () => { mcIdx = (mcIdx + 1) % mcQueue.length; renderMcView(); });
+  const redo = box.querySelector("#mcRedoBtn");
+  if (redo) redo.addEventListener("click", () => { delete mcSessionPick[q.id]; renderMcView(); });
+
+  // Render number jump grid
+  const grid = document.getElementById("mcNumGrid");
+  grid.style.display = mcGridOpen ? "grid" : "none";
+  grid.innerHTML = mcQueue.map((item, i) => {
+    const s = state.mcStats[item.id];
+    let cls = "num-cell";
+    if (i === mcIdx) cls += " current";
+    if (s && s.attempts > 0) cls += s.lastCorrect ? " ok" : " err";
+    if (item.redLevel >= 3) cls += " hot";
+    if (item.isBlueDiff) cls += " blue-dot";
+    return `<button class="${cls}" data-mc-jump="${i}" title="第${item.num}题｜红字${item.redChars}${item.isBlueDiff ? '｜蓝标差异' : ''}">${item.num}</button>`;
+  }).join("");
+  grid.querySelectorAll("[data-mc-jump]").forEach(b => {
+    b.addEventListener("click", () => { mcIdx = Number(b.dataset.mcJump); renderMcView(); });
+  });
+}
+
+function pickMcOption(q, ch) {
+  const res = gradeMcq(q, ch);
+  mcSessionPick[q.id] = res;
+  const prev = state.mcStats[q.id] || { attempts: 0, correct: 0, lastCorrect: false };
+  prev.attempts += 1;
+  if (res.isCorrect) prev.correct += 1;
+  prev.lastCorrect = res.isCorrect;
+  state.mcStats[q.id] = prev;
+  saveState();
+  renderMcView();
+}
+
+document.getElementById("mcFilterPills").addEventListener("click", e => {
+  const p = e.target.closest(".pill");
+  if (!p) return;
+  mcFilter = p.dataset.mf; mcIdx = 0; rebuildMcQueue();
+  document.querySelectorAll("#mcFilterPills .pill").forEach(x => x.classList.toggle("active", x === p));
+  renderMcView();
+});
+document.getElementById("mcSortSelect").addEventListener("change", e => { mcSort = e.target.value; mcIdx = 0; rebuildMcQueue(); renderMcView(); });
+document.getElementById("chkMcDedupe").addEventListener("change", e => { mcDedupe = e.target.checked; mcIdx = 0; rebuildMcQueue(); renderMcView(); });
+document.getElementById("chkMcStudy").addEventListener("change", e => { mcStudyMode = e.target.checked; renderMcView(); });
+document.getElementById("mcGridToggleBtn").addEventListener("click", () => { mcGridOpen = !mcGridOpen; renderMcView(); });
+
+// ===================== TAB FB: FILL-IN-THE-BLANK ENGINE =====================
+let fbFilter = "all";
+let fbSort = "unfamiliar";
+let fbDedupe = false;
+let fbStudyMode = false;
+let fbQueue = [];
+let fbIdx = 0;
+let fbSessionGrade = {}; // qid -> { details, allOk, exactAll }
+
+function rebuildFbQueue() {
+  let base = fbDedupe ? dedupeQuestions(FB_BANK) : FB_BANK.map(q => Object.assign({}, q, { dupGroup: [q.num] }));
+  if (fbFilter === "severe") base = base.filter(q => q.redLevel >= 4);
+  else if (fbFilter === "red") base = base.filter(q => q.redChars > 0);
+  else if (fbFilter === "blue") base = base.filter(q => q.isBlueDiff);
+  else if (fbFilter === "wrong") base = base.filter(q => {
+    const st = state.fbStats[q.id];
+    return st && st.attempts > 0 && !st.lastOk;
+  });
+
+  if (fbSort === "unfamiliar") {
+    base.sort((a, b) => (b.redChars - a.redChars) || (Number(b.isBlueDiff) - Number(a.isBlueDiff)) || (a.num - b.num));
+  } else if (fbSort === "num") {
+    base.sort((a, b) => a.num - b.num);
+  } else {
+    base = shuffleArr(base);
+  }
+  fbQueue = base;
+  if (fbIdx >= fbQueue.length) fbIdx = 0;
+}
+
+function renderFbView() {
+  if (!fbQueue.length) rebuildFbQueue();
+  const doneCnt = FB_BANK.filter(q => state.fbStats[q.id] && state.fbStats[q.id].attempts > 0).length;
+  const okCnt = FB_BANK.filter(q => state.fbStats[q.id] && state.fbStats[q.id].lastOk).length;
+  document.getElementById("fbStatSummary").innerHTML = `当前筛选 <strong>${fbQueue.length}</strong> 题 · 全卷已练 ${doneCnt}/20（全对 <span style="color:var(--accent);font-weight:700">${okCnt}</span>）`;
+
+  const box = document.getElementById("fbCardBox");
+  if (!fbQueue.length) {
+    document.getElementById("fbQueueLabel").textContent = "0 / 0";
+    document.getElementById("fbQueueFill").style.width = "0%";
+    box.innerHTML = `<div style="padding:28px;text-align:center;color:var(--text-muted);">当前筛选下没有题目。</div>`;
+    document.getElementById("fbNumGrid").innerHTML = "";
+    return;
+  }
+
+  fbIdx = Math.max(0, Math.min(fbQueue.length - 1, fbIdx));
+  const q = fbQueue[fbIdx];
+  const meta = getUnfamiliarMeta(q.redChars);
+  const gRes = fbSessionGrade[q.id] || null;
+  const st = state.fbStats[q.id];
+
+  document.getElementById("fbQueueLabel").textContent = `${fbIdx + 1} / ${fbQueue.length}`;
+  document.getElementById("fbQueueFill").style.width = Math.round(((fbIdx + 1) / fbQueue.length) * 100) + "%";
+
+  let bCounter = 0;
+  const sentenceHtml = q.parts.map(pt => {
+    if (pt.type === "text") return renderColoredText(pt.val);
+    const bi = bCounter++;
+    if (fbStudyMode) {
+      return `<span class="fb-ans-chip">${esc(pt.answer)}</span>`;
+    }
+    const d = gRes ? gRes.details[bi] : null;
+    const cls = d ? `fb-input ${d.status}` : "fb-input";
+    const val = d ? d.userVal : "";
+    return `<input type="text" class="${cls}" data-fb-i="${bi}" value="${esc(val)}" placeholder="第${bi + 1}空" autocomplete="off" />`;
+  }).join("");
+
+  let feedbackHtml = "";
+  if (gRes || fbStudyMode) {
+    const blueBox = q.isBlueDiff ? `<div class="blue-diff-box"><strong>🔵 老师答案差异说明：</strong>${esc(q.diffNote)}</div>` : "";
+    const detailItems = gRes ? `<div class="fb-feedback-list">${gRes.details.map(d => {
+      if (d.status === "ok") return `<div class="fb-fb-item ok">第 ${d.index + 1} 空：✅ 完全命中老师标准答案「<strong>${esc(d.standard)}</strong>」</div>`;
+      if (d.status === "syn") return `<div class="fb-fb-item syn">第 ${d.index + 1} 空：🔵 教材近义词「${esc(d.userVal)}」可接受！老师口径建议写「<strong>${esc(d.standard)}</strong>」</div>`;
+      return `<div class="fb-fb-item err">第 ${d.index + 1} 空：❌ 标准答案为「<strong>${esc(d.standard)}</strong>」${d.alts.length ? "（教材同义：" + esc(d.alts.join(" / ")) + "）" : ""}</div>`;
+    }).join("")}</div>` : "";
+    const expBox = q.explain && q.explain.length ? `<div style="margin-top:10px;font-size:13px;"><strong>简要说明：</strong>${q.explain.map(x => `<div>• ${esc(x)}</div>`).join("")}</div>` : "";
+    const refBox = q.refAns && !q.isBlueDiff ? `<div style="margin-top:6px;font-size:12.5px;color:var(--text-muted);">${esc(q.refAns)}</div>` : "";
+    feedbackHtml = `<div class="mc-explain-box">${detailItems}${blueBox}${refBox}${expBox}</div>`;
+  }
+
+  box.innerHTML = `
+    <div class="fc-meta">
+      <span class="badge b-a">第 ${q.num} 题${q.dupGroup && q.dupGroup.length > 1 ? "（合并第 " + q.dupGroup.join("/") + " 题）" : ""}</span>
+      <span class="badge ${meta.cls}">${q.redChars > 0 ? "🔴 " : ""}${meta.label}${q.redChars > 0 ? " · " + q.redChars + "红字" : ""}</span>
+      ${q.isBlueDiff ? '<span class="badge b-blue-diff">🔵 老师答案有差异</span>' : ""}
+      ${st ? `<span class="badge ${st.lastOk ? "b-lv-4" : "b-lv-0"}">${st.lastOk ? "已掌握" : "有错"}</span>` : ""}
+    </div>
+    <div class="fb-sentence">${sentenceHtml}</div>
+    ${feedbackHtml}
+    <div class="fc-controls">
+      <button class="btn btn-sm" id="fbPrevBtn">← 上一题</button>
+      ${!fbStudyMode ? `<button class="btn btn-primary" id="fbCheckBtn">✅ 核对答案</button>` : ""}
+      ${!fbStudyMode ? `<button class="btn btn-sm" id="fbShowAnsBtn">👀 直接看答案</button>` : ""}
+      <button class="btn btn-sm" id="fbNextBtn" style="margin-left:auto;">下一题 →</button>
+    </div>
+  `;
+
+  box.querySelector("#fbPrevBtn").addEventListener("click", () => { fbIdx = (fbIdx - 1 + fbQueue.length) % fbQueue.length; renderFbView(); });
+  box.querySelector("#fbNextBtn").addEventListener("click", () => { fbIdx = (fbIdx + 1) % fbQueue.length; renderFbView(); });
+
+  const doCheck = () => {
+    const inputs = Array.from(box.querySelectorAll("[data-fb-i]")).map(el => el.value);
+    const res = gradeFb(q, inputs);
+    fbSessionGrade[q.id] = res;
+    const prev = state.fbStats[q.id] || { attempts: 0, ok: 0, lastOk: false };
+    prev.attempts += 1;
+    if (res.allOk) prev.ok += 1;
+    prev.lastOk = res.allOk;
+    state.fbStats[q.id] = prev;
+    saveState();
+    renderFbView();
+  };
+  const checkBtn = box.querySelector("#fbCheckBtn");
+  if (checkBtn) checkBtn.addEventListener("click", doCheck);
+  box.querySelectorAll("[data-fb-i]").forEach(inp => {
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); doCheck(); } });
+  });
+  const showBtn = box.querySelector("#fbShowAnsBtn");
+  if (showBtn) showBtn.addEventListener("click", () => {
+    fbSessionGrade[q.id] = gradeFb(q, q.blanks.map(b => b.answer));
+    renderFbView();
+  });
+
+  const grid = document.getElementById("fbNumGrid");
+  grid.innerHTML = fbQueue.map((item, i) => {
+    const s = state.fbStats[item.id];
+    let cls = "num-cell";
+    if (i === fbIdx) cls += " current";
+    if (s && s.attempts > 0) cls += s.lastOk ? " ok" : " err";
+    if (item.redLevel >= 4) cls += " hot";
+    if (item.isBlueDiff) cls += " blue-dot";
+    return `<button class="${cls}" data-fb-jump="${i}" title="第${item.num}题">${item.num}</button>`;
+  }).join("");
+  grid.querySelectorAll("[data-fb-jump]").forEach(b => {
+    b.addEventListener("click", () => { fbIdx = Number(b.dataset.fbJump); renderFbView(); });
+  });
+}
+
+document.getElementById("fbFilterPills").addEventListener("click", e => {
+  const p = e.target.closest(".pill");
+  if (!p) return;
+  fbFilter = p.dataset.ff; fbIdx = 0; rebuildFbQueue();
+  document.querySelectorAll("#fbFilterPills .pill").forEach(x => x.classList.toggle("active", x === p));
+  renderFbView();
+});
+document.getElementById("fbSortSelect").addEventListener("change", e => { fbSort = e.target.value; fbIdx = 0; rebuildFbQueue(); renderFbView(); });
+document.getElementById("chkFbDedupe").addEventListener("change", e => { fbDedupe = e.target.checked; fbIdx = 0; rebuildFbQueue(); renderFbView(); });
+document.getElementById("chkFbStudy").addEventListener("change", e => { fbStudyMode = e.target.checked; renderFbView(); });
+
+// ===================== GLOBAL KEYBOARD SHORTCUT FOR MC =====================
+document.addEventListener("keydown", e => {
+  if (activeTab !== "mc") return;
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+  if (!mcQueue.length) return;
+  const q = mcQueue[mcIdx];
+  const k = e.key.toUpperCase();
+  if (["A", "B", "C", "D"].includes(k) && !mcSessionPick[q.id] && !mcStudyMode) {
+    pickMcOption(q, k);
+  } else if (e.key === "ArrowLeft") {
+    mcIdx = (mcIdx - 1 + mcQueue.length) % mcQueue.length; renderMcView();
+  } else if (e.key === "ArrowRight" || e.key === "Enter") {
+    mcIdx = (mcIdx + 1) % mcQueue.length; renderMcView();
+  }
+});
+
+// ===================== TAB DESIGN: 4 ACTIVITY DIAGRAMS =====================
+let desQid = "D1";
+const desCanvas = document.getElementById("desCanvas");
+const desCtx = desCanvas.getContext("2d");
+let desDrawing = false, desForkMode = false, desPenColor = "#1e293b", desUndo = [], desReady = false;
+
+function resizeDesCanvasIfNeeded() {
+  const rect = desCanvas.getBoundingClientRect();
+  if (rect.width === 0) return;
+  const dpr = window.devicePixelRatio || 1;
+  const tw = Math.round(rect.width * dpr), th = Math.round(rect.height * dpr);
+  if (!desReady || desCanvas.width !== tw || desCanvas.height !== th) {
+    let bak = null;
+    if (desReady && desCanvas.width > 0 && desCanvas.height > 0) bak = desCanvas.toDataURL();
+    desCanvas.width = tw; desCanvas.height = th;
+    desCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    desCtx.fillStyle = "#ffffff";
+    desCtx.fillRect(0, 0, rect.width, rect.height);
+    if (bak) {
+      const img = new Image();
+      img.onload = () => desCtx.drawImage(img, 0, 0, rect.width, rect.height);
+      img.src = bak;
+    }
+    desReady = true;
+  }
+}
+
+desCanvas.addEventListener("pointerdown", e => {
+  resizeDesCanvasIfNeeded();
+  desCanvas.setPointerCapture(e.pointerId);
+  desUndo.push(desCanvas.toDataURL());
+  if (desUndo.length > 20) desUndo.shift();
+  desDrawing = true;
+  const r = desCanvas.getBoundingClientRect();
+  desCtx.beginPath();
+  desCtx.moveTo(e.clientX - r.left, e.clientY - r.top);
+  desCtx.strokeStyle = desForkMode ? "#111827" : desPenColor;
+  desCtx.lineWidth = desForkMode ? 7 : 2.5;
+  desCtx.lineCap = desForkMode ? "butt" : "round";
+  desCtx.lineJoin = "round";
+});
+desCanvas.addEventListener("pointermove", e => {
+  if (!desDrawing) return;
+  const r = desCanvas.getBoundingClientRect();
+  desCtx.lineTo(e.clientX - r.left, e.clientY - r.top);
+  desCtx.stroke();
+});
+desCanvas.addEventListener("pointerup", () => { desDrawing = false; });
+desCanvas.addEventListener("pointercancel", () => { desDrawing = false; });
+
+document.getElementById("desToolSolid").addEventListener("click", () => {
+  desForkMode = false;
+  document.getElementById("desToolSolid").classList.add("btn-primary");
+  document.getElementById("desToolFork").classList.remove("btn-primary");
+});
+document.getElementById("desToolFork").addEventListener("click", () => {
+  desForkMode = true;
+  document.getElementById("desToolFork").classList.add("btn-primary");
+  document.getElementById("desToolSolid").classList.remove("btn-primary");
+});
+document.getElementById("desToolClear").addEventListener("click", () => {
+  const r = desCanvas.getBoundingClientRect();
+  desUndo.push(desCanvas.toDataURL());
+  desCtx.fillStyle = "#ffffff"; desCtx.fillRect(0, 0, r.width, r.height);
+});
+document.getElementById("desToolUndo").addEventListener("click", () => {
+  if (!desUndo.length) return;
+  const r = desCanvas.getBoundingClientRect();
+  const img = new Image();
+  img.onload = () => {
+    desCtx.fillStyle = "#ffffff"; desCtx.fillRect(0, 0, r.width, r.height);
+    desCtx.drawImage(img, 0, 0, r.width, r.height);
+  };
+  img.src = desUndo.pop();
+});
+document.querySelectorAll(".des-swatch").forEach(sw => {
+  sw.addEventListener("click", () => {
+    desPenColor = sw.dataset.color;
+    document.querySelectorAll(".des-swatch").forEach(s => s.classList.toggle("active", s === sw));
+  });
+});
+
+function renderDesignView() {
+  const q = DESIGN_BANK.find(x => x.id === desQid) || DESIGN_BANK[0];
+  document.querySelectorAll("#desQTabs .pill").forEach(p => p.classList.toggle("active", p.dataset.des === q.id));
+  const mastered = Boolean(state.designStats[q.id] && state.designStats[q.id].mastered);
+
+  document.getElementById("desPromptBox").innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+      <strong>${esc(q.title)}</strong>
+      <span class="badge ${mastered ? "b-lv-4" : "b-lv-0"}">${mastered ? "✅ 已掌握" : "待练习"}</span>
+    </div>
+    <ul>${q.reqs.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
+    ${q.note ? `<div style="font-size:11.5px;color:var(--text-muted);margin-top:4px;">${esc(q.note)}</div>` : ""}
+  `;
+
+  const ref = document.getElementById("desRefWrap");
+  ref.innerHTML = `
+    <div class="mc-img-box">
+      <div style="font-size:12px;color:#526074;margin-bottom:6px;">标准带泳道活动图参考（${esc(q.code)} · ${esc(q.name)}）</div>
+      <img src="${q.mubuUrl}" data-fallback="${q.localImg}" alt="${esc(q.code)} 活动图" onerror="if(!this.dataset.fbDone){this.dataset.fbDone='1';this.src=this.dataset.fallback;}else{this.style.display='none';}" />
+    </div>
+    <div class="uml-pts-box">
+      <strong style="color:var(--primary);display:block;margin-bottom:4px;">泳道划分与工作流程解析：</strong>
+      <ul class="ans-list" style="margin-top:0;">
+        ${q.designNotes.map(x => `<li>${esc(x)}</li>`).join("")}
+        ${q.flowLines.map(x => `<li>${esc(x)}</li>`).join("")}
+      </ul>
+    </div>
+    <div style="margin-top:10px;font-weight:700;font-size:13px;">逐功能防漏自检清单：</div>
+    <div class="checklist">
+      ${q.checkList.map(c => `<label class="check-item"><input type="checkbox" /> <span>${esc(c)}</span></label>`).join("")}
+    </div>
+    <div class="fc-controls">
+      <button class="btn btn-sm ${mastered ? "" : "btn-accent"}" id="desMasterBtn">${mastered ? "↺ 标为待练" : "✅ 标为已掌握"}</button>
+    </div>
+  `;
+  ref.querySelector("#desMasterBtn").addEventListener("click", () => {
+    state.designStats[q.id] = { mastered: !mastered, updatedAt: Date.now() };
+    saveState(); renderDesignView(); showToast(q.code + (mastered ? " 已标为待练" : " 已标为掌握！"));
+  });
+}
+
+document.getElementById("desQTabs").addEventListener("click", e => {
+  const p = e.target.closest(".pill");
+  if (!p) return;
+  desQid = p.dataset.des;
+  document.getElementById("desRefWrap").style.display = "none";
+  renderDesignView();
+});
+document.getElementById("desRevealBtn").addEventListener("click", () => {
+  const ref = document.getElementById("desRefWrap");
+  ref.style.display = ref.style.display === "none" ? "block" : "none";
+});
+
 // ===================== EXPORT / IMPORT / RESET =====================
 document.getElementById("exportBtn").addEventListener("click", () => {
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
@@ -2534,6 +3428,9 @@ document.getElementById("importFile").addEventListener("change", e => {
         state.totalReviews = data.totalReviews || 0;
         state.quizBest = data.quizBest || 0;
         if (data.examTarget) state.examTarget = data.examTarget;
+        if (data.mcStats) state.mcStats = data.mcStats;
+        if (data.fbStats) state.fbStats = data.fbStats;
+        if (data.designStats) state.designStats = data.designStats;
         saveState(); renderDashboard(); showToast("进度导入成功！");
       } else showToast("JSON 格式不正确");
     } catch (err) { showToast("导入失败：文件无效"); }
@@ -2547,6 +3444,8 @@ document.getElementById("resetBtn").addEventListener("click", () => {
   state.customMnemonics = {};
   state.totalReviews = 0;
   state.quizBest = 0;
+  state.mcStats = {}; state.fbStats = {}; state.designStats = {};
+  mcSessionPick = {}; fbSessionGrade = {};
   saveState(); renderDashboard(); showToast("已重置全部进度");
 });
 
@@ -2556,6 +3455,8 @@ applyFontSize();
 populateSelects();
 updateCountdown();
 setInterval(updateCountdown, 1000);
+rebuildMcQueue();
+rebuildFbQueue();
 renderDashboard();
 renderQuiz();
 window.addEventListener("resize", () => { applyFontSize();  if (activeTab === "uml") resizeCanvasIfNeeded(); });

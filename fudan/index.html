@@ -332,11 +332,11 @@
           <span class="badge b-due" id="cdOO">计算倒计时...</span>
         </div>
         <h2 class="course-title" style="margin-top:12px;">面向对象系统分析与设计（OO）</h2>
-        <p class="course-sub">OO核心与UML总览 · 用例建模 · 类图四大关系 · 动态行为建模</p>
+        <p class="course-sub">全题型冲刺：选择(97) · 填空(20) · 简答去重(16) · 综合设计活动图(4)</p>
         <div class="tag-row">
-          <span class="mini-tag">去重 16 题</span>
-          <span class="mini-tag">4 图 Canvas 手绘</span>
-          <span class="mini-tag">红字聚焦</span>
+          <span class="mini-tag">选择97+填空20</span>
+          <span class="mini-tag">简答16+设计4</span>
+          <span class="mini-tag">红不熟·蓝差异</span>
         </div>
       </div>
       <div>
@@ -501,16 +501,20 @@ function updateCountdowns() {
 function readProgress(key, total) {
   try {
     const raw = localStorage.getItem(key);
-    if (!raw) return { mastered: 0, reviews: 0 };
+    if (!raw) return { mastered: 0, reviews: 0, mcDone: 0, fbDone: 0 };
     const data = JSON.parse(raw);
     const prog = data && data.progress ? data.progress : {};
     const mastered = Object.values(prog).filter(p => p && (p.level || 0) >= 4).length;
+    const mcDone = data && data.mcStats ? Object.values(data.mcStats).filter(s => s && s.attempts > 0).length : 0;
+    const fbDone = data && data.fbStats ? Object.values(data.fbStats).filter(s => s && s.attempts > 0).length : 0;
     return {
       mastered: Math.min(total, mastered),
-      reviews: (data && data.totalReviews) || 0
+      reviews: (data && data.totalReviews) || 0,
+      mcDone,
+      fbDone
     };
   } catch (e) {
-    return { mastered: 0, reviews: 0 };
+    return { mastered: 0, reviews: 0, mcDone: 0, fbDone: 0 };
   }
 }
 
@@ -520,7 +524,7 @@ function renderProgress() {
   const se = readProgress(SE_KEY, 71);
   document.getElementById("ooMasteredText").textContent = `${oo.mastered} / 16`;
   document.getElementById("ooProgFill").style.width = `${Math.round((oo.mastered / 16) * 100)}%`;
-  document.getElementById("ooReviewsText").textContent = `累计复习 ${oo.reviews} 次`;
+  document.getElementById("ooReviewsText").textContent = `选择 ${oo.mcDone}/97 · 填空 ${oo.fbDone}/20 · 简答复习 ${oo.reviews} 次`;
 
   document.getElementById("netMasteredText").textContent = `${net.mastered} / 20`;
   document.getElementById("netProgFill").style.width = `${Math.round((net.mastered / 20) * 100)}%`;
