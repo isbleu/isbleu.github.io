@@ -934,7 +934,10 @@
       </div>
     </div>
     <div class="mode-top" style="margin-bottom:10px;">
-      <div id="mcStatSummary" style="font-size:12.5px;color:var(--text-muted);"></div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div id="mcStatSummary" style="font-size:12.5px;color:var(--text-muted);"></div>
+        <button class="btn btn-sm" id="mcRemaskBtn" title="只清空当前筛选题目的作答显示，保留错题本与统计">🙈 重蒙本轮答案</button>
+      </div>
       <div class="queue-progress">
         <span id="mcQueueLabel">1 / 97</span>
         <div class="qprog-track"><div class="qprog-fill" id="mcQueueFill" style="width:1%"></div></div>
@@ -977,7 +980,10 @@
       </div>
     </div>
     <div class="mode-top" style="margin-bottom:10px;">
-      <div id="fbStatSummary" style="font-size:12.5px;color:var(--text-muted);"></div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div id="fbStatSummary" style="font-size:12.5px;color:var(--text-muted);"></div>
+        <button class="btn btn-sm" id="fbRemaskBtn" title="只清空当前筛选题目的输入与核对，保留历史统计">🙈 重蒙本轮答案</button>
+      </div>
       <div class="queue-progress">
         <span id="fbQueueLabel">1 / 20</span>
         <div class="qprog-track"><div class="qprog-fill" id="fbQueueFill" style="width:5%"></div></div>
@@ -1074,7 +1080,10 @@
         <select id="writeSelect"></select>
         <button class="btn btn-sm" id="writeNext">下一题 →</button>
       </div>
-      <div style="font-size:12.5px;color:var(--text-muted);" id="writeBestLabel">历史最佳：未作答</div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div style="font-size:12.5px;color:var(--text-muted);" id="writeBestLabel">历史最佳：未作答</div>
+        <button class="btn btn-sm" id="writeRemaskAllBtn" title="清空全部16题草稿与判分面板，保留历史最佳分与SRS等级">🙈 全部清空重默</button>
+      </div>
     </div>
     <div class="card" id="writeBox"></div>
   </section>
@@ -2676,7 +2685,7 @@ function renderWrite() {
     <div class="fc-controls">
       <button class="btn btn-primary btn-lg" id="gradeBtn">✅ 提交并自动判分</button>
       <button class="btn" id="writeClearBtn">清空</button>
-      <button class="btn" id="writeShowRefBtn">查看标准答案</button>
+      <button class="btn" id="writeShowRefBtn">${hasSavedGrade ? "🙈 隐藏标准答案" : "👀 查看标准答案"}</button>
     </div>
     <div id="gradeOutput"></div>
     <div id="writeRefBox" style="display:${hasSavedGrade ? "block" : "none"};" class="answer-box">
@@ -2706,11 +2715,14 @@ function renderWrite() {
     saveState();
     box.querySelector("#gradeOutput").innerHTML = "";
     box.querySelector("#writeRefBox").style.display = "none";
+    box.querySelector("#writeShowRefBtn").textContent = "👀 查看标准答案";
     lastGrade = null;
   });
   box.querySelector("#writeShowRefBtn").addEventListener("click", () => {
     const r = box.querySelector("#writeRefBox");
-    r.style.display = r.style.display === "none" ? "block" : "none";
+    const show = r.style.display === "none";
+    r.style.display = show ? "block" : "none";
+    box.querySelector("#writeShowRefBtn").textContent = show ? "🙈 隐藏标准答案" : "👀 查看标准答案";
   });
   box.querySelector("#writeFocusRedBtn").addEventListener("click", () => {
     state.focusRed = !state.focusRed; saveState();
@@ -2728,9 +2740,20 @@ function renderWrite() {
     saveState();
     renderGradeOutput(q);
     box.querySelector("#writeRefBox").style.display = "block";
+    box.querySelector("#writeShowRefBtn").textContent = "🙈 隐藏标准答案";
   });
   if (hasSavedGrade) renderGradeOutput(q);
 }
+
+document.getElementById("writeRemaskAllBtn").addEventListener("click", () => {
+  if (!confirm("确定清空全部 16 道简答题的默写草稿与判分结果吗？（保留历史最佳分、SRS等级与自定义口诀）")) return;
+  state.shortDrafts = {};
+  state.shortGrades = {};
+  lastGrade = null;
+  saveState();
+  renderWrite();
+  showToast("已清空全部 16 题草稿与判分（保留最佳分与SRS等级）");
+});
 
 function renderGradeOutput(q) {
   const g = state.shortGrades[q.id] || lastGrade;
@@ -2929,11 +2952,14 @@ document.getElementById("umlQTabs").addEventListener("click", e => {
   if (!p) return;
   umlQid = p.dataset.uml;
   document.getElementById("umlRefWrap").style.display = "none";
+  document.getElementById("umlRevealBtn").textContent = "揭晓参考图与自检";
   renderUmlPrompt();
 });
 document.getElementById("umlRevealBtn").addEventListener("click", () => {
   const ref = document.getElementById("umlRefWrap");
-  ref.style.display = ref.style.display === "none" ? "block" : "none";
+  const show = ref.style.display === "none";
+  ref.style.display = show ? "block" : "none";
+  document.getElementById("umlRevealBtn").textContent = show ? "🙈 隐藏参考图" : "揭晓参考图与自检";
 });
 
 // Quiz Engine
@@ -3226,6 +3252,17 @@ document.getElementById("mcSortSelect").addEventListener("change", e => { mcSort
 document.getElementById("chkMcDedupe").addEventListener("change", e => { mcDedupe = e.target.checked; mcIdx = 0; rebuildMcQueue(); renderMcView(); });
 document.getElementById("chkMcStudy").addEventListener("change", e => { mcStudyMode = e.target.checked; renderMcView(); });
 document.getElementById("mcGridToggleBtn").addEventListener("click", () => { mcGridOpen = !mcGridOpen; renderMcView(); });
+document.getElementById("mcRemaskBtn").addEventListener("click", () => {
+  if (!mcQueue.length) return;
+  if (!confirm(`确定重蒙当前筛选的 ${mcQueue.length} 道选择题答案吗？（保留历史统计与错题本）`)) return;
+  mcQueue.forEach(q => { delete state.mcPicks[q.id]; delete mcSessionPick[q.id]; });
+  mcStudyMode = false;
+  document.getElementById("chkMcStudy").checked = false;
+  mcIdx = 0;
+  saveState();
+  renderMcView();
+  showToast(`已重蒙 ${mcQueue.length} 道选择题（保留历史统计）`);
+});
 
 // ===================== TAB FB: FILL-IN-THE-BLANK ENGINE =====================
 let fbFilter = "all";
@@ -3400,6 +3437,21 @@ document.getElementById("fbFilterPills").addEventListener("click", e => {
 document.getElementById("fbSortSelect").addEventListener("change", e => { fbSort = e.target.value; fbIdx = 0; rebuildFbQueue(); renderFbView(); });
 document.getElementById("chkFbDedupe").addEventListener("change", e => { fbDedupe = e.target.checked; fbIdx = 0; rebuildFbQueue(); renderFbView(); });
 document.getElementById("chkFbStudy").addEventListener("change", e => { fbStudyMode = e.target.checked; renderFbView(); });
+document.getElementById("fbRemaskBtn").addEventListener("click", () => {
+  if (!fbQueue.length) return;
+  if (!confirm(`确定重蒙当前筛选的 ${fbQueue.length} 道填空题吗？（保留历史统计）`)) return;
+  fbQueue.forEach(q => {
+    delete state.fillInputs[q.id];
+    delete state.fillGraded[q.id];
+    delete fbSessionGrade[q.id];
+  });
+  fbStudyMode = false;
+  document.getElementById("chkFbStudy").checked = false;
+  fbIdx = 0;
+  saveState();
+  renderFbView();
+  showToast(`已重蒙 ${fbQueue.length} 道填空题（保留历史统计）`);
+});
 
 // ===================== GLOBAL KEYBOARD SHORTCUT FOR MC =====================
 document.addEventListener("keydown", e => {
@@ -3545,11 +3597,14 @@ document.getElementById("desQTabs").addEventListener("click", e => {
   if (!p) return;
   desQid = p.dataset.des;
   document.getElementById("desRefWrap").style.display = "none";
+  document.getElementById("desRevealBtn").textContent = "揭晓标准活动图与自检";
   renderDesignView();
 });
 document.getElementById("desRevealBtn").addEventListener("click", () => {
   const ref = document.getElementById("desRefWrap");
-  ref.style.display = ref.style.display === "none" ? "block" : "none";
+  const show = ref.style.display === "none";
+  ref.style.display = show ? "block" : "none";
+  document.getElementById("desRevealBtn").textContent = show ? "🙈 隐藏参考图" : "揭晓标准活动图与自检";
 });
 
 // ===================== EXPORT / IMPORT / RESET =====================
